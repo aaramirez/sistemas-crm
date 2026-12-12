@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La línea de tiempo · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="linea-de-tiempo">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 21</span><h1>La línea de tiempo del cliente: cada interacción en el CRM</h1><p class="lede">Carmen escribió por WhatsApp, llamó, contrató por la web y recibió un técnico, y cada vez la atendió alguien que no sabía lo que había pasado antes. Este capítulo muestra cómo el CRM de Fibra Ejemplo junta correos, llamadas, chats, bots, redes y visitas a la web en una sola historia, cómo reconoce a la persona detrás de cada hecho y qué se queda en el CRM y qué se va a la bodega de datos.</p></header>
+<section><div class="prose"><p>Imagina que Carmen escribe por WhatsApp el miércoles 21 de octubre de 2026, a las 7:31: la luz de su <b>ONT</b> (<i>Optical Network Terminal</i>, el equipo de su casa que recibe la fibra) está roja. El asistente de la empresa le contesta al instante y le pide reiniciar el equipo; no funciona, y a las 7:48 Lucía, de Contacto Uno, toma el caso. Si cada canal guardara lo suyo en su propio rincón, Lucía no sabría que el asistente ya le pidió reiniciar: Carmen repetiría todo, se molestaría y el caso empezaría con mala nota. Nadie hizo nada mal: el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente) de Fibra Ejemplo sería solo un archivo más en un rincón. Este capítulo trata de lo que falta en ese cuento: <b>una sola historia por cliente</b>, que cualquiera que lo atienda pueda leer en segundos.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en tu expediente médico. Te atienden en el consultorio de medicina general, en el laboratorio, en urgencias, en la farmacia y por videoconsulta. Cada lugar anota lo suyo, pero el médico que te recibe hoy abre <b>una sola historia</b>, ordenada por fecha: el análisis de sangre del mes pasado, la receta, la visita a urgencias. Si cada consultorio guardara su papel por separado, tendrías que contarlo todo en cada puerta. La línea de tiempo del CRM es ese expediente, y los «consultorios» son los canales.</p></div><div class="prose"><p><i>En otra empresa pasa lo mismo:</i> en un banco o una aseguradora, el cliente habla por sucursal, app, teléfono y correo; en una empresa de cursos, por la plataforma, el chat y el soporte. Sin una historia única, cada canal trata al cliente como si fuera la primera vez.</p></div><figure class="fig fig-esquema" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:760px" role="img" aria-label="Cinco canales por los que habla un mismo cliente, a la izquierda, que alimentan una sola historia, a la derecha. Los canales son teléfono, WhatsApp, web y app, correo y calendario, y redes sociales. La historia de ejemplo es la de Carmen Díaz y ordena seis hechos: el 15 de noviembre de 2025 llega por el anuncio de Facebook; el 20 de noviembre llama para preguntar la fecha (quedó en otra ficha); el 3 de diciembre contrata por la web; el 5 de diciembre el servicio queda activo; el 21 de octubre de 2026 a las 07:31 abre un caso por WhatsApp por la luz roja y el asistente le contesta al instante; ese mismo día Raúl cierra la reparación en campo y el caso se resuelve a las 12:20. Una nota dice que el agente ve la historia entera sin importar por qué consultorio entró cada hecho.">
+  <defs><marker id="g81-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="28" y="26" class="t t-xs t-b t-m">UN PACIENTE, UNA HISTORIA, AUNQUE LO ATIENDAN EN CINCO CONSULTORIOS</text>
+  <rect x="28" y="48" width="200" height="54" rx="10" class="c-tra"/>
+  <text x="128.0" y="71.0" text-anchor="middle" class="t t-b">Teléfono</text>
+  <text x="128.0" y="87.0" text-anchor="middle" class="t t-s">llamadas y notas</text>
+  <path d="M228 75 C 290 75 290 88 330 88" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#g81-muted)"/>
+  <rect x="28" y="116" width="200" height="54" rx="10" class="c-tra"/>
+  <text x="128.0" y="139.0" text-anchor="middle" class="t t-b">WhatsApp</text>
+  <text x="128.0" y="155.0" text-anchor="middle" class="t t-s">chat, bot y agente</text>
+  <path d="M228 143 C 290 143 290 138 330 138" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#g81-muted)"/>
+  <rect x="28" y="184" width="200" height="54" rx="10" class="c-red"/>
+  <text x="128.0" y="207.0" text-anchor="middle" class="t t-b">Web y app</text>
+  <text x="128.0" y="223.0" text-anchor="middle" class="t t-s">visitas y formularios</text>
+  <path d="M228 211 C 290 211 290 188 330 188" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#g81-muted)"/>
+  <rect x="28" y="252" width="200" height="54" rx="10" class="c-apl"/>
+  <text x="128.0" y="275.0" text-anchor="middle" class="t t-b">Correo y calendario</text>
+  <text x="128.0" y="291.0" text-anchor="middle" class="t t-s">mensajes y citas</text>
+  <path d="M228 279 C 290 279 290 238 330 238" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#g81-muted)"/>
+  <rect x="28" y="320" width="200" height="54" rx="10" class="c-enl"/>
+  <text x="128.0" y="343.0" text-anchor="middle" class="t t-b">Redes sociales</text>
+  <text x="128.0" y="359.0" text-anchor="middle" class="t t-s">mensajes y comentarios</text>
+  <path d="M228 347 C 290 347 290 288 330 288" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#g81-muted)"/>
+  <rect x="332" y="48" width="600" height="334" rx="12" class="caja"/>
+  <text x="348" y="72" class="t t-xs t-b t-m">LA LÍNEA DE TIEMPO DE CARMEN DÍAZ (cuenta 48214)</text>
+  <line x1="352" y1="88" x2="352" y2="356" class="ln" style="stroke-width:2"/>
+  <circle cx="352" cy="106" r="6" class="c-red"/>
+  <text x="368" y="104" class="t t-s t-mono t-b">15 nov 2025 · 21:12</text>
+  <rect x="848" y="93" width="70" height="20" rx="5" class="c-red"/>
+  <text x="883" y="107" text-anchor="middle" class="t t-xs t-b">web</text>
+  <text x="368" y="120" class="t t-s">Llega por el anuncio de Facebook (prospecto OP-10412)</text>
+  <circle cx="352" cy="151" r="6" class="c-tra"/>
+  <text x="368" y="149" class="t t-s t-mono t-b">20 nov 2025 · 10:32</text>
+  <rect x="848" y="138" width="70" height="20" rx="5" class="c-tra"/>
+  <text x="883" y="152" text-anchor="middle" class="t t-xs t-b">teléfono</text>
+  <text x="368" y="165" class="t t-s">Llama a Contacto Uno: pregunta la fecha</text>
+  <circle cx="352" cy="196" r="6" class="c-red"/>
+  <text x="368" y="194" class="t t-s t-mono t-b">3 dic 2025 · 20:04</text>
+  <rect x="848" y="183" width="70" height="20" rx="5" class="c-red"/>
+  <text x="883" y="197" text-anchor="middle" class="t t-xs t-b">web</text>
+  <text x="368" y="210" class="t t-s">Contrata Hogar 500 + Voz con la promoción web</text>
+  <circle cx="352" cy="241" r="6" class="c-fis"/>
+  <text x="368" y="239" class="t t-s t-mono t-b">5 dic 2025 · 11:05</text>
+  <rect x="848" y="228" width="70" height="20" rx="5" class="c-fis"/>
+  <text x="883" y="242" text-anchor="middle" class="t t-xs t-b">sistema</text>
+  <text x="368" y="255" class="t t-s">Servicio activo: Hogar 500 + Voz</text>
+  <circle cx="352" cy="286" r="6" class="c-tra"/>
+  <text x="368" y="284" class="t t-s t-mono t-b">21 oct 2026 · 07:31</text>
+  <rect x="848" y="273" width="70" height="20" rx="5" class="c-tra"/>
+  <text x="883" y="287" text-anchor="middle" class="t t-xs t-b">WhatsApp</text>
+  <text x="368" y="300" class="t t-s">Abre el caso CS-20465 por WhatsApp: luz roja en el equipo</text>
+  <circle cx="352" cy="331" r="6" class="c-enl"/>
+  <text x="368" y="329" class="t t-s t-mono t-b">21 oct 2026 · 12:20</text>
+  <rect x="848" y="318" width="70" height="20" rx="5" class="c-enl"/>
+  <text x="883" y="332" text-anchor="middle" class="t t-xs t-b">campo</text>
+  <text x="368" y="345" class="t t-s">Caso resuelto tras la visita de Raúl (OT-61384)</text>
+  <text x="632" y="372" text-anchor="middle" class="t t-s t-m">el agente ve esto sin saber por qué puerta entró cada hecho</text>
+</svg></div><figcaption><b>Un paciente, una historia.</b> A la izquierda, cinco canales por los que habla el mismo cliente: teléfono, WhatsApp, web y app, correo y calendario, y redes sociales. A la derecha, la línea de tiempo de Carmen Díaz con seis hechos en orden: el 15 de noviembre de 2025 llega por el anuncio de Facebook; el 20 de noviembre llama para preguntar la fecha; el 3 de diciembre contrata por la web; el 5 de diciembre el servicio queda activo; el 21 de octubre de 2026, a las 07:31, abre el caso <code>CS-20465</code> por WhatsApp (luz roja) y el asistente le contesta al instante; ese mismo día Raúl cierra la reparación en campo y el caso se resuelve a las 12:20. Una nota dice que el agente ve todo sin saber por qué puerta entró cada hecho.</figcaption></figure><div class="prose"><p>Esa historia tiene una consecuencia práctica que conviene decir desde el principio: <b>si una interacción no está en la línea de tiempo, para la empresa no ocurrió.</b> La clienta sí lo recuerda, el agente no.</p></div></section>
+<section><h2>Actividad y evento: la fila del CRM y la señal de una máquina</h2><div class="prose"><p>Lo que se ve en la línea de tiempo viene de dos lugares. Una <b>actividad</b> (<i>activity</i>) es una fila del CRM, en la tabla <code>actividades</code>, que cuenta algo que le pasó al cliente. Tiene un <b>origen</b>: una persona que la escribe (una llamada, una nota, una reunión, una tarea) o un sistema que la crea solo (un <code>cambio_etapa</code>, el <code>estado_pedido</code>, el <code>servicio_activo</code> del <a href="https://aaramirez.github.io/sistemas-crm/07-de-la-venta-a-la-activacion.html" target="_blank" rel="noopener">capítulo 7</a>, una <code>orden_creada</code>). Un <b>evento</b> (<i>event</i>) es la señal cruda que registra una máquina sin que nadie escriba: un clic, una visita a una página, la apertura de un correo. Los eventos crudos de la web van a la tabla <code>visitas</code>, y llegan a la línea de tiempo solo cuando se sabe de quién son, y casi siempre resumidos.</p></div><figure class="fig fig-esquema" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="Comparación entre una actividad y un evento. La actividad es una fila del CRM, en la tabla actividades, que la línea de tiempo muestra; tiene un origen, que es una persona (una llamada, una nota, una reunión) o un sistema (un cambio de etapa, el estado del pedido, el servicio activo, una orden creada); son pocas por cliente y dicen qué pasó y qué sigue. El evento es la señal cruda que registra una máquina, como un clic, una visita a una página o la apertura de un correo; llega solo, son muchísimos y dicen qué pasó y cuándo; en el proyecto las visitas a la web viven en la tabla visitas. Los eventos llegan a la línea de tiempo cuando se sabe de quién son, o resumidos.">
+  <defs></defs>
+  <rect x="28" y="24" width="470" height="52" rx="10" class="c-apl"/>
+  <text x="263.0" y="46.0" text-anchor="middle" class="t t-b">ACTIVIDAD: una fila del CRM con un origen</text>
+  <text x="263.0" y="62.0" text-anchor="middle" class="t t-s">lo que la línea de tiempo muestra</text>
+  <rect x="522" y="24" width="410" height="52" rx="10" class="c-red"/>
+  <text x="727.0" y="46.0" text-anchor="middle" class="t t-b">EVENTO: la señal cruda de una máquina</text>
+  <text x="727.0" y="62.0" text-anchor="middle" class="t t-s">un clic · una visita · la apertura de un correo</text>
+  <text x="28" y="122" class="t t-s t-b t-m">Quién la origina</text>
+  <rect x="150" y="100" width="348" height="40" rx="6" class="caja"/>
+  <text x="160" y="116" class="t t-s">una persona (llamada, nota, reunión) o</text>
+  <text x="160" y="132" class="t t-s">un sistema (cambio de etapa, servicio activo)</text>
+  <rect x="522" y="100" width="410" height="40" rx="6" class="caja"/>
+  <text x="532" y="125" class="t t-s">una máquina, sola, con un identificador</text>
+  <text x="28" y="170" class="t t-s t-b t-m">Cuántas hay</text>
+  <rect x="150" y="148" width="348" height="40" rx="6" class="caja"/>
+  <text x="160" y="173" class="t t-s">pocas por cliente (decenas en un año)</text>
+  <rect x="522" y="148" width="410" height="40" rx="6" class="caja"/>
+  <text x="532" y="173" class="t t-s">muchísimas (cada clic, cada apertura)</text>
+  <text x="28" y="218" class="t t-s t-b t-m">Qué dice</text>
+  <rect x="150" y="196" width="348" height="40" rx="6" class="caja"/>
+  <text x="160" y="221" class="t t-s">qué pasó, con su resultado y qué sigue</text>
+  <rect x="522" y="196" width="410" height="40" rx="6" class="caja"/>
+  <text x="532" y="221" class="t t-s">qué pasó, cuándo y con qué datos</text>
+  <text x="28" y="266" class="t t-s t-b t-m">Cuándo llega</text>
+  <rect x="150" y="244" width="348" height="40" rx="6" class="caja"/>
+  <text x="160" y="269" class="t t-s">cuando alguien la escribe o el sistema la crea</text>
+  <rect x="522" y="244" width="410" height="40" rx="6" class="caja"/>
+  <text x="532" y="269" class="t t-s">en el momento, o por lotes</text>
+  <text x="28" y="314" class="t t-s t-b t-m">A quién le sirve</text>
+  <rect x="150" y="292" width="348" height="40" rx="6" class="caja"/>
+  <text x="160" y="317" class="t t-s">a quien atiende al cliente después</text>
+  <rect x="522" y="292" width="410" height="40" rx="6" class="caja"/>
+  <text x="532" y="317" class="t t-s">a quien mide y segmenta</text>
+  <text x="28" y="362" class="t t-s t-b t-m">En el proyecto</text>
+  <rect x="150" y="340" width="348" height="40" rx="6" class="caja"/>
+  <text x="160" y="365" class="t t-s">tabla actividades (6.480 filas)</text>
+  <rect x="522" y="340" width="410" height="40" rx="6" class="caja"/>
+  <text x="532" y="365" class="t t-s">tabla visitas (3.714 filas)</text>
+</svg></div><figcaption><b>Actividad frente a evento.</b> Dos columnas comparadas fila por fila. La actividad es una fila del CRM con un origen (una persona o un sistema), hay pocas por cliente, dice qué pasó y qué sigue, llega cuando alguien la escribe o el sistema la crea, sirve a quien atiende después y en el proyecto vive en la tabla <code>actividades</code> (6.480 filas). El evento es la señal cruda de una máquina, hay muchísimos, dice qué pasó y cuándo, llega en el momento o por lotes, sirve a quien mide y segmenta y vive en la tabla <code>visitas</code> (3.714 filas).</figcaption></figure><div class="prose"><p>La diferencia importa por el volumen. Un cliente tiene decenas de actividades en un año; una máquina registra miles de clics. Si los dos tipos se mezclan sin filtro, el vendedor que abre la ficha se ahoga en clics. Por eso, como veremos en la penúltima sección, la línea de tiempo guarda <b>todo</b> pero muestra <b>poco</b>: filtra, agrupa y resume.</p><p><i>Esta sección tiene código; si no programas, lee este párrafo y salta al laboratorio.</i> En el CRM de ejemplo cada actividad es una fila con la persona a la que pertenece, el canal, el tipo, un resumen y una referencia al sistema de origen. Así se cuelga un hecho de una persona:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># crm/api.py: lo que hace falta para colgar un hecho de una persona</span>
+<span class="ln">class ActividadNueva(BaseModel):</span>
+<span class="ln">    contacto_id: str          # de quién es</span>
+<span class="ln">    canal: str                # web, whatsapp, correo, telefono...</span>
+<span class="ln">    tipo: str                 # visita, mensaje, llamada...</span>
+<span class="ln">    resumen: str              # lo que ve el agente en la ficha</span>
+<span class="ln">    referencia: str | None    # el id del hecho en el sistema que lo generó</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El campo <code>referencia</code> es el que evita duplicados y permite volver a la fuente: el CRM guarda el resumen y la dirección del original, no el original.</p></div></section>
+<section><h2>Correo y calendario sincronizados, y llamadas con telefonía integrada (CTI)</h2><div class="prose"><p>El <b>correo</b> y el <b>calendario</b> se sincronizan con el CRM por un permiso de la persona: el vendedor conecta su buzón (Microsoft 365 o Google Workspace) y los mensajes que cruzan con el correo de un cliente aparecen solos en su línea de tiempo, junto con las citas del calendario. Nadie copia nada a mano. Lo que sí hay que cuidar es el <b>permiso</b>: el CRM solo sincroniza lo que el usuario autorizó y solo los mensajes con contactos que ya existen.</p><p>La <b>telefonía integrada</b> (<i>CTI, Computer Telephony Integration</i>) une la central telefónica con el CRM. Cuando entra una llamada, la central le pasa el número al CRM, el CRM reconoce a la persona y abre su ficha en la pantalla de la agente <b>antes de que descuelgue</b>. Al terminar, la llamada deja en la línea de tiempo su duración, su resultado y la nota de la agente. Tres cosas más suelen venir en el paquete:</p><ul><li><b>Grabación</b> (<i>call recording</i>): el audio se guarda en la central de Contacto Uno; el CRM guarda <b>un enlace</b>, no el archivo, porque el audio pesa mucho y tiene sus propias reglas de retención.</li><li><b>Transcripción</b> (<i>transcription</i>): un servicio convierte el audio en texto, para buscar y para resumir.</li><li><b>Nota automática</b>: un resumen de tres líneas que la agente revisa y corrige, en lugar de escribirlo desde cero.</li></ul></div><figure class="fig fig-flujo" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 560" style="min-width:760px" role="img" aria-label="Secuencia de una llamada con telefonía integrada al CRM, con cinco participantes: el cliente, la central telefónica de Contacto Uno, el CRM, la agente Lucía y el servicio de transcripción. Uno: el cliente llama a la línea de Fibra Ejemplo. Dos: la central pasa el número entrante al CRM. Tres: el CRM reconoce la cuenta por el celular y abre la ficha en la pantalla de la agente. Cuatro: la central conecta la llamada con la agente y la graba; la grabación se queda en la central. Cinco: la agente escribe la nota y el resultado en el CRM. Seis: la central avisa al CRM el fin de la llamada con la duración y una referencia a la grabación. Siete: el servicio de transcripción resume la llamada y deja el resumen en el CRM.">
+  <defs><marker id="g83-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g83-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g83-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g83-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g83-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+  <rect x="34" y="14" width="132" height="46" rx="10" class="c-tra"/>
+  <text x="100.0" y="33.0" text-anchor="middle" class="t t-b">Cliente</text>
+  <text x="100.0" y="49.0" text-anchor="middle" class="t t-s">celular</text>
+  <line x1="100" y1="60" x2="100" y2="546" class="vida"/>
+  <rect x="204" y="14" width="132" height="46" rx="10" class="c-fis"/>
+  <text x="270.0" y="33.0" text-anchor="middle" class="t t-b">Central</text>
+  <text x="270.0" y="49.0" text-anchor="middle" class="t t-s">Contacto Uno</text>
+  <line x1="270" y1="60" x2="270" y2="546" class="vida"/>
+  <rect x="374" y="14" width="132" height="46" rx="10" class="c-apl"/>
+  <text x="440.0" y="33.0" text-anchor="middle" class="t t-b">CRM</text>
+  <text x="440.0" y="49.0" text-anchor="middle" class="t t-s">la ficha</text>
+  <line x1="440" y1="60" x2="440" y2="546" class="vida"/>
+  <rect x="544" y="14" width="132" height="46" rx="10" class="c-enl"/>
+  <text x="610.0" y="33.0" text-anchor="middle" class="t t-b">Agente</text>
+  <text x="610.0" y="49.0" text-anchor="middle" class="t t-s">Lucía</text>
+  <line x1="610" y1="60" x2="610" y2="546" class="vida"/>
+  <rect x="724" y="14" width="132" height="46" rx="10" class="c-red"/>
+  <text x="790.0" y="33.0" text-anchor="middle" class="t t-b">Transcripción</text>
+  <text x="790.0" y="49.0" text-anchor="middle" class="t t-s">y resumen</text>
+  <line x1="790" y1="60" x2="790" y2="546" class="vida"/>
+  <line x1="103" y1="96" x2="267" y2="96" class="ln" style="stroke-width:2.2;stroke:var(--c-tra)" marker-end="url(#g83-tra)"/>
+  <text x="185.0" y="88" text-anchor="middle" class="t t-s">llama a la línea</text>
+  <circle cx="114" cy="112" r="10" class="caja"/>
+  <text x="114" y="116" text-anchor="middle" class="t t-s t-b">1</text>
+  <line x1="273" y1="140" x2="437" y2="140" class="ln" style="stroke-width:2.2;stroke:var(--c-fis)" marker-end="url(#g83-fis)"/>
+  <text x="355.0" y="132" text-anchor="middle" class="t t-s">número entrante</text>
+  <circle cx="284" cy="156" r="10" class="caja"/>
+  <text x="284" y="160" text-anchor="middle" class="t t-s t-b">2</text>
+  <line x1="443" y1="184" x2="607" y2="184" class="ln" style="stroke-width:2.2;stroke:var(--c-apl)" marker-end="url(#g83-apl)"/>
+  <text x="525.0" y="176" text-anchor="middle" class="t t-s">abre la ficha</text>
+  <circle cx="454" cy="200" r="10" class="caja"/>
+  <text x="454" y="204" text-anchor="middle" class="t t-s t-b">3</text>
+  <rect x="370" y="198" width="140" height="34" rx="6" class="caja"/>
+  <text x="440" y="213" text-anchor="middle" class="t t-s">reconoce el celular:</text>
+  <text x="440" y="226" text-anchor="middle" class="t t-s t-b">Carmen Díaz</text>
+  <line x1="273" y1="264" x2="607" y2="264" class="ln" style="stroke-width:2.2;stroke:var(--c-fis)" marker-end="url(#g83-fis)"/>
+  <text x="440.0" y="256" text-anchor="middle" class="t t-s">conecta la llamada</text>
+  <circle cx="284" cy="280" r="10" class="caja"/>
+  <text x="284" y="284" text-anchor="middle" class="t t-s t-b">4</text>
+  <rect x="200" y="276" width="140" height="38" rx="6" class="caja"/>
+  <text x="270" y="291" text-anchor="middle" class="t t-s">graba (se queda</text>
+  <text x="270" y="305" text-anchor="middle" class="t t-s">en la central)</text>
+  <line x1="607" y1="352" x2="443" y2="352" class="ln" style="stroke-width:2.2;stroke:var(--c-enl)" marker-end="url(#g83-enl)"/>
+  <text x="525.0" y="344" text-anchor="middle" class="t t-s">nota y resultado</text>
+  <circle cx="454" cy="368" r="10" class="caja"/>
+  <text x="454" y="372" text-anchor="middle" class="t t-s t-b">5</text>
+  <line x1="273" y1="396" x2="437" y2="396" class="ln" style="stroke-width:2.2;stroke:var(--c-fis)" marker-end="url(#g83-fis)"/>
+  <text x="355.0" y="388" text-anchor="middle" class="t t-s">fin: duración y enlace</text>
+  <circle cx="284" cy="412" r="10" class="caja"/>
+  <text x="284" y="416" text-anchor="middle" class="t t-s t-b">6</text>
+  <rect x="320" y="408" width="240" height="34" rx="6" class="caja"/>
+  <text x="440" y="423" text-anchor="middle" class="t t-s">el enlace apunta a la grabación;</text>
+  <text x="440" y="436" text-anchor="middle" class="t t-s t-m">el audio no se copia al CRM</text>
+  <line x1="787" y1="488" x2="443" y2="488" class="ln" style="stroke-width:2.2;stroke:var(--c-red)" marker-end="url(#g83-red)"/>
+  <text x="615.0" y="480" text-anchor="middle" class="t t-s">resumen de la llamada</text>
+  <circle cx="454" cy="504" r="10" class="caja"/>
+  <text x="454" y="508" text-anchor="middle" class="t t-s t-b">7</text>
+</svg></div><figcaption><b>Una llamada con CTI.</b> Cinco participantes: el cliente, la central, el CRM, la agente Lucía y el servicio de transcripción. Uno: el cliente llama a la línea. Dos: la central pasa el número al CRM. Tres: el CRM reconoce el celular, ficha de Carmen Díaz, y la abre en la pantalla de Lucía. Cuatro: la central conecta la llamada y la graba; la grabación queda en la central. Cinco: Lucía escribe la nota y el resultado en el CRM. Seis: la central avisa el fin de la llamada con la duración y un enlace a la grabación. Siete: la transcripción devuelve un resumen al CRM. El audio nunca se copia al CRM.</figcaption></figure><div class="prose"><p>Un detalle que no se ve en el diagrama: la grabación de una llamada es un dato personal con reglas propias (avisar al cliente, limitar quién la escucha, borrarla a los meses). Eso es del <a href="https://aaramirez.github.io/sistemas-crm/14-consentimiento-y-privacidad.html" target="_blank" rel="noopener">capítulo 14</a>, y es otra razón para que el CRM guarde la referencia y no el audio.</p></div></section>
+<section><h2>Chatbots y agentes de IA: qué resuelven solos y cuándo pasan a una persona</h2><div class="prose"><p>El <b>chatbot</b> (<i>chatbot</i>) de la web o de WhatsApp atiende primero. Un <b>agente de IA</b> (<i>AI agent</i>; la <b>IA</b> es la <i>inteligencia artificial</i>, programas que aprenden de ejemplos) es la versión con un <b>modelo de lenguaje</b> (<i>language model</i>, un programa entrenado con mucho texto para entender y escribir frases): entiende frases libres, consulta la <b>base de conocimiento</b> (<i>knowledge base</i>, los artículos de ayuda de la empresa) y puede ejecutar unas pocas acciones. Para el CRM las dos cosas son lo mismo: <b>un participante más que deja huella</b>.</p><p>Lo que resuelven solos suele ser lo repetitivo: la fecha de la próxima factura, el estado de una orden, cómo reiniciar la ONT. Lo que no resuelven lo pasan a una persona, y ese <b>traspaso</b> (<i>handoff</i>) es donde se gana o se pierde al cliente:</p><ul><li>El asistente tiene un <b>umbral de confianza</b> (<i>confidence threshold</i>, el mínimo de seguridad con que debe haber entendido para contestar solo): si no está seguro de haber entendido, o si el cliente pide hablar con alguien, o si el tema es sensible (un reclamo, una baja), pasa.</li><li>Al pasar <b>crea un caso en el CRM con el resumen de la conversación</b>, así la agente continúa sin pedirle a la clienta que repita.</li><li>El asistente solo puede <b>leer</b> la cuenta y <b>crear</b> el caso. No cambia el plan, no da de baja, no promete reembolsos: esas acciones son de personas.</li><li>Todo queda en la línea de tiempo: qué resolvió solo, qué pasó y por qué.</li></ul></div><figure class="fig fig-flujo" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 610" style="min-width:760px" role="img" aria-label="Secuencia del traspaso de un asistente de IA a una persona, con cinco participantes: la clienta por WhatsApp, el asistente de IA, el CRM, la base de conocimiento y la agente. Uno: la clienta escribe que no tiene internet y que la ONT tiene luz roja. Dos: el asistente busca a la clienta en el CRM por su celular, solo para leer. Tres: el CRM devuelve su cuenta y su plan. Cuatro: el asistente consulta un artículo de la base de conocimiento. Cinco: le propone reiniciar el equipo. Seis: la clienta responde que sigue igual. Siete: el asistente no puede resolverlo y crea un caso en el CRM con el resumen de la conversación. Ocho: el caso llega a la cola de la agente con el resumen. Nueve: la agente continúa la conversación sin pedirle que repita. Una nota dice que el asistente solo puede leer la cuenta y crear el caso, no cambiar nada más.">
+  <defs><marker id="g84-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g84-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g84-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g84-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+  <rect x="34" y="14" width="132" height="46" rx="10" class="c-tra"/>
+  <text x="100.0" y="33.0" text-anchor="middle" class="t t-b">Clienta</text>
+  <text x="100.0" y="49.0" text-anchor="middle" class="t t-s">WhatsApp</text>
+  <line x1="100" y1="60" x2="100" y2="596" class="vida"/>
+  <rect x="204" y="14" width="132" height="46" rx="10" class="c-red"/>
+  <text x="270.0" y="33.0" text-anchor="middle" class="t t-b">Asistente de IA</text>
+  <text x="270.0" y="49.0" text-anchor="middle" class="t t-s">primer contacto</text>
+  <line x1="270" y1="60" x2="270" y2="596" class="vida"/>
+  <rect x="374" y="14" width="132" height="46" rx="10" class="c-apl"/>
+  <text x="440.0" y="33.0" text-anchor="middle" class="t t-b">CRM</text>
+  <text x="440.0" y="49.0" text-anchor="middle" class="t t-s">cuentas y casos</text>
+  <line x1="440" y1="60" x2="440" y2="596" class="vida"/>
+  <rect x="544" y="14" width="132" height="46" rx="10" class="c-fis"/>
+  <text x="610.0" y="33.0" text-anchor="middle" class="t t-b">Base de</text>
+  <text x="610.0" y="49.0" text-anchor="middle" class="t t-s">conocimiento</text>
+  <line x1="610" y1="60" x2="610" y2="596" class="vida"/>
+  <rect x="724" y="14" width="132" height="46" rx="10" class="c-enl"/>
+  <text x="790.0" y="33.0" text-anchor="middle" class="t t-b">Agente</text>
+  <text x="790.0" y="49.0" text-anchor="middle" class="t t-s">una persona</text>
+  <line x1="790" y1="60" x2="790" y2="596" class="vida"/>
+  <line x1="103" y1="96" x2="267" y2="96" class="ln" style="stroke-width:2.2;stroke:var(--c-tra)" marker-end="url(#g84-tra)"/>
+  <text x="185.0" y="88" text-anchor="middle" class="t t-s">no tengo internet</text>
+  <circle cx="114" cy="112" r="10" class="caja"/>
+  <text x="114" y="116" text-anchor="middle" class="t t-s t-b">1</text>
+  <line x1="273" y1="140" x2="437" y2="140" class="ln" style="stroke-width:2.2;stroke:var(--c-red)" marker-end="url(#g84-red)"/>
+  <text x="355.0" y="132" text-anchor="middle" class="t t-s">busca por celular (lee)</text>
+  <circle cx="284" cy="156" r="10" class="caja"/>
+  <text x="284" y="160" text-anchor="middle" class="t t-s t-b">2</text>
+  <line x1="437" y1="184" x2="273" y2="184" class="ln" style="stroke-width:2.2;stroke:var(--c-apl)" marker-end="url(#g84-apl)"/>
+  <text x="355.0" y="176" text-anchor="middle" class="t t-s">cuenta y plan</text>
+  <circle cx="284" cy="200" r="10" class="caja"/>
+  <text x="284" y="204" text-anchor="middle" class="t t-s t-b">3</text>
+  <line x1="273" y1="228" x2="607" y2="228" class="ln" style="stroke-width:2.2;stroke:var(--c-red)" marker-end="url(#g84-red)"/>
+  <text x="440.0" y="220" text-anchor="middle" class="t t-s">consulta un artículo</text>
+  <circle cx="284" cy="244" r="10" class="caja"/>
+  <text x="284" y="248" text-anchor="middle" class="t t-s t-b">4</text>
+  <line x1="267" y1="272" x2="103" y2="272" class="ln" style="stroke-width:2.2;stroke:var(--c-red)" marker-end="url(#g84-red)"/>
+  <text x="185.0" y="264" text-anchor="middle" class="t t-s">propone reiniciar la ONT</text>
+  <circle cx="114" cy="288" r="10" class="caja"/>
+  <text x="114" y="292" text-anchor="middle" class="t t-s t-b">5</text>
+  <line x1="103" y1="316" x2="267" y2="316" class="ln" style="stroke-width:2.2;stroke:var(--c-tra)" marker-end="url(#g84-tra)"/>
+  <text x="185.0" y="308" text-anchor="middle" class="t t-s">sigue igual</text>
+  <circle cx="114" cy="332" r="10" class="caja"/>
+  <text x="114" y="336" text-anchor="middle" class="t t-s t-b">6</text>
+  <line x1="273" y1="372" x2="437" y2="372" class="ln" style="stroke-width:2.2;stroke:var(--c-red)" marker-end="url(#g84-red)"/>
+  <text x="355.0" y="364" text-anchor="middle" class="t t-s">crea el caso + resumen</text>
+  <circle cx="284" cy="388" r="10" class="caja"/>
+  <text x="284" y="392" text-anchor="middle" class="t t-s t-b">7</text>
+  <line x1="443" y1="416" x2="787" y2="416" class="ln" style="stroke-width:2.2;stroke:var(--c-apl)" marker-end="url(#g84-apl)"/>
+  <text x="615.0" y="408" text-anchor="middle" class="t t-s">caso en cola con el resumen</text>
+  <circle cx="454" cy="432" r="10" class="caja"/>
+  <text x="454" y="436" text-anchor="middle" class="t t-s t-b">8</text>
+  <line x1="787" y1="460" x2="103" y2="460" class="ln" style="stroke-width:2.2;stroke:var(--c-enl)" marker-end="url(#g84-enl)"/>
+  <text x="445.0" y="452" text-anchor="middle" class="t t-s">continúa la conversación</text>
+  <circle cx="114" cy="476" r="10" class="caja"/>
+  <text x="114" y="480" text-anchor="middle" class="t t-s t-b">9</text>
+  <rect x="24" y="502" width="852" height="70" rx="8" class="c-red"/>
+  <text x="40" y="524" class="t t-s t-b">El asistente solo puede leer la cuenta y crear el caso. No cambia el plan, no da de baja, no promete reembolsos.</text>
+  <text x="40" y="544" class="t t-s">Cuando pasa a una persona, deja un resumen: la agente no le pide a la clienta que repita lo que ya contó.</text>
+  <text x="40" y="562" class="t t-s">Todo queda en la línea de tiempo: qué resolvió solo, qué pasó a una persona y por qué.</text>
+</svg></div><figcaption><b>El traspaso del bot.</b> Cinco participantes: la clienta, el asistente de IA, el CRM, la base de conocimiento y la agente. Uno: la clienta escribe que no tiene internet. Dos y tres: el asistente la busca por celular en el CRM (solo lee) y recibe su cuenta y su plan. Cuatro y cinco: consulta un artículo y le propone reiniciar la ONT. Seis: la clienta responde que sigue igual. Siete: el asistente crea un caso en el CRM con el resumen. Ocho: el caso llega a la cola con el resumen. Nueve: la agente continúa la conversación. Una nota recuerda que el asistente solo puede leer la cuenta y crear el caso.</figcaption></figure><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El traspaso del bot</h3></div><p class="hint">Conversa con el asistente de Fibra Ejemplo, elige cuánta seguridad exige antes de resolver solo y mira cuándo pasa la conversación a una persona, con qué resumen y qué queda en la línea de tiempo del CRM.</p><style>
+[id="08-lab-1"] .c8a-par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:700px){[id="08-lab-1"] .c8a-par{grid-template-columns:minmax(0,1fr)}}
+[id="08-lab-1"] .c8a-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:6px;align-content:start;min-width:0;min-height:12rem}
+[id="08-lab-1"] .c8a-caja h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="08-lab-1"] .c8a-m{max-width:88%;border-radius:10px;padding:5px 9px;font:500 .84rem var(--f-display);overflow-wrap:anywhere}
+[id="08-lab-1"] .c8a-m.c{background:var(--good-soft);justify-self:end;border-radius:10px 10px 2px 10px}
+[id="08-lab-1"] .c8a-m.b{background:var(--accent-soft);border-radius:10px 10px 10px 2px}
+[id="08-lab-1"] .c8a-m.a{background:var(--warm-soft);border-radius:10px 10px 10px 2px}
+[id="08-lab-1"] .c8a-m small{display:block;font:600 .68rem var(--f-mono);color:var(--muted)}
+[id="08-lab-1"] .c8a-log{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:2px 8px;font:500 .8rem var(--f-display);border-left:3px solid var(--line);padding-left:8px}
+[id="08-lab-1"] .c8a-log small{font:600 .72rem var(--f-mono);color:var(--muted)}
+[id="08-lab-1"] .c8a-caso{border:1.5px solid var(--warm);border-radius:8px;background:var(--warm-soft);padding:6px 9px;font:500 .82rem var(--f-display);display:grid;gap:2px}
+[id="08-lab-1"] .c8a-caso b{font:700 .85rem var(--f-display)}
+[id="08-lab-1"] .c8a-vac{color:var(--muted);font:italic .82rem var(--f-display)}
+[id="08-lab-1"] .c8a-op{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<div class="ctls">
+  <label class="ctl">Confianza mínima del asistente <output id="c8a-uv">70 %</output><input type="range" id="c8a-u" min="40" max="95" step="5" value="70" aria-label="Confianza mínima para que el asistente conteste solo"></label>
+</div>
+<div class="c8a-op" id="c8a-op" role="group" aria-label="Lo que escribe la clienta"></div>
+<div class="btns"><button id="c8a-reset" type="button">Reiniciar</button></div>
+<div class="c8a-par">
+  <div class="c8a-caja" aria-live="polite"><h4>WhatsApp de Carmen</h4><div id="c8a-chat"></div></div>
+  <div class="c8a-caja" aria-live="polite"><h4>Lo que queda en el CRM (cuenta 48214)</h4><div id="c8a-crm"></div></div>
+</div>
+<div class="readout" aria-live="polite" id="c8a-out"></div>
+<p class="hint">Es el caso CS-20465 del miércoles 21 de octubre de 2026: Carmen escribe a las 07:31 y el asistente contesta al instante; si el caso pasa a una persona, Lucía toma la primera respuesta a las 07:48 (las horas de <code>casos.csv</code>). Las frases del asistente son de ejemplo. Cada mensaje tiene una «confianza» fija con la que el asistente cree haber entendido lo que se pide; los valores son de ejemplo. El asistente contesta solo si la confianza llega al mínimo que elijas y el tema es de los que puede resolver; un reclamo por baja, una petición de hablar con alguien o un tema que ya intentó sin éxito pasan siempre a una persona. El asistente solo lee la cuenta y crea el caso: no cambia nada más.</p></div><div class="prose"><p>El mercado lo llama de varias maneras (asistentes virtuales, copilotos, autoservicio con IA), pero el punto de diseño es el mismo: <b>el bot no debe ser una puerta que se cierra</b>. Un cliente que pide una persona y recibe otra vuelta del menú se va con una mala nota, aunque el bot haya resuelto el 90 % de lo demás.</p></div></section>
+<section><h2>Redes sociales: mensajes directos, comentarios y menciones</h2><div class="prose"><p>Las redes sociales entran como interacciones por tres puertas: el <b>mensaje directo</b> (<i>direct message</i>) que alguien manda a la página de la empresa, el <b>comentario</b> en una publicación o un anuncio, y la <b>mención</b> en una publicación ajena. A esta última se la llama <b>escucha social</b> (<i>social listening</i>): ver qué se dice de la marca aunque nadie la haya escrito a la empresa.</p><p>Los tres llegan por las <b>API</b> (<i>Application Programming Interface</i>, interfaces por las que un programa le pide cosas a otro) de las plataformas (Meta para Facebook e Instagram, X, LinkedIn), con un permiso de la empresa sobre su página, y tienen tres reglas prácticas:</p><ul><li><b>No todo es de un cliente.</b> Un comentario puede venir de alguien sin cuenta en Fibra Ejemplo. El CRM lo guarda como interacción de una persona <b>identificada solo por su usuario de la red</b>, hasta que se sepa quién es.</li><li><b>Lo público se contesta distinto.</b> Un comentario lo lee todo el barrio: se responde con cuidado y se pasa a un canal privado para los datos.</li><li><b>No se inventa una identidad.</b> Que alguien comente con el mismo nombre que un cliente no basta para unirlo con su ficha.</li></ul><p>Las plataformas cambian sus API y sus condiciones, así que lo que hoy se puede leer de un perfil mañana puede no estar permitido: esa parte se verifica siempre en la documentación de cada una.</p></div></section>
+<section><h2>Visitas a la web y uso de la app: del anónimo al conocido</h2><div class="prose"><p>La web de Fibra Ejemplo ve a mucha gente que nunca llena un formulario. La web le asigna a cada visitante un identificador anónimo, y el navegador lo guarda en una <b>cookie</b> (<i>cookie</i>, un archivito de texto que el sitio deja en el navegador), por ejemplo <code>v-840d3aef</code>. Mientras no sepamos quién es, sus visitas cuelgan de esa cookie y no de una persona.</p><p>Ese anónimo <b>se vuelve conocido</b> cuando un evento trae a la vez dos identificadores: la cookie y un correo, o la cookie y un celular. A partir de ahí, todo lo que colgaba de la cookie se pasa a la ficha de la persona. A ese paso se lo llama <b>unir identidades</b> (<i>identity resolution</i>).</p><p>El caso de Clara Vargas, vecina de Los Robles, lo muestra. El 14 de octubre de 2026, la cookie <code>v-840d3aef</code> visita <code>/acacias</code> a las 19:34 (<code>V-003094</code>) y <code>/planes</code> a las 19:36 (<code>V-003095</code>); además, Clara habla dos veces con el asistente de WhatsApp, que la conoce por su celular y no por la cookie (esos dos mensajes son de ejemplo: los datos del proyecto no los traen). A las 19:42 deja en <code>/cobertura</code> el formulario de la lista de espera (<code>V-003096</code>, evento <code>Lead</code>) con su correo, su celular y la cookie. Hasta las 19:41 son dos «personas» anónimas; a las 19:42 son una.</p></div><figure class="fig fig-esquema" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:760px" role="img" aria-label="Tres identificadores de una misma persona, en tres carriles: una cookie de la web, un celular de WhatsApp y un correo. Antes del formulario, dos visitas a la web (/acacias y /planes) cuelgan de la cookie y dos mensajes del asistente, de ejemplo, cuelgan del celular, y ninguno sabe quién es. A las 19:42 el formulario trae la cookie, el celular y el correo juntos: ese evento une los tres carriles. Después, todo cuelga de un solo contacto, Clara Vargas, C-000944, de Los Robles. Una nota dice que sin el formulario o sin el permiso de seguimiento, los eventos anónimos siguen sin dueño.">
+  <defs><marker id="g85-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+  <text x="28" y="26" class="t t-xs t-b t-m">UNA PERSONA, TRES IDENTIFICADORES: DEL ANÓNIMO AL CONOCIDO (CLARA VARGAS, LOS ROBLES)</text>
+  <rect x="28" y="48" width="190" height="48" rx="10" class="c-red"/>
+  <text x="123.0" y="68.0" text-anchor="middle" class="t t-s t-b">cookie de la web</text>
+  <text x="123.0" y="84.0" text-anchor="middle" class="t t-s t-mono">v-840d3aef</text>
+  <line x1="230" y1="72" x2="700" y2="72" class="ln" style="stroke-width:1.6;stroke:var(--muted)"/>
+  <rect x="28" y="128" width="190" height="48" rx="10" class="c-tra"/>
+  <text x="123.0" y="148.0" text-anchor="middle" class="t t-s t-b">celular de WhatsApp</text>
+  <text x="123.0" y="164.0" text-anchor="middle" class="t t-s t-mono">(09) 555-1231</text>
+  <line x1="230" y1="152" x2="700" y2="152" class="ln" style="stroke-width:1.6;stroke:var(--muted)"/>
+  <rect x="28" y="208" width="190" height="48" rx="10" class="c-apl"/>
+  <text x="123.0" y="228.0" text-anchor="middle" class="t t-s t-b">correo</text>
+  <text x="123.0" y="244.0" text-anchor="middle" class="t t-s t-mono">clara.vargas@ejemplo.com</text>
+  <line x1="230" y1="232" x2="700" y2="232" class="ln" style="stroke-width:1.6;stroke:var(--muted)"/>
+  <circle cx="300" cy="72" r="7" class="c-red"/>
+  <text x="300" y="58" text-anchor="middle" class="t t-s t-mono">19:34</text>
+  <circle cx="400" cy="72" r="7" class="c-red"/>
+  <text x="400" y="58" text-anchor="middle" class="t t-s t-mono">19:36</text>
+  <circle cx="310" cy="152" r="7" class="c-tra"/>
+  <text x="310" y="138" text-anchor="middle" class="t t-s t-mono">19:37</text>
+  <circle cx="390" cy="152" r="7" class="c-tra"/>
+  <text x="390" y="138" text-anchor="middle" class="t t-s t-mono">19:40</text>
+  <text x="350" y="100" text-anchor="middle" class="t t-s t-m">2 visitas: /acacias y /planes</text>
+  <text x="350" y="180" text-anchor="middle" class="t t-s t-m">2 mensajes al asistente (ejemplo)</text>
+  <circle cx="500" cy="72" r="9" class="c-red"/>
+  <circle cx="500" cy="152" r="9" class="c-tra"/>
+  <circle cx="500" cy="232" r="9" class="c-apl"/>
+  <line x1="500" y1="72" x2="500" y2="232" class="ln" style="stroke-width:3;stroke:var(--warm)"/>
+  <text x="500" y="258" text-anchor="middle" class="t t-s t-b k-warm">19:42 formulario</text>
+  <text x="500" y="274" text-anchor="middle" class="t t-s k-warm">trae los tres a la vez</text>
+  <path d="M520 152 L700 152" class="ln" style="stroke-width:2.4;stroke:var(--warm)" marker-end="url(#g85-warm)"/>
+  <rect x="716" y="98" width="216" height="108" rx="10" class="c-apl"/>
+  <text x="824.0" y="124.0" text-anchor="middle" class="t t-b">Clara Vargas</text>
+  <text x="824.0" y="140.0" text-anchor="middle" class="t t-s t-mono">contacto C-000944</text>
+  <text x="824.0" y="156.0" text-anchor="middle" class="t t-s">cuelgan de ella:</text>
+  <text x="824.0" y="172.0" text-anchor="middle" class="t t-s">2 visitas, 2 mensajes</text>
+  <text x="824.0" y="188.0" text-anchor="middle" class="t t-s">y el formulario</text>
+  <rect x="28" y="310" width="904" height="100" rx="10" class="caja"/>
+  <text x="44" y="334" class="t t-s t-b">Lo que hace posible la unión</text>
+  <text x="44" y="354" class="t t-s">• un evento que trae dos identificadores a la vez: el formulario (cookie + celular + correo)</text>
+  <text x="44" y="372" class="t t-s">• el permiso de la persona para seguirla entre visitas (capítulo 14)</text>
+  <text x="44" y="390" class="t t-s">• si la persona rellena el formulario desde otro navegador, la cookie vieja sigue anónima</text>
+</svg></div><figcaption><b>Del anónimo al conocido.</b> Tres carriles para una misma persona: una cookie de la web, un celular de WhatsApp y un correo. Antes del formulario, dos visitas a la web (<code>/acacias</code> a las 19:34 y <code>/planes</code> a las 19:36) cuelgan de la cookie y dos mensajes del asistente (de ejemplo) cuelgan del celular. A las 19:42 el formulario trae los tres identificadores juntos y los une. Después todo cuelga de un solo contacto, Clara Vargas, <code>C-000944</code>, de Los Robles. Una nota aclara las condiciones: el permiso de seguimiento, y que desde otro navegador la cookie vieja sigue anónima.</figcaption></figure><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Del anónimo al conocido</h3></div><p class="hint">Haz que la persona consulte la cobertura, hable con el bot y deje su correo. Prueba con y sin permiso de seguimiento, y desde otro navegador, y mira qué visitas pasan a su ficha.</p><style>
+[id="08-lab-2"] .c8b-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){[id="08-lab-2"] .c8b-lanes{grid-template-columns:minmax(0,1fr)}}
+[id="08-lab-2"] .c8b-lane{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;display:grid;gap:5px;align-content:start;min-height:9rem;min-width:0}
+[id="08-lab-2"] .c8b-lane h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="08-lab-2"] .c8b-lane code{font:600 .78rem var(--f-mono);color:var(--ink);overflow-wrap:anywhere}
+[id="08-lab-2"] .c8b-it{border-radius:8px;padding:4px 8px;font:500 .8rem var(--f-display);border:1.5px dashed var(--line);background:var(--paper);color:var(--muted)}
+[id="08-lab-2"] .c8b-it.unido{border:1.5px solid var(--good);background:var(--good-soft);color:var(--ink)}
+[id="08-lab-2"] .c8b-it.huerfano{border-color:var(--warm);background:var(--warm-soft);color:var(--ink)}
+[id="08-lab-2"] .c8b-it small{display:block;font:600 .7rem var(--f-mono);color:var(--muted)}
+[id="08-lab-2"] .c8b-ficha{border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft);padding:8px 12px;margin-top:10px;display:grid;gap:4px}
+[id="08-lab-2"] .c8b-ficha b{font:700 .95rem var(--f-display)}
+[id="08-lab-2"] .c8b-ficha span{font:500 .82rem var(--f-display)}
+[id="08-lab-2"] .c8b-vacio{color:var(--muted);font:italic .8rem var(--f-display)}
+</style>
+<div class="btns"><button class="primary" id="c8b-paso" type="button">Paso siguiente</button><button id="c8b-reset" type="button">Reiniciar</button></div>
+<div class="opciones">
+  <label>Permiso de seguimiento<select id="c8b-perm" aria-label="Permiso de seguimiento"><option value="s">Sí acepta las cookies</option><option value="n">No acepta</option></select></label>
+  <label>Navegador del formulario<select id="c8b-nav" aria-label="Navegador desde el que llena el formulario"><option value="m">El mismo del celular</option><option value="o">Otro (el computador del trabajo)</option></select></label>
+</div>
+<div class="c8b-lanes">
+  <div class="c8b-lane"><h4>Cookie de la web</h4><code id="c8b-ck">v-840d3aef</code><div id="c8b-l1"></div></div>
+  <div class="c8b-lane"><h4>Celular de WhatsApp</h4><code>(09) 555-1231</code><div id="c8b-l2"></div></div>
+  <div class="c8b-lane"><h4>Correo</h4><code>clara.vargas@ejemplo.com</code><div id="c8b-l3"></div></div>
+</div>
+<div class="c8b-ficha" id="c8b-fic" aria-live="polite"></div>
+<div class="readout" aria-live="polite" id="c8b-out"></div>
+<p class="hint">Clara Vargas vive en Los Robles (contacto C-000944, lista de espera). Cada paso es un hecho del 14 de octubre de 2026: dos visitas anónimas de la cookie y, a las 19:42, el formulario con los tres identificadores (las tres filas V-003094 a V-003096 de <code>visitas.csv</code>), más dos mensajes al asistente de WhatsApp que son de ejemplo: los datos no los traen. Los puntos grises discontinuos son hechos que todavía no pertenecen a nadie; los verdes, hechos ya colgados de Clara. Sin permiso, el CRM no guarda la cookie ni sus visitas.</p></div><div class="prose"><p>Esta unión tiene dos límites que conviene entender, porque son los que arruinan la historia en la práctica. El primero es el <b>permiso</b>: seguir a una persona entre visitas exige su consentimiento (<a href="https://aaramirez.github.io/sistemas-crm/14-consentimiento-y-privacidad.html" target="_blank" rel="noopener">capítulo 14</a>); sin él, no se debe guardar la cookie. El segundo es el <b>dispositivo</b>: la cookie es del navegador, no de la persona. Quien entra desde el celular y luego desde el computador tiene dos cookies y, hasta que se una, dos historias. Las campañas y la medición de la web, con las <b>UTM</b> (<i>Urchin Tracking Module</i>, etiquetas que se agregan a un enlace para saber de qué campaña viene una visita) y el <b>píxel</b> (<i>pixel</i>, un código de seguimiento que la página carga para avisar a una plataforma de publicidad lo que hizo el visitante), siguen en los capítulos <a href="https://aaramirez.github.io/sistemas-crm/15-utm-y-analitica-web.html" target="_blank" rel="noopener">15</a> y <a href="https://aaramirez.github.io/sistemas-crm/16-el-pixel.html" target="_blank" rel="noopener">16</a>.</p><p><i>Esta sección tiene código; si no programas, lee el primer párrafo de la práctica y salta al laboratorio.</i> El corazón de la unión es una decisión corta: con qué identificador se busca a la persona, en qué orden, y qué se hace con el evento que no se puede colgar de nadie todavía.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># cap08/colgar_eventos.py (resumido)</span>
+<span class="ln">if evento.get("correo"):                       # el identificador más fiable primero</span>
+<span class="ln">    contacto = buscar(correo=evento["correo"])</span>
+<span class="ln">if not contacto and evento.get("celular"):</span>
+<span class="ln">    contacto = buscar(celular=evento["celular"])</span>
+<span class="ln">if not contacto and evento.get("visitante") in cookie_a_contacto:</span>
+<span class="ln">    contacto = cookie_a_contacto[evento["visitante"]]</span>
+<span class="ln">if not contacto:                               # nadie todavía: espera, no se descarta</span>
+<span class="ln">    en_espera[evento["visitante"]].append(evento)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><figure class="fig fig-flujo" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 600" style="min-width:760px" role="img" aria-label="Diagrama de flujo de cómo el servicio cuelga cada evento de una persona. Llega un evento. Primera pregunta: ¿trae un correo que el CRM conoce? Si sí, se cuelga del contacto por el correo, que es el identificador más fiable. Si no, segunda pregunta: ¿trae un celular que el CRM conoce? Si sí, se cuelga del contacto por el celular. Si no, tercera pregunta: ¿su cookie ya está unida a un contacto? Si sí, se cuelga del contacto por la cookie. Si no, el evento queda en espera bajo su cookie y no se descarta. Cuando después llega un evento con esa cookie junto con un correo o un celular conocido, se unen y se sueltan los eventos que esperaban.">
+  <defs><marker id="g86-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g86-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g86-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+  <rect x="270" y="14" width="280" height="40" rx="10" class="c-red"/>
+  <text x="410.0" y="38.0" text-anchor="middle" class="t t-b">llega un evento (visita, mensaje, formulario)</text>
+  <line x1="410" y1="54" x2="410" y2="84" class="ln" style="stroke-width:2" marker-end="url(#g86-muted)"/>
+  <polygon points="410,84 550,130 410,176 270,130" class="c-tra"/>
+  <text x="410" y="127" text-anchor="middle" class="t t-s t-b">¿trae un correo</text>
+  <text x="410" y="141" text-anchor="middle" class="t t-s t-b">que el CRM conoce?</text>
+  <line x1="550" y1="130" x2="640" y2="130" class="ln" style="stroke-width:2" marker-end="url(#g86-apl)"/>
+  <text x="595" y="122" text-anchor="middle" class="t t-s t-b k-apl">sí</text>
+  <rect x="640" y="104" width="290" height="52" rx="10" class="c-apl"/>
+  <text x="785.0" y="126.0" text-anchor="middle" class="t t-b">colgar del contacto</text>
+  <text x="785.0" y="142.0" text-anchor="middle" class="t t-s">por el correo: el identificador más fiable</text>
+  <line x1="410" y1="176" x2="410" y2="206" class="ln" style="stroke-width:2" marker-end="url(#g86-muted)"/>
+  <text x="422" y="196" class="t t-s t-b">no</text>
+  <polygon points="410,206 550,252 410,298 270,252" class="c-tra"/>
+  <text x="410" y="249" text-anchor="middle" class="t t-s t-b">¿trae un celular</text>
+  <text x="410" y="263" text-anchor="middle" class="t t-s t-b">que el CRM conoce?</text>
+  <line x1="550" y1="252" x2="640" y2="252" class="ln" style="stroke-width:2" marker-end="url(#g86-apl)"/>
+  <text x="595" y="244" text-anchor="middle" class="t t-s t-b k-apl">sí</text>
+  <rect x="640" y="226" width="290" height="52" rx="10" class="c-apl"/>
+  <text x="785.0" y="248.0" text-anchor="middle" class="t t-b">colgar del contacto</text>
+  <text x="785.0" y="264.0" text-anchor="middle" class="t t-s">por el celular</text>
+  <line x1="410" y1="298" x2="410" y2="328" class="ln" style="stroke-width:2" marker-end="url(#g86-muted)"/>
+  <text x="422" y="318" class="t t-s t-b">no</text>
+  <polygon points="410,328 550,374 410,420 270,374" class="c-tra"/>
+  <text x="410" y="371" text-anchor="middle" class="t t-s t-b">¿su cookie ya está</text>
+  <text x="410" y="385" text-anchor="middle" class="t t-s t-b">unida a un contacto?</text>
+  <line x1="550" y1="374" x2="640" y2="374" class="ln" style="stroke-width:2" marker-end="url(#g86-apl)"/>
+  <text x="595" y="366" text-anchor="middle" class="t t-s t-b k-apl">sí</text>
+  <rect x="640" y="348" width="290" height="52" rx="10" class="c-apl"/>
+  <text x="785.0" y="370.0" text-anchor="middle" class="t t-b">colgar del contacto</text>
+  <text x="785.0" y="386.0" text-anchor="middle" class="t t-s">por la cookie, ya unida antes</text>
+  <line x1="410" y1="420" x2="410" y2="452" class="ln" style="stroke-width:2" marker-end="url(#g86-warm)"/>
+  <text x="422" y="442" class="t t-s t-b k-warm">no</text>
+  <rect x="290" y="452" width="240" height="52" rx="10" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="410.0" y="474.0" text-anchor="middle" class="t t-b">queda en espera</text>
+  <text x="410.0" y="490.0" text-anchor="middle" class="t t-s">bajo su cookie: no se descarta</text>
+  <path d="M530 478 L640 478" class="ln ln-d" style="stroke-width:1.6;stroke:var(--warm);stroke-dasharray:4 4" marker-end="url(#g86-warm)"/>
+  <rect x="640" y="452" width="290" height="52" rx="10" class="caja"/>
+  <text x="785.0" y="474.0" text-anchor="middle" class="t t-s t-b">cuando llegue la cookie con un correo</text>
+  <text x="785.0" y="490.0" text-anchor="middle" class="t t-s t-b">o un celular conocido, se unen y se sueltan</text>
+  <text x="30" y="560" class="t t-s t-m">Se prueba en orden del identificador más fiable al menos fiable. Un evento sin dueño espera: no se tira ni se inventa una persona.</text>
+</svg></div><figcaption><b>Cómo el servicio cuelga cada evento de una persona.</b> Un diagrama de flujo con tres decisiones, en el orden del código. Llega un evento. Primera decisión: ¿trae un correo que el CRM conoce? Si sí, se cuelga del contacto por el correo, el identificador más fiable. Si no, segunda decisión: ¿trae un celular conocido? Si sí, se cuelga por el celular. Si no, tercera: ¿su cookie ya está unida a un contacto? Si sí, se cuelga por la cookie. Si no, el evento queda en espera bajo su cookie y no se descarta; cuando después llegue esa cookie junto con un correo o un celular conocido, se unen y se sueltan los eventos que esperaban.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Colgar eventos de la persona correcta</h3></div><p>Vas a ejecutar un pequeño servicio que recibe, en un día de Ana Torres (cuenta <code>48052</code>), siete eventos de tres canales, y a mirar de quién cuelga cada uno. Necesitas el proyecto <code>crm-ejemplo</code> con su entorno virtual (el <a href="https://aaramirez.github.io/sistemas-crm/01-que-es-un-crm.html" target="_blank" rel="noopener">capítulo 1</a> y el <code>README.md</code> explican la instalación) y la base cargada con <code>python -m crm.cargar</code>. En una terminal levanta el CRM y en otra corre el servicio, con el entorno virtual activado y dentro de <code>crm-ejemplo</code>:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.api</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap08.colgar_eventos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap08.colgar_eventos --usuario nicolas</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera corrida, mira qué identificador usó el servicio para cada evento. Los dos primeros son visitas de una cookie que nadie conoce, y quedan <b>en espera</b>.</span></li><li><span>Busca la fila <code>e-04</code>: el formulario trae la cookie <b>y</b> el correo. En ese momento aparecen otras dos filas, <code>cookie unida después</code>, que son las dos visitas que esperaban.</span></li><li><span>Busca <code>e-03</code> repetido: el servicio lo ignora porque ya lo registró. Mira también <code>e-06</code> y <code>e-07</code>: el primero trae un correo que no existe en el CRM, y el segundo es otra cookie anónima.</span></li><li><span>En la segunda corrida, con el usuario <code>nicolas</code>, el CRM responde 403.</span></li></ol><p><b>Qué observar:</b> el identificador que hace falta para colgar cada evento de la persona correcta. Un correo o un celular que el CRM conoce basta (el CRM los normaliza antes de comparar: la mayúscula y el espacio de <code>Ana.Torres@Ejemplo.com </code> no importan). Una cookie sola no alcanza: espera. Y el rol <code>integracion</code> de <code>nicolas</code> puede leer pero no escribir actividades (<code>El rol «integracion» no tiene el permiso «actividades:escribir»</code>): el servicio que cuelga eventos necesita su propio permiso, y por eso se lo da una persona, no se asume. Al final, el programa imprime la línea de tiempo de la cuenta; las actividades guardan la hora del hecho dentro del resumen (<code>[19:41] ...</code>) porque la API de este proyecto sella la hora de registro y no la del hecho: en un CRM real el evento lleva su propia hora.</p></div></section>
+<section><h2>Una sola historia: ordenar, filtrar y resumir miles de eventos</h2><div class="prose"><p>Con todos los canales colgados, la ficha de un cliente con dos años de historia tiene cientos de filas. Nadie las lee. La línea de tiempo tiene que ordenar, filtrar y resumir, y lo hace con cuatro herramientas que se repiten en todos los CRM:</p><ul><li><b>Orden:</b> del más nuevo al más antiguo, por la hora del hecho (no la de registro), para que una llamada anotada tarde ocupe su lugar real.</li><li><b>Filtros:</b> por canal (solo WhatsApp), por tipo (solo casos), por persona del hogar, por rango de fechas.</li><li><b>Agrupación:</b> quince visitas seguidas a la web son <b>una</b> fila: «15 visitas a /planes entre las 19:31 y las 19:40».</li><li><b>Resumen:</b> una línea arriba que cuenta la historia (el asistente resumió el chat; una nota automática resumió la llamada), con el detalle un clic más abajo.</li></ul></div><div class="lab" id="08-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arma la línea de tiempo</h3></div><p class="hint">Llegan eventos de seis canales sobre Carmen. Activa y desactiva fuentes, agrupa las visitas y pide el resumen, y mira qué historia ve el agente en la ficha.</p><style>
+[id="08-lab-3"]{--s-tel:var(--c-tra);--s-wha:var(--d-casa);--s-web:var(--c-enl);--s-cor:var(--d-sis);--s-red:var(--c-red);--s-sis:var(--c-apl)}
+/* La ficha del cliente: la misma plantilla del laboratorio del capítulo 2 (cabecera, datos y puntajes a la izquierda, línea de tiempo a la derecha) */
+[id="08-lab-3"] .ficha{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+[id="08-lab-3"] .ficha-cab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+[id="08-lab-3"] .ficha-av{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--card);display:grid;place-items:center;font:700 1rem var(--f-display)}
+[id="08-lab-3"] .ficha-nombre{font:700 1.1rem var(--f-display);color:var(--ink);line-height:1.1}
+[id="08-lab-3"] .ficha-sub{font-size:.82rem;color:var(--muted)}
+[id="08-lab-3"] .ficha-pill{margin-left:auto;font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--good-soft);color:var(--good);border:1px solid var(--good)}
+[id="08-lab-3"] .ficha-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+@media (max-width:640px){[id="08-lab-3"] .ficha-cuerpo{grid-template-columns:minmax(0,1fr)}}
+[id="08-lab-3"] .ficha-izq{padding:10px 12px;border-right:1px solid var(--line);display:grid;gap:10px;align-content:start}
+@media (max-width:640px){[id="08-lab-3"] .ficha-izq{border-right:0;border-bottom:1px solid var(--line)}}
+[id="08-lab-3"] .ficha-der{padding:10px 12px;display:grid;gap:6px;align-content:start;max-height:430px;overflow-y:auto}
+[id="08-lab-3"] h4{margin:0 0 4px;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="08-lab-3"] .dato,[id="08-lab-3"] .evento{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;border:1px solid transparent;border-radius:8px;background:transparent;padding:4px 6px;font:inherit;color:var(--ink)}
+[id="08-lab-3"] .dato .k{font-size:.78rem;color:var(--muted);min-width:7.4em}
+[id="08-lab-3"] .dato .v{font:600 .9rem var(--f-display)}
+[id="08-lab-3"] .chip{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--sc,var(--line))}
+[id="08-lab-3"] .evento .m{font:500 .74rem var(--f-mono);color:var(--muted);white-space:nowrap}
+[id="08-lab-3"] .evento .r{font-size:.86rem;min-width:0;overflow-wrap:anywhere}
+[id="08-lab-3"] .evento .ej{font:italic .72rem var(--f-display);color:var(--muted);margin-left:4px}
+[id="08-lab-3"] .evento.nuevo{border-color:var(--accent);background:var(--accent-soft)}
+[id="08-lab-3"] .res{background:var(--accent-soft);border-radius:8px;padding:7px 10px;font:500 .84rem var(--f-display)}
+[id="08-lab-3"] .vac{color:var(--muted);font:italic .84rem var(--f-display);padding:8px 0}
+[id="08-lab-3"] .chk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 4px}
+[id="08-lab-3"] .chk label{display:inline-flex;align-items:center;gap:6px;font:600 .84rem var(--f-display);cursor:pointer}
+</style>
+<div class="opciones">
+  <div class="chk" role="group" aria-label="Fuentes que se muestran" id="c8c-chk"></div>
+</div>
+<div class="opciones"><div class="chk" role="group" aria-label="Cómo se muestra">
+  <label><input type="checkbox" id="c8c-agr" checked> Agrupar visitas seguidas</label>
+  <label><input type="checkbox" id="c8c-res" checked> Mostrar resumen arriba</label>
+  <label><input type="checkbox" id="c8c-asc"> Del más antiguo al más nuevo</label>
+</div></div>
+<div class="ficha" id="c8c-ficha">
+  <div class="ficha-cab">
+    <div class="ficha-av">CD</div>
+    <div><div class="ficha-nombre">Carmen Díaz</div><div class="ficha-sub">Cuenta 48214 · Hogar 500 + Voz</div></div>
+    <span class="ficha-pill">Activo</span>
+  </div>
+  <div class="ficha-cuerpo">
+    <div class="ficha-izq">
+      <div><h4>Datos</h4>
+        <div class="dato"><span class="k">Contacto</span><span class="v">C-000003</span></div>
+        <div class="dato"><span class="k">Dirección</span><span class="v">DIR-ACA-14-214</span></div>
+        <div class="dato"><span class="k">Cliente desde</span><span class="v">5 dic 2025</span></div>
+        <div class="dato"><span class="k">Canal preferido</span><span class="v">WhatsApp</span></div>
+      </div>
+      <div><h4>Puntajes</h4>
+        <div class="dato"><span class="k">Segmento y RFM</span><span class="v">sin calcular</span></div>
+        <div class="dato"><span class="k">Riesgo de abandono</span><span class="v">sin calcular</span></div>
+        <div class="dato"><span class="k">Casos abiertos</span><span class="v">0</span></div>
+      </div>
+    </div>
+    <div class="ficha-der"><h4>Línea de tiempo</h4><div id="c8c-lin" aria-live="polite"></div></div>
+  </div>
+</div>
+<div class="readout texto" aria-live="polite" id="c8c-out"></div>
+<p class="hint">Los hechos son los del recorrido de Carmen, con las horas y los ids de <code>datos/actividades.csv</code>, <code>visitas.csv</code>, <code>casos.csv</code> y <code>ordenes.csv</code>. Dos hechos que los datos no traen van marcados «ejemplo»: la respuesta del asistente y el correo de bienvenida. Los puntajes dicen «sin calcular» porque los calcula la bodega de datos (capítulos 11, 18 y 19), no la línea de tiempo. En el CRM real, Carmen tiene tres fichas hasta que se unen (capítulos 2 y 3); aquí ya están unidas.</p></div><div class="prose"><p><i>En la práctica:</i> el puntaje de interés y el segmento del cliente, que se calculan en la bodega, también aparecen en la ficha (a la izquierda, en el laboratorio) pero no en la línea de tiempo: son una conclusión, no un hecho. Los hechos van en la línea; las conclusiones, al lado.</p></div></section>
+<section><h2>Qué se guarda en el CRM y qué en la bodega de datos</h2><div class="prose"><p>Si el CRM guarda cada clic, cada apertura de correo y cada grabación, se vuelve lento y caro. La regla es simple: <b>lo que una persona lee en diez segundos para decidir va al CRM; lo que una consulta recorre para medir va a la bodega de datos</b> (<i>data warehouse</i>).</p></div><figure class="fig fig-esquema" id="08-diagrama-7"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="Dos columnas: qué se guarda en el CRM y qué se guarda en la bodega de datos. En el CRM, lo que una persona lee en segundos para decidir: llamadas y notas, resumen de las conversaciones, casos y estados del pedido, y la referencia a la grabación o al chat completo. En la bodega de datos, el detalle que se analiza con consultas: cada clic y cada visita, cada apertura de correo, las conversaciones completas y las grabaciones, y la historia larga. Una flecha lleva del CRM a la bodega una copia de lo que el CRM sabe; otra lleva de la bodega al CRM los puntajes calculados. Una regla abajo dice: si lo lee una persona en diez segundos va al CRM; si lo recorre una consulta va a la bodega.">
+  <defs><marker id="g87-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g87-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="28" y="24" width="410" height="50" rx="10" class="c-apl"/>
+  <text x="233.0" y="45.0" text-anchor="middle" class="t t-b">EL CRM</text>
+  <text x="233.0" y="61.0" text-anchor="middle" class="t t-s">lo que una persona lee para decidir</text>
+  <rect x="522" y="24" width="410" height="50" rx="10" class="d-inet"/>
+  <text x="727.0" y="45.0" text-anchor="middle" class="t t-b">LA BODEGA DE DATOS</text>
+  <text x="727.0" y="61.0" text-anchor="middle" class="t t-s">lo que una consulta recorre para medir</text>
+  <rect x="28" y="92" width="410" height="38" rx="6" class="caja"/>
+  <text x="40" y="116" class="t t-s">llamadas, notas y citas, con su resultado</text>
+  <rect x="522" y="92" width="410" height="38" rx="6" class="caja"/>
+  <text x="534" y="116" class="t t-s">cada visita y cada clic, con su identificador</text>
+  <rect x="28" y="138" width="410" height="38" rx="6" class="caja"/>
+  <text x="40" y="162" class="t t-s">resumen de cada conversación del bot y del agente</text>
+  <rect x="522" y="138" width="410" height="38" rx="6" class="caja"/>
+  <text x="534" y="162" class="t t-s">cada apertura y cada clic de un correo</text>
+  <rect x="28" y="184" width="410" height="38" rx="6" class="caja"/>
+  <text x="40" y="208" class="t t-s">casos, órdenes y estados del pedido</text>
+  <rect x="522" y="184" width="410" height="38" rx="6" class="caja"/>
+  <text x="534" y="208" class="t t-s">la conversación completa y la transcripción</text>
+  <rect x="28" y="230" width="410" height="38" rx="6" class="caja"/>
+  <text x="40" y="254" class="t t-s">la referencia a la grabación y al chat completo</text>
+  <rect x="522" y="230" width="410" height="38" rx="6" class="caja"/>
+  <text x="534" y="254" class="t t-s">las grabaciones de las llamadas, por mucho tiempo</text>
+  <rect x="28" y="276" width="410" height="38" rx="6" class="caja"/>
+  <text x="40" y="300" class="t t-s">el puntaje y el segmento (los escribe la bodega)</text>
+  <rect x="522" y="276" width="410" height="38" rx="6" class="caja"/>
+  <text x="534" y="300" class="t t-s">toda la historia, para entrenar y medir</text>
+  <line x1="442" y1="150" x2="518" y2="150" class="ln" style="stroke-width:2.2;stroke:var(--muted)" marker-end="url(#g87-muted)"/>
+  <text x="480" y="142" text-anchor="middle" class="t t-s t-m">copia</text>
+  <line x1="518" y1="240" x2="442" y2="240" class="ln" style="stroke-width:2.2;stroke:var(--c-apl)" marker-end="url(#g87-apl)"/>
+  <text x="480" y="232" text-anchor="middle" class="t t-s k-apl">puntajes</text>
+  <rect x="28" y="336" width="904" height="48" rx="10" class="c-apl"/>
+  <text x="480" y="358" text-anchor="middle" class="t t-b">Si lo lee una persona en diez segundos, va al CRM. Si lo recorre una consulta, va a la bodega.</text>
+  <text x="480" y="375" text-anchor="middle" class="t t-s">El CRM guarda la referencia; la bodega guarda el detalle.</text>
+</svg></div><figcaption><b>CRM o bodega.</b> Dos columnas. El CRM guarda lo que una persona lee para decidir: llamadas, notas y citas con su resultado, el resumen de cada conversación, casos y estados del pedido, la referencia a la grabación y al chat completo, y el puntaje y el segmento. La bodega guarda lo que una consulta recorre: cada visita y cada clic, cada apertura de correo, la conversación completa y la transcripción, las grabaciones y toda la historia para entrenar y medir. Una flecha lleva una copia del CRM a la bodega y otra devuelve los puntajes calculados. Una franja final dice: el CRM guarda la referencia y la bodega el detalle.</figcaption></figure><div class="prose"><p>El CRM entrega a la bodega una copia de lo que sabe y la bodega le devuelve conclusiones (el puntaje de riesgo, el segmento). Cómo se construye esa bodega, con qué herramientas y con qué cuidados, está a fondo en el curso de «Ingeniería de datos»; aquí basta la regla de reparto y su motivo: el CRM tiene que abrir una ficha en un segundo.</p></div><div class="caso"><b>Un caso real</b><p>Un operador de <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta el hogar) de la región tenía en el CRM tres versiones de la misma clienta, cada una con un pedazo de la historia: la de la visita a la tienda, la de la llamada y la de la web. Cuando la clienta llamó por una falla, la agente solo vio un «contacto suelto» sin servicio y le pidió datos que ya había dado dos veces. Al unir las tres fichas por el correo y el celular, y colgar las interacciones de la ficha única, los clientes dejaron de repetir su historia y la agente pudo ver la falla anterior antes de contestar. El cambio no fue de herramienta: fue decidir qué identificador manda.</p></div><div class="ml"><b>En la práctica</b><p>Todos los CRM del mercado tienen esta pieza con distintos nombres. En Odoo se llama <i>chatter</i> (el hilo que acompaña a cada ficha); en Salesforce, Dynamics 365 y HubSpot, <i>timeline</i> o <i>activity feed</i>; en Twenty, la línea de tiempo de la persona. Los conectores de correo y calendario, la telefonía integrada (Twilio, Aircall, Genesys y otras) y las plataformas de datos de clientes (<i>Customer Data Platform</i>, CDP) hacen de pegamento con los canales. <b>En otra empresa:</b> una empresa de paneles solares junta las llamadas, las visitas técnicas y las cotizaciones de un cliente; una aseguradora, las inspecciones y los reclamos; una de muebles, la visita a la sala de exposición y el seguimiento de la entrega. Se aplica la misma regla: una historia por cliente.</p></div><div class="prose"><p>Lo que te llevas: <b>si una interacción no está en la línea de tiempo, para la empresa no ocurrió.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿En qué se diferencia una actividad de un evento y por qué importa para la ficha?</summary><p>La actividad es una fila del CRM con un origen (una persona que la escribe, o un sistema que la crea, como un cambio de etapa); el evento es la señal cruda de una máquina (un clic, una visita) y va a la tabla <code>visitas</code>. Importa porque, sin filtrar ni agrupar, los clics tapan las actividades en la ficha.</p></details><details><summary>En una llamada con CTI, ¿qué guarda el CRM y qué se queda en la central?</summary><p>El CRM guarda la duración, el resultado, la nota y un enlace a la grabación; el audio se queda en la central.</p></details><details><summary>Un visitante anónimo mira la cobertura tres veces y luego deja su correo en un formulario. ¿Qué pasa con las tres visitas?</summary><p>Cuelgan de la cookie hasta que un evento trae la cookie junto con el correo; entonces pasan a la ficha de la persona.</p></details><details><summary>¿Por qué una cookie sola no basta para unir dos historias?</summary><p>Porque la cookie es del navegador y no de la persona: el mismo cliente tiene otra en su celular y otra en el computador, y hasta que un evento una dos identificadores, son dos historias.</p></details><details><summary>¿Qué le pasa al bot cuando el cliente pide hablar con una persona o el bot no está seguro?</summary><p>Pasa la conversación a una persona, crea un caso con el resumen y deja todo en la línea de tiempo, para que la agente no le pida repetir lo que ya contó.</p></details><details><summary>¿Una grabación de llamada de dos horas debe guardarse en el CRM?</summary><p>No: se guarda un enlace y el audio se queda en la central o en la bodega, por tamaño y por sus propias reglas de retención y de acceso.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una plataforma de datos de clientes (<i>Customer Data Platform</i>) y en qué se diferencia de un CRM?<small>Pista: busca «CDP vs CRM».</small></li><li>¿Qué diferencia hay entre unir identidades por una regla exacta (<i>deterministic</i>) y por probabilidad (<i>probabilistic</i>), y qué error es peor, unir a dos personas distintas o dejar a una partida en dos?<small>Pista: busca «deterministic vs probabilistic identity matching».</small></li><li>¿Cómo sincroniza un CRM el correo y el calendario de un vendedor y qué permisos pide a Microsoft 365 o a Google?<small>Pista: busca «Microsoft Graph API mail sync» y «Gmail API OAuth scopes».</small></li><li>¿Cómo se calculan la tasa de contención y la tasa de traspaso de un chatbot, y por qué subir la primera no siempre es bueno?<small>Pista: busca «chatbot containment rate handoff rate».</small></li><li>¿Qué cambió con la eliminación gradual de las cookies de terceros y por qué importa unir identidades con datos propios?<small>Pista: busca «first-party data third-party cookies deprecation».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/13-de-prospecto-a-cobro.html" target="_blank" rel="noopener">«De prospecto a cobro», curso Arquitectura de los sistemas de un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/call-center/" target="_blank" rel="noopener">«Cómo funciona un call center» <small>lectura</small></a><a class="vid" href="https://learn.microsoft.com/en-us/graph/outlook-mail-concept-overview" target="_blank" rel="noopener">Graph API de Microsoft para correo y calendario (inglés) <small>referencia</small></a><a class="vid" href="https://developers.facebook.com/docs/whatsapp/cloud-api" target="_blank" rel="noopener">Documentación de la plataforma de WhatsApp Business (inglés) <small>referencia</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Customer_data_platform" target="_blank" rel="noopener">Qué es una plataforma de datos de clientes, explicación de la industria (inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="08-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const MSG=[
+    {id:'fac',t:'¿Cuándo vence mi factura?',conf:95,tipo:'consulta',resp:'Tu factura vence el 23 del mes, a los 15 días de la fecha de corte (el 8). Puedes pagarla por la app.',res:'consulta de la fecha de vencimiento de la factura'},
+    {id:'ont',t:'No tengo internet y la luz de la ONT está roja',conf:78,tipo:'falla',resp:'Revisa que el cable de fibra no esté doblado o pisado y reinicia la ONT desconectándola un minuto. ¿Volvió el internet?',res:'sin internet, ONT con luz roja'},
+    {id:'sig',t:'Sigue igual, no volvió',conf:88,tipo:'seguimiento',pasa:'Ya intentó reiniciar sin éxito',res:'sin internet, ONT con luz roja; ya reinició la ONT sin éxito'},
+    {id:'baj',t:'Quiero dar de baja mi servicio',conf:90,tipo:'sensible',pasa:'Una baja siempre la atiende una persona',res:'pide la baja del servicio'},
+    {id:'per',t:'Quiero hablar con una persona',conf:99,tipo:'humano',pasa:'La clienta pidió hablar con una persona',res:'pide hablar con una persona'},
+    {id:'amb',t:'Mi cosa no anda bien desde ayer',conf:42,tipo:'ambiguo',pasa:'No entendió bien lo que pasa',res:'mensaje poco claro: «no anda bien desde ayer»'}
+  ];
+  let chat,log,caso,hora,ont;
+  function reset(){chat=[];log=[];caso=null;hora=7*60+31;ont=false;pinta('Elige qué escribe Carmen. Mueve la confianza mínima y mira cuándo el asistente contesta solo y cuándo pasa a una persona.');}
+  function hh(){const m=hora;return (m<600?'0':'')+Math.floor(m/60)+':'+('0'+m%60).slice(-2);}
+  function manda(id){
+    const m=MSG.find(x=>x.id===id),u=+q('#c8a-u').value;
+    if(caso){pinta('El caso ya está abierto: la conversación sigue con la agente, no con el asistente.');return;}
+    if(id==='sig'&&!ont){pinta('Primero escribe que no tiene internet: el asistente tiene que haber propuesto reiniciar la ONT.');return;}
+    chat.push({w:'c',x:m.t,h:hh()});log.push({h:hh(),x:'Mensaje de Carmen por WhatsApp (asistente de IA, confianza '+m.conf+' %)'});
+    let msg;
+    const solo=m.resp&&m.conf>=u;
+    if(solo){
+      chat.push({w:'b',x:m.resp,h:hh()});log.push({h:hh(),x:'El asistente resolvió solo: '+m.res});
+      if(id==='ont')ont=true;
+      msg='El asistente contestó solo: confianza '+m.conf+' % contra un mínimo de '+u+' %. En el CRM queda una actividad con lo que pidió y lo que respondió el asistente. No se abrió ningún caso.';
+    }else{
+      const porConf=m.resp&&m.conf<u;
+      const motivo=porConf?'Confianza '+m.conf+' % por debajo del mínimo ('+u+' %)':m.pasa;
+      const h0=hh();
+      chat.push({w:'b',x:'Te paso con una persona de Contacto Uno. Ya le conté lo que me escribiste.',h:hh()});
+      hora=7*60+48;
+      chat.push({w:'a',x:'Hola Carmen, soy Lucía. Veo que '+m.res+'. Vamos a verlo.',h:hh()});
+      caso={res:m.res,motivo:motivo,h:h0};
+      log.push({h:h0,x:'Traspaso a una persona. Motivo: '+motivo});
+      log.push({h:h0,x:'Caso creado en la cola de Fibra Ejemplo, con el resumen del asistente'});
+      msg='Pasó a una persona. Motivo: '+motivo+'. El asistente creó el caso con un resumen, así que Lucía empieza sabiendo lo que pasó y Carmen no repite nada.'+(porConf?' Con un mínimo más bajo, el asistente habría contestado solo; con uno más alto, pasa más seguido a una persona. Fijar el mínimo es un equilibrio entre respuestas equivocadas y colas más largas.':'');
+    }
+    hora+=1;
+    pinta(msg);
+  }
+  function pinta(msg){
+    q('#c8a-uv').textContent=q('#c8a-u').value+' %';
+    q('#c8a-chat').innerHTML=chat.length?chat.map(m=>'<div class="c8a-m '+m.w+'"><small>'+m.h+(m.w==='b'?' · asistente':m.w==='a'?' · Lucía':' · Carmen')+'</small>'+m.x+'</div>').join(''):'<div class="c8a-vac">Sin mensajes.</div>';
+    let h=log.length?'<div class="c8a-log">'+log.map(l=>'<small>'+l.h+'</small><span>'+l.x+'</span>').join('')+'</div>':'<div class="c8a-vac">Nada todavía en la línea de tiempo.</div>';
+    if(caso)h+='<div class="c8a-caso"><b>Caso abierto · cola Fibra Ejemplo</b><span>Resumen: '+caso.res+'</span><span>Motivo del traspaso: '+caso.motivo+'</span></div>';
+    q('#c8a-crm').innerHTML=h;
+    q('#c8a-out').innerHTML='<span>'+msg+'</span>';
+    R.querySelectorAll('#c8a-op button').forEach(b=>{b.disabled=!!caso;});
+  }
+  q('#c8a-op').innerHTML=MSG.map(m=>'<button type="button" data-m="'+m.id+'">'+m.t+'</button>').join('');
+  q('#c8a-op').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)manda(b.dataset.m);});
+  q('#c8a-reset').addEventListener('click',reset);
+  q('#c8a-u').addEventListener('input',()=>{q('#c8a-uv').textContent=q('#c8a-u').value+' %';});
+  reset();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="08-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const PASOS=[
+    {h:'19:34',l:1,x:'Visita /acacias (PageView, V-003094)'},
+    {h:'19:36',l:1,x:'Visita /planes (ViewContent, V-003095)'},
+    {h:'19:37',l:2,x:'Escribe al asistente: ¿llegan a Los Robles? (ejemplo)'},
+    {h:'19:40',l:2,x:'Escribe al asistente: ¿puedo anotarme? (ejemplo)'},
+    {h:'19:42',l:0,x:'Formulario de la lista de espera en /cobertura (Lead, V-003096): cookie + celular + correo'}
+  ];
+  let k=0;
+  function estado(){
+    const perm=q('#c8b-perm').value==='s',otro=q('#c8b-nav').value==='o';
+    const formHecho=k>=PASOS.length;
+    const celUnido=formHecho;               // el celular siempre viene en el formulario
+    const cookieUnida=formHecho&&perm&&!otro;
+    return {perm:perm,otro:otro,formHecho:formHecho,celUnido:celUnido,cookieUnida:cookieUnida};
+  }
+  function pinta(){
+    const e=estado();
+    q('#c8b-ck').textContent=e.otro&&k>=PASOS.length?'v-840d3aef (del celular) y v-c51e0b77 (del computador)':'v-840d3aef';
+    const L={1:'',2:'',3:''};
+    let vis=0,msg=0;
+    PASOS.slice(0,k).forEach(p=>{
+      if(p.l===1){
+        if(!e.perm){return;}
+        vis++;
+        L[1]+='<div class="c8b-it '+(e.cookieUnida?'unido':(k>=PASOS.length?'huerfano':''))+'"><small>'+p.h+'</small>'+p.x+'</div>';
+      }else if(p.l===2){
+        msg++;
+        L[2]+='<div class="c8b-it '+(e.celUnido?'unido':'')+'"><small>'+p.h+'</small>'+p.x+'</div>';
+      }else{
+        L[1]+=e.perm?'<div class="c8b-it unido"><small>'+p.h+'</small>Formulario: trae la cookie'+(e.otro?' del otro navegador':'')+'</div>':'';
+        L[2]+='<div class="c8b-it unido"><small>'+p.h+'</small>Formulario: trae el celular</div>';
+        L[3]+='<div class="c8b-it unido"><small>'+p.h+'</small>Formulario: trae el correo</div>';
+      }
+    });
+    ['1','2','3'].forEach(n=>{q('#c8b-l'+n).innerHTML=L[n]||'<div class="c8b-vacio">Nada todavía</div>';});
+    let f;
+    if(!e.formHecho){f='<b>Sin ficha todavía</b><span>Nadie sabe quién es. '+(k?vis+' visita'+(vis===1?'':'s')+' y '+msg+' mensaje'+(msg===1?'':'s')+' esperan dueño.':'Pulsa «Paso siguiente».')+'</span>';}
+    else{
+      const colg=msg+(e.cookieUnida?vis:0)+1;
+      f='<b>Clara Vargas · C-000944 · Los Robles</b><span>Cuelgan de su ficha: '+colg+' hecho'+(colg===1?'':'s')+' ('+(e.cookieUnida?vis+' visitas, ':'')+msg+' mensajes y el formulario).</span>'+(vis&&!e.cookieUnida?'<span>'+vis+' visitas siguen sin dueño.</span>':'');
+    }
+    q('#c8b-fic').innerHTML=f;
+    // lectura
+    let m;
+    if(k===0)m='Empieza el 14 de octubre, a las 19:31. Todavía no hay ninguna ficha. Elige las opciones y avanza paso a paso.';
+    else if(!e.formHecho)m=PASOS[k-1].h+': '+PASOS[k-1].x+'. El CRM guarda el hecho, pero colgado de un identificador anónimo, no de una persona.';
+    else if(!e.perm)m='Sin permiso de seguimiento no se guardó la cookie: las visitas a la web nunca existieron para el CRM. El formulario sí unió el celular con el correo, y los dos mensajes al asistente pasaron a la ficha de Clara. Se perdió el interés que mostró en la web.';
+    else if(e.otro)m='El formulario se llenó en otro navegador: trae su cookie nueva, no la de las visitas. El celular y el correo sí se unieron y los mensajes pasaron a la ficha de Clara, pero las '+vis+' visitas siguen sin dueño bajo la cookie vieja. Para unirlas haría falta que Clara entrara de nuevo desde el celular.';
+    else m='A las 19:42 el formulario trae la cookie, el celular y el correo a la vez, y ese evento une los tres carriles. Las '+vis+' visitas y los '+msg+' mensajes cuelgan ahora de Clara Vargas (C-000944): quien la atienda verá que preguntó por la cobertura antes de anotarse.';
+    q('#c8b-out').innerHTML='<span>'+m+'</span>';
+    q('#c8b-paso').disabled=k>=PASOS.length;
+  }
+  q('#c8b-paso').addEventListener('click',()=>{if(k<PASOS.length){k++;pinta();}});
+  q('#c8b-reset').addEventListener('click',()=>{k=0;pinta();});
+  q('#c8b-perm').addEventListener('change',pinta);
+  q('#c8b-nav').addEventListener('change',pinta);
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="08-lab-3"]');
+  const q=s=>R.querySelector(s);
+  const CAN=[['tel','Teléfono'],['wha','WhatsApp'],['web','Web'],['cor','Correo'],['red','Redes'],['sis','Sistema y campo']];
+  const NOM={tel:'Teléfono',wha:'WhatsApp',web:'Web',cor:'Correo',red:'Redes',sis:'Sistema'};
+  const EV=[
+    {t:'2025-11-15 21:12',c:'red',x:'Ve el anuncio de lanzamiento en Facebook y hace clic'},
+    {t:'2025-11-15 21:12',c:'web',x:'Entra por Facebook: Hogar 500 (nace el prospecto OP-10412, A-000040)'},
+    {t:'2025-11-15 21:17',c:'web',x:'Visita /cobertura: evento Lead (V-000029)',v:1},
+    {t:'2025-11-20 10:32',c:'tel',x:'Llama a Contacto Uno: pregunta la fecha; queda un contacto suelto sin correo (A-000063)'},
+    {t:'2025-12-03 20:04',c:'web',x:'Vuelve por un anuncio de Google. Visita /planes (V-000128)',v:1},
+    {t:'2025-12-03 20:04',c:'web',x:'Inicia la compra en la web (V-000129)',v:1},
+    {t:'2025-12-03 20:04',c:'web',x:'Contrata Hogar 500 + Voz: nace OP-10413 (A-000178)'},
+    {t:'2025-12-03 20:05',c:'sis',x:'La oportunidad OP-10413 pasa a Ganada (A-000182)'},
+    {t:'2025-12-03 20:05',c:'sis',x:'Pedido PC-48213 aceptado (A-000184); orden de instalación OT-61006 (A-000183)'},
+    {t:'2025-12-04 09:40',c:'tel',x:'Llama para confirmar la visita de instalación (A-000192)'},
+    {t:'2025-12-05 11:05',c:'sis',x:'Servicio activo: Hogar 500 + Voz (A-000210)'},
+    {t:'2025-12-05 11:05',c:'sis',x:'Instalación cerrada, OT-61006 (A-000212)'},
+    {t:'2025-12-05 11:20',c:'cor',x:'Correo de bienvenida abierto',ej:1},
+    {t:'2026-10-21 07:31',c:'wha',x:'Escribe por WhatsApp: la luz de la ONT está roja (abre el caso CS-20465, A-005419)'},
+    {t:'2026-10-21 07:31',c:'wha',x:'El asistente contesta al instante y le pide reiniciar la ONT',ej:1},
+    {t:'2026-10-21 07:48',c:'wha',x:'Lucía toma el caso: primera respuesta (CS-20465)'},
+    {t:'2026-10-21 07:50',c:'sis',x:'Orden de reparación OT-61384 (A-005420)'},
+    {t:'2026-10-21 11:55',c:'sis',x:'Raúl cierra la orden: un latiguillo pisado (A-005425)'},
+    {t:'2026-10-21 12:20',c:'wha',x:'Caso CS-20465 resuelto (A-005426)'}
+  ];
+  const act={};CAN.forEach(c=>act[c[0]]=true);
+  q('#c8c-chk').innerHTML=CAN.map(c=>'<label><input type="checkbox" data-c="'+c[0]+'" checked> '+c[1]+'</label>').join('');
+  function fecha(t){const m=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const d=t.slice(0,10).split('-');return +d[2]+' '+m[+d[1]-1]+' '+d[0]+' · '+t.slice(11);}
+  function pinta(){
+    let l=EV.filter(e=>act[e.c]);
+    const asc=q('#c8c-asc').checked,agr=q('#c8c-agr').checked,res=q('#c8c-res').checked;
+    let filas=[];
+    l.forEach(e=>{
+      const u=filas[filas.length-1];
+      if(agr&&e.v&&u&&u.v&&u.dia===e.t.slice(0,10)){u.n++;u.fin=e.t;}
+      else filas.push({t:e.t,fin:e.t,c:e.c,x:e.x,v:e.v,ej:e.ej,n:1,dia:e.t.slice(0,10)});
+    });
+    if(!asc)filas=filas.slice().reverse();
+    let h='';
+    if(res&&l.length){
+      const cas=l.some(e=>e.x.indexOf('CS-20465')>-1),cn=Object.keys(act).filter(k=>act[k]).length;
+      h+='<div class="res">Resumen: clienta desde diciembre de 2025'+(cas?'; el 21 de octubre de 2026 abrió un caso por luz roja, resuelto el mismo día con una visita':'')+'. '+l.length+' hechos de '+cn+' fuente'+(cn===1?'':'s')+'.</div>';
+    }
+    h+=filas.map(f=>{
+      const txt=f.n>1?(f.n+' visitas a la web '+(f.t.slice(11)===f.fin.slice(11)?'a las '+f.t.slice(11):'entre las '+f.t.slice(11)+' y las '+f.fin.slice(11))):f.x;
+      return '<div class="evento" style="--sc:var(--s-'+f.c+')"><span class="m"><span class="chip"></span>'+fecha(f.t)+'</span><span class="r"><b>'+NOM[f.c]+'</b> · '+txt+(f.ej?'<span class="ej">(ejemplo)</span>':'')+'</span></div>';
+    }).join('');
+    if(!l.length)h='<div class="vac">Ninguna fuente activa: para el agente, Carmen no tiene historia.</div>';
+    q('#c8c-lin').innerHTML=h;
+    const off=CAN.filter(c=>!act[c[0]]).map(c=>c[1]);
+    let m;
+    if(!off.length)m='Con las seis fuentes, la ficha cuenta la historia completa: '+l.length+' hechos que van del anuncio de Facebook a la visita de octubre. '+(agr?'Las visitas seguidas se agrupan para que no tapen lo importante.':'Sin agrupar, las visitas a la web ocupan '+EV.filter(e=>e.v).length+' filas de '+EV.length+'.');
+    else if(!l.length)m='Sin fuentes, la ficha está vacía. Para la empresa, Carmen nunca habló con nadie.';
+    else{
+      const perd=[];
+      if(!act.wha)perd.push('sin WhatsApp el agente no ve la luz roja de octubre ni la primera respuesta de Lucía');
+      if(!act.tel)perd.push('sin teléfono se pierden las dos llamadas de Carmen antes de la instalación');
+      if(!act.web)perd.push('sin web no se sabe cómo llegó ni qué vio antes de contratar');
+      if(!act.sis)perd.push('sin sistema no aparecen la activación ni el cierre de las órdenes');
+      if(!act.red)perd.push('sin redes no se ve el anuncio que la trajo');
+      if(!act.cor)perd.push('sin correo falta la bienvenida');
+      m='Quitaste '+off.join(', ')+': '+perd.join('; ')+'. Lo que no está en la línea de tiempo, para la empresa no ocurrió.';
+    }
+    q('#c8c-out').innerHTML='<span>'+m+'</span>';
+  }
+  R.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{if(i.dataset.c)act[i.dataset.c]=i.checked;pinta();}));
+  pinta();
+})();
+</script>
+</body>
+</html>

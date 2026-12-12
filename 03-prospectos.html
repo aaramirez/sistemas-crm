@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prospectos · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="prospectos">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 21</span><h1>Gestión de prospectos: captar, puntuar, rutear y nutrir</h1><p class="lede">Un prospecto es alguien que levantó la mano. Lo que pasa en las horas siguientes decide si se convierte en cliente: que entre una sola vez, con su fuente, que se sepa si vale la pena llamarlo, que le toque a alguien y que ese alguien llame a tiempo.</p></header>
+<section><div class="prose"><p>En los capítulos anteriores vimos de qué está hecho un CRM y cómo se evita que una persona exista tres veces. Ahora seguimos el camino de quien todavía no es cliente: el <b>prospecto</b> (<i>lead</i>), el interesado que dejó un dato y espera algo a cambio. En Fibra Ejemplo llegan todos los días desde el formulario de la web, los anuncios, WhatsApp, las llamadas, los volantes y la tienda, y casi todo lo que sigue depende de qué se haga con ellos en las primeras horas.</p></div></section>
+<section><h2>La analogía de la pesca: echar la red, separar lo que sirve y devolver lo demás</h2><div class="analogia"><b>Imagínalo así</b><p>Un pescador echa la red, y en ella caen peces de todos los tamaños, algas y alguna bota. Lo primero que hace es separar: los grandes van al cajón, los pequeños vuelven al agua, y lo que no es pez, a la basura. Nadie se queja de que la red recoja de todo; lo que importa es que el pescador no pierda tiempo con las botas y que no deje morir los peces buenos esperando en cubierta. Captar prospectos es echar la red; puntuarlos es separar; ruteo es decidir a quién le toca cada pez, y nutrir es devolver al agua los pequeños para que crezcan.</p></div><div class="prose"><p>Una red tiene <b>canales de captura</b>, y cada uno de ellos trae un dato distinto:</p><ul><li>Los <b>formularios web</b> y los <b>formularios nativos de las redes</b> (el de Facebook o el de Instagram, que se abre sin salir de la aplicación) traen nombre, correo y celular.</li><li><b>WhatsApp</b> y el <b>chat</b> de la web traen casi siempre solo el celular y lo que la persona escribe.</li><li>Las <b>llamadas</b> a Contacto Uno traen un nombre dicho de viva voz y un número que el agente teclea.</li><li>Las <b>ferias</b>, los <b>volantes</b> con código, la <b>tienda</b> y los <b>referidos</b> («me dijo mi vecina») se registran a mano, con los errores que eso trae.</li></ul><p>Sea cual sea el canal, hay dos datos que no se negocian: la <b>fuente</b> (<i>source</i>: web, Facebook, tienda…) y la <b>campaña de origen</b> (<i>campaign</i>: «acacias-lanzamiento-2025-11», «promo-web-2025-12»). Sin ellos, el prospecto sirve para llamarlo y para nada más. Con ellos, el CRM puede responder después qué anuncio trajo a quienes terminaron comprando, que es la pregunta que paga el presupuesto de marketing. En Fibra Ejemplo hay además una <b>política de la empresa</b>: un prospecto sin fuente no entra, vuelve a quien lo captó para que la complete (la API del proyecto no lo exige; el laboratorio de abajo lo muestra como una regla que se puede poner o quitar). Cómo se miden los anuncios con las etiquetas <b>UTM</b> (<i>Urchin Tracking Module</i>: marcas en el enlace que dicen de qué campaña viene la visita), los píxeles y la atribución es tema de un capítulo posterior.</p></div><figure class="fig fig-flujo" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:780px" role="img" aria-label="La puerta de entrada de los prospectos. A la izquierda, seis fuentes: formulario web, formulario de Facebook, WhatsApp, llamada, feria y referido. Todas pasan por la misma puerta, con cuatro pasos: normalizar el correo y el celular, buscar si ya existe, completar con la fuente y la campaña de origen y enriquecer con la zona y la factibilidad. A la derecha hay tres salidas: si ya existe se une a la ficha (200), si es nuevo se crea la ficha y la oportunidad en estado Nuevo (201), y si no trae ni correo ni celular se rechaza (422).">
+  <defs><marker id="c03a-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c03a-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c03a-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c03a-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c03a-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="14" y="30" width="190" height="44" rx="8" class="caja"/>
+  <text x="109.0" y="56.5" text-anchor="middle" class="t t-b t-s">Formulario web</text>
+  <line x1="206" y1="52" x2="266" y2="100" class="ln s-apl" style="stroke-width:1.6" marker-end="url(#c03a-fa)"/>
+  <rect x="14" y="92" width="190" height="44" rx="8" class="caja"/>
+  <text x="109.0" y="118.5" text-anchor="middle" class="t t-b t-s">Formulario de Facebook</text>
+  <line x1="206" y1="114" x2="266" y2="150" class="ln s-apl" style="stroke-width:1.6" marker-end="url(#c03a-fa)"/>
+  <rect x="14" y="154" width="190" height="44" rx="8" class="caja"/>
+  <text x="109.0" y="180.5" text-anchor="middle" class="t t-b t-s">WhatsApp</text>
+  <line x1="206" y1="176" x2="266" y2="200" class="ln s-apl" style="stroke-width:1.6" marker-end="url(#c03a-fa)"/>
+  <rect x="14" y="216" width="190" height="44" rx="8" class="caja"/>
+  <text x="109.0" y="242.5" text-anchor="middle" class="t t-b t-s">Llamada</text>
+  <line x1="206" y1="238" x2="266" y2="250" class="ln s-apl" style="stroke-width:1.6" marker-end="url(#c03a-fa)"/>
+  <rect x="14" y="278" width="190" height="44" rx="8" class="caja"/>
+  <text x="109.0" y="304.5" text-anchor="middle" class="t t-b t-s">Feria</text>
+  <line x1="206" y1="300" x2="266" y2="300" class="ln s-apl" style="stroke-width:1.6" marker-end="url(#c03a-fa)"/>
+  <rect x="14" y="340" width="190" height="44" rx="8" class="caja"/>
+  <text x="109.0" y="366.5" text-anchor="middle" class="t t-b t-s">Referido</text>
+  <line x1="206" y1="362" x2="266" y2="350" class="ln s-apl" style="stroke-width:1.6" marker-end="url(#c03a-fa)"/>
+  <rect x="270" y="60" width="300" height="310" rx="14" class="c-apl"/>
+  <text x="420" y="88" text-anchor="middle" class="t t-b k-apl">La puerta de entrada</text>
+  <rect x="286" y="106" width="268" height="50" rx="8" class="caja"/>
+  <text x="420.0" y="128.0" text-anchor="middle" class="t t-b">1. Normalizar</text>
+  <text x="420.0" y="143.0" text-anchor="middle" class="t t-s t-m">correo en minúsculas, celular en dígitos</text>
+  <rect x="286" y="168" width="268" height="50" rx="8" class="caja"/>
+  <text x="420.0" y="190.0" text-anchor="middle" class="t t-b">2. Buscar antes de crear</text>
+  <text x="420.0" y="205.0" text-anchor="middle" class="t t-s t-m">por correo o celular</text>
+  <rect x="286" y="230" width="268" height="50" rx="8" class="caja"/>
+  <text x="420.0" y="252.0" text-anchor="middle" class="t t-b">3. Poner fuente y campaña</text>
+  <text x="420.0" y="267.0" text-anchor="middle" class="t t-s t-m">de dónde y por qué anuncio llegó</text>
+  <rect x="286" y="292" width="268" height="50" rx="8" class="caja"/>
+  <text x="420.0" y="314.0" text-anchor="middle" class="t t-b">4. Enriquecer</text>
+  <text x="420.0" y="329.0" text-anchor="middle" class="t t-s t-m">zona, factibilidad, tipo de vivienda</text>
+  <rect x="650" y="60" width="236" height="60" rx="10" class="c-tra"/>
+  <text x="768.0" y="85.5" text-anchor="middle" class="t t-b">Ya existe</text>
+  <text x="768.0" y="103.5" text-anchor="middle" class="t t-s t-m">se une a la ficha (200)</text>
+  <line x1="572" y1="215" x2="648" y2="90" class="ln s-apl" style="stroke-width:1.8" marker-end="url(#c03a-fa)"/>
+  <rect x="650" y="175" width="236" height="60" rx="10" class="c-apl"/>
+  <text x="768.0" y="200.5" text-anchor="middle" class="t t-b">Es nuevo</text>
+  <text x="768.0" y="218.5" text-anchor="middle" class="t t-s t-m">ficha y oportunidad «Nuevo» (201)</text>
+  <line x1="572" y1="215" x2="648" y2="205" class="ln s-apl" style="stroke-width:1.8" marker-end="url(#c03a-fa)"/>
+  <rect x="650" y="290" width="236" height="60" rx="10" class="d-casa"/>
+  <text x="768.0" y="315.5" text-anchor="middle" class="t t-b">Sin correo ni celular</text>
+  <text x="768.0" y="333.5" text-anchor="middle" class="t t-s t-m">se rechaza (422)</text>
+  <line x1="572" y1="215" x2="648" y2="320" class="ln s-apl" style="stroke-width:1.8" marker-end="url(#c03a-fa)"/>
+  <text x="450" y="410" text-anchor="middle" class="t t-s t-m">Cada llegada deja la fuente y la campaña; sin ellas, mañana nadie sabrá qué anuncio funcionó.</text>
+</svg></div><figcaption><b>La puerta de entrada.</b> A la izquierda, seis fuentes de prospectos: formulario web, formulario de Facebook, WhatsApp, llamada, feria y referido. Todas pasan por la misma puerta de cuatro pasos: normalizar el correo y el celular, buscar si ya existe, poner la fuente y la campaña de origen y enriquecer con la zona y la factibilidad. A la derecha, tres salidas: si ya existe, se une a la ficha (200); si es nuevo, se crea la ficha y la oportunidad en «Nuevo» (201); y si no trae ni correo ni celular, se rechaza (422).</figcaption></figure></section>
+<section><h2>Enriquecimiento: completar la dirección, la zona y el tipo de vivienda</h2><div class="prose"><p>Un prospecto casi nunca llega completo. Dejó un nombre y un celular, y para decidir qué hacer con él hacen falta más datos: ¿vive en una zona con fibra?, ¿en casa o en edificio?, ¿qué plan le conviene? El <b>enriquecimiento</b> (<i>enrichment</i>) es completar esa ficha <b>sin preguntárselo</b> al interesado, con fuentes que el CRM ya tiene o que consulta:</p><ul><li>La <b>dirección</b> se normaliza y se enlaza con el inventario de la red: «Los Sauces, manzana 14, casa 214» pasa a ser <code>DIR-ACA-14-214</code>, y de ahí se saca la zona (<code>ACA-1</code>) y si la fibra llega.</li><li>El <b>tipo de vivienda</b> (casa o edificio) sale de la dirección, no de preguntarle al cliente.</li><li>Para una <b>empresa</b>, el nombre y el tamaño se completan con registros públicos o con proveedores de datos comerciales. Como ejemplos del mercado: ZoomInfo, Clearbit (hoy parte de HubSpot) y Apollo.</li></ul><p>Hay una regla de higiene: <b>lo que se completa es una copia con origen</b>. Si la zona se calculó a partir de la dirección, se marca como calculada, para no confundirla con lo que el cliente dijo. Y hay una regla de respeto: se completa lo que hace falta para atenderlo, no todo lo que se pueda averiguar. El consentimiento para usar los datos con fines de marketing se trata en el capítulo de permisos.</p><p>En el proyecto del curso, la consulta de factibilidad de una dirección es una llamada al inventario de la red, y se explica en el <a href="04-factibilidad-y-disponibilidad.html">capítulo siguiente</a>.</p></div></section>
+<section><h2>Deduplicación al entrar: buscar antes de crear</h2><div class="prose"><p>El capítulo 2 explicó cómo se limpian los duplicados que ya existen. Con los prospectos conviene lo contrario: <b>no dejarlos nacer</b>. Por eso, la primera pregunta que hace la puerta de entrada no es «¿qué datos trae?» sino «¿ya lo conozco?». La respuesta tiene tres posibilidades:</p><ol class="steps"><li><span><b>Ya existe como prospecto o contacto.</b> Se une a la ficha y se registra la llegada como una actividad nueva («volvió a preguntar por el formulario de Facebook»). Que alguien insista es una señal, no un estorbo: sube su interés.</span></li><li><span><b>Ya existe como cliente.</b> No es un prospecto: es un cliente que pregunta por algo más. Se le crea una <b>oportunidad</b> en su cuenta, no una ficha nueva.</span></li><li><span><b>No existe.</b> Se crea un contacto y, a su lado, una oportunidad en la etapa «Nuevo» con su fuente, su campaña, su zona y su dueño.</span></li></ol><p>En el proyecto, prospecto y oportunidad son <b>el mismo registro</b> con un tipo distinto: nace con tipo <code>prospecto</code> y, cuando se califica, pasa a <code>oportunidad</code> sin copiarse ni perder su historia. Convertir, entonces, no es crear algo: es cambiar de etapa.</p><p>Para buscar bien hay que <b>normalizar primero</b> (minúsculas en el correo, solo dígitos en el celular) y buscar <b>por correo o por celular</b>, no por nombre: dos personas distintas se llaman igual con mucha más frecuencia que comparten un correo. Y si no hay ni correo ni celular, la puerta <b>rechaza</b>: sin esos datos, no hay a quién llamar ni cómo saber si ya existía.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La puerta de entrada</h3></div><p class="hint">Ocho interesados llegan a Fibra Ejemplo en un fin de semana por seis canales: algunos ya existen con el correo en mayúsculas o el celular en otro formato, uno es cliente con cuenta, uno no trae ningún dato y uno llega sin fuente. Con las tres reglas puestas, mira cuáles se crean, cuáles se unen a una ficha y cuáles se rechazan. Después quita las reglas una por una y cuenta cuántas fichas duplicadas de Carmen, de Pamela y de Fabiola quedan al final.</p><style>
+[id="03-lab-1"] .c3a-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+[id="03-lab-1"] .c3a-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:6px;align-content:start}
+[id="03-lab-1"] .c3a-caja h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="03-lab-1"] .c3a-caja label{display:flex;gap:8px;font-size:.86rem;align-items:flex-start}
+[id="03-lab-1"] .c3a-ll{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+[id="03-lab-1"] .c3a-ll li{border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:6px 10px;background:var(--paper);font-size:.84rem;display:grid;gap:2px}
+[id="03-lab-1"] .c3a-ll li.crea{border-left-color:var(--accent)}
+[id="03-lab-1"] .c3a-ll li.une{border-left-color:var(--good)}
+[id="03-lab-1"] .c3a-ll li.rechaza{border-left-color:var(--warm)}
+[id="03-lab-1"] .c3a-ll li.sinf{border-left-color:var(--muted)}
+[id="03-lab-1"] .c3a-ll b{font:700 .84rem var(--f-display)}
+[id="03-lab-1"] .c3a-ll small{color:var(--muted);font:500 .76rem var(--f-mono)}
+[id="03-lab-1"] .c3a-ll .res{font-weight:600}
+[id="03-lab-1"] .c3a-ll .res.crea{color:var(--accent)}
+[id="03-lab-1"] .c3a-ll .res.une{color:var(--good)}
+[id="03-lab-1"] .c3a-ll .res.rechaza{color:var(--warm)}
+[id="03-lab-1"] .c3a-fichas{display:grid;gap:3px;font:500 .8rem var(--f-mono)}
+[id="03-lab-1"] .c3a-fichas span{padding:2px 6px;border-radius:5px;background:var(--paper)}
+[id="03-lab-1"] .c3a-fichas span.nueva{background:var(--accent-soft)}
+</style>
+<div class="c3a-cols">
+  <div class="c3a-caja"><h4>Reglas de la puerta</h4>
+    <label><input type="checkbox" id="c3a-buscar" checked> Buscar antes de crear (por correo o celular)</label>
+    <label><input type="checkbox" id="c3a-norm" checked> Normalizar antes de comparar</label>
+    <label><input type="checkbox" id="c3a-fuente" checked> Exigir fuente (política de la empresa, no de la API): sin fuente no entra, vuelve a quien lo captó</label>
+    <div class="btns"><button type="button" id="c3a-sin">Quitar todas las reglas</button><button type="button" class="primary" id="c3a-con">Poner todas</button></div>
+  </div>
+  <div class="c3a-caja"><h4>Las fichas, al terminar</h4><div class="c3a-fichas" id="c3a-fichas"></div></div>
+</div>
+<div class="c3a-caja"><h4>Ocho llegadas, en orden</h4><ol class="c3a-ll" id="c3a-ll"></ol></div>
+<div class="readout texto" id="c3a-out" aria-live="polite"></div>
+<p class="hint">Las tres fichas de Carmen y su cuenta 48214 vienen del proyecto del curso. En <code>python -m cap03.entrada</code> verás los mismos casos contra la API real: 200 cuando la ficha ya existe, 201 cuando es nueva y 422 cuando no hay con qué buscar.</p></div><div class="prose"><p><i>Esta sección tiene código; si no programas, lee la salida de la práctica y sigue.</i></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Busca antes de crear: cuatro interesados contra el CRM</h3></div><p>Vas a mandar al CRM del proyecto cuatro interesados que llegan por canales distintos y a mirar qué decide la puerta de entrada. Odoo hace algo equivalente cuando se crea un prospecto desde su API (interfaz de programación) externa; aquí lo haces con el CRM del proyecto, que no necesita Docker. Hace falta el proyecto instalado como se explicó en el <a href="01-que-es-un-crm.html">capítulo 1</a> y la base recién cargada (<code>python -m crm.cargar</code>). Abre dos terminales con el entorno virtual activado. En la primera, levanta el CRM (queda esperando, no termina):</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.api</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En la segunda, corre el programa dos veces:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap03.entrada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap03.entrada</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El CRM busca cada llegada por correo o por celular, ya normalizados. El corazón del programa es esta llamada:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">r = httpx.post(f"{crm}/contactos", json=datos, headers={"X-Usuario": "ciro"})</span>
+<span class="ln"># 200: ya existía    201: es nuevo    422: no trae ni correo ni celular</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La primera corrida imprime esto:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">1. Buscar antes de crear</span>
+<span class="ln">   web, anuncio de Google                       -&gt; 200 YA EXISTE C-000001 Carmen Diaz</span>
+<span class="ln">   WhatsApp, otro formato del celular           -&gt; 200 YA EXISTE C-000002 Carmen Díaz R.</span>
+<span class="ln">   formulario de Facebook, una persona nueva    -&gt; 201 NUEVO C-001200 Pamela Cevallos</span>
+<span class="ln">   llamada: dejó solo el nombre                 -&gt; 422 Hace falta un correo o un celular.</span>
+<span class="ln"></span>
+<span class="ln">2. Convertir al nuevo en prospecto, con fuente y campaña de origen</span>
+<span class="ln">   OP-11199: tipo=prospecto, etapa=Nuevo, vendedor=tadeo, factibilidad=todavia_no</span>
+<span class="ln">   intento saltar a «Propuesta» sin calificar: Desde «Nuevo» solo se pasa a «Calificado» o a «Perdida».</span>
+<span class="ln">   pregunto al inventario: factibilidad=si, caja NAP-ACA-14, 9 puertos libres</span>
+<span class="ln">   paso a «Calificado»: 200, etapa=Calificado, tipo=oportunidad</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Mira las dos primeras llegadas: el correo venía con mayúsculas y espacios, y el celular con prefijo del país; aun así encontraron a Carmen. Fíjate en que devuelven <code>C-000001</code> y <code>C-000002</code>, no la ficha con cuenta <code>C-000003</code>: cuando <b>varias fichas coinciden</b> (aquí tres, de las que ya hablamos en el capítulo 2), la API devuelve la primera que encuentra y no las fusiona. Decidir cuál sobrevive y unirlas es trabajo de limpieza, no de la puerta.</span></li><li><span>Ve la tercera: es la única que crea un contacto (201) y a la que se le crea una oportunidad con su fuente y su campaña.</span></li><li><span>Ve la cuarta: sin correo ni celular, el CRM contesta 422 y no guarda nada.</span></li><li><span>El programa intenta saltar de «Nuevo» a «Propuesta» y el CRM lo impide: el prospecto tiene que pasar por «Calificado», que es cuando cambia de tipo.</span></li><li><span>Corre el programa por segunda vez: las cuatro llegadas dan 200 o 422 y no se crea nadie.</span></li></ol><p><b>Qué observar:</b> que <b>la decisión de si ya existe la toma el CRM, no el formulario</b>: cada canal manda lo que tiene, y la puerta es la misma. Y que la segunda corrida no cambia nada: una llegada repetida no crea fichas repetidas. Eso es lo que el laboratorio de arriba mostraba al revés, cuando la puerta no busca.</p></div></section>
+<section><h2>Puntaje por perfil y por comportamiento, con caducidad; BANT y otros marcos</h2><div class="prose"><p>No todos los prospectos valen lo mismo para ventas. Para separarlos, el CRM les pone un <b>puntaje</b> (<i>lead scoring</i>): un número de 0 a 100 que dice qué tan probable y qué tan pronto va a comprar. Al que llega a un umbral se le llama <b>MQL</b> (<i>Marketing Qualified Lead</i>, prospecto calificado por marketing), y más abajo se explica qué se hace con él. Se arma con dos clases de datos:</p><ul><li><b>Perfil</b> (<i>fit</i>): <b>quién es</b>. En Fibra Ejemplo, que la fibra llegue a su dirección (20 puntos), que viva en un edificio (10) y que haya dejado un correo (5) y un celular (5). Cambia poco con el tiempo.</li><li><b>Comportamiento</b> (<i>engagement</i>): <b>qué hace</b>. Llenó el formulario (25), llamó (20), consultó la cobertura (15), preguntó por 500 Mbps (15), miró los precios (10), abrió un correo (5). Cambia todos los días.</li></ul><p>Los pesos no son una ley: son una <b>hipótesis del negocio</b>. Alguien decidió que llamar vale más que abrir un correo, y la manera de saber si acertó es comparar los puntajes de quienes compraron con los de quienes no (algo que se hace en el capítulo de puntajes predictivos, con aprendizaje automático).</p><p>Lo que hace útil al puntaje es la <b>caducidad</b> (<i>decay</i>). Un interesado que miró los precios hace un año no está tan interesado como uno que los miró ayer. Por eso, en el proyecto, el comportamiento <b>vale completo 14 días</b> y después <b>baja en línea recta hasta cero a los 60</b>. Sin caducidad, la lista de ventas se llena de nombres viejos: Carmen Díaz, que preguntó por Facebook hace más de un año, tiene 65 puntos sin caducidad y 25 con ella. Ese prospecto abierto, <code>OP-10412</code>, es el duplicado que el CRM nunca fusionó con su compra posterior (<code>OP-10413</code>; ver el <a href="02-vista-360-e-integracion.html">capítulo 2</a>): por eso sigue «Nuevo» aunque Carmen ya es clienta.</p></div><figure class="fig fig-diagrama" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:780px" role="img" aria-label="Cómo se calcula el puntaje de un prospecto. A la izquierda, el perfil, quién es: la fibra llega a su dirección, 20 puntos; vive en un edificio, 10; dejó correo, 5; dejó celular, 5. En el centro, el comportamiento, qué hace: llenó el formulario, 25; llamó, 20; consultó la cobertura, 15; preguntó por 500 Mbps, 15; miró precios, 10; abrió un correo, 5. A la derecha, una gráfica de la caducidad: el comportamiento vale completo durante 14 días y después baja en línea recta hasta cero a los 60 días. El total tiene un tope de 100 y un umbral de 50 lo vuelve MQL.">
+  <defs><marker id="c03b-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c03b-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c03b-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c03b-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c03b-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="14" y="14" width="230" height="280" rx="12" class="caja"/>
+  <text x="129" y="40" text-anchor="middle" class="t t-b">Perfil: quién es</text>
+  <text x="28" y="66" class="t t-s">La fibra llega a su dirección</text>
+  <rect x="28" y="74" width="160" height="14" rx="4" class="c-apl"/>
+  <text x="196" y="86" class="t t-s t-b">+20</text>
+  <text x="28" y="120" class="t t-s">Vive en un edificio</text>
+  <rect x="28" y="128" width="80" height="14" rx="4" class="c-apl"/>
+  <text x="116" y="140" class="t t-s t-b">+10</text>
+  <text x="28" y="174" class="t t-s">Dejó un correo</text>
+  <rect x="28" y="182" width="40" height="14" rx="4" class="c-apl"/>
+  <text x="76" y="194" class="t t-s t-b">+5</text>
+  <text x="28" y="228" class="t t-s">Dejó un celular</text>
+  <rect x="28" y="236" width="40" height="14" rx="4" class="c-apl"/>
+  <text x="76" y="248" class="t t-s t-b">+5</text>
+  <rect x="264" y="14" width="270" height="280" rx="12" class="caja"/>
+  <text x="399" y="40" text-anchor="middle" class="t t-b">Comportamiento: qué hace</text>
+  <text x="278" y="66" class="t t-s">Llenó el formulario</text>
+  <rect x="278" y="72" width="175" height="12" rx="4" class="c-tra"/>
+  <text x="461" y="83" class="t t-s t-b">+25</text>
+  <text x="278" y="104" class="t t-s">Llamó</text>
+  <rect x="278" y="110" width="140" height="12" rx="4" class="c-tra"/>
+  <text x="426" y="121" class="t t-s t-b">+20</text>
+  <text x="278" y="142" class="t t-s">Consultó la cobertura</text>
+  <rect x="278" y="148" width="105" height="12" rx="4" class="c-tra"/>
+  <text x="391" y="159" class="t t-s t-b">+15</text>
+  <text x="278" y="180" class="t t-s">Preguntó por 500 Mbps</text>
+  <rect x="278" y="186" width="105" height="12" rx="4" class="c-tra"/>
+  <text x="391" y="197" class="t t-s t-b">+15</text>
+  <text x="278" y="218" class="t t-s">Miró la página de precios</text>
+  <rect x="278" y="224" width="70" height="12" rx="4" class="c-tra"/>
+  <text x="356" y="235" class="t t-s t-b">+10</text>
+  <text x="278" y="256" class="t t-s">Abrió un correo</text>
+  <rect x="278" y="262" width="35" height="12" rx="4" class="c-tra"/>
+  <text x="321" y="273" class="t t-s t-b">+5</text>
+  <rect x="554" y="14" width="332" height="280" rx="12" class="caja"/>
+  <text x="720" y="40" text-anchor="middle" class="t t-b">Caducidad del comportamiento</text>
+  <line x1="596" y1="250" x2="856" y2="250" class="ln" style="stroke-width:1.4"/>
+  <line x1="596" y1="250" x2="596" y2="100" class="ln" style="stroke-width:1.4"/>
+  <path d="M596 120 L648 120 L818 250 L856 250" class="ln s-apl" style="stroke-width:2.4;fill:none"/>
+  <line x1="648.0" y1="250" x2="648.0" y2="256" class="ln" style="stroke-width:1.2"/>
+  <text x="648.0" y="270" text-anchor="middle" class="t t-s">14 d</text>
+  <line x1="818.8571428571429" y1="250" x2="818.8571428571429" y2="256" class="ln" style="stroke-width:1.2"/>
+  <text x="818.8571428571429" y="270" text-anchor="middle" class="t t-s">60 d</text>
+  <text x="590" y="124" text-anchor="end" class="t t-xs t-m">100 %</text>
+  <text x="590" y="254" text-anchor="end" class="t t-xs t-m">0</text>
+  <text x="656.0" y="112" class="t t-s k-apl">vale completo</text>
+  <text x="763.4285714285714" y="160" class="t t-s k-apl">baja en línea recta</text>
+  <rect x="14" y="316" width="872" height="100" rx="12" class="c-apl"/>
+  <text x="450" y="344" text-anchor="middle" class="t t-b k-apl">puntos del perfil + puntos del comportamiento × caducidad  =  puntaje (tope 100)</text>
+  <text x="450" y="372" text-anchor="middle" class="t t-s">Desde 50 puntos es MQL: marketing se lo pasa a ventas.</text>
+  <text x="450" y="392" text-anchor="middle" class="t t-s">Carmen, hace un año: 65 puntos sin caducidad, 25 con ella. Lo que hizo entonces ya no cuenta.</text>
+</svg></div><figcaption><b>Cómo se calcula el puntaje.</b> A la izquierda, el perfil: la fibra llega (20), vive en edificio (10), correo (5), celular (5). En el centro, el comportamiento: formulario (25), llamada (20), cobertura consultada (15), preguntó por 500 Mbps (15), página de precios (10), abrió un correo (5). A la derecha, una gráfica de la caducidad: el comportamiento vale completo hasta el día 14 y baja en línea recta hasta cero en el día 60. Abajo, la fórmula: puntos del perfil más puntos del comportamiento multiplicados por la caducidad, con tope de 100; desde 50 puntos es MQL.</figcaption></figure><div class="prose"><p>Además del puntaje numérico, la venta se califica con <b>marcos</b> de preguntas que se hacen en la conversación. El más conocido es <b>BANT</b>, de cuatro letras: <i>Budget</i> (¿tiene presupuesto?), <i>Authority</i> (¿decide él?), <i>Need</i> (¿lo necesita?) y <i>Timeline</i> (¿para cuándo?). Otros marcos nacieron de él, como MEDDIC (<i>Metrics, Economic buyer, Decision criteria, Decision process, Identify pain, Champion</i>: métricas, quién paga, criterios y proceso de decisión, el problema y un aliado interno), usado en ventas a empresas. En Fibra Ejemplo, BANT se traduce así: ¿cuánto paga hoy?, ¿decide quien contesta o su pareja?, ¿qué falla en su internet actual? y ¿cuándo quiere la instalación? El puntaje responde con datos que el CRM ya tiene; BANT, con lo que solo se sabe conversando. Los dos se complementan.</p><p>Ahora arma tú el puntaje y mira cómo se reordena la lista de Las Acacias.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arma el puntaje</h3></div><p class="hint">Quince prospectos abiertos de Las Acacias, con sus visitas a la web reales del proyecto. Mueve los pesos del perfil y del comportamiento, apaga la caducidad, cambia los días de gracia y de caída, y sube o baja el umbral para pasar a ventas. Después elige un prospecto y súmale un hecho de hoy: que abrió un correo, que preguntó por 500 Mbps o que llamó. Mira cómo se reordena la lista y qué le pasa a Carmen cuando la caducidad no existe.</p><style>
+[id="03-lab-2"] .c3b-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+[id="03-lab-2"] .c3b-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:6px;align-content:start}
+[id="03-lab-2"] .c3b-caja h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="03-lab-2"] .c3b-sl{display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:.84rem;align-items:center}
+[id="03-lab-2"] .c3b-sl input[type=range]{grid-column:1/3;width:100%}
+[id="03-lab-2"] .c3b-sl b{font:700 .84rem var(--f-mono);color:var(--accent)}
+[id="03-lab-2"] .c3b-lista{display:grid;gap:4px}
+[id="03-lab-2"] .c3b-fila{display:grid;grid-template-columns:minmax(110px,1.1fr) 2fr 44px;gap:8px;align-items:center;padding:4px 8px;border:1px solid transparent;border-radius:8px;background:var(--paper);cursor:pointer;font-size:.84rem;text-align:left;color:var(--ink)}
+[id="03-lab-2"] .c3b-fila[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+[id="03-lab-2"] .c3b-fila small{display:block;color:var(--muted);font-size:.72rem}
+[id="03-lab-2"] .c3b-bar{position:relative;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+[id="03-lab-2"] .c3b-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+[id="03-lab-2"] .c3b-bar i.mql{background:var(--good)}
+[id="03-lab-2"] .c3b-bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);text-decoration:none}
+[id="03-lab-2"] .c3b-n{font:700 .9rem var(--f-mono);text-align:right}
+</style>
+<div class="c3b-cols">
+  <div class="c3b-caja"><h4>Quién es (perfil)</h4><div id="c3b-perfil"></div></div>
+  <div class="c3b-caja"><h4>Qué hace (comportamiento)</h4><div id="c3b-comp"></div></div>
+  <div class="c3b-caja"><h4>Caducidad y umbral</h4>
+    <label style="display:flex;gap:8px;font-size:.86rem"><input type="checkbox" id="c3b-cad" checked> El comportamiento caduca</label>
+    <div class="c3b-sl"><span>Vale completo (días)</span><b id="c3b-gv"></b><input type="range" id="c3b-g" min="0" max="30" value="14"></div>
+    <div class="c3b-sl"><span>Llega a cero (días)</span><b id="c3b-cv"></b><input type="range" id="c3b-c" min="15" max="120" value="60"></div>
+    <div class="c3b-sl"><span>Umbral para pasar a ventas (MQL)</span><b id="c3b-uv"></b><input type="range" id="c3b-u" min="10" max="100" step="5" value="50"></div>
+    <div class="btns"><button type="button" id="c3b-rep">Volver a los pesos del proyecto</button></div>
+  </div>
+</div>
+<div class="c3b-caja"><h4>Prospectos abiertos de Las Acacias, del que más puntos tiene al que menos</h4>
+  <div class="c3b-lista" id="c3b-lista"></div>
+  <div class="btns"><span class="hint" style="margin:0">Elige un prospecto y suma un hecho de hoy:</span>
+    <button type="button" data-ev="abrio_correo">Abrió el correo</button>
+    <button type="button" data-ev="pregunto_500">Preguntó por 500 Mbps</button>
+    <button type="button" data-ev="llamo">Llamó</button>
+    <button type="button" id="c3b-limpia">Quitar lo sumado</button></div>
+</div>
+<div class="readout texto" id="c3b-out" aria-live="polite"></div>
+<p class="hint">Los quince prospectos y sus visitas a la web son reales del proyecto del curso (el puntaje se calcula el 30 de noviembre de 2026). Con los pesos del proyecto, la lista coincide con <code>python -m cap03.puntaje</code>. La base no trae hechos de «abrió el correo», «preguntó por 500» ni «llamó»: por eso se suman a mano.</p></div></section>
+<section><h2>Ruteo: por turnos, por territorio, por producto, por carga y por puntaje</h2><div class="prose"><p>Un prospecto con puntaje alto no vale nada si nadie lo toma. El <b>ruteo</b> (<i>routing</i>) o <b>asignación</b> (<i>assignment</i>) decide a quién le toca. Las reglas más comunes:</p><ul><li><b>Por turnos</b> (<i>round robin</i>): uno a cada vendedor, en orden, como el reparto de una baraja. Es justo y fácil de explicar, pero no mira quién está ocupado ni quién conoce la zona.</li><li><b>Por territorio</b>: cada vendedor atiende un barrio o una ciudad. Conoce el sitio, pero si una zona se llena, su vendedor se desborda mientras otros esperan.</li><li><b>Por producto</b>: quien sabe de televisión atiende las consultas de televisión; quien sabe de empresas, las empresas.</li><li><b>Por carga</b>: al que menos pendientes tiene. Reparte el trabajo, pero ignora zona y experiencia.</li><li><b>Por puntaje</b>: los mejores prospectos, al mejor vendedor, o al que queda libre primero.</li></ul><p>Casi nunca se usa una sola. Una combinación frecuente en Fibra Ejemplo: <b>territorio primero</b> (Tadeo atiende la zona ACA-1 y Berta, la ACA-2; Octavio, los barrios sin red) y, dentro de la zona, <b>por turnos</b> entre quienes están conectados. Odoo, por ejemplo, permite definir reglas de asignación con filtros (como «probabilidad mayor o igual a 20») en cada equipo de ventas y en cada vendedor, y ejecutarlas a mano o cada cierto tiempo; HubSpot y Salesforce traen reglas equivalentes, que se configuran con pantallas.</p></div><figure class="fig fig-comparacion" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:780px" role="img" aria-label="Cuatro reglas de ruteo, es decir, de a quién le toca cada prospecto. Por turnos: uno a cada vendedor en orden, justo pero sin mirar quién está ocupado. Por territorio: cada vendedor atiende una zona o un producto, con experiencia pero con desbalance si una zona llena. Por carga: al que menos tiene pendiente, que reparte el trabajo pero ignora la zona. Por puntaje: el que queda libre toma al de más puntos, que cuida los mejores pero puede dejar esperando a los de pocos puntos. Se pueden combinar, por ejemplo territorio primero y turnos dentro de la zona.">
+  <defs><marker id="c03c-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c03c-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c03c-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c03c-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c03c-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="14" y="14" width="206" height="330" rx="12" class="caja"/>
+  <text x="117" y="44" text-anchor="middle" class="t t-b">Por turnos</text>
+  <text x="117" y="62" text-anchor="middle" class="t t-s t-m">round robin</text>
+  <rect x="38" y="90" width="50" height="34" rx="8" class="c-apl"/>
+  <text x="63.0" y="111.5" text-anchor="middle" class="t t-s t-b k-apl">V1</text>
+  <rect x="96" y="90" width="50" height="34" rx="8" class="c-apl"/>
+  <text x="121.0" y="111.5" text-anchor="middle" class="t t-s t-b k-apl">V2</text>
+  <rect x="154" y="90" width="50" height="34" rx="8" class="c-apl"/>
+  <text x="179.0" y="111.5" text-anchor="middle" class="t t-s t-b k-apl">V3</text>
+  <text x="117" y="150" class="t"></text>
+  <text x="117" y="190" text-anchor="middle" class="t t-s">1 → 2 → 3 → 1…</text>
+  <rect x="26" y="236" width="182" height="44" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+  <text x="117" y="263" text-anchor="middle" class="t t-s">Justo y simple.</text>
+  <rect x="26" y="288" width="182" height="44" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+  <text x="117" y="315" text-anchor="middle" class="t t-s">No mira quién está ocupado.</text>
+  <rect x="234" y="14" width="206" height="330" rx="12" class="caja"/>
+  <text x="337" y="44" text-anchor="middle" class="t t-b">Por territorio</text>
+  <text x="337" y="62" text-anchor="middle" class="t t-s t-m">o por producto</text>
+  <rect x="258" y="90" width="50" height="34" rx="8" class="c-apl"/>
+  <text x="283.0" y="111.5" text-anchor="middle" class="t t-s t-b k-apl">V1</text>
+  <rect x="316" y="90" width="50" height="34" rx="8" class="c-apl"/>
+  <text x="341.0" y="111.5" text-anchor="middle" class="t t-s t-b k-apl">V2</text>
+  <rect x="374" y="90" width="50" height="34" rx="8" class="c-apl"/>
+  <text x="399.0" y="111.5" text-anchor="middle" class="t t-s t-b k-apl">V3</text>
+  <text x="337" y="150" class="t"></text>
+  <text x="337" y="190" text-anchor="middle" class="t t-s">ACA-1 → Tadeo</text>
+  <text x="337" y="206" text-anchor="middle" class="t t-s">ACA-2 → Berta</text>
+  <rect x="246" y="236" width="182" height="44" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+  <text x="337" y="263" text-anchor="middle" class="t t-s">Conoce el barrio.</text>
+  <rect x="246" y="288" width="182" height="44" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+  <text x="337" y="315" text-anchor="middle" class="t t-s">Una zona llena desborda.</text>
+  <rect x="454" y="14" width="206" height="330" rx="12" class="caja"/>
+  <text x="557" y="44" text-anchor="middle" class="t t-b">Por carga</text>
+  <text x="557" y="62" text-anchor="middle" class="t t-s t-m">el que menos tiene</text>
+  <rect x="478" y="90" width="50" height="34" rx="8" class="c-apl"/>
+  <text x="503.0" y="111.5" text-anchor="middle" class="t t-s t-b k-apl">V1</text>
+  <rect x="536" y="90" width="50" height="34" rx="8" class="c-apl"/>
+  <text x="561.0" y="111.5" text-anchor="middle" class="t t-s t-b k-apl">V2</text>
+  <rect x="594" y="90" width="50" height="34" rx="8" class="c-apl"/>
+  <text x="619.0" y="111.5" text-anchor="middle" class="t t-s t-b k-apl">V3</text>
+  <text x="557" y="150" class="t"></text>
+  <text x="557" y="190" text-anchor="middle" class="t t-s">elige al de menos pendientes</text>
+  <rect x="466" y="236" width="182" height="44" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+  <text x="557" y="263" text-anchor="middle" class="t t-s">Reparte el trabajo.</text>
+  <rect x="466" y="288" width="182" height="44" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+  <text x="557" y="315" text-anchor="middle" class="t t-s">Ignora zona y experiencia.</text>
+  <rect x="674" y="14" width="206" height="330" rx="12" class="caja"/>
+  <text x="777" y="44" text-anchor="middle" class="t t-b">Por puntaje</text>
+  <text x="777" y="62" text-anchor="middle" class="t t-s t-m">el mejor, al libre</text>
+  <rect x="698" y="90" width="50" height="34" rx="8" class="c-apl"/>
+  <text x="723.0" y="111.5" text-anchor="middle" class="t t-s t-b k-apl">V1</text>
+  <rect x="756" y="90" width="50" height="34" rx="8" class="c-apl"/>
+  <text x="781.0" y="111.5" text-anchor="middle" class="t t-s t-b k-apl">V2</text>
+  <rect x="814" y="90" width="50" height="34" rx="8" class="c-apl"/>
+  <text x="839.0" y="111.5" text-anchor="middle" class="t t-s t-b k-apl">V3</text>
+  <text x="777" y="150" class="t"></text>
+  <text x="777" y="190" text-anchor="middle" class="t t-s">el de más puntos, primero</text>
+  <rect x="686" y="236" width="182" height="44" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+  <text x="777" y="263" text-anchor="middle" class="t t-s">Cuida los mejores.</text>
+  <rect x="686" y="288" width="182" height="44" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+  <text x="777" y="315" text-anchor="middle" class="t t-s">El de pocos puntos espera.</text>
+  <text x="450" y="376" text-anchor="middle" class="t t-s t-m">Se combinan: territorio primero y, dentro de la zona, turnos o carga.</text>
+</svg></div><figcaption><b>Cuatro reglas de ruteo.</b> Cuatro tarjetas: por turnos (uno a cada vendedor en orden; justo y simple, pero no mira quién está ocupado); por territorio o por producto (cada vendedor su zona, por ejemplo ACA-1 para Tadeo y ACA-2 para Berta; conoce el barrio, pero una zona llena desborda a su vendedor); por carga (al que menos tiene pendiente; reparte el trabajo, pero ignora zona y experiencia); por puntaje (el que queda libre toma al de más puntos; cuida los mejores, pero el de pocos puntos espera). Abajo se anota que se combinan: territorio primero y, dentro de la zona, turnos o carga.</figcaption></figure><div class="prose"><p>Una regla de ruteo debe tener siempre un <b>plan para cuando no hay nadie</b>: un vendedor de vacaciones o desconectado, un prospecto en una zona sin dueño. Sin ese plan, el prospecto queda «sin asignar» y nadie lo ve. La salida típica es una <b>cola general</b> que revisa el jefe de ventas con una alarma, o un reparto automático al siguiente disponible pasado un tiempo.</p></div></section>
+<section><h2>Velocidad de respuesta: por qué un prospecto que espera una hora ya se enfrió</h2><div class="prose"><p>Un prospecto que llena un formulario está pensando en su internet <b>en ese momento</b>. Una hora después ya volvió al trabajo, otro proveedor le contestó o se le pasó la urgencia. A esto se le llama <b>velocidad de respuesta</b> (<i>speed-to-lead</i>), y es una de las pocas ideas de ventas con respaldo en números. Un estudio publicado en 2011 por tres investigadores (Oldroyd, McElheran y Elkington), citado muchas veces por la prensa de negocios, midió que quienes contactan a un prospecto en la <b>primera hora</b> tienen cerca de siete veces más probabilidad de «calificarlo», es decir, de hablar con quien decide, que quienes esperan una hora más. Aviso de honestidad: <b>no pudimos leer el original; lo citamos por fuentes secundarias</b>, así que toma la cifra como orden de magnitud. Es un resultado de empresas de Estados Unidos con otro tipo de producto; no se puede trasladar tal cual a un proveedor de internet de barrio, pero la idea se sostiene: <b>el interés se enfría con el reloj</b>.</p><p>Para que la rapidez sea posible hay que diseñarla:</p><ul><li><b>Aviso inmediato</b> al vendedor (notificación, WhatsApp interno) en cuanto entra un prospecto.</li><li><b>Ruteo automático</b>, para que nadie tenga que decidir a quién le toca.</li><li>Una <b>respuesta automática</b> que reconozca el mensaje en segundos («Recibimos tu consulta, un asesor te escribe en unos minutos»), que no reemplaza a la persona pero compra tiempo.</li><li>Un <b>reloj visible</b>: cuánto lleva cada prospecto esperando.</li></ul><p>Y medirla, que es lo que hace la práctica siguiente con los datos del proyecto.</p><p><i>Esta sección tiene código; si no programas, lee los resultados de la práctica y sigue.</i></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mide el puntaje y el tiempo hasta el primer contacto</h3></div><p>Vas a calcular el puntaje de los prospectos abiertos de Las Acacias con la misma función que usó el generador de los datos, con y sin caducidad, y a medir cuánto tardó realmente el primer contacto. Odoo tiene una puntuación predictiva (usa un modelo de probabilidad con la etapa y el equipo, y opcionalmente el país, la calidad del teléfono y del correo, la fuente y las etiquetas) y una asignación automática por reglas; aquí harás lo mismo con reglas que puedes leer. Con la base cargada y el entorno virtual activado:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap03.puntaje</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap03.puntaje --caducidad 30</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap03.puntaje --respuesta</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El cálculo está en <code>crm/reglas.py</code> y es corto:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">total = sum(p for clave, p in PESOS_PERFIL.items() if perfil.get(clave))</span>
+<span class="ln">for tipo, momento in eventos:</span>
+<span class="ln">    dias = (ahora - momento).total_seconds() / 86400</span>
+<span class="ln">    total += PESOS_COMPORTAMIENTO.get(tipo, 0) * factor_caducidad(dias)</span>
+<span class="ln">return min(100, round(total))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La primera orden imprime la lista ordenada por puntaje. Estas son las primeras líneas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Prospectos abiertos de Las Acacias en las etapas Nuevo y Calificado: 101   (umbral de MQL: 50 puntos)</span>
+<span class="ln">Con 50 puntos o más: 53 con caducidad a los 60 días; 54 si nada caducara</span>
+<span class="ln"></span>
+<span class="ln">Los que la caducidad saca de la lista de ventas: 1. Por ejemplo:</span>
+<span class="ln">  OP-10412 Carmen Diaz: 65 puntos si nada caducara, 25 con caducidad</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La tercera orden mide la espera real:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Oportunidades: 1198. Con un primer contacto registrado: 459. Sin ninguno: 739</span>
+<span class="ln">Horas hasta el primer contacto: la más corta 2.5, la mediana 27.1, la más larga 61.0</span>
+<span class="ln">Contactadas en la primera hora: 0</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Mira la lista: 101 prospectos abiertos, 53 por encima del umbral con la caducidad normal.</span></li><li><span>Compara con <code>--caducidad 30</code>: baja a 51; con una caída más rápida, menos prospectos pasan a ventas.</span></li><li><span>Busca a Carmen (<code>OP-10412</code>, el prospecto duplicado de una clienta que ya compró): los 40 puntos de diferencia son una visita de hace un año.</span></li><li><span>En la tercera orden, mira las horas por fuente: la mediana más rápida (la tienda) es de 23,8 horas y la más lenta (el correo), de 32,8.</span></li></ol><p>Si ya corriste <code>cap03.entrada</code>, la base tiene un registro más y verás 1.199 oportunidades y 740 sin primer contacto.</p><p><b>Qué observar:</b> que en estos datos <b>nadie fue contactado en la primera hora</b> y que la mediana es de 27 horas; que 739 de 1.198 oportunidades ni siquiera tienen un primer contacto registrado, y que entre las fuentes la diferencia es de unas pocas horas, mucho menos que la distancia entre una hora y un día. Los datos de práctica no permiten decir que contactar rápido mejore la conversión, porque nadie contactó rápido: lo que muestran es el problema, no la solución. Y que el tiempo se pierde en el mismo sitio en todas las fuentes: entre la entrada y el primer contacto, donde no hay aviso ni reloj.</p></div></section>
+<section><h2>MQL, SQL y el acuerdo entre marketing y ventas (SLA)</h2><div class="prose"><p>Marketing y ventas se pelean por los prospectos en casi todas las empresas. Marketing dice que entregó cientos y ventas dice que eran basura; ventas dice que nadie la llamó a tiempo y marketing dice que es culpa de la pésima atención. Para dejar de pelear, se define un lenguaje común:</p><ul><li><b>MQL</b> (<i>Marketing Qualified Lead</i>, prospecto calificado por marketing): el que llegó al umbral de puntaje. Marketing se lo pasa a ventas.</li><li><b>SQL</b> (<i>Sales Qualified Lead</i>, prospecto calificado por ventas): el que un vendedor contactó y aceptó trabajar. Es el que se convierte en oportunidad.</li></ul><p>Y un acuerdo, el <b>SLA</b> (<i>Service Level Agreement</i>, acuerdo de nivel de servicio), con tres plazos: cuánto tarda ventas en <b>tomar</b> un MQL, cuánto en <b>contactarlo</b> y cuánto en <b>devolverlo</b> a marketing si no lo acepta, <b>con un motivo</b> de una lista (no contesta, no hay cobertura, ya es cliente, quiere otra cosa…). Marketing se compromete a un puntaje mínimo y a una cantidad; ventas, a unos tiempos. El motivo de devolución es lo más valioso del acuerdo, porque con él marketing ajusta el puntaje y las campañas.</p></div><figure class="fig fig-flujo" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:780px" role="img" aria-label="Del interesado a la oportunidad, con el acuerdo entre marketing y ventas. Un prospecto nuevo se puntúa. Si no llega al umbral queda en nutrición, donde recibe contenidos y recordatorios. Si llega, es un MQL, calificado para marketing, y pasa a ventas, que tiene un plazo para contactarlo. Si ventas lo contacta y lo acepta, es un SQL, calificado para ventas, y se convierte en oportunidad. Si ventas no lo acepta, lo devuelve a marketing con un motivo, y vuelve a nutrición, desde donde puede regresar cuando su puntaje suba. Hay tres plazos del acuerdo: para tomarlo, para contactarlo y para devolverlo con motivo.">
+  <defs><marker id="c03e-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c03e-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c03e-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c03e-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c03e-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="14" y="30" width="130" height="60" rx="10" class="caja"/>
+  <text x="79.0" y="55.5" text-anchor="middle" class="t t-b">Prospecto</text>
+  <text x="79.0" y="73.5" text-anchor="middle" class="t t-s t-m">Nuevo</text>
+  <rect x="200" y="30" width="150" height="60" rx="10" class="c-tra"/>
+  <text x="275.0" y="55.5" text-anchor="middle" class="t t-b k-tra">Puntaje</text>
+  <text x="275.0" y="73.5" text-anchor="middle" class="t t-s t-m">¿llega al umbral?</text>
+  <rect x="420" y="30" width="150" height="60" rx="10" class="c-apl"/>
+  <text x="495.0" y="55.5" text-anchor="middle" class="t t-b k-apl">MQL</text>
+  <text x="495.0" y="73.5" text-anchor="middle" class="t t-s t-m">lo pasa marketing</text>
+  <rect x="640" y="30" width="120" height="60" rx="10" class="c-red"/>
+  <text x="700.0" y="55.5" text-anchor="middle" class="t t-b k-red">SQL</text>
+  <text x="700.0" y="73.5" text-anchor="middle" class="t t-s t-m">lo acepta ventas</text>
+  <rect x="790" y="30" width="96" height="60" rx="10" class="d-sis"/>
+  <text x="838.0" y="64.5" text-anchor="middle" class="t t-b t-s k-sis">Oportunidad</text>
+  <line x1="146" y1="60" x2="198" y2="60" class="ln s-apl" style="stroke-width:2" marker-end="url(#c03e-fa)"/>
+  <line x1="352" y1="60" x2="418" y2="60" class="ln s-apl" style="stroke-width:2" marker-end="url(#c03e-fa)"/>
+  <text x="385" y="50" text-anchor="middle" class="t t-s t-b">sí</text>
+  <line x1="572" y1="60" x2="638" y2="60" class="ln s-apl" style="stroke-width:2" marker-end="url(#c03e-fa)"/>
+  <line x1="762" y1="60" x2="788" y2="60" class="ln s-apl" style="stroke-width:2" marker-end="url(#c03e-fa)"/>
+  <rect x="200" y="250" width="220" height="90" rx="10" class="d-casa"/>
+  <text x="310.0" y="282.5" text-anchor="middle" class="t t-b">Nutrición</text>
+  <text x="310.0" y="299.5" text-anchor="middle" class="t t-s t-m">contenido, recordatorios,</text>
+  <text x="310.0" y="316.5" text-anchor="middle" class="t t-s t-m">avisos de cobertura</text>
+  <path d="M275 92 C275 150 300 190 300 248" class="ln s-apl" style="stroke-width:2;fill:none" marker-end="url(#c03e-fa)"/>
+  <text x="240" y="160" text-anchor="end" class="t t-s t-b">no</text>
+  <path d="M495 92 C495 160 440 220 396 262" class="ln s-red ln-d" style="stroke-width:2;fill:none" marker-end="url(#c03e-fr)"/>
+  <text x="520" y="170" class="t t-s">ventas lo devuelve</text>
+  <text x="520" y="186" class="t t-s">con un motivo</text>
+  <path d="M300 248 C300 200 330 140 360 98" class="ln s-tra ln-d" style="stroke-width:2;fill:none" marker-end="url(#c03e-fl)"/>
+  <text x="332" y="215" class="t t-s t-m">vuelve cuando sube</text>
+  <text x="332" y="231" class="t t-s t-m">su puntaje</text>
+  <rect x="470" y="250" width="416" height="170" rx="12" class="caja"/>
+  <text x="486" y="278" class="t t-b">El acuerdo (SLA) tiene tres plazos</text>
+  <text x="486" y="304" class="t t-s">1. Para tomarlo: cuánto tarda ventas en recibir al MQL.</text>
+  <text x="486" y="324" class="t t-s">2. Para contactarlo: cuánto pasa hasta el primer contacto.</text>
+  <text x="486" y="344" class="t t-s">3. Para devolverlo: cuánto pasa hasta decir «no es para mí»</text>
+  <text x="486" y="364" class="t t-s">    y por qué, con un motivo de una lista.</text>
+  <text x="486" y="384" class="t t-s">Marketing se compromete al puntaje; ventas, al tiempo.</text>
+</svg></div><figcaption><b>Del interesado a la oportunidad.</b> Un prospecto nuevo se puntúa. Si llega al umbral, es un MQL y pasa a ventas, que tiene un plazo para contactarlo. Si ventas lo contacta y lo acepta, es un SQL y se convierte en oportunidad. Si no llega al umbral, queda en nutrición. Si ventas no lo acepta, lo devuelve a marketing con un motivo y vuelve a nutrición, desde donde regresa cuando su puntaje sube. Abajo, los tres plazos del acuerdo: para tomarlo, para contactarlo y para devolverlo.</figcaption></figure><div class="prose"><p>El reloj de la respuesta y el acuerdo se conectan: el plazo del SLA es el que la figura siguiente pone sobre la línea del tiempo del prospecto.</p></div><figure class="fig fig-flujo" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:780px" role="img" aria-label="El reloj del prospecto. Línea de tiempo de la entrada al primer contacto. En la primera hora el prospecto está caliente y es cerca de siete veces más probable hablar con quien decide (que el prospecto «se califique»), según un estudio de 2011 que no pudimos leer en el original y citamos por fuentes secundarias. A las cuatro horas vence el plazo de ejemplo del acuerdo entre marketing y ventas. A las 24 horas el prospecto se enfría y vuelve a nutrición. En los datos del proyecto, ningún prospecto fue contactado en la primera hora y la mediana fue de 27,1 horas.">
+  <defs><marker id="c03d-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c03d-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c03d-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c03d-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c03d-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <line x1="40" y1="150" x2="860" y2="150" class="ln" style="stroke-width:3" marker-end="url(#c03d-fl)"/>
+  <rect x="40" y="138" width="26.0" height="24" rx="6" class="c-tra"/>
+  <rect x="66.0" y="138" width="78.0" height="24" rx="6" class="c-apl"/>
+  <rect x="144.0" y="138" width="520.0" height="24" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+  <rect x="664.0" y="138" width="196.0" height="24" rx="6" class="caja" style="fill:var(--paper)"/>
+  <line x1="40.0" y1="138" x2="40.0" y2="100" class="ln" style="stroke-width:1.4"/>
+  <text x="40.0" y="88" class="t t-b">Entra</text>
+  <text x="40.0" y="72" class="t t-s t-m">formulario</text>
+  <line x1="66.0" y1="162" x2="66.0" y2="200" class="ln" style="stroke-width:1.4"/>
+  <text x="66.0" y="220" text-anchor="middle" class="t t-b">1 hora</text>
+  <text x="66.0" y="236" text-anchor="middle" class="t t-s t-m">caliente</text>
+  <line x1="144.0" y1="138" x2="144.0" y2="50" class="ln" style="stroke-width:1.4"/>
+  <text x="144.0" y="38" text-anchor="middle" class="t t-b">4 horas</text>
+  <text x="144.0" y="22" text-anchor="middle" class="t t-s t-m">vence el plazo (SLA)</text>
+  <line x1="664.0" y1="162" x2="664.0" y2="200" class="ln" style="stroke-width:1.4"/>
+  <text x="664.0" y="220" text-anchor="middle" class="t t-b">24 horas</text>
+  <text x="664.0" y="236" text-anchor="middle" class="t t-s t-m">se enfría</text>
+  <line x1="744.6" y1="138" x2="744.6" y2="100" class="ln" style="stroke-width:1.4"/>
+  <text x="744.6" y="88" text-anchor="middle" class="t t-b">27,1 h</text>
+  <text x="744.6" y="72" text-anchor="middle" class="t t-s t-m">mediana real en los datos del curso</text>
+  <rect x="40" y="250" width="840" height="90" rx="12" class="caja"/>
+  <text x="60" y="278" class="t t-s">La rapidez no se improvisa: se diseña. Aviso inmediato al vendedor, ruteo automático y una respuesta automática que</text>
+  <text x="60" y="298" class="t t-s">reconoce el mensaje en segundos. En los datos del curso, 739 de 1.198 oportunidades ni siquiera tienen un primer contacto registrado.</text>
+</svg></div><figcaption><b>El reloj del prospecto.</b> Una línea de tiempo desde la entrada. La primera hora es la zona caliente; a las cuatro horas, en el ejemplo, vence el plazo del acuerdo; a las 24 horas el prospecto se enfría y vuelve a nutrición. Una marca a las 27,1 horas señala la mediana real de los datos del curso. Abajo, una nota: la rapidez se diseña con aviso inmediato, ruteo automático y una respuesta automática.</figcaption></figure><div class="prose"><p>Ahora prueba el acuerdo con cuarenta interesados de un fin de semana.</p></div><div class="lab" id="03-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reparte y acuerda</h3></div><p class="hint">Cuarenta interesados llegan a Fibra Ejemplo de viernes a domingo y ventas solo trabaja unas horas. Elige la regla de ruteo, el puntaje mínimo para pasar a ventas (MQL) y el plazo del acuerdo. Mira cuánto esperó cada uno, cuántos se contactaron a tiempo, cuántos se enfriaron y cuántos quedaron en nutrición por tener pocos puntos. Busca la combinación en la que ventas no se ahoga y marketing no se queda con prospectos listos. Fíjate en qué pasa con quienes llegan el sábado por la noche.</p><style>
+[id="03-lab-3"] .c3c-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+[id="03-lab-3"] .c3c-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:6px;align-content:start}
+[id="03-lab-3"] .c3c-caja h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="03-lab-3"] .c3c-caja label{display:flex;gap:8px;font-size:.86rem;align-items:flex-start}
+[id="03-lab-3"] .c3c-sl{display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:.84rem}
+[id="03-lab-3"] .c3c-sl input{grid-column:1/3;width:100%}
+[id="03-lab-3"] .c3c-sl b{font:700 .84rem var(--f-mono);color:var(--accent)}
+[id="03-lab-3"] .c3c-malla{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px}
+[id="03-lab-3"] .c3c-c{height:34px;border-radius:6px;display:grid;place-items:center;font:700 .72rem var(--f-mono);color:var(--ink);border:1px solid var(--line)}
+[id="03-lab-3"] .c3c-c.ok{background:var(--good-soft);border-color:var(--good)}
+[id="03-lab-3"] .c3c-c.tarde{background:var(--warm-soft);border-color:var(--warm)}
+[id="03-lab-3"] .c3c-c.frio{background:var(--warm);color:#fff;border-color:var(--warm)}
+[id="03-lab-3"] .c3c-c.baja{background:var(--paper)}
+[id="03-lab-3"] .c3c-leyenda{display:flex;flex-wrap:wrap;gap:10px;font-size:.78rem;color:var(--muted)}
+[id="03-lab-3"] .c3c-leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
+[id="03-lab-3"] .c3c-fila{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.88rem}
+[id="03-lab-3"] .c3c-fila .k{color:var(--muted)}
+[id="03-lab-3"] .c3c-fila .v{font:600 .9rem var(--f-display)}
+</style>
+<div class="c3c-cols">
+  <div class="c3c-caja"><h4>Cómo se reparte</h4>
+    <label><input type="radio" name="c3c-r" value="turnos" checked> Por turnos: uno a Tadeo y uno a Berta, en orden</label>
+    <label><input type="radio" name="c3c-r" value="zona"> Por territorio: Tadeo atiende ACA-1 y Berta, ACA-2</label>
+    <label><input type="radio" name="c3c-r" value="carga"> Por carga: al que antes queda libre</label>
+    <label><input type="radio" name="c3c-r" value="puntaje"> Por puntaje: el que queda libre toma al de más puntos</label>
+  </div>
+  <div class="c3c-caja"><h4>El acuerdo entre marketing y ventas</h4>
+    <div class="c3c-sl"><span>Puntaje mínimo para pasar a ventas (MQL)</span><b id="c3c-uv"></b><input type="range" id="c3c-u" min="0" max="100" step="5" value="50"></div>
+    <div class="c3c-sl"><span>Plazo para el primer contacto (SLA, horas)</span><b id="c3c-sv"></b><input type="range" id="c3c-s" min="1" max="24" value="4"></div>
+    <span class="hint" style="margin:0">Ventas trabaja el viernes de 18 a 20, el sábado de 8 a 20 y el domingo de 9 a 15. Son dos vendedores de puerta a puerta, Tadeo y Berta, y atender a cada interesado toma hora y media. Quien espera más de 24 horas ya se enfrió y vuelve a nutrición.</span>
+  </div>
+</div>
+<div class="c3c-caja"><h4>Cuarenta interesados de un fin de semana (en orden de llegada)</h4>
+  <div class="c3c-malla" id="c3c-malla"></div>
+  <div class="c3c-leyenda"><span><i style="background:var(--good-soft)"></i>contactado dentro del plazo</span><span><i style="background:var(--warm-soft)"></i>contactado tarde</span><span><i style="background:var(--warm)"></i>se enfrió: vuelve a nutrición</span><span><i style="background:var(--paper)"></i>puntaje bajo: nutrición desde el inicio</span></div>
+</div>
+<div class="c3c-cols">
+  <div class="c3c-caja"><h4>Cuánto esperaron</h4><div class="c3c-fila" id="c3c-est"></div></div>
+  <div class="readout texto" id="c3c-out" aria-live="polite"></div>
+</div>
+<p class="hint">Los cuarenta interesados son inventados con una semilla fija: la misma entrada da siempre el mismo resultado. En el proyecto del curso, <code>python -m cap03.puntaje --respuesta</code> mide la espera real: en esos datos, la mediana hasta el primer contacto es de unas 27 horas.</p></div></section>
+<section><h2>Nutrición y reciclaje: lo que no se compra hoy no se tira</h2><div class="prose"><p>La mayoría de los prospectos <b>no está lista</b> cuando llega. Algunos esperan a que venza su contrato con otro proveedor, otros no tienen cobertura todavía y otros solo comparaban precios. Tirarlos es tirar el gasto de captarlos. La <b>nutrición</b> (<i>lead nurturing</i>) los mantiene cerca con contactos de poco costo y de valor:</p><ul><li><b>Contenido útil:</b> una guía para elegir plan, la diferencia entre 200 y 500 Mbps, cómo saber si su router es el problema.</li><li><b>Recordatorios</b> en momentos con sentido: cuando se acerca la fecha en que dijo que decidiría, o cuando se abre la cobertura en su zona.</li><li><b>Avisos de cobertura:</b> al que dejó su dirección donde todavía no llega la fibra, se le avisa cuando llega (la demanda sin cobertura se verá en un capítulo propio).</li></ul><p>La nutrición tiene reglas: pocos mensajes (uno cada tantos días, no cada día), por el canal que aceptó (el consentimiento manda) y con una salida clara. Y tiene una condición de vuelta: cuando el puntaje sube porque el prospecto vuelve a la web, consulta la cobertura o abre el correo, <b>regresa a ventas como MQL</b>.</p><p>El <b>reciclaje</b> (<i>recycling</i>) es el mismo camino para los que ventas descartó: un «no ahora» con motivo vuelve a nutrición en lugar de perderse. Un descartado por «no hay cobertura» es un cliente futuro; uno por «ya tiene contrato» tiene fecha de regreso. Un descartado con motivo «número equivocado» es un dato malo y se limpia.</p></div><div class="caso"><b>Un caso real</b><p>Un operador de fibra hasta la casa (<b>FTTH</b>, <i>Fiber To The Home</i>) de la región recibía sus prospectos en una hoja que se pasaba por correo a los vendedores cada mañana. Los de la noche y el fin de semana esperaban hasta el lunes, y para entonces la mayoría ya había contratado con otro proveedor o no contestaba. El cambio no fue una herramienta nueva: fue un acuerdo escrito con un plazo de cuatro horas hábiles para el primer contacto, un aviso inmediato a quien le tocaba y un motivo obligatorio para devolver un prospecto. Los vendedores se quejaron al principio de la presión, pero en dos meses la lista de motivos mostró que casi la mitad de los descartes eran «sin cobertura», lo que movió el presupuesto de los anuncios hacia las zonas donde sí llegaba la red.</p></div><div class="prose"><p>Lo que te llevas: <b>un prospecto entra una sola vez, con fuente, puntaje, dueño y reloj; marketing y ventas firman el mismo acuerdo.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dos datos de un prospecto no se negocian en la captura y para qué sirven?</summary><p>La fuente y la campaña de origen; sin ellas, no se puede saber después qué anuncio o canal trajo a los que compraron.</p></details><details><summary>¿Por qué se busca antes de crear, y por qué por correo o celular y no por nombre?</summary><p>Para no dejar nacer duplicados; dos personas distintas se llaman igual con más frecuencia de la que comparten correo o celular.</p></details><details><summary>¿Qué diferencia hay entre el puntaje de perfil y el de comportamiento?</summary><p>El perfil dice quién es (zona con cobertura, tipo de vivienda, datos dejados) y cambia poco; el comportamiento dice qué hace (visitas, formularios, llamadas) y cambia todos los días.</p></details><details><summary>¿Para qué sirve la caducidad del puntaje?</summary><p>Para que lo que alguien hizo hace mucho valga menos, y que la lista de ventas no se llene de prospectos viejos.</p></details><details><summary>¿Qué es un MQL y qué es un SQL?</summary><p>El MQL es el que marketing califica por puntaje y pasa a ventas; el SQL es el que un vendedor contactó y aceptó trabajar, y se convierte en oportunidad.</p></details><details><summary>¿Por qué el acuerdo entre marketing y ventas exige un motivo para devolver un prospecto?</summary><p>Porque el motivo permite ajustar el puntaje y las campañas, y manda al prospecto al camino correcto: nutrición, limpieza o espera.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el puntaje negativo (restar puntos) y qué señales de un prospecto conviene penalizar, como un correo desechable o una dirección sin cobertura?<small>Pista: busca «negative lead scoring».</small></li><li>¿Qué es la puntuación predictiva de prospectos y en qué se diferencia de un puntaje con pesos fijos?<small>Pista: busca «predictive lead scoring» y «naive Bayes».</small></li><li>¿Qué es el consentimiento para el correo de marketing y qué dice la ley de protección de datos de tu país?<small>Pista: busca «ley de protección de datos personales» y el nombre de tu país.</small></li><li>¿Qué es un chatbot de calificación y qué preguntas hace?<small>Pista: busca «chatbot de calificación de prospectos».</small></li><li>¿Qué es una prueba A/B y cómo servirían para saber si una respuesta automática en segundos mejora el contacto con el prospecto?<small>Pista: busca «prueba A/B explicada».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.odoo.com/documentation/18.0/applications/sales/crm/track_leads/lead_scoring.html" target="_blank" rel="noopener">Puntuación predictiva de prospectos en Odoo CRM (inglés) <small>documentación</small></a><a class="vid" href="https://aaramirez.github.io/bss/03-crm.html" target="_blank" rel="noopener">El CRM dentro del BSS (<i>Business Support Systems</i>, sistemas de soporte al negocio), capítulo 3 del curso BSS <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Lead_scoring" target="_blank" rel="noopener">Lead scoring (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="01-que-es-un-crm.html" target="_blank" rel="noopener">Qué es un CRM, capítulo 1 de este curso <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="03-lab-1"]');
+  const $=s=>raiz.querySelector(s);
+  const BASE=[
+    {id:'C-000001',n:'Carmen Diaz',c:'Carmen.Diaz@ejemplo.com',t:'',cta:false},
+    {id:'C-000002',n:'Carmen Díaz R.',c:'',t:'(09) 555-0199',cta:false},
+    {id:'C-000003',n:'Carmen Díaz',c:'carmen.diaz@ejemplo.com',t:'(09) 555-0199',cta:true}
+  ];
+  const LLEGAN=[
+    {de:'Formulario web',n:'Carmen Diaz',c:'CARMEN.DIAZ@Ejemplo.com',t:'',f:'web · acacias-lanzamiento-2025-11'},
+    {de:'WhatsApp',n:'Carmen Díaz',c:'',t:'+593 9 555 0199',f:'whatsapp'},
+    {de:'Feria del barrio',n:'Pamela Cevallos',c:'',t:'(09) 555-9001',f:'feria'},
+    {de:'Formulario de Facebook',n:'Pamela Cevallos',c:'pamela.cevallos@ejemplo.com',t:'095559001',f:'facebook · acacias-lanzamiento-2025-11'},
+    {de:'Formulario web',n:'Interesado',c:'',t:'',f:'web · promo-web-2025-12'},
+    {de:'Volante en un buzón',n:'Fabiola Moreno',c:'fmoreno@ejemplo.com',t:'',f:''},
+    {de:'TikTok',n:'Fabiola Moreno',c:' FMoreno@Ejemplo.com ',t:'',f:'tiktok · acacias-tv-2026-09'},
+    {de:'Llamada a Contacto Uno',n:'Carmen Díaz',c:'',t:'095550199',f:'llamada'}
+  ];
+  const norm=(s,on)=>on?String(s||'').trim().toLowerCase():String(s||'');
+  const cel=(s,on)=>{if(!on)return String(s||'');let d=String(s||'').replace(/\D/g,'');if(d.startsWith('593')&&d.length===11)d='0'+d.slice(3);return d;};
+  function corre(){
+    const bus=$('#c3a-buscar').checked,nm=$('#c3a-norm').checked,fu=$('#c3a-fuente').checked;
+    const F=BASE.map(x=>({...x,nueva:false}));let sig=1200;
+    const ll=[];let cr=0,un=0,re=0,sf=0;
+    LLEGAN.forEach((x,i)=>{
+      const tit='<b>'+(i+1)+'. '+x.de+': '+x.n+'</b><small>'+(x.c.trim()||'sin correo')+' · '+(x.t||'sin celular')+' · '+(x.f||'sin fuente')+'</small>';
+      if(!x.c.trim()&&!x.t){re++;ll.push('<li class="rechaza">'+tit+'<span class="res rechaza">Rechazado (422): sin correo ni celular no hay con qué buscar ni a quién llamar.</span></li>');return;}
+      if(fu&&!x.f){sf++;ll.push('<li class="sinf">'+tit+'<span class="res rechaza">Devuelto: sin fuente no se sabe qué campaña lo trajo.</span></li>');return;}
+      let m=null,nh=[];
+      if(bus){
+        const c=norm(x.c,nm).trim(),t=cel(x.t,nm);
+        const hit=F.filter(f=>(c&&norm(f.c,nm).trim()===c)||(t&&cel(f.t,nm)===t));
+        m=hit.find(f=>f.cta)||hit[0]||null;nh=hit;
+      }
+      if(m){un++;ll.push('<li class="une">'+tit+'<span class="res une">'+(m.cta?'Se une a '+m.id+', cliente con cuenta 48214: es una oportunidad nueva de un cliente, no un prospecto.':'Se une a '+m.id+': 200, ya existía.')+(nh.length>1?' Coinciden '+nh.length+' fichas ('+nh.map(f=>f.id).join(', ')+'): este laboratorio elige la que tiene cuenta, pero la API del proyecto devuelve la primera que encuentra, C-000001, y no las fusiona: eso es trabajo de limpieza (capítulo 2).':'')+'</span></li>');}
+      else{cr++;const id='C-00'+(sig++);F.push({id:id,n:x.n,c:x.c.trim(),t:x.t,cta:false,nueva:true});ll.push('<li class="crea">'+tit+'<span class="res crea">'+(x.f?'':'Se crea sin fuente. ')+'Se crea la ficha '+id+' (201).</span></li>');}
+    });
+    $('#c3a-ll').innerHTML=ll.join('');
+    $('#c3a-fichas').innerHTML=F.map(f=>'<span class="'+(f.nueva?'nueva':'')+'">'+f.id+' '+f.n+(f.cta?' (cuenta)':'')+'</span>').join('');
+    const car=F.filter(f=>/^Carmen/.test(f.n)).length;
+    const pam=F.filter(f=>/^Pamela/.test(f.n)).length,fab=F.filter(f=>/^Fabiola/.test(f.n)).length;
+    let h='<span class="big">'+cr+' fichas nuevas, '+un+' unidas, '+re+' rechazadas'+(sf?', '+sf+' devueltas por falta de fuente':'')+'</span>';
+    h+='<span>Carmen tiene '+car+' ficha'+(car>1?'s':'')+', Pamela '+pam+' y Fabiola '+fab+'. Son 3 personas.</span>';
+    h+=(car>3||pam>1||fab>1)?'<span class="warn">Quedaron duplicados: '+(car-3>0?(car-3)+' de Carmen, ':'')+(pam>1?(pam-1)+' de Pamela, ':'')+(fab>1?(fab-1)+' de Fabiola, ':'')+'cada uno costará una fusión después.</span>':'<span class="ok">Ningún duplicado nuevo.</span>';
+    $('#c3a-out').innerHTML=h;
+  }
+  raiz.addEventListener('change',corre);
+  $('#c3a-sin').addEventListener('click',()=>{['buscar','norm','fuente'].forEach(k=>$('#c3a-'+k).checked=false);corre();});
+  $('#c3a-con').addEventListener('click',()=>{['buscar','norm','fuente'].forEach(k=>$('#c3a-'+k).checked=true);corre();});
+  corre();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="03-lab-2"]');
+  const $=s=>raiz.querySelector(s);
+  const D=[{"n":"Carmen Diaz","op":"OP-10412","f":"facebook","cob":true,"edi":false,"cor":true,"cel":false,"ev":[["cobertura_consultada",379.9],["formulario",379.9]]},{"n":"Magdalena Yáñez","op":"OP-11086","f":"facebook","cob":true,"edi":false,"cor":true,"cel":true,"ev":[["pagina_precios",13.7],["cobertura_consultada",13.7],["formulario",13.7]]},{"n":"Esperanza Duarte","op":"OP-11163","f":"facebook","cob":true,"edi":false,"cor":true,"cel":true,"ev":[["pagina_precios",5.7],["cobertura_consultada",5.6],["formulario",5.6]]},{"n":"Alicia Estrada","op":"OP-11068","f":"google","cob":true,"edi":false,"cor":false,"cel":true,"ev":[["pagina_precios",15.5],["cobertura_consultada",15.5],["formulario",15.5]]},{"n":"Teresa Reyes","op":"OP-11175","f":"tiktok","cob":true,"edi":false,"cor":true,"cel":true,"ev":[["pagina_precios",3.6],["formulario",3.6]]},{"n":"Manuel Escobar","op":"OP-11101","f":"instagram","cob":false,"edi":false,"cor":true,"cel":true,"ev":[["pagina_precios",12.0],["cobertura_consultada",12.0],["formulario",12.0]]},{"n":"Amelia Valdez","op":"OP-11162","f":"web","cob":false,"edi":false,"cor":true,"cel":true,"ev":[["pagina_precios",5.7],["cobertura_consultada",5.7],["formulario",5.7]]},{"n":"Sara Gallegos","op":"OP-11130","f":"web","cob":true,"edi":false,"cor":true,"cel":true,"ev":[["formulario",9.1]]},{"n":"Natalia Toledo","op":"OP-11061","f":"instagram","cob":true,"edi":false,"cor":true,"cel":true,"ev":[["formulario",16.5]]},{"n":"Josefina Montalvo","op":"OP-11169","f":"web","cob":false,"edi":false,"cor":true,"cel":true,"ev":[["pagina_precios",4.6],["formulario",4.6]]},{"n":"Ignacio Nieto","op":"OP-11138","f":"web","cob":false,"edi":false,"cor":true,"cel":true,"ev":[["formulario",8.1]]},{"n":"Gustavo Duarte","op":"OP-11037","f":"web","cob":false,"edi":false,"cor":true,"cel":true,"ev":[["formulario",18.6]]},{"n":"Papelería El Lápiz","op":"OP-11112","f":"referido","cob":true,"edi":false,"cor":true,"cel":true,"ev":[]},{"n":"Leticia Llanos","op":"OP-11178","f":"referido","cob":true,"edi":false,"cor":true,"cel":true,"ev":[]},{"n":"Ignacio Iglesias","op":"OP-11198","f":"referido","cob":true,"edi":false,"cor":false,"cel":true,"ev":[]},{"n":"Bruno Quiroga","op":"OP-11147","f":"puerta_a_puerta","cob":false,"edi":false,"cor":false,"cel":true,"ev":[]}];
+  const PERFIL={cobertura:['La fibra llega a su dirección',20],edificio:['Vive en un edificio',10],correo:['Dejó un correo',5],celular:['Dejó un celular',5]};
+  const COMP={pagina_precios:['Miró la página de precios',10],cobertura_consultada:['Consultó la cobertura',15],abrio_correo:['Abrió el correo',5],pregunto_500:['Preguntó por 500 Mbps',15],llamo:['Llamó',20],formulario:['Llenó el formulario',25]};
+  const base={};Object.entries(PERFIL).concat(Object.entries(COMP)).forEach(([k,v])=>base[k]=v[1]);
+  let W={...base},extra={},sel=null;
+  function sliders(id,def){
+    $(id).innerHTML=Object.entries(def).map(([k,v])=>'<div class="c3b-sl"><span>'+v[0]+'</span><b id="c3b-v-'+k+'"></b><input type="range" min="0" max="40" step="5" data-k="'+k+'"></div>').join('');
+  }
+  sliders('#c3b-perfil',PERFIL);sliders('#c3b-comp',COMP);
+  function pon(){raiz.querySelectorAll('[data-k]').forEach(r=>{r.value=W[r.dataset.k];$('#c3b-v-'+r.dataset.k).textContent=W[r.dataset.k];});}
+  const factor=d=>{if(!$('#c3b-cad').checked)return 1;const g=+$('#c3b-g').value,c=Math.max(+$('#c3b-c').value,g+1);return d<=g?1:Math.max(0,1-(d-g)/(c-g));};
+  function pts(p){
+    let t=0;['cob','edi','cor','cel'].forEach((a,i)=>{if(p[a])t+=W[['cobertura','edificio','correo','celular'][i]];});
+    p.ev.concat(extra[p.op]||[]).forEach(e=>{t+=W[e[0]]*factor(e[1]);});
+    return Math.min(100,Math.round(t));
+  }
+  function dibuja(){
+    $('#c3b-gv').textContent=$('#c3b-g').value;$('#c3b-cv').textContent=$('#c3b-c').value;$('#c3b-uv').textContent=$('#c3b-u').value;
+    const u=+$('#c3b-u').value;
+    const L=D.map(p=>({p,t:pts(p)})).sort((a,b)=>b.t-a.t);
+    $('#c3b-lista').innerHTML=L.map(x=>{const ult=x.p.ev.length?Math.min.apply(null,x.p.ev.concat(extra[x.p.op]||[]).map(e=>e[1])):null;
+      return '<button type="button" class="c3b-fila" aria-pressed="'+(sel===x.p.op)+'" data-op="'+x.p.op+'"><span>'+x.p.n+'<small>'+x.p.op+' · '+x.p.f+(ult!==null?' · última visita hace '+Math.round(ult)+' d':'')+'</small></span><span class="c3b-bar"><i class="'+(x.t>=u?'mql':'')+'" style="width:'+x.t+'%"></i><u style="left:'+u+'%"></u></span><span class="c3b-n">'+x.t+'</span></button>';}).join('');
+    const n=L.filter(x=>x.t>=u).length;
+    const c=L.findIndex(x=>x.p.op==='OP-10412')+1,ct=L.find(x=>x.p.op==='OP-10412').t;
+    $('#c3b-out').innerHTML='<span class="big">'+n+' de '+L.length+' pasan a ventas</span><span>Con el umbral en '+u+', '+(n===L.length?'todos pasan: el puntaje ya no separa nada.':n===0?'ninguno pasa: ventas se queda sin trabajo.':'ventas recibe '+n+' prospectos y '+(L.length-n)+' siguen en nutrición.')+'</span><span>Carmen Díaz (OP-10412, entró hace más de un año y nunca se cerró) está en el puesto '+c+' con '+ct+' puntos. '+(ct>=u?'<span class="warn">Sin caducidad, una visita de hace un año la mantiene arriba.</span>':'Con la caducidad, lo que hizo hace un año ya no cuenta.')+'</span>';
+  }
+  raiz.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)W[k]=+e.target.value;pon();dibuja();});
+  raiz.addEventListener('change',e=>{if(e.target.id==='c3b-cad')dibuja();});
+  raiz.addEventListener('click',e=>{
+    const f=e.target.closest('[data-op]');if(f){sel=sel===f.dataset.op?null:f.dataset.op;dibuja();return;}
+    const b=e.target.closest('[data-ev]');if(b){if(!sel){$('#c3b-out').innerHTML='<span class="warn">Primero elige un prospecto de la lista.</span>';return;}(extra[sel]=extra[sel]||[]).push([b.dataset.ev,0]);dibuja();}
+  });
+  $('#c3b-limpia').addEventListener('click',()=>{extra={};dibuja();});
+  $('#c3b-rep').addEventListener('click',()=>{W={...base};$('#c3b-g').value=14;$('#c3b-c').value=60;$('#c3b-u').value=50;$('#c3b-cad').checked=true;extra={};pon();dibuja();});
+  pon();dibuja();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="03-lab-3"]');
+  const $=s=>raiz.querySelector(s);
+  let sem=2026;const rnd=()=>{sem=(sem*1664525+1013904223)%4294967296;return sem/4294967296;};
+  const L=[];
+  for(let i=0;i<40;i++){
+    const a=rnd();
+    const h=a<.2?rnd()*8:a<.65?12+rnd()*16:28+rnd()*26;   // viernes noche, sábado, resto del fin de semana
+    L.push({h:h,p:Math.round((10+rnd()*85)/5)*5,z:rnd()<.5?1:2});
+  }
+  L.sort((x,y)=>x.h-y.h);L.forEach((x,i)=>x.i=i+1);
+    const W=[[0,2],[14,26],[39,45]];
+  const abre=t=>{for(const w of W){if(t<w[1])return Math.max(t,w[0]);}return Infinity;};
+  function simula(regla,u){
+    const libre=[0,0],res=new Map();
+    const q=L.filter(x=>x.p>=u);
+    const sirve=(x,v)=>{const t=abre(Math.max(x.h,libre[v]));libre[v]=t+1.5;res.set(x.i,t-x.h);};
+    if(regla==='puntaje'){
+      const pend=q.slice();
+      while(pend.length){
+        const v=libre.indexOf(Math.min.apply(null,libre));
+        const t=abre(libre[v]);
+        let c=pend.filter(x=>x.h<=t);
+        if(!c.length){const m=Math.min.apply(null,pend.map(x=>x.h));c=pend.filter(x=>x.h===m);}
+        c.sort((a,b)=>b.p-a.p);const x=c[0];pend.splice(pend.indexOf(x),1);sirve(x,v);
+      }
+    }else{
+      q.forEach((x,k)=>{
+        let v;
+        if(regla==='turnos')v=k%2;
+        else if(regla==='zona'){v=x.z===1?0:1;}
+        else v=libre.indexOf(Math.min.apply(null,libre));
+        sirve(x,v);
+      });
+    }
+    return res;
+  }
+  function dibuja(){
+    const u=+$('#c3c-u').value,s=+$('#c3c-s').value;
+    $('#c3c-uv').textContent=u;$('#c3c-sv').textContent=s;
+    const regla=raiz.querySelector('input[name=c3c-r]:checked').value;
+    const r=simula(regla,u);
+    let ok=0,tarde=0,frio=0,baja=0;const esp=[];
+    $('#c3c-malla').innerHTML=L.map(x=>{
+      let c,t;
+      if(x.p<u){c='baja';baja++;t='Puntaje '+x.p+': se queda en nutrición.';}
+      else{const e=r.get(x.i);esp.push(e);
+        if(e>24){c='frio';frio++;t='Puntaje '+x.p+': esperó '+(e>=99?'más de dos días':e.toFixed(1)+' h')+' y se enfrió.';}
+        else if(e>s){c='tarde';tarde++;t='Puntaje '+x.p+': esperó '+e.toFixed(1)+' h, pasó el plazo.';}
+        else{c='ok';ok++;t='Puntaje '+x.p+': esperó '+e.toFixed(1)+' h.';}}
+      return '<span class="c3c-c '+c+'" title="'+t+'">'+x.p+'</span>';
+    }).join('');
+    const med=a=>{if(!a.length)return '—';const b=a.slice().sort((p,q)=>p-q);return (b[Math.floor((b.length-1)/2)]).toFixed(1)+' h';};
+    const finito=esp.filter(e=>isFinite(e));
+    $('#c3c-est').innerHTML='<span class="k">Pasaron a ventas</span><span class="v">'+esp.length+' de 40</span><span class="k">Espera mediana</span><span class="v">'+med(finito)+'</span><span class="k">Espera máxima</span><span class="v">'+(finito.length?Math.max.apply(null,finito).toFixed(1)+' h':'—')+'</span><span class="k">Dentro del plazo</span><span class="v">'+ok+'</span><span class="k">Tarde</span><span class="v">'+tarde+'</span><span class="k">Se enfriaron</span><span class="v">'+frio+'</span><span class="k">A nutrición por puntaje</span><span class="v">'+baja+'</span>';
+    let h;
+    if(!esp.length)h='<span class="warn">Con este umbral, ventas no recibe nada.</span><span>Marketing se queda con los cuarenta y ventas no vende. Baja el umbral.</span>';
+    else if(frio>esp.length/3)h='<span class="warn">'+frio+' de '+esp.length+' se enfriaron.</span><span>Ventas recibió más de lo que puede atender en el fin de semana: sube el umbral o cambia la regla de reparto.</span>';
+    else if(ok===esp.length)h='<span class="ok">Todos contactados dentro del plazo.</span><span>'+baja+' interesados quedaron en nutrición por tener pocos puntos. Mira si el umbral no es demasiado alto: ¿alguno de ellos estaba listo?</span>';
+    else h='<span class="big">'+Math.round(100*ok/esp.length)+' % dentro del plazo</span><span>Un plazo de '+s+' horas se cumple con quien llega cuando ventas trabaja; el que llega la noche del sábado espera hasta el domingo a las 9. El acuerdo debe decir qué horas cuenta el reloj.</span>';
+    $('#c3c-out').innerHTML=h;
+  }
+  raiz.addEventListener('input',dibuja);raiz.addEventListener('change',dibuja);
+  dibuja();
+})();
+</script>
+</body>
+</html>

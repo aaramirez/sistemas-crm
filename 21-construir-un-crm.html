@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Construir un CRM · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="construir-un-crm">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 21 DE 21</span><h1>Construir un CRM pequeño en Python</h1><p class="lede">En veinte capítulos aprendiste qué hace un CRM. Este abre el proyecto `crm-ejemplo` pieza por pieza: la base de datos, la API, las reglas, la factibilidad, los eventos del pedido y los permisos, con el código real, para que puedas elegir uno, configurarlo o construirlo sabiendo qué hay adentro.</p></header>
+<section><div class="prose"><p>Este capítulo resuelve una duda que queda al final de cualquier curso de CRM: «¿qué hay adentro?». Nicolás Mena, el administrador del CRM y desarrollador de sistemas comerciales de Fibra Ejemplo, construyó uno pequeño para entender los grandes y para probar las ideas del curso sin tocar los datos de nadie. Es el proyecto <code>crm-ejemplo</code> que usaste en las prácticas de los capítulos anteriores, y aquí se abre entero.</p><p>No se trata de que construyas tu propio CRM (en el capítulo 20 viste por qué casi nunca conviene). Se trata de que, al ver que un CRM es un modelo de datos con reglas, permisos y eventos, el siguiente que elijas, configures o integres deje de ser una caja negra.</p></div></section>
+<section><h2>Qué construir y qué no</h2><div class="analogia"><b>Imagínalo así</b><p>Un maquetista que construye una casa a escala no pone las cañerías en cada pared: pone las cinco cosas que hacen que se entienda cómo es una casa. El CRM pequeño es una maqueta. Tiene los mecanismos que definen a un CRM (contactos que no se duplican, oportunidades con criterios de etapa, un reloj de SLA, avisos firmados, permisos por zona), y deja afuera lo que vuelve grande a uno comercial, que es la pantalla bonita, la integración con el correo, las automatizaciones sin código y mil rincones más.</p></div><div class="prose"><p>El alcance de la maqueta está dicho en el README del proyecto, y conviene leerlo como una promesa de lo que <b>no</b> hace:</p><ul><li><b>Sí:</b> el modelo de datos en SQL; una API REST (rutas de recursos con verbos HTTP) en FastAPI; reglas del negocio como funciones puras; factibilidad consultada a un servicio vecino; un pedido que sale hacia el ERP y estados que vuelven; avisos (<i>webhooks</i>) firmados con HMAC (una firma que solo puede producir quien tiene la clave compartida); permisos por rol y por zona; pruebas automáticas.</li><li><b>No:</b> un inicio de sesión (la cabecera <code>X-Usuario</code> hace de identidad), la auditoría de lo que se exporta, un importador de datos, una pantalla completa (solo un kanban en una página HTML de lectura), la sincronización con el correo ni con el calendario, la creación de la cuenta al ganar una venta (la cuenta de cliente la crea quien factura; aquí las cuentas vienen de la carga), ni una ruta para anotar en la lista de espera, ni llaves foráneas en el esquema (las relaciones las cuidan el código y la carga). Los avisos firmados con HMAC se vieron en el <a href="https://aaramirez.github.io/sistemas-crm/02-vista-360-e-integracion.html" target="_blank" rel="noopener">capítulo 02</a> y el derecho al olvido en el <a href="https://aaramirez.github.io/sistemas-crm/14-consentimiento-y-privacidad.html" target="_blank" rel="noopener">capítulo 14</a>; aquí solo se cuentan.</li></ul></div><figure class="fig fig-arquitectura" id="21-diagrama-1"><div class="lienzo"><svg viewBox="0 0 1040 480" style="min-width:760px" role="img" aria-label="En el centro, una caja grande «CRM de Fibra Ejemplo» con una API de FastAPI y una base SQLite. A la izquierda, quienes la llaman: las personas (Tadeo, Ciro, Lucía, Victoria) por la API o por el kanban, y los programas (el modelo de abandono, la migración) con un usuario de integración. A la derecha, tres simuladores de los sistemas vecinos: el inventario de red, que responde a GET /factibilidad/{dir}; el ERP, que recibe POST /pedidos cuando se gana una venta y devuelve POST /eventos-pedido; y WhatsApp, para los avisos. Abajo, los avisos salientes firmados (webhooks) hacia cualquier servicio registrado. Una línea punteada marca lo que el proyecto deja afuera: inicio de sesión, auditoría de exportaciones y pantalla completa.">
+<defs><marker id="g211-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g211-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g211-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="380" y="100" width="280" height="230" rx="12" class="c-red"/>
+<text x="520.0" y="193.5" text-anchor="middle" class="t t-b">CRM de Fibra Ejemplo</text>
+<text x="520.0" y="210.5" text-anchor="middle" class="t t-s">API de FastAPI</text>
+<text x="520.0" y="227.5" text-anchor="middle" class="t t-s">base SQLite (21 tablas)</text>
+<text x="520.0" y="244.5" text-anchor="middle" class="t t-s">reglas y permisos</text>
+<rect x="30" y="60" width="250" height="80" rx="8" class="c-fis"/>
+<text x="155.0" y="87.0" text-anchor="middle" class="t t-b">Personas</text>
+<text x="155.0" y="104.0" text-anchor="middle" class="t t-s">Tadeo, Ciro, Lucía, Victoria</text>
+<text x="155.0" y="121.0" text-anchor="middle" class="t t-s">por la API o el kanban</text>
+<rect x="30" y="190" width="250" height="80" rx="8" class="c-tra"/>
+<text x="155.0" y="217.0" text-anchor="middle" class="t t-b">Programas</text>
+<text x="155.0" y="234.0" text-anchor="middle" class="t t-s">modelo de abandono, migración</text>
+<text x="155.0" y="251.0" text-anchor="middle" class="t t-s">con un usuario de integración</text>
+<line x1="280" y1="100" x2="378" y2="150" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g211-red)"/>
+<line x1="280" y1="230" x2="378" y2="230" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g211-red)"/>
+<rect x="760" y="40" width="260" height="70" rx="8" class="c-apl"/>
+<text x="890.0" y="70.5" text-anchor="middle" class="t t-b">Inventario de red</text>
+<text x="890.0" y="87.5" text-anchor="middle" class="t t-s">GET /factibilidad/{dir}</text>
+<rect x="760" y="150" width="260" height="90" rx="8" class="c-apl"/>
+<text x="890.0" y="182.0" text-anchor="middle" class="t t-b">ERP</text>
+<text x="890.0" y="199.0" text-anchor="middle" class="t t-s">recibe POST /pedidos</text>
+<text x="890.0" y="216.0" text-anchor="middle" class="t t-s">devuelve POST /eventos-pedido</text>
+<rect x="760" y="280" width="260" height="70" rx="8" class="c-apl"/>
+<text x="890.0" y="310.5" text-anchor="middle" class="t t-b">WhatsApp</text>
+<text x="890.0" y="327.5" text-anchor="middle" class="t t-s">los avisos y mensajes</text>
+<line x1="660" y1="140" x2="758" y2="80" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g211-red)"/>
+<line x1="660" y1="190" x2="758" y2="190" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g211-red)"/>
+<line x1="758" y1="215" x2="662" y2="215" class="ln s-apl ln-d" style="stroke-width:2.2" marker-end="url(#g211-apl)"/>
+<line x1="660" y1="300" x2="758" y2="315" class="ln s-red ln-d" style="stroke-width:2.2" marker-end="url(#g211-red)"/>
+<rect x="380" y="380" width="280" height="56" rx="8" class="c-enl"/>
+<text x="520.0" y="403.5" text-anchor="middle" class="t t-b">Avisos salientes (webhooks)</text>
+<text x="520.0" y="420.5" text-anchor="middle" class="t t-s">firmados con HMAC-SHA256</text>
+<line x1="520" y1="330" x2="520" y2="378" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g211-red)"/>
+<rect x="30" y="320" width="280" height="130" rx="10" style="fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 5"/>
+<text x="170" y="346" text-anchor="middle" class="t t-xs t-b t-m">LO QUE SE DEJA AFUERA</text>
+<text x="170" y="376" text-anchor="middle" class="t t-s">inicio de sesión</text>
+<text x="170" y="398" text-anchor="middle" class="t t-s">auditoría de exportaciones</text>
+<text x="170" y="420" text-anchor="middle" class="t t-s">pantalla completa</text>
+</svg></div><figcaption><b>El CRM pequeño y sus vecinos.</b> En el centro, una caja grande «CRM de Fibra Ejemplo» con una API de FastAPI y una base SQLite. A la izquierda, quienes la llaman: las personas (Tadeo, Ciro, Lucía, Victoria) por la API o por el kanban, y los programas (el modelo de abandono, la migración) con un usuario de integración. A la derecha, tres simuladores de los sistemas vecinos: el inventario de red, que responde a <code>GET /factibilidad/{dir}</code>; el ERP, que recibe <code>POST /pedidos</code> cuando se gana una venta y devuelve <code>POST /eventos-pedido</code>; y WhatsApp, para los avisos. Abajo, los avisos salientes firmados (<i>webhooks</i>) hacia cualquier servicio registrado. Una línea punteada marca lo que el proyecto deja afuera: inicio de sesión, auditoría de exportaciones y pantalla completa.</figcaption></figure><div class="prose"><p>El paquete <code>crm/</code> tiene ocho archivos de Python y uno de SQL:</p><div class="tbl"><table><thead><tr><th>Archivo</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>esquema.sql</code></td><td>las tablas</td></tr><tr><td><code>db.py</code></td><td>abre la base y ayuda a consultarla</td></tr><tr><td><code>cargar.py</code></td><td>borra la base y la llena con los CSV de <code>datos/</code></td></tr><tr><td><code>normalizar.py</code></td><td>deja correo, celular, nombre y dirección en forma comparable</td></tr><tr><td><code>reglas.py</code></td><td>las reglas del negocio, sin base de datos</td></tr><tr><td><code>permisos.py</code></td><td>roles y zonas</td></tr><tr><td><code>api.py</code></td><td>la API de FastAPI que une todo lo anterior</td></tr><tr><td><code>resumen.py</code></td><td>las cifras principales de los datos (lo usan los scripts, no la API)</td></tr><tr><td><code>__init__.py</code></td><td>las rutas del proyecto y los acentos en la terminal</td></tr></tbody></table></div></div><figure class="fig fig-arquitectura" id="21-diagrama-2"><div class="lienzo"><svg viewBox="0 0 1040 500" style="min-width:760px" role="img" aria-label="En el centro, api.py. De él salen flechas hacia db.py (que abre la base SQLite crm.db y consulta), permisos.py (roles y zonas), reglas.py (las reglas de negocio) y normalizar.py (correo, celular y nombre), y hacia afuera, hacia el inventario y el ERP con httpx. cargar.py, a la izquierda, usa db.py y normalizar.py y lee los CSV de datos/. reglas.py y normalizar.py no importan nada del resto del proyecto: son funciones puras. Abajo a los lados, sin flechas, resumen.py (las cifras de los datos) y __init__.py (las rutas del proyecto). Una nota al pie dice que datos/generar_datos.py usa solo esas dos para producir los CSV, y que las pruebas de tests/ ejercitan el paquete completo.">
+<defs><marker id="g212-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g212-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g212-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="380" y="30" width="280" height="70" rx="8" class="c-red"/>
+<text x="520.0" y="60.5" text-anchor="middle" class="t t-b">api.py</text>
+<text x="520.0" y="77.5" text-anchor="middle" class="t t-s">la capa delgada que une todo</text>
+<rect x="40" y="30" width="170" height="64" rx="8" class="c-fis"/>
+<text x="125.0" y="66.0" text-anchor="middle" class="t t-b">datos/*.csv</text>
+<rect x="260" y="140" width="170" height="64" rx="8" class="c-red"/>
+<text x="345.0" y="167.5" text-anchor="middle" class="t t-b">cargar.py</text>
+<text x="345.0" y="184.5" text-anchor="middle" class="t t-s">borra y llena la base</text>
+<rect x="700" y="140" width="170" height="64" rx="8" class="c-red"/>
+<text x="785.0" y="167.5" text-anchor="middle" class="t t-b">db.py</text>
+<text x="785.0" y="184.5" text-anchor="middle" class="t t-s">abre y consulta</text>
+<rect x="880" y="140" width="140" height="64" rx="8" class="c-fis"/>
+<text x="950.0" y="167.5" text-anchor="middle" class="t t-b">crm.db</text>
+<text x="950.0" y="184.5" text-anchor="middle" class="t t-s">SQLite</text>
+<rect x="260" y="380" width="170" height="64" rx="8" class="c-tra"/>
+<text x="345.0" y="407.5" text-anchor="middle" class="t t-b">normalizar.py</text>
+<text x="345.0" y="424.5" text-anchor="middle" class="t t-s">correo, celular, nombre</text>
+<rect x="480" y="380" width="170" height="64" rx="8" class="c-tra"/>
+<text x="565.0" y="407.5" text-anchor="middle" class="t t-b">reglas.py</text>
+<text x="565.0" y="424.5" text-anchor="middle" class="t t-s">reglas de negocio</text>
+<rect x="700" y="380" width="170" height="64" rx="8" class="c-tra"/>
+<text x="785.0" y="407.5" text-anchor="middle" class="t t-b">permisos.py</text>
+<text x="785.0" y="424.5" text-anchor="middle" class="t t-s">roles y zonas</text>
+<rect x="880" y="270" width="140" height="64" rx="8" class="c-apl"/>
+<text x="950.0" y="297.5" text-anchor="middle" class="t t-b">inventario y ERP</text>
+<text x="950.0" y="314.5" text-anchor="middle" class="t t-s">con httpx</text>
+<line x1="210" y1="70" x2="345" y2="140" class="ln s-red ln-d" style="stroke-width:1.8" marker-end="url(#g212-red)"/>
+<line x1="430" y1="172" x2="698" y2="172" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g212-red)"/>
+<line x1="870" y1="172" x2="878" y2="172" class="ln s-red" style="stroke-width:1.8" marker-end="url(#g212-red)"/>
+<line x1="595" y1="100" x2="750" y2="140" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g212-red)"/>
+<line x1="540" y1="100" x2="340" y2="378" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g212-red)"/>
+<line x1="560" y1="100" x2="565" y2="378" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g212-red)"/>
+<line x1="620" y1="100" x2="760" y2="378" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g212-red)"/>
+<line x1="345" y1="204" x2="345" y2="378" class="ln s-red ln-d" style="stroke-width:1.6" marker-end="url(#g212-red)"/>
+<path d="M650 66 H950 V266" class="ln s-apl ln-d" style="stroke-width:1.6;fill:none" marker-end="url(#g212-apl)"/>
+<rect x="40" y="380" width="170" height="64" rx="8" class="c-fis"/>
+<text x="125.0" y="407.5" text-anchor="middle" class="t t-b">resumen.py</text>
+<text x="125.0" y="424.5" text-anchor="middle" class="t t-s">cifras de los datos</text>
+<rect x="880" y="380" width="140" height="64" rx="8" class="c-fis"/>
+<text x="950.0" y="407.5" text-anchor="middle" class="t t-b">__init__.py</text>
+<text x="950.0" y="424.5" text-anchor="middle" class="t t-s">rutas del proyecto</text>
+<text x="20" y="474" class="t t-s t-m">reglas.py y normalizar.py no importan nada del resto: son funciones puras. generar_datos.py usa solo esas dos; tests/ ejercita todo.</text>
+</svg></div><figcaption><b>Quién usa a quién dentro del paquete.</b> En el centro, <code>api.py</code>. De él salen flechas hacia <code>db.py</code> (que abre la base SQLite <code>crm.db</code> y consulta), <code>permisos.py</code> (roles y zonas), <code>reglas.py</code> (las reglas de negocio) y <code>normalizar.py</code> (correo, celular y nombre), y hacia afuera, hacia el inventario y el ERP con <code>httpx</code>. <code>cargar.py</code>, a la izquierda, usa <code>db.py</code> y <code>normalizar.py</code> y lee los CSV de <code>datos/</code>. <code>reglas.py</code> y <code>normalizar.py</code> no importan nada del resto del proyecto: son funciones puras. Abajo a los lados, sin flechas, <code>resumen.py</code> (las cifras de los datos) y <code>__init__.py</code> (las rutas del proyecto). Una nota al pie dice que <code>datos/generar_datos.py</code> usa solo esas dos para producir los CSV, y que las pruebas de <code>tests/</code> ejercitan el paquete completo.</figcaption></figure><div class="prose"><p>Mira la dirección de las flechas, porque ahí está la primera lección de diseño. <code>reglas.py</code> y <code>normalizar.py</code> <b>no saben</b> que existe una base de datos ni una API: reciben datos y devuelven un resultado. Eso permite probarlas sin levantar nada y reutilizarlas (el generador de datos las usa para producir los CSV, y los scripts de las prácticas las importan). La API es la capa delgada que consulta la base, pregunta a las reglas y devuelve la respuesta.</p></div></section>
+<section><h2>El modelo en SQL</h2><div class="prose"><p><b>Esta sección tiene código; si no programas, lee el primer párrafo y salta al laboratorio.</b> El modelo del CRM es <code>crm/esquema.sql</code>, un archivo de 21 tablas: 13 son las del CRM (el diagrama de abajo muestra solo esas) y 8 guardan los datos de los otros capítulos (direcciones, lista de espera, visitas, toques, campañas, envíos, facturas y uso). El núcleo son tres cosas que conoces desde el capítulo 01, y de ellas cuelga el resto:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">CREATE TABLE cuentas (cuenta_id TEXT PRIMARY KEY, nombre TEXT, tipo TEXT, direccion_id TEXT, casa INTEGER, zona TEXT, plan TEXT, ...,</span>
+<span class="ln">    -- campos que el CRM calcula y otros programas escriben por la API (capítulos 10, 11, 18 y 19)</span>
+<span class="ln">    segmento TEXT, rfm TEXT, clv REAL, riesgo_abandono REAL, riesgo_mora REAL, reincidente INTEGER DEFAULT 0);</span>
+<span class="ln"></span>
+<span class="ln">CREATE TABLE contactos (contacto_id TEXT PRIMARY KEY, cuenta_id TEXT, nombre TEXT, correo TEXT, celular TEXT, rol TEXT, canal_preferido TEXT, creado TEXT,</span>
+<span class="ln">    zona TEXT, correo_norm TEXT, celular_norm TEXT, nombre_norm TEXT);       -- los tres últimos sirven para buscar y para deduplicar</span>
+<span class="ln"></span>
+<span class="ln">-- Prospecto y oportunidad son el mismo registro con un tipo distinto (como crm.lead en Odoo).</span>
+<span class="ln">CREATE TABLE oportunidades (op_id TEXT PRIMARY KEY, tipo TEXT, contacto_id TEXT, cuenta_id TEXT, direccion_id TEXT, zona TEXT, fuente TEXT,</span>
+<span class="ln">    utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, utm_content TEXT, ..., etapa TEXT, producto TEXT, monto_mensual REAL, ...,</span>
+<span class="ln">    vendedor TEXT, factibilidad TEXT, cierre_esperado TEXT, estado_pedido TEXT DEFAULT '');</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Cuatro decisiones de este modelo valen para cualquier CRM:</p><ul><li><b>Prospecto y oportunidad son una sola tabla.</b> Una columna <code>tipo</code> dice si es <code>prospecto</code> o <code>oportunidad</code>. Es el modelo de <code>crm.lead</code> de Odoo (lo viste en el capítulo 01) y evita copiar datos cuando un prospecto se califica: solo cambia de tipo.</li><li><b>Las columnas normalizadas se guardan.</b> <code>correo_norm</code>, <code>celular_norm</code> y <code>nombre_norm</code> se calculan una vez, al guardar, con <code>normalizar.py</code>. Las dos primeras llevan un índice (<code>contactos_correo</code> y <code>contactos_celular</code>); así buscar un duplicado por correo o celular es una consulta de milisegundos y no un recorrido de toda la tabla. <code>nombre_norm</code> no tiene índice: sirve para comparar nombres parecidos, no para buscar rápido.</li><li><b>Los campos que otros calculan tienen su lugar.</b> <code>riesgo_abandono</code>, <code>clv</code> o <code>rfm</code> son columnas de la cuenta que escribe un programa externo (el modelo del capítulo 19, el RFM del 18), no el CRM.</li><li><b>Los cambios son filas nuevas.</b> <code>historial_etapas</code> guarda el paso de cada oportunidad por cada etapa, con su <code>desde</code> y su <code>hasta</code>, y <code>consentimientos</code> guarda cada cambio de permiso como una fila: el estado vigente es la última. Es lo que permite medir cuánto tarda cada etapa y demostrar cuándo se dio un permiso.</li></ul></div><figure class="fig fig-esquema" id="21-diagrama-3"><div class="lienzo"><svg viewBox="0 0 1040 470" style="min-width:760px" role="img" aria-label="Trece cajas (las tablas del CRM; el esquema tiene 21), unidas por líneas de uno a muchos. cuentas (una por hogar o empresa) tiene muchos contactos; un contacto puede no tener cuenta (es solo un prospecto). contactos tiene muchas oportunidades (un solo registro para prospecto y oportunidad, con su tipo), muchos consentimientos y muchas actividades. Cada oportunidades tiene muchas filas en historial_etapas y en eventos_pedido (los estados que llegan del ERP). cuentas tiene muchos casos, y cada caso tiene muchas pausas_caso y puede dar origen a ordenes. Aparte, sin relaciones: usuarios (con su rol y sus zonas), webhooks y segmentos. Una nota indica que solo se muestran las 13 tablas del CRM, que el esquema completo tiene 21 y que no declara llaves foráneas: las relaciones se cumplen en el código y en la carga.">
+<defs><marker id="g213-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g213-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g213-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="40" y="30" width="200" height="70" rx="8" class="c-red"/>
+<text x="140.0" y="60.5" text-anchor="middle" class="t t-b">cuentas</text>
+<text x="140.0" y="77.5" text-anchor="middle" class="t t-s">uno por hogar o empresa</text>
+<rect x="360" y="30" width="200" height="70" rx="8" class="c-red"/>
+<text x="460.0" y="60.5" text-anchor="middle" class="t t-b">contactos</text>
+<text x="460.0" y="77.5" text-anchor="middle" class="t t-s">puede no tener cuenta</text>
+<rect x="680" y="30" width="200" height="70" rx="8" class="c-apl"/>
+<text x="780.0" y="60.5" text-anchor="middle" class="t t-b">oportunidades</text>
+<text x="780.0" y="77.5" text-anchor="middle" class="t t-s">prospecto u oportunidad (tipo)</text>
+<line x1="240" y1="65" x2="358" y2="65" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g213-red)"/>
+<line x1="560" y1="65" x2="678" y2="65" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g213-red)"/>
+<rect x="280" y="190" width="150" height="60" rx="8" class="c-tra"/>
+<text x="355.0" y="224.0" text-anchor="middle" class="t t-b">consentimientos</text>
+<rect x="450" y="190" width="150" height="60" rx="8" class="c-tra"/>
+<text x="525.0" y="224.0" text-anchor="middle" class="t t-b">actividades</text>
+<rect x="690" y="190" width="150" height="60" rx="8" class="c-tra"/>
+<text x="765.0" y="224.0" text-anchor="middle" class="t t-b">historial_etapas</text>
+<rect x="860" y="190" width="160" height="60" rx="8" class="c-tra"/>
+<text x="940.0" y="224.0" text-anchor="middle" class="t t-b">eventos_pedido</text>
+<line x1="430" y1="100" x2="355" y2="188" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g213-red)"/>
+<line x1="490" y1="100" x2="525" y2="188" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g213-red)"/>
+<line x1="760" y1="100" x2="765" y2="188" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g213-red)"/>
+<line x1="830" y1="100" x2="940" y2="188" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g213-red)"/>
+<rect x="40" y="190" width="200" height="60" rx="8" class="c-tra"/>
+<text x="140.0" y="224.0" text-anchor="middle" class="t t-b">casos</text>
+<line x1="140" y1="100" x2="140" y2="188" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g213-red)"/>
+<rect x="20" y="320" width="150" height="56" rx="8" class="caja"/>
+<text x="95.0" y="352.0" text-anchor="middle" class="t t-b">pausas_caso</text>
+<rect x="190" y="320" width="150" height="56" rx="8" class="caja"/>
+<text x="265.0" y="352.0" text-anchor="middle" class="t t-b">ordenes</text>
+<line x1="110" y1="250" x2="95" y2="318" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g213-red)"/>
+<line x1="170" y1="250" x2="265" y2="318" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g213-red)"/>
+<rect x="440" y="300" width="580" height="96" rx="10" style="fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 5"/>
+<text x="730" y="322" text-anchor="middle" class="t t-xs t-b t-m">SIN RELACIONES</text>
+<rect x="460" y="336" width="170" height="44" rx="6" class="caja"/>
+<text x="545.0" y="362.0" text-anchor="middle" class="t t-b">usuarios</text>
+<rect x="650" y="336" width="170" height="44" rx="6" class="caja"/>
+<text x="735.0" y="362.0" text-anchor="middle" class="t t-b">webhooks</text>
+<rect x="840" y="336" width="170" height="44" rx="6" class="caja"/>
+<text x="925.0" y="362.0" text-anchor="middle" class="t t-b">segmentos</text>
+<text x="20" y="428" class="t t-s t-m">Cada línea es de uno a muchos. El esquema no declara llaves foráneas (columnas que apuntan a otra tabla): las relaciones se cumplen en el código.</text>
+<text x="20" y="450" class="t t-s t-m">Solo se muestran las 13 tablas del CRM; el esquema completo tiene 21.</text>
+</svg></div><figcaption><b>El modelo de datos del CRM pequeño.</b> Trece cajas (las tablas del CRM; el esquema tiene 21), unidas por líneas de uno a muchos. <code>cuentas</code> (una por hogar o empresa) tiene muchos <code>contactos</code>; un contacto puede no tener cuenta (es solo un prospecto). <code>contactos</code> tiene muchas <code>oportunidades</code> (un solo registro para prospecto y oportunidad, con su <code>tipo</code>), muchos <code>consentimientos</code> y muchas <code>actividades</code>. Cada <code>oportunidades</code> tiene muchas filas en <code>historial_etapas</code> y en <code>eventos_pedido</code> (los estados que llegan del ERP). <code>cuentas</code> tiene muchos <code>casos</code>, y cada caso tiene muchas <code>pausas_caso</code> y puede dar origen a <code>ordenes</code>. Aparte, sin relaciones: <code>usuarios</code> (con su rol y sus zonas), <code>webhooks</code> y <code>segmentos</code>. Una nota indica que el esquema muestra solo las 13 tablas del CRM y que no declara llaves foráneas (<i>foreign keys</i>: columnas que apuntan a la fila de otra tabla y que la base obliga a que exista): las relaciones se cumplen en el código y en la carga.</figcaption></figure><div class="prose"><p>Otra decisión que se ve en el código y no en el diagrama: <b>las fechas son texto</b> con formato <code>AAAA-MM-DD HH:MM</code>. SQLite no tiene un tipo de fecha propio, y como el texto con ese formato se ordena y se compara igual que el tiempo, un <code>ORDER BY creada DESC</code> funciona. En un motor como PostgreSQL usarías el tipo <code>timestamp</code>. Cómo se diseñan las tablas está en <a href="https://aaramirez.github.io/bases-de-datos/" target="_blank" rel="noopener">«Bases de datos»</a>.</p><p>La carga (<code>cargar.py</code>) es corta, y es la que usaste en cada práctica: borra la base, crea el esquema, lee cada CSV, calcula las columnas normalizadas de los contactos y cierra con los segmentos, que son consultas guardadas con nombre:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">SEGMENTOS = [</span>
+<span class="ln">    ("activos", "Clientes con servicio", "baja IS NULL"),</span>
+<span class="ln">    ("solo_internet", "Clientes activos sin televisión", "baja IS NULL AND tv = 'no'"),</span>
+<span class="ln">    ("morosos", "Clientes suspendidos por una factura vencida", "estado_ciclo = 'suspendido'"),</span>
+<span class="ln">    ...</span>
+<span class="ln">]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Un segmento es una condición SQL con un nombre (capítulo 11). La API la ejecuta con <code>GET /segmentos/{nombre}</code>.</p></div></section>
+<section><h2>La API con FastAPI</h2><div class="prose"><p>Una <b>API</b> (<i>application programming interface</i>, interfaz de programación) es la puerta por la que otros programas hablan con el CRM, y una <b>API REST</b> expresa cada cosa como un recurso con una dirección y un verbo (<code>GET /contactos</code>, <code>POST /oportunidades</code>, <code>PUT /oportunidades/{id}/etapa</code>). <b>FastAPI</b> es una biblioteca de Python que convierte funciones en rutas y valida lo que llega con modelos de <b>Pydantic</b>. El diseño de APIs a fondo está en <a href="https://aaramirez.github.io/backend/temario.html" target="_blank" rel="noopener">«Backend y APIs»</a>.</p><p>Los cuerpos de las peticiones son clases con sus campos y tipos, y FastAPI rechaza con 422 lo que no los cumple:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">class OportunidadNueva(BaseModel):</span>
+<span class="ln">    contacto_id: str</span>
+<span class="ln">    direccion_id: str</span>
+<span class="ln">    producto: str = "Hogar 200"</span>
+<span class="ln">    monto_mensual: float = 30.0</span>
+<span class="ln">    fuente: str = "web"</span>
+<span class="ln">    utm_source: str = ""</span>
+<span class="ln">    ...</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Y las rutas son funciones. La más importante del flujo comercial, buscar antes de crear, es la de contactos:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">@app.post("/contactos")</span>
+<span class="ln">def crear_contacto(c: ContactoNuevo, respuesta: Response, fondo: BackgroundTasks, u=Depends(quien), con=Depends(get_db)):</span>
+<span class="ln">    permisos.exigir(u, "contactos:escribir")</span>
+<span class="ln">    correo, celular = normalizar.correo(c.correo), normalizar.celular(c.celular)</span>
+<span class="ln">    if not (correo or celular):</span>
+<span class="ln">        raise HTTPException(422, "Hace falta un correo o un celular.")</span>
+<span class="ln">    previo = db.uno(con, "SELECT * FROM contactos WHERE (? &lt;&gt; '' AND correo_norm = ?) OR (? &lt;&gt; '' AND celular_norm = ?) ORDER BY contacto_id LIMIT 1",</span>
+<span class="ln">                    (correo, correo, celular, celular))</span>
+<span class="ln">    if previo:                                           # ya lo conocemos: se devuelve el que existe, no se crea otro</span>
+<span class="ln">        visible = permisos.ve_zona(u, previo["zona"])</span>
+<span class="ln">        return {"creado": False, "contacto": previo if visible else {"contacto_id": previo["contacto_id"]}}</span>
+<span class="ln">    ...</span>
+<span class="ln">    respuesta.status_code = 201</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Hay tres piezas de FastAPI en esas pocas líneas que se repiten en toda la API. <code>Depends(quien)</code> es una <b>dependencia</b>: una función que corre antes y le entrega a la ruta el usuario que llama (o responde 401 si no existe); <code>Depends(get_db)</code>, la conexión a la base, que se cierra sola al terminar. <code>HTTPException</code> responde un error con su código y su mensaje. Y <code>BackgroundTasks</code> agenda un trabajo para <b>después de responder</b>: así el aviso al <i>webhook</i> no hace esperar a quien creó el contacto, y si el aviso falla, no rompe la creación.</p><p>La primera línea de cada ruta es la misma: <code>permisos.exigir(u, "...")</code>. Esa disciplina es la que hace que los permisos del capítulo 20 no dependan de que alguien se acuerde de ellos (el filtro de zona, en cambio, no cubre todas las escrituras: se ve más abajo).</p><p>El resto de la API son las rutas que viste en las prácticas: contactos, oportunidades, actividades, cuentas, casos, eventos del pedido, <i>webhooks</i>, segmentos y factibilidad. La lista completa, con su descripción, está en el README del proyecto, y FastAPI genera una página de documentación interactiva en <code>/docs</code> de cada servicio, con la que puedes probar cada ruta sin escribir código.</p></div></section>
+<section><h2>Reglas del negocio: puntaje, etapas, pronóstico y reloj del SLA</h2><div class="prose"><p><code>crm/reglas.py</code> reúne todo lo que el negocio decide, como funciones puras. Es el archivo que más cambia con el tiempo y el más fácil de probar. Cuatro reglas lo resumen.</p><p><b>Criterios de etapa</b> (capítulo 06). Una oportunidad solo avanza de a una etapa, y cada paso tiene su condición de salida:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def puede_pasar(op: dict, etapa_nueva: str) -&gt; tuple[bool, str]:</span>
+<span class="ln">    """Criterios de salida de cada etapa. Devuelve (se puede, motivo si no)."""</span>
+<span class="ln">    ...</span>
+<span class="ln">    if ETAPAS.index(etapa_nueva) != ETAPAS.index(actual) + 1:</span>
+<span class="ln">        return False, f"Desde «{actual}» solo se pasa a «{ETAPAS[ETAPAS.index(actual) + 1]}» o a «Perdida»."</span>
+<span class="ln">    if etapa_nueva == "Calificado" and not (op.get("correo") or op.get("celular")):</span>
+<span class="ln">        return False, "Para calificar hace falta un correo o un celular del contacto."</span>
+<span class="ln">    if etapa_nueva in ("Factibilidad confirmada", "Propuesta") and op.get("factibilidad") != "si":</span>
+<span class="ln">        return False, f"No se pasa a «{etapa_nueva}» sin factibilidad confirmada: la dirección debe tener cobertura."</span>
+<span class="ln">    if etapa_nueva == "Ganada" and not (op.get("monto_mensual") or 0) &gt; 0:</span>
+<span class="ln">        return False, "Para ganar la oportunidad hace falta el monto mensual."</span>
+<span class="ln">    return True, ""</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Devuelve una pareja: si se puede y, si no, <b>el motivo en palabras</b>. Esa elección importa: la API lo devuelve tal cual en el 422, y el vendedor lee por qué no puede, no un «error de validación».</p><p><b>Pronóstico ponderado</b> (capítulo 06): la suma de monto × probabilidad de cada oportunidad abierta, sin contar las que no se pueden entregar (factibilidad <code>no</code>). Con la probabilidad configurada en cada etapa (10, 25, 65 y 85 %), el pronóstico de las 330 oportunidades abiertas es de US$4.783,20 al mes.</p><p><b>Puntaje del prospecto</b> (capítulo 03): puntos por perfil y por comportamiento, que caducan: valen completos 14 días y bajan en línea recta hasta cero a los 60.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">GRACIA_DIAS, CADUCIDAD_DIAS = 14, 60   # vale completo 14 días y baja en línea recta hasta cero a los 60</span>
+<span class="ln"></span>
+<span class="ln">def factor_caducidad(dias: float) -&gt; float:</span>
+<span class="ln">    if dias &lt;= GRACIA_DIAS:</span>
+<span class="ln">        return 1.0</span>
+<span class="ln">    return max(0.0, 1.0 - (dias - GRACIA_DIAS) / (CADUCIDAD_DIAS - GRACIA_DIAS))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>El reloj del SLA</b> (capítulo 09): cuenta horas hábiles (lunes a sábado, de 8 a 20), no cuenta las pausas y no corre el domingo. Es la regla más intrincada, y su idea cabe en una función que recorre los tramos hábiles uno por uno y va restando horas hasta que se acaban:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def vencimiento(abierto: datetime, horas: float, pausas: Sequence[tuple[datetime, datetime]] = ()) -&gt; datetime:</span>
+<span class="ln">    """Cuándo se cumplen `horas` hábiles desde que se abrió el caso, sin contar las pausas."""</span>
+<span class="ln">    restante = timedelta(hours=horas)</span>
+<span class="ln">    for x, y in _tramos(abierto, list(pausas)):</span>
+<span class="ln">        if y - x &gt;= restante:</span>
+<span class="ln">            return x + restante</span>
+<span class="ln">        restante -= y - x</span>
+<span class="ln">    raise ValueError("el calendario hábil se terminó antes de cumplir las horas")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Un caso de prioridad alta abierto el lunes 7 de diciembre a las 9:00 vence su primera respuesta a las 10:00 y su resolución a las 17:00; abierto un viernes a las 18:00, la resolución de 8 horas vence el sábado a las 14:00, porque quedan 2 horas el viernes y 6 el sábado. Esas son, casi palabra por palabra, dos pruebas del proyecto.</p></div></section>
+<section><h2>Factibilidad y lista de espera</h2><div class="prose"><p>La factibilidad (capítulo 04) se le pregunta al inventario de red, no se inventa. En el proyecto, el inventario es un simulador (<code>servicios/inventario.py</code>, puerto 8101), y la ruta del CRM que lo consulta guarda la respuesta en la oportunidad:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">@app.post("/oportunidades/{op_id}/factibilidad")</span>
+<span class="ln">def confirmar_factibilidad(op_id: str, u=Depends(quien), con=Depends(get_db)):</span>
+<span class="ln">    """Le pregunta al inventario de red si la fibra llega a la dirección y guarda la respuesta en la oportunidad."""</span>
+<span class="ln">    permisos.exigir(u, "oportunidades:escribir")</span>
+<span class="ln">    op = oportunidad_visible(con, u, op_id)</span>
+<span class="ln">    r = consultar_inventario(op["direccion_id"])</span>
+<span class="ln">    valor = "si" if r["cobertura"] == "si" and r.get("puertos_libres", 0) &gt; 0 else ("todavia_no" if r["cobertura"] == "en_construccion" else "no")</span>
+<span class="ln">    con.execute("UPDATE oportunidades SET factibilidad = ? WHERE op_id = ?", (valor, op_id))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Tres respuestas posibles, <code>si</code>, <code>no</code> y <code>todavia_no</code>, y las tres se guardan: un «no» también es un dato. Es lo que alimenta el pronóstico (lo que no se puede entregar no pesa) y la regla de etapa (sin <code>si</code>, no hay Propuesta). Y lo que en los capítulos 04 y 05 llamaste demanda sin cobertura son las oportunidades con <code>no</code> o <code>todavia_no</code>, en Los Robles, Villa Sol y El Mirador.</p><p>Una honestidad sobre el recorte: la tabla <code>lista_espera</code> existe en el esquema y se carga desde <code>lista_espera.csv</code> (148 anotados: 112 de Los Robles, 18 de Villa Sol y 18 de El Mirador), pero la API <b>no tiene</b> una ruta para anotar a alguien. Es el primer ejercicio que se te ocurrirá si quieres seguir construyendo: una ruta <code>POST /lista-de-espera</code> que se llame cuando la factibilidad sea <code>no</code> y haya permiso para avisar.</p><p>El inventario es un vecino que puede estar apagado, y la función que lo llama lo tiene en cuenta: si no responde, el CRM contesta 502 («El inventario de red no responde») y no se inventa un «sí». Esa es otra regla de diseño, y vale para la factibilidad: <b>cuando el vecino de quien depende una respuesta falla, el CRM falla de forma honesta (502), no con un valor por omisión.</b></p></div></section>
+<section><h2>La venta ganada como evento hacia el ERP, y los estados que vuelven</h2><div class="prose"><p>Cuando una oportunidad pasa a «Ganada», el trabajo del CRM termina: le avisa al ERP con un pedido y espera. El aviso sale <b>después de responder</b>, con la misma <code>BackgroundTasks</code>, y si el ERP no contesta, el CRM no se cae (aunque, como verás, tampoco se entera).</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def avisar_erp(op: dict) -&gt; None:</span>
+<span class="ln">    """La venta ganada sale del CRM hacia el ERP. Ahí termina el trabajo del CRM: los estados vuelven por /eventos-pedido."""</span>
+<span class="ln">    if not ERP_URL:</span>
+<span class="ln">        return</span>
+<span class="ln">    try:</span>
+<span class="ln">        httpx.post(f"{ERP_URL}/pedidos", json={k: op[k] for k in ("op_id", "direccion_id", "producto", "monto_mensual", "contacto_id")}, timeout=3)</span>
+<span class="ln">    except httpx.HTTPError:</span>
+<span class="ln">        pass</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Mira el <code>except … pass</code>: es un <b>límite de la maqueta</b>, no un ejemplo a seguir. Si el ERP no contesta, el aviso se pierde en silencio, sin reintento ni registro, y la venta queda ganada en el CRM sin pedido en el ERP. Un CRM real usaría una cola con reintentos o el patrón de la <b>bandeja de salida</b> (<i>outbox</i>): el aviso se guarda en una tabla, en la misma transacción que la venta, y un proceso aparte lo envía una y otra vez hasta que el ERP confirma.</p><p>El ERP simulado responde creando el pedido y mandando de vuelta cuatro eventos: <code>pedido_creado</code> (secuencia 1), <code>orden_en_curso</code> (2), <code>instalacion_hecha</code> (3) y <code>servicio_activo</code> (4). La ruta que los recibe, <code>POST /eventos-pedido</code>, resuelve los dos problemas clásicos de la integración por eventos con un identificador y un número, y es la pieza más reveladora del proyecto:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">if db.uno(con, "SELECT 1 AS x FROM eventos_pedido WHERE evento_id = ?", (e.evento_id,)):</span>
+<span class="ln">    return {"resultado": "duplicado", "aplicado": False}            # el mismo evento otra vez: no hace nada</span>
+<span class="ln">...</span>
+<span class="ln">mayor = db.uno(con, "SELECT MAX(secuencia) AS m FROM eventos_pedido WHERE op_id = ? AND aplicado = 1", (e.op_id,))["m"] or 0</span>
+<span class="ln">aplicar = e.secuencia &gt; mayor                                          # un evento viejo que llega tarde se guarda pero no retrocede el estado</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ul><li><b>Idempotencia:</b> el <code>evento_id</code> es la clave primaria de <code>eventos_pedido</code>. Si el mismo evento llega dos veces (el ERP reintentó porque no oyó la respuesta), la segunda se reconoce y no hace nada.</li><li><b>Tolerancia al desorden:</b> cada evento trae una <code>secuencia</code>. Si llega el 3 antes que el 2, el 2 se guarda pero <b>no retrocede</b> el estado, porque su secuencia es menor que la mayor ya aplicada.</li></ul></div><figure class="fig fig-flujo" id="21-diagrama-4"><div class="lienzo"><svg viewBox="0 0 1040 500" style="min-width:760px" role="img" aria-label="Tres participantes: el CRM, el ERP y la oportunidad OP-11199. Uno: el CRM avisa al ERP con POST /pedidos al ganar la venta. Dos: el ERP devuelve cuatro eventos al CRM con POST /eventos-pedido, con evento_id y secuencia. Tres, tres variantes. En la normal, los estados 1, 2, 3 y 4 se aplican y la oportunidad queda en servicio_activo. Con un duplicado, el segundo EV-…-1 responde «duplicado» y no cambia nada. Con desorden, el evento 3 llega antes que el 2: el 3 se aplica y el 2 se guarda como «fuera de orden» sin retroceder el estado; el 4 lo lleva a servicio_activo. A la derecha, la tabla eventos_pedido con la columna aplicado en cada caso.">
+<defs><marker id="g214-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g214-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g214-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="60" y="14" width="200" height="50" rx="8" class="c-red"/>
+<text x="160.0" y="43.0" text-anchor="middle" class="t t-b">CRM</text>
+<rect x="380" y="14" width="200" height="50" rx="8" class="c-apl"/>
+<text x="480.0" y="43.0" text-anchor="middle" class="t t-b">ERP</text>
+<line x1="262" y1="40" x2="378" y2="40" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g214-red)"/>
+<text x="270" y="32" class="t t-s t-mono" style="font-size:11px">POST /pedidos</text>
+<line x1="378" y1="56" x2="262" y2="56" class="ln s-apl ln-d" style="stroke-width:2.2" marker-end="url(#g214-apl)"/>
+<text x="272" y="82" class="t t-s t-mono" style="font-size:11px">POST /eventos-pedido (evento_id, secuencia)</text>
+<text x="20" y="164" class="t t-b">Normal</text>
+<rect x="150" y="130" width="130" height="64" rx="8" class="c-red"/>
+<text x="215" y="152" text-anchor="middle" class="t t-s t-b">secuencia 1</text>
+<text x="215" y="168" text-anchor="middle" class="t t-xs t-mono">pedido_creado</text>
+<text x="215" y="184" text-anchor="middle" class="t t-xs t-b">aplicado</text>
+<rect x="290" y="130" width="130" height="64" rx="8" class="c-red"/>
+<text x="355" y="152" text-anchor="middle" class="t t-s t-b">secuencia 2</text>
+<text x="355" y="168" text-anchor="middle" class="t t-xs t-mono">orden_en_curso</text>
+<text x="355" y="184" text-anchor="middle" class="t t-xs t-b">aplicado</text>
+<rect x="430" y="130" width="130" height="64" rx="8" class="c-red"/>
+<text x="495" y="152" text-anchor="middle" class="t t-s t-b">secuencia 3</text>
+<text x="495" y="168" text-anchor="middle" class="t t-xs t-mono">instalacion_hecha</text>
+<text x="495" y="184" text-anchor="middle" class="t t-xs t-b">aplicado</text>
+<rect x="570" y="130" width="130" height="64" rx="8" class="c-red"/>
+<text x="635" y="152" text-anchor="middle" class="t t-s t-b">secuencia 4</text>
+<text x="635" y="168" text-anchor="middle" class="t t-xs t-mono">servicio_activo</text>
+<text x="635" y="184" text-anchor="middle" class="t t-xs t-b">aplicado</text>
+<text x="945" y="158" text-anchor="middle" class="t t-xs t-m">estado final</text>
+<text x="945" y="176" text-anchor="middle" class="t t-s t-b t-mono">servicio_activo</text>
+<text x="20" y="274" class="t t-b">Duplicado</text>
+<rect x="150" y="240" width="130" height="64" rx="8" class="c-red"/>
+<text x="215" y="262" text-anchor="middle" class="t t-s t-b">secuencia 1</text>
+<text x="215" y="278" text-anchor="middle" class="t t-xs t-mono">pedido_creado</text>
+<text x="215" y="294" text-anchor="middle" class="t t-xs t-b">aplicado</text>
+<rect x="290" y="240" width="130" height="64" rx="8" class="c-apl"/>
+<text x="355" y="262" text-anchor="middle" class="t t-s t-b">secuencia 1</text>
+<text x="355" y="278" text-anchor="middle" class="t t-xs t-mono">pedido_creado</text>
+<text x="355" y="294" text-anchor="middle" class="t t-xs t-b">duplicado</text>
+<rect x="430" y="240" width="130" height="64" rx="8" class="c-red"/>
+<text x="495" y="262" text-anchor="middle" class="t t-s t-b">secuencia 2</text>
+<text x="495" y="278" text-anchor="middle" class="t t-xs t-mono">orden_en_curso</text>
+<text x="495" y="294" text-anchor="middle" class="t t-xs t-b">aplicado</text>
+<rect x="570" y="240" width="130" height="64" rx="8" class="c-red"/>
+<text x="635" y="262" text-anchor="middle" class="t t-s t-b">secuencia 3</text>
+<text x="635" y="278" text-anchor="middle" class="t t-xs t-mono">instalacion_hecha</text>
+<text x="635" y="294" text-anchor="middle" class="t t-xs t-b">aplicado</text>
+<rect x="710" y="240" width="130" height="64" rx="8" class="c-red"/>
+<text x="775" y="262" text-anchor="middle" class="t t-s t-b">secuencia 4</text>
+<text x="775" y="278" text-anchor="middle" class="t t-xs t-mono">servicio_activo</text>
+<text x="775" y="294" text-anchor="middle" class="t t-xs t-b">aplicado</text>
+<text x="945" y="268" text-anchor="middle" class="t t-xs t-m">estado final</text>
+<text x="945" y="286" text-anchor="middle" class="t t-s t-b t-mono">servicio_activo</text>
+<text x="20" y="384" class="t t-b">Desorden</text>
+<rect x="150" y="350" width="130" height="64" rx="8" class="c-red"/>
+<text x="215" y="372" text-anchor="middle" class="t t-s t-b">secuencia 1</text>
+<text x="215" y="388" text-anchor="middle" class="t t-xs t-mono">pedido_creado</text>
+<text x="215" y="404" text-anchor="middle" class="t t-xs t-b">aplicado</text>
+<rect x="290" y="350" width="130" height="64" rx="8" class="c-red"/>
+<text x="355" y="372" text-anchor="middle" class="t t-s t-b">secuencia 3</text>
+<text x="355" y="388" text-anchor="middle" class="t t-xs t-mono">instalacion_hecha</text>
+<text x="355" y="404" text-anchor="middle" class="t t-xs t-b">aplicado</text>
+<rect x="430" y="350" width="130" height="64" rx="8" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="495" y="372" text-anchor="middle" class="t t-s t-b">secuencia 2</text>
+<text x="495" y="388" text-anchor="middle" class="t t-xs t-mono">orden_en_curso</text>
+<text x="495" y="404" text-anchor="middle" class="t t-xs t-b">fuera de orden</text>
+<rect x="570" y="350" width="130" height="64" rx="8" class="c-red"/>
+<text x="635" y="372" text-anchor="middle" class="t t-s t-b">secuencia 4</text>
+<text x="635" y="388" text-anchor="middle" class="t t-xs t-mono">servicio_activo</text>
+<text x="635" y="404" text-anchor="middle" class="t t-xs t-b">aplicado</text>
+<text x="945" y="378" text-anchor="middle" class="t t-xs t-m">estado final</text>
+<text x="945" y="396" text-anchor="middle" class="t t-s t-b t-mono">servicio_activo</text>
+<text x="20" y="476" class="t t-s t-m">Duplicado: el evento_id ya existe y no hace nada. Desorden: el 2 llega tarde, se guarda con aplicado = 0 y no retrocede el estado.</text>
+</svg></div><figcaption><b>Los estados del pedido que vuelven, con fallas.</b> Tres participantes: el CRM, el ERP y la oportunidad <code>OP-11199</code>. Uno: el CRM avisa al ERP con <code>POST /pedidos</code> al ganar la venta. Dos: el ERP devuelve cuatro eventos al CRM con <code>POST /eventos-pedido</code>, con <code>evento_id</code> y <code>secuencia</code>. Tres, tres variantes. En la normal, los estados 1, 2, 3 y 4 se aplican y la oportunidad queda en <code>servicio_activo</code>. Con un duplicado, el segundo <code>EV-…-1</code> responde «duplicado» y no cambia nada. Con desorden, el evento 3 llega antes que el 2: el 3 se aplica y el 2 se guarda como «fuera de orden» sin retroceder el estado; el 4 lo lleva a <code>servicio_activo</code>. A la derecha, la tabla <code>eventos_pedido</code> con la columna <code>aplicado</code> en cada caso.</figcaption></figure><div class="prose"><p>Cada evento aplicado deja también una actividad en la línea de tiempo («El pedido PC-70001 está en «servicio_activo»»), que es lo que el vendedor y el agente de atención ven en la ficha. El ERP simulado se puede romper a propósito (<code>POST /opciones?duplicar=true&amp;desordenar=true</code>) para ver estas dos protecciones en acción: es lo que probaste en el capítulo 07.</p></div></section>
+<section><h2>Usuarios, roles, permisos y una pantalla mínima</h2><div class="prose"><p>Los permisos son los del capítulo 20, sin cambios: un rol da permisos por recurso, y el vendedor además ve solo su zona. Aquí interesa dónde se aplican: en <b>cada</b> ruta, con la misma línea al inicio, y en las consultas de lista, con <code>filtro_zona</code>. Un solo lugar para el permiso y un solo lugar para el filtro, o se olvida en alguna ruta. Y en el proyecto sí se olvida en una: <code>POST /actividades</code> solo exige el permiso <code>actividades:escribir</code>, así que Tadeo puede anotar una actividad en la cuenta 48500, que no ve (responde 201). Es un límite de la maqueta; un CRM real filtraría también las escrituras por zona.</p><p>La pantalla del proyecto es la más pequeña posible, y vive en <code>cap21/kanban.py</code>, que no es parte del CRM sino un cliente más de la API: llama a <code>GET /oportunidades</code> y a <code>GET /pronostico</code> con el usuario que le digas, y escribe una página HTML con una columna por etapa abierta. Lo que ve cada usuario es lo que su rol y su zona le dejan ver: es la misma API.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">abiertas = [o for o in httpx.get(f"{crm}/oportunidades", params={"limite": 5000}, headers=cabecera, timeout=10).json() if o["etapa"] in COLUMNAS]</span>
+<span class="ln">pronostico = httpx.get(f"{crm}/pronostico", headers=cabecera, timeout=10).json()</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Que la pantalla sea un cliente más de la API y no una parte con acceso especial es otra decisión que merece repetirse: <b>si la pantalla puede hacer algo que la API no puede, hay una puerta trasera.</b></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Levanta el CRM con sus vecinos y recorre una venta</h3></div><p>Con el proyecto <code>crm-ejemplo</code> vas a levantar el CRM con el inventario y el ERP simulados, a seguir una venta nueva de punta a punta, y a ver el kanban con los permisos de dos usuarios. Necesitas el proyecto instalado como explica el <a href="https://aaramirez.github.io/sistemas-crm/01-que-es-un-crm.html" target="_blank" rel="noopener">capítulo 01</a>, el entorno virtual activado y la terminal en la carpeta <code>crm-ejemplo</code>. Primero carga la base y levanta los tres servicios, cada uno <b>en su propia terminal</b> (con el entorno activado), en este orden:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.cargar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m servicios.inventario</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m servicios.erp</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m crm.api</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Los tres escuchan en los puertos por omisión (8101, 8102 y 8100) y se encuentran entre ellos: el CRM le avisa al ERP en el 8102 y el ERP le devuelve los estados al CRM en el 8100. En una cuarta terminal, corre el recorrido y mira la pantalla:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap21.recorrido</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap21.kanban --como tadeo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap21.kanban --como ciro</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El recorrido hace, en este orden: consulta la cobertura de la casa 206 de la manzana 13, crea el contacto de Paola Cevallos (y lo vuelve a «crear» con otro formato), abre su oportunidad con los UTM de la campaña <code>promo-web-2025-12</code>, la califica, intenta saltarse una etapa, pregunta la factibilidad, la lleva a Propuesta y a Ganada, espera los cuatro eventos del ERP y abre un caso para Carmen. Al final imprime lo que quedó en cuatro tablas. Cada comando de <code>cap21.kanban</code> escribe un archivo <code>cap21/kanban-&lt;usuario&gt;.html</code>: ábrelo con el navegador. Si quieres ver cada petición con su documentación, abre <code>http://127.0.0.1:8100/docs</code>.</p><p><b>Qué observar:</b> el contacto nuevo responde <b>201</b> y el segundo intento, con el celular en otro formato, <b>200</b> con el mismo <code>C-001200</code>: se buscó antes de crear. El salto de Calificado a Propuesta responde <b>422</b> con el motivo en palabras; después de pedir la factibilidad (<code>si</code>, con 11 puertos libres en la caja <code>NAP-ACA-13</code>), las dos etapas pasan. Al ganarla, la respuesta de la API todavía dice <code>estado_pedido: ''</code> y un instante después el pedido <code>PC-70001</code> ya está en <code>servicio_activo</code>, con cuatro filas en <code>eventos_pedido</code> y cuatro actividades en la línea de tiempo: el aviso al ERP y los estados de vuelta ocurren <b>después</b> de responder. El caso de Carmen es uno nuevo, no la luz roja de octubre: <code>CS-20608</code>, prioridad alta, cola <code>soporte_tecnico</code>, y vence su primera respuesta a las 10:00 y su resolución a las 17:00 del lunes 7 de diciembre. En el kanban, Tadeo ve 97 oportunidades abiertas y un pronóstico de US$3.003,35 al mes (solo ACA-1); Ciro, las 330 y US$4.783,20: es la misma API con otro rol.</p></div><div class="lab" id="21-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El recorrido completo</h3></div><p class="hint">Una venta nueva de Las Acacias, paso a paso. En cada paso mira la petición a la API, la respuesta, las filas que aparecen en la base de datos y el evento que sale hacia otro sistema. Son las mismas peticiones y las mismas respuestas de la práctica.</p><style>
+[id="21-lab-1"] .c21l1-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:8px}
+[id="21-lab-1"] .c21l1-b{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:500 .8rem var(--f-display);min-height:90px}
+[id="21-lab-1"] .c21l1-b h4{margin:0 0 4px;font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="21-lab-1"] .c21l1-b code{font:500 .74rem var(--f-mono);word-break:break-word;color:var(--ink)}
+[id="21-lab-1"] .c21l1-b div{margin:3px 0}
+[id="21-lab-1"] .c21l1-b .nu{background:var(--accent-soft);border-radius:4px;padding:0 3px}
+[id="21-lab-1"] .c21l1-b .mal{color:var(--warm);font-weight:700}
+[id="21-lab-1"] .c21l1-b .tb{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+[id="21-lab-1"] .c21l1-cod{display:inline-block;font:700 .78rem var(--f-mono);border-radius:10px;padding:0 8px;border:1px solid var(--accent);background:var(--accent-soft)}
+[id="21-lab-1"] .c21l1-cod.no{border-color:var(--warm);background:var(--warm-soft)}
+[id="21-lab-1"] .c21l1-dots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+[id="21-lab-1"] .c21l1-dots i{width:22px;height:8px;border-radius:4px;background:var(--line)}
+[id="21-lab-1"] .c21l1-dots i.on{background:var(--accent)}
+</style>
+<div class="btns"><button type="button" class="primary" id="c21l1-sig">Paso siguiente</button><button type="button" id="c21l1-ant">Paso anterior</button><button type="button" id="c21l1-rei">Reiniciar</button></div>
+<div class="c21l1-dots" id="c21l1-dots" aria-hidden="true"></div>
+<div class="c21l1-g">
+  <div class="c21l1-b"><h4>La petición a la API</h4><div id="c21l1-req"></div></div>
+  <div class="c21l1-b"><h4>La respuesta</h4><div id="c21l1-res"></div></div>
+  <div class="c21l1-b"><h4>Filas en la base de datos</h4><div id="c21l1-db"></div></div>
+  <div class="c21l1-b"><h4>Hacia otros sistemas</h4><div id="c21l1-out2"></div></div>
+</div>
+<div class="readout texto" id="c21l1-out" aria-live="polite"></div>
+<p class="hint">Es la salida real de <code>python -m cap21.recorrido</code> con la base cargada: la venta de Paola Cevallos (<code>OP-11199</code>, <code>C-001200</code>) en Las Acacias, y el caso de Carmen (cuenta 48214). Los identificadores y las horas cambian en cada corrida y solo los dos de ejemplo se repiten; la forma no cambia.</p></div></section>
+<section><h2>Pruebas, y cuándo conviene dejar de construir</h2><div class="prose"><p>Un CRM sin pruebas no es un CRM: es una apuesta. El proyecto trae <b>47 pruebas</b> (<code>python -m pytest -q</code>, unos 25 segundos): 18 de reglas, 15 de la API, 9 de permisos y 5 de normalización. Se escriben con <b>pytest</b>, y la idea es la misma en cualquier lenguaje: cada prueba arma una situación, ejecuta algo y afirma lo que debe pasar.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def test_no_se_pasa_a_propuesta_sin_factibilidad_confirmada():</span>
+<span class="ln">    ok, motivo = reglas.puede_pasar(op("Factibilidad confirmada", factibilidad="todavia_no"), "Propuesta")</span>
+<span class="ln">    assert not ok and "factibilidad" in motivo</span>
+<span class="ln">    assert reglas.puede_pasar(op("Factibilidad confirmada"), "Propuesta") == (True, "")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Hay dos tipos. Las pruebas de <b>reglas</b> y de <b>normalización</b> son de funciones puras, no necesitan nada más y corren en milisegundos. Las de la <b>API</b> usan <code>TestClient</code> de FastAPI, que llama a la aplicación sin levantar ningún servidor, con una base de datos nueva cargada de los CSV por cada prueba (<code>conftest.py</code>) y sin llamar al ERP. Un ejemplo es la de Carmen: aunque llegue con otro formato de celular, <code>POST /contactos</code> devuelve su ficha más antigua.</p><p>Las pruebas hacen su trabajo cuando cambias algo, y por eso la práctica siguiente rompe una regla a propósito.</p></div><div class="lab" id="21-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Las reglas en vivo</h3></div><p class="hint">La regla que impide pasar a «Propuesta» sin factibilidad confirmada, con las pruebas reales del proyecto. Elige otra versión de la regla (sin ella, floja, invertida) y mira qué pruebas pasan de verde a rojo y qué mensaje da cada una.</p><style>
+[id="21-lab-2"] pre{margin:6px 0;padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font:500 .76rem/1.5 var(--f-mono);overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+[id="21-lab-2"] pre .cam{background:var(--warm-soft);display:inline-block;width:100%}
+[id="21-lab-2"] .c21l2-t{list-style:none;margin:6px 0;padding:0}
+[id="21-lab-2"] .c21l2-t li{display:grid;grid-template-columns:3.6rem 1fr;gap:8px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 8px;margin:4px 0;font:500 .82rem var(--f-display)}
+[id="21-lab-2"] .c21l2-t .v{font:700 .72rem var(--f-mono);border-radius:10px;padding:1px 6px;text-align:center;border:1px solid var(--accent);background:var(--accent-soft)}
+[id="21-lab-2"] .c21l2-t .f{border-color:var(--warm);background:var(--warm-soft)}
+[id="21-lab-2"] .c21l2-t div{min-width:0}
+[id="21-lab-2"] .c21l2-t code{font:500 .76rem var(--f-mono);color:var(--ink);word-break:break-all}
+[id="21-lab-2"] .c21l2-t .m{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+[id="21-lab-2"] .ctl select{font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+</style>
+<div class="ctls"><label class="ctl">Versión de la regla de factibilidad en <code>puede_pasar</code>
+  <select id="c21l2-v"><option value="real">la del proyecto</option><option value="sin">sin la regla (borrada)</option><option value="prop">solo la mira en «Propuesta»</option><option value="floja">floja: acepta «todavia_no»</option><option value="inv">invertida: rechaza lo que sí tiene</option></select></label></div>
+<pre id="c21l2-code"></pre>
+<ul class="c21l2-t" id="c21l2-t"></ul>
+<div class="readout texto" id="c21l2-out" aria-live="polite"></div>
+<p class="hint">Son seis pruebas del proyecto (<code>tests/test_reglas.py</code> y <code>tests/test_api.py</code>), reducidas a lo esencial y traducidas a JavaScript; la regla es la misma de <code>crm/reglas.py</code>. En el proyecto corren 47 pruebas; al borrar la regla de verdad fallan dos: la de la regla y la de la API que la usa (es la práctica de arriba).</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Rompe una regla y mira qué pruebas la notan</h3></div><p>Con el proyecto en la carpeta <code>crm-ejemplo</code> y el entorno virtual activado, corre todas las pruebas y confirma que pasan:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m pytest -q</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Ahora abre <code>crm/reglas.py</code>, busca en la función <code>puede_pasar</code> las dos líneas que empiezan con <code>if etapa_nueva in ("Factibilidad confirmada", "Propuesta")</code> y bórralas (la condición y su <code>return</code>). Guarda y vuelve a correr:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m pytest -q</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Cuando termines, restaura las dos líneas y corre las pruebas otra vez: deben volver a pasar las 47.</p><p><b>Qué observar:</b> al borrar la regla, de 47 pruebas fallan 2 y pasan 45: <code>test_no_se_pasa_a_propuesta_sin_factibilidad_confirmada</code> (la de la regla pura, que esperaba un «no» y recibió un «sí») y <code>test_se_pasa_a_propuesta_solo_con_factibilidad</code> (la de la API, que esperaba un 422 y recibió un 200). Las dos protegen el mismo hecho desde dos capas: la regla y la ruta que la usa. Las otras 45 no se enteran, y eso es lo bueno de las pruebas pequeñas: sabes qué rompiste. Sin la regla, un vendedor podría llevar a Propuesta una dirección de Los Robles, donde no hay red, y prometerle al cliente algo imposible.</p></div><div class="prose"><h3>Cuántas piezas de un CRM comercial aparecieron</h3><p>El objetivo era ver cuántas piezas de un CRM comercial caben en un servicio de pocos cientos de líneas:</p></div><figure class="fig fig-comparacion" id="21-diagrama-5"><div class="lienzo"><svg viewBox="0 0 1040 520" style="min-width:760px" role="img" aria-label="Una tabla de dos columnas con una fila por pieza. A la izquierda, lo que el proyecto tiene, con su archivo: contactos sin duplicar (normalizar.py y POST /contactos), oportunidades con etapas y criterios (puede_pasar), pronóstico ponderado (pronostico_ponderado), puntaje con caducidad (puntaje_prospecto), SLA con horas hábiles y pausas (vencimiento), factibilidad por servicio (/factibilidad), eventos del pedido idempotentes (/eventos-pedido), webhooks firmados (firmar), permisos por rol y por zona (permisos.py), campos calculados por otros (/cuentas/{id}/campos), segmentos guardados (segmentos) y derecho al olvido (/olvido). A la derecha, lo que un CRM comercial agrega y el proyecto deja afuera: inicio de sesión único y doble factor, auditoría de cambios y exportaciones, pantallas y vistas configurables, sincronización con el correo y el calendario, constructor de recorridos y automatizaciones sin código, informes y tableros, aplicación móvil, varias empresas en un mismo sistema, respaldos y alta disponibilidad, y un mercado de integraciones.">
+<defs><marker id="g215-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g215-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g215-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="20" y="14" width="500" height="40" rx="8" class="c-red"/>
+<text x="270.0" y="38.0" text-anchor="middle" class="t t-b">El CRM pequeño tiene (12)</text>
+<rect x="540" y="14" width="480" height="40" rx="8" class="c-apl"/>
+<text x="780.0" y="38.0" text-anchor="middle" class="t t-b">Un CRM comercial agrega (10)</text>
+<text x="30" y="84" class="t t-s t-b">contactos sin duplicar</text>
+<text x="510" y="84" text-anchor="end" class="t t-xs t-mono t-m">normalizar.py, POST /contactos</text>
+<text x="30" y="120" class="t t-s t-b">oportunidades con criterios de etapa</text>
+<text x="510" y="120" text-anchor="end" class="t t-xs t-mono t-m">puede_pasar</text>
+<text x="30" y="156" class="t t-s t-b">pronóstico ponderado</text>
+<text x="510" y="156" text-anchor="end" class="t t-xs t-mono t-m">pronostico_ponderado</text>
+<text x="30" y="192" class="t t-s t-b">puntaje con caducidad</text>
+<text x="510" y="192" text-anchor="end" class="t t-xs t-mono t-m">puntaje_prospecto</text>
+<text x="30" y="228" class="t t-s t-b">SLA con horas hábiles y pausas</text>
+<text x="510" y="228" text-anchor="end" class="t t-xs t-mono t-m">vencimiento</text>
+<text x="30" y="264" class="t t-s t-b">factibilidad por servicio</text>
+<text x="510" y="264" text-anchor="end" class="t t-xs t-mono t-m">/factibilidad</text>
+<text x="30" y="300" class="t t-s t-b">eventos del pedido idempotentes</text>
+<text x="510" y="300" text-anchor="end" class="t t-xs t-mono t-m">/eventos-pedido</text>
+<text x="30" y="336" class="t t-s t-b">webhooks firmados</text>
+<text x="510" y="336" text-anchor="end" class="t t-xs t-mono t-m">firmar (capítulo 02)</text>
+<text x="30" y="372" class="t t-s t-b">permisos por rol y por zona</text>
+<text x="510" y="372" text-anchor="end" class="t t-xs t-mono t-m">permisos.py</text>
+<text x="30" y="408" class="t t-s t-b">campos calculados por otros</text>
+<text x="510" y="408" text-anchor="end" class="t t-xs t-mono t-m">/cuentas/{id}/campos</text>
+<text x="30" y="444" class="t t-s t-b">segmentos guardados</text>
+<text x="510" y="444" text-anchor="end" class="t t-xs t-mono t-m">segmentos</text>
+<text x="30" y="480" class="t t-s t-b">derecho al olvido</text>
+<text x="510" y="480" text-anchor="end" class="t t-xs t-mono t-m">/olvido (capítulo 14)</text>
+<text x="550" y="84" class="t t-s">inicio de sesión único y doble factor</text>
+<text x="550" y="120" class="t t-s">auditoría de cambios y exportaciones</text>
+<text x="550" y="156" class="t t-s">pantallas y vistas configurables</text>
+<text x="550" y="192" class="t t-s">sincronización con correo y calendario</text>
+<text x="550" y="228" class="t t-s">automatizaciones sin código</text>
+<text x="550" y="264" class="t t-s">informes y tableros</text>
+<text x="550" y="300" class="t t-s">aplicación móvil</text>
+<text x="550" y="336" class="t t-s">varias empresas en un sistema</text>
+<text x="550" y="372" class="t t-s">respaldos y alta disponibilidad</text>
+<text x="550" y="408" class="t t-s">mercado de integraciones</text>
+<text x="20" y="510" class="t t-s t-m">Cada pieza de la derecha es difícil de mantener, pero la razón de no construir el propio es que son muchas, durante años.</text>
+</svg></div><figcaption><b>Qué tiene el CRM pequeño y qué tiene uno comercial.</b> Una tabla de dos columnas con una fila por pieza. A la izquierda, lo que el proyecto tiene, con su archivo: contactos sin duplicar (<code>normalizar.py</code> y <code>POST /contactos</code>), oportunidades con etapas y criterios (<code>puede_pasar</code>), pronóstico ponderado (<code>pronostico_ponderado</code>), puntaje con caducidad (<code>puntaje_prospecto</code>), SLA con horas hábiles y pausas (<code>vencimiento</code>), factibilidad por servicio (<code>/factibilidad</code>), eventos del pedido idempotentes (<code>/eventos-pedido</code>), <i>webhooks</i> firmados (<code>firmar</code>), permisos por rol y por zona (<code>permisos.py</code>), campos calculados por otros (<code>/cuentas/{id}/campos</code>), segmentos guardados (<code>segmentos</code>) y derecho al olvido (<code>/olvido</code>). A la derecha, lo que un CRM comercial agrega y el proyecto deja afuera: inicio de sesión único y doble factor, auditoría de cambios y exportaciones, pantallas y vistas configurables, sincronización con el correo y el calendario, constructor de recorridos y automatizaciones sin código, informes y tableros, aplicación móvil, varias empresas en un mismo sistema, respaldos y alta disponibilidad, y un mercado de integraciones.</figcaption></figure><div class="prose"><p>Doce piezas del lado izquierdo y diez del derecho, y en cada una, una lección (dos del lado izquierdo no tienen sección en este capítulo: los avisos firmados y el derecho al olvido, en los capítulos 02 y 14). La columna de la derecha es la razón de que casi nadie construya el suyo: no es que cada pieza sea difícil, es que son muchas, y hay que mantenerlas todas durante años. Además, el proyecto hace cuatro cosas que un sistema de verdad no haría. Calcula el identificador siguiente con <code>MAX(...) + 1</code>, lo que con dos peticiones simultáneas puede dar el mismo número (se arregla con una secuencia o un UUID); usa SQLite, que escribe de a un proceso por vez; toma al usuario de una cabecera; y no declara llaves foráneas. A eso se suma el aviso al ERP, que si falla se pierde sin reintento.</p><p><b>¿Cuándo se deja de construir?</b> Cuando la lista de la derecha empieza a aparecer en las peticiones de la gente («¿y el correo?, ¿y que lo vea desde el celular?»). Ese día se compara el costo de hacerlo uno mismo contra el de adoptar un CRM existente, con las cuatro preguntas del capítulo 20, y casi siempre gana adoptar. Lo que no se pierde es lo aprendido: ahora sabes qué pedir (idempotencia en los eventos, normalización antes de comparar, permisos por registro, un lugar para los campos calculados) y cómo desconfiar de un vendedor de software que no sabe contestar cómo evita un duplicado.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región construyó, para salir del paso, un pequeño sistema de seguimiento de ventas con una base de datos y unas pantallas. Funcionó bien durante un año con diez usuarios. Al segundo año las peticiones eran las de siempre: ver el historial desde el celular, mandar un correo desde la ficha, exportar a una hoja, restringir por zona, avisar a un vendedor cuando un prospecto escribe. Cada una era un mes de trabajo, el programador que lo había escrito se fue, y nadie entendía el código. La empresa migró a un CRM de código abierto con una migración ensayada y una tabla de equivalencias. Lo aprendido al construirlo (qué es un contacto, qué es una etapa, cómo se evita un duplicado) fue lo que hizo que la migración saliera bien. La lección: construir enseña a elegir.</p></div><div class="ml"><b>En la práctica</b><p>En otra empresa se ve igual. Una empresa de paneles solares escribe en un cuaderno de Python la regla «no se cotiza sin visita técnica»; una aseguradora, la que impide emitir una póliza sin la declaración de salud; una academia de cursos, la que no deja inscribir a un estudiante sin pago; una mueblería, la que no promete entrega sin existencias. En todas, la regla es una función pura con su motivo en palabras, una prueba que la protege y una ruta de la API que la usa: justo lo que muestra este capítulo.</p></div><div class="prose"><p>Lo que te llevas: <b>un CRM es un modelo de datos con reglas, permisos y eventos; entender eso permite elegir uno, configurarlo o construirlo.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué <code>reglas.py</code> y <code>normalizar.py</code> no importan nada del resto del proyecto?</summary><p>Porque son funciones puras: reciben datos y devuelven un resultado. Así se prueban sin levantar nada, y las reutilizan el generador de datos y los scripts de las prácticas.</p></details><details><summary>¿Por qué prospecto y oportunidad son una sola tabla con una columna <code>tipo</code>?</summary><p>Para no copiar los datos cuando un prospecto se califica: cambia de tipo y conserva su historia. Es el modelo de <code>crm.lead</code> de Odoo.</p></details><details><summary>Un evento del ERP llega dos veces y otro llega fuera de orden. ¿Cómo lo resuelve <code>/eventos-pedido</code>?</summary><p>El <code>evento_id</code> es clave primaria: el duplicado se reconoce y no se aplica. La <code>secuencia</code> lleva el orden: un evento con secuencia menor a la ya aplicada se guarda como «fuera de orden» sin retroceder el estado.</p></details><details><summary>¿Para qué sirve <code>BackgroundTasks</code> en la ruta que gana una venta?</summary><p>Para avisar al ERP después de responder: quien movió la etapa no espera, y si el ERP falla el cambio de etapa no se deshace.</p></details><details><summary>¿Por qué la pantalla del kanban es un cliente de la API y no una parte del CRM con acceso especial?</summary><p>Para que vea exactamente lo que el rol y la zona del usuario permiten. Si la pantalla pudiera algo que la API no, habría una puerta trasera.</p></details><details><summary>¿Cuál es el límite del CRM pequeño que lo hace inadecuado para producción, aunque sus reglas sean buenas?</summary><p>Entre otros: el usuario viene de una cabecera sin inicio de sesión, no audita exportaciones, SQLite escribe de a un proceso, no hay llaves foráneas, el aviso al ERP se pierde si falla y los identificadores se calculan con <code>MAX + 1</code>, lo que puede repetirlos con peticiones simultáneas.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una transacción en una base de datos y qué propiedades da ACID?<small>Pista: busca «ACID transaction database».</small></li><li>El proyecto usa <code>MAX + 1</code> y dice que una secuencia lo arregla. ¿Qué hace una secuencia (<code>SEQUENCE</code> en PostgreSQL, <code>AUTOINCREMENT</code> en SQLite) para que dos peticiones simultáneas no reciban el mismo número?<small>Pista: busca «database sequence concurrency».</small></li><li>¿Qué es una migración de esquema (<i>schema migration</i>) y cómo se evoluciona una base sin perder datos?<small>Pista: busca «database schema migrations Alembic».</small></li><li>¿Qué es OpenAPI y cómo genera FastAPI su página <code>/docs</code>?<small>Pista: busca «FastAPI OpenAPI docs».</small></li><li>¿Qué diferencia hay entre una prueba unitaria, una de integración y una de extremo a extremo?<small>Pista: busca «testing pyramid».</small></li><li>Al verificar la firma de un aviso, ¿por qué se recomienda comparar con <code>hmac.compare_digest</code> y no con <code>==</code>?<small>Pista: busca «constant time comparison hmac compare_digest timing attack».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener">FastAPI: tutorial (inglés) <small>referencia</small></a><a class="vid" href="https://docs.pytest.org/en/stable/" target="_blank" rel="noopener">pytest: documentación (inglés) <small>referencia</small></a><a class="vid" href="https://www.sqlite.org/foreignkeys.html" target="_blank" rel="noopener">SQLite: lenguaje SQL y llaves foráneas (inglés) <small>referencia</small></a><a class="vid" href="https://github.com/odoo/odoo/blob/18.0/addons/crm/models/crm_lead.py" target="_blank" rel="noopener">El modelo <code>crm.lead</code> de Odoo en GitHub (inglés) <small>código</small></a><a class="vid" href="https://docs.twenty.com" target="_blank" rel="noopener">Twenty: CRM de código abierto, documentación (inglés) <small>referencia</small></a><a class="vid" href="https://docs.suitecrm.com" target="_blank" rel="noopener">SuiteCRM: documentación (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="21-lab-1"]');
+  const q=s=>R.querySelector(s);
+  // t: tabla; f: fila nueva
+  const P=[
+    {req:'GET /factibilidad/DIR-ACA-13-206',cod:200,res:'cobertura: si · nap: NAP-ACA-13 · puertos_libres: 11 · zona: ACA-1',db:[],sale:'El CRM llama al inventario de red (servicio vecino, puerto 8101) y le pasa la respuesta a la persona. Todavía no se guarda nada.',t:'Paola Cevallos mira si su casa (Los Cedros, manzana 13, casa 206) tiene cobertura. Esa consulta es solo lectura.'},
+    {req:'POST /contactos · Paola Cevallos · correo y celular de ejemplo',cod:201,res:'contacto_id: C-001200 · zona: ACA-1 · correo_norm: paola.cevallos@ejemplo.com',db:[['contactos','C-001200 · Paola Cevallos · zona ACA-1']],sale:'',t:'Deja sus datos. El CRM normaliza el correo y el celular y busca si ya existe alguien así. No existe: responde 201 y crea el contacto.'},
+    {req:'POST /contactos · los mismos datos con el celular en otro formato',cod:200,res:'contacto_id: C-001200 · creado: false',db:[],sale:'',t:'Vuelve a dejar los datos con otro formato. El CRM los normaliza, reconoce que es la misma persona y devuelve la que ya existe: 200, sin crear otro contacto.'},
+    {req:'POST /oportunidades · C-001200 · DIR-ACA-13-206 · utm_source=google · utm_medium=cpc · utm_campaign=promo-web-2025-12',cod:201,res:'op_id: OP-11199 · tipo: prospecto · etapa: Nuevo · zona: ACA-1 · vendedor: tadeo · factibilidad: todavia_no',db:[['oportunidades','OP-11199 · prospecto · Nuevo · fuente google/cpc · promo-web-2025-12'],['historial_etapas','Nuevo · desde 20:54 · hasta —']],sale:'',t:'Nace la oportunidad con su fuente y sus UTM. La zona sale de la dirección y el vendedor, de la zona: Tadeo.'},
+    {req:'PUT /oportunidades/OP-11199/etapa · «Calificado»',cod:200,res:'etapa: Calificado · tipo: oportunidad',db:[['historial_etapas','Nuevo cierra · Calificado abre'],['actividades','A-006481 · cambio_etapa · Pasa de «Nuevo» a «Calificado»']],sale:'',t:'Tiene correo y celular, así que la regla deja pasar. El prospecto se convierte en oportunidad: cambia el tipo, no hay copia.'},
+    {req:'PUT /oportunidades/OP-11199/etapa · «Propuesta»',cod:422,res:'detail: Desde «Calificado» solo se pasa a «Factibilidad confirmada» o a «Perdida».',db:[],sale:'',t:'Intenta saltarse una etapa. La regla lo rechaza con el motivo en palabras y no cambia nada en la base.'},
+    {req:'POST /oportunidades/OP-11199/factibilidad',cod:200,res:'factibilidad: si · inventario: NAP-ACA-13, 11 puertos libres',db:[['oportunidades','OP-11199 · factibilidad: todavia_no → si']],sale:'GET /factibilidad/DIR-ACA-13-206 al inventario; la respuesta se guarda en la oportunidad.',t:'Se le pregunta la factibilidad al inventario y se guarda. Ahora la oportunidad puede avanzar.'},
+    {req:'PUT …/etapa · «Factibilidad confirmada», y después «Propuesta»',cod:200,res:'etapa: Factibilidad confirmada · y después Propuesta',db:[['historial_etapas','Factibilidad confirmada · Propuesta'],['actividades','A-006482 y A-006483 · cambio_etapa']],sale:'',t:'Con la factibilidad en «si», las dos etapas pasan una tras otra.'},
+    {req:'PUT /oportunidades/OP-11199/etapa · «Ganada»',cod:200,res:'etapa: Ganada · cerrada: 2026-12-11 20:54 · estado_pedido: (vacío todavía)',db:[['historial_etapas','Propuesta cierra · Ganada abre'],['actividades','A-006484 · cambio_etapa · Pasa de «Propuesta» a «Ganada»']],sale:'POST /pedidos al ERP, después de responder (BackgroundTasks). Con eso termina el trabajo del CRM.',t:'La venta se gana. La respuesta ya salió y recién entonces el CRM avisa al ERP: por eso el estado del pedido todavía está vacío.'},
+    {req:'(llega del ERP) POST /eventos-pedido ×4 · evento_id y secuencia 1 a 4',cod:200,res:'resultado: aplicado, cuatro veces · estado_pedido: servicio_activo',db:[['eventos_pedido','EV-OP-11199-1 pedido_creado · -2 orden_en_curso · -3 instalacion_hecha · -4 servicio_activo (aplicado = 1)'],['actividades','A-006485 a A-006488 · estado_pedido · «El pedido PC-70001 está en …»'],['oportunidades','estado_pedido: servicio_activo']],sale:'Entran cuatro avisos del ERP con usuario svc-erp. Un evento repetido o fuera de orden se reconocería.',t:'El ERP crea el pedido PC-70001 y devuelve sus estados. Cada uno trae identificador y secuencia: así el CRM tolera un duplicado o un desorden.'},
+    {req:'POST /casos · cuenta 48214 · Carmen · prioridad alta',cod:201,res:'caso_id: CS-20608 · cola: soporte_tecnico · vence_respuesta: 2026-12-07 10:00 · vence_resolucion: 2026-12-07 17:00',db:[['casos','CS-20608 · cuenta 48214 · alta · soporte_tecnico · vence 10:00 y 17:00']],sale:'',t:'Un día llama Carmen por un caso nuevo (no es la luz roja de octubre): se abre y arranca el reloj del SLA, que cuenta solo horas hábiles (lunes a sábado, de 8 a 20).'}
+  ];
+  let paso=0;
+  function pintar(){
+    q('#c21l1-dots').innerHTML=P.map((x,i)=>'<i class="'+(i<paso?'on':'')+'"></i>').join('');
+    const p=paso>0?P[paso-1]:null;
+    q('#c21l1-req').innerHTML=p?'<code>'+p.req+'</code>':'<code>(todavía no ha pasado nada)</code>';
+    q('#c21l1-res').innerHTML=p?'<span class="c21l1-cod'+(p.cod>=400?' no':'')+'">'+p.cod+'</span> <code>'+p.res+'</code>':'';
+    let db='';
+    for(let i=0;i<paso;i++)P[i].db.forEach(f=>{db+='<div class="tb">'+f[0]+'</div><div'+(i===paso-1?' class="nu"':'')+'>'+f[1]+'</div>';});
+    q('#c21l1-db').innerHTML=db||'<div>(sin filas todavía)</div>';
+    q('#c21l1-out2').innerHTML=p&&p.sale?'<div>'+p.sale+'</div>':'<div>(nada en este paso)</div>';
+    q('#c21l1-out').innerHTML=p?'<span><b>Paso '+paso+' de '+P.length+'.</b> '+p.t+(p.cod===422?' <b class="warn">Una regla de negocio rechazó el cambio.</b>':'')+'</span>':'Pulsa «Paso siguiente» para seguir la venta de Paola Cevallos desde la consulta de cobertura hasta el caso de Carmen.';
+    q('#c21l1-sig').disabled=paso>=P.length;q('#c21l1-ant').disabled=paso<=0;
+  }
+  q('#c21l1-sig').onclick=()=>{paso++;pintar();};
+  q('#c21l1-ant').onclick=()=>{paso--;pintar();};
+  q('#c21l1-rei').onclick=()=>{paso=0;pintar();};
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="21-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const ET=['Nuevo','Calificado','Factibilidad confirmada','Propuesta','Ganada'];
+  const LINEA={
+    real:'if etapa_nueva in ("Factibilidad confirmada", "Propuesta") and op.get("factibilidad") != "si":',
+    sin:'# (la línea y su return se borraron)',
+    prop:'if etapa_nueva == "Propuesta" and op.get("factibilidad") != "si":',
+    floja:'if etapa_nueva in ("Factibilidad confirmada", "Propuesta") and op.get("factibilidad") == "no":',
+    inv:'if etapa_nueva in ("Factibilidad confirmada", "Propuesta") and op.get("factibilidad") == "si":'
+  };
+  const MOT='No se pasa a «Propuesta» sin factibilidad confirmada: la dirección debe tener cobertura.';
+  function puede(v,op,nueva){
+    const act=op.etapa;
+    if(act==='Ganada'||act==='Perdida')return[false,'La oportunidad ya está cerrada ('+act+').'];
+    if(nueva==='Perdida')return op.motivo?[true,'']:[false,'Para perderla hace falta el motivo de pérdida.'];
+    if(ET.indexOf(nueva)!==ET.indexOf(act)+1)return[false,'Desde «'+act+'» solo se pasa a «'+ET[ET.indexOf(act)+1]+'» o a «Perdida».'];
+    if(nueva==='Calificado'&&!(op.correo||op.celular))return[false,'Para calificar hace falta un correo o un celular del contacto.'];
+    const fc=nueva==='Factibilidad confirmada'||nueva==='Propuesta';
+    if(v==='real'&&fc&&op.fact!=='si')return[false,MOT];
+    if(v==='prop'&&nueva==='Propuesta'&&op.fact!=='si')return[false,MOT];
+    if(v==='floja'&&fc&&op.fact==='no')return[false,MOT];
+    if(v==='inv'&&fc&&op.fact==='si')return[false,MOT];
+    return[true,''];
+  }
+  const op=(e,f,m)=>({etapa:e,fact:f===undefined?'si':f,correo:'a@ejemplo.com',celular:null,motivo:m||''});
+  const T=[
+    ['test_no_se_pasa_a_propuesta_sin_factibilidad_confirmada','reglas',v=>{
+      const a=puede(v,op('Factibilidad confirmada','todavia_no'),'Propuesta');
+      if(a[0]||a[1].indexOf('factibilidad')<0)return 'esperaba un «no» con la palabra factibilidad y recibió '+(a[0]?'un «sí»':'otro motivo');
+      const b=puede(v,op('Factibilidad confirmada'),'Propuesta');
+      if(!b[0])return 'con factibilidad «si» esperaba (True, "") y recibió un «no»';return '';}],
+    ['test_las_etapas_se_recorren_de_una_en_una','reglas',v=>{const a=puede(v,op('Nuevo'),'Propuesta');return(!a[0]&&a[1].indexOf('Calificado')>=0)?'':'saltar de Nuevo a Propuesta debía rechazarse nombrando «Calificado»';}],
+    ['test_para_perder_hace_falta_un_motivo','reglas',v=>{if(puede(v,op('Calificado'),'Perdida')[0])return 'perder sin motivo debía rechazarse';return puede(v,op('Calificado','si','precio'),'Perdida')[0]?'':'perder con motivo debía aceptarse';}],
+    ['test_una_oportunidad_cerrada_no_se_mueve','reglas',v=>puede(v,op('Ganada'),'Perdida')[0]?'una oportunidad ganada no debía moverse':''],
+    ['test_se_pasa_a_propuesta_solo_con_factibilidad','API',v=>{
+      let o=op('Nuevo','todavia_no');
+      if(!puede(v,o,'Calificado')[0])return 'Nuevo a Calificado debía dar 200';
+      o.etapa='Calificado';
+      const r=puede(v,o,'Factibilidad confirmada');
+      if(r[0]||r[1].indexOf('factibilidad')<0)return 'sin factibilidad esperaba 422 con «factibilidad» y recibió 200';
+      o.fact='si';
+      if(!puede(v,o,'Factibilidad confirmada')[0])return 'con factibilidad «si» esperaba 200 y recibió 422';
+      o.etapa='Factibilidad confirmada';
+      return puede(v,o,'Propuesta')[0]?'':'con factibilidad «si», Propuesta debía dar 200';}],
+    ['test_perder_pide_motivo','API',v=>puede(v,op('Nuevo'),'Perdida')[0]?'esperaba 422 y recibió 200':'']
+  ];
+  function pintar(){
+    const v=q('#c21l2-v').value;
+    q('#c21l2-code').innerHTML='<span class="cam">'+(v==='real'?'':'')+LINEA[v].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>'+(v==='sin'?'':'\n        return False, f"No se pasa a «{etapa_nueva}» sin factibilidad confirmada: …"');
+    let pas=0,fal=[];
+    q('#c21l2-t').innerHTML=T.map(t=>{const e=t[2](v);if(!e)pas++;else fal.push(t[0]);
+      return '<li><span class="v'+(e?' f':'')+'">'+(e?'FALLA':'pasa')+'</span><div><code>'+t[0]+'</code> <span class="m">'+(t[1]==='API'?'prueba de la API (tests/test_api.py)':'prueba de la regla (tests/test_reglas.py)')+(e?' · assert: '+e:'')+'</span></div></li>';}).join('');
+    q('#c21l2-out').innerHTML='<span><b>'+pas+' de '+T.length+' pruebas pasan.</b> '+(v==='real'?'La regla del proyecto: todo en verde. Cambia la versión y mira cuál prueba lo nota.':
+      (fal.length?'<span class="warn">Fallan '+fal.length+': '+fal.join(', ')+'.</span> ':'')+(v==='prop'?'Solo la prueba de la API lo nota: la regla pura sigue protegiendo «Propuesta», pero la etapa «Factibilidad confirmada» quedó abierta. Por eso se prueba en dos capas.':(v==='sin'?'Sin la regla, un vendedor podría llevar a Propuesta una dirección sin red.':(v==='floja'?'Un «todavia_no» (la red está en construcción) pasaría como si hubiera cobertura.':'La regla invertida rechaza justo lo que debería dejar pasar.'))))+'</span>';
+  }
+  q('#c21l2-v').addEventListener('change',pintar);pintar();
+})();
+</script>
+</body>
+</html>

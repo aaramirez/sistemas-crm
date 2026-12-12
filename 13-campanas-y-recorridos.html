@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campañas y recorridos · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="campanas-y-recorridos">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 13 DE 21</span><h1>Campañas y recorridos: venta cruzada, venta de mejora y recuperación</h1><p class="lede">El CRM ya sabe quién es cada cliente, qué canal prefiere y a qué segmento pertenece. Este capítulo usa todo eso para decidir qué decirle, cuándo, por dónde y a quién dejar en paz, y para comprobar con un grupo de control si la campaña vendió o solo coincidió con una venta que de todos modos iba a ocurrir.</p></header>
+<section><div class="prose"><p><b>El problema que resuelve en el CRM de Fibra Ejemplo:</b> hasta aquí el CRM guarda quién es cada cliente (capítulo 2), a qué segmento pertenece (<a href="11-segmentacion.html">capítulo 11</a>) y por qué canal se le puede escribir (<a href="12-los-canales.html">capítulo 12</a>). Falta lo que une todo eso: qué se le ofrece, en qué orden, por qué canal, cuándo se calla el sistema y cómo sabe Mariana Lozano, la jefa de marketing, si la campaña sirvió.</p><p>Es el lunes 14 de septiembre de 2026. Mariana tiene en pantalla un segmento llamado <code>solo_internet</code>: clientes de Las Acacias que pagan internet y no tienen televisión (algunos tienen voz o Wi-Fi en malla). Quiere ofrecerles televisión, y el equipo discute tres cosas a la vez. Primera: qué mensaje. Segunda: por qué canal, porque unos contestan WhatsApp y otros solo leen el correo. Tercera, la que casi nadie discute y la que más importa: <b>¿cómo vamos a saber que vendió la campaña y no que esos clientes habrían pedido la televisión de todos modos?</b> Ese día se prepara «Televisión para quien solo tiene internet» (<code>acacias-tv-2026-09</code>) con una decisión que este capítulo va a defender: apartar a propósito a 23 clientes del segmento y no escribirles. Una nota sobre las cifras: ese día el segmento tenía 121 clientes y el de «Sube a 500» de noviembre, 92; hoy, en el <a href="11-segmentacion.html">capítulo 11</a>, son 141 y 95. Cada campaña se cuenta con la lista de su fecha.</p></div><div class="analogia"><b>Imagínalo así</b><p>En un barrio donde el cartero lleva veinte años, nadie recibe el mismo sobre. A la señora que tiene el plan de 200 le deja el volante de «sube a 500»; al vecino que se mudó, nada; al que pagó tarde el mes pasado, ni una oferta ese día, porque el cartero sabe que no es el momento. Tampoco toca el timbre tres veces el mismo día ni a las once de la noche. Y cuando termina la ronda, anota quién abrió la puerta y quién no. Una campaña de un CRM es ese cartero hecho de reglas: el mensaje correcto, a la persona correcta, por la puerta correcta, en el momento correcto, y una libreta donde se anota qué pasó. Lo difícil no es mandar el mensaje: es saber a quién no mandárselo y averiguar después si el mensaje cambió algo.</p></div></section>
+<section><h2>Venta cruzada y venta de mejora</h2><div class="prose"><p>Una <b>campaña</b> (<i>campaign</i>) es una acción de marketing con un público, una oferta, uno o varios canales, unas fechas y un resultado que se mide. Para quien ya es cliente hay dos clásicas, y se confunden fácil:</p><ul><li><b>Venta cruzada</b> (<i>cross-selling</i>): venderle algo distinto a lo que ya tiene. A quien solo tiene internet, la <b>« + TV»</b> (US$12 al mes, decodificador incluido) o el <b>«Wi-Fi en malla»</b> (US$8 al mes, con dos puntos de acceso extra) para la casa grande.</li><li><b>Venta de mejora</b> (<i>upselling</i>): venderle más de lo mismo. El paso de Hogar 200 a Hogar 500, de US$30 a US$45, que la campaña <b>«Sube a 500»</b> (<code>acacias-sube500-2026-11</code>) hace sin costo de cambio y el mismo día.</li></ul><p>Las dos son más baratas que una venta nueva por una razón simple: el cliente ya existe. No hay que captarlo (capítulo 3), ni preguntarle si la fibra llega a su casa (capítulo 4), ni instalar una acometida. El segmento sale de la base propia y la oferta se arma con lo que el CRM sabe de cada cuenta. Por eso se dice que la oferta tiene <b>elegibilidad</b> (<i>eligibility</i>): reglas que dicen quién puede recibirla. La televisión pide cuenta activa sin televisión y sin mora; «Sube a 500» pide plan de 200, y el «Wi-Fi en malla» tiene sentido en casas con muchos dispositivos y mala calidad de señal, datos que el CRM ya trae de la tabla de uso.</p></div><figure class="fig fig-esquema" id="13-diagrama-1"><div class="lienzo"><svg viewBox="0 0 990 450" style="min-width:760px" role="img" aria-label="Tres campañas de Fibra Ejemplo, de izquierda a derecha: segmento, oferta, canal y cómo se mide. Venta cruzada de televisión: segmento solo_internet con 121 clientes el 14 de septiembre y 141 hoy, oferta televisión por 12 dólares al mes con decodificador incluido, canales WhatsApp, correo y SMS con la plantilla oferta_tv, resultado 11 compras de 98 en tratamiento contra 1 de 23 en control. Venta de mejora Sube a 500: segmento hogar_200 con 92 clientes el 12 de noviembre y 95 hoy, de 30 a 45 dólares al mes sin costo de cambio y el mismo día, plantilla oferta_sube500, resultado 10 de 74 contra 1 de 18. Recuperación: 37 participantes, 23 exclientes y 14 suspendidos, descuento de retención del 20 por ciento durante seis meses, de 30 a 24 dólares, el canal que tenga permiso, resultado 1 de 26 contra 0 de 11, muy pocos para medir. Abajo: el CRM decide quién recibe qué oferta por qué canal y con qué permiso; el ERP ejecuta el pedido, la factura y el cobro.">
+  <defs>
+    <marker id="c13a-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="20" y="24" class="t t-xs t-b t-m">SEGMENTO DEL CRM</text>
+  <text x="270" y="24" class="t t-xs t-b t-m">OFERTA</text>
+  <text x="540" y="24" class="t t-xs t-b t-m">CANAL Y PLANTILLA</text>
+  <text x="780" y="24" class="t t-xs t-b t-m">CÓMO SE MIDE</text>
+
+  
+  <text x="20" y="48" class="t t-s t-b k-apl">VENTA CRUZADA</text>
+  <rect x="20" y="56" width="210" height="84" rx="8" class="c-apl"/>
+  <text x="125" y="84" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">solo_internet</text>
+  <text x="125" y="104" text-anchor="middle" class="t t-s">121 clientes sin televisión</text>
+  <text x="125" y="122" text-anchor="middle" class="t t-s t-m">14 sep. 2026 · hoy son 141</text>
+  <line x1="230" y1="98" x2="268" y2="98" class="ln" marker-end="url(#c13a-f)"/>
+  <rect x="270" y="56" width="230" height="84" rx="8" class="caja"/>
+  <text x="385" y="84" text-anchor="middle" class="t t-b">« + TV»: +US$12 al mes</text>
+  <text x="385" y="104" text-anchor="middle" class="t t-s">decodificador incluido</text>
+  <text x="385" y="122" text-anchor="middle" class="t t-s t-m">pide: cuenta activa, sin mora</text>
+  <line x1="500" y1="98" x2="538" y2="98" class="ln" marker-end="url(#c13a-f)"/>
+  <rect x="540" y="56" width="200" height="84" rx="8" class="caja"/>
+  <text x="640" y="84" text-anchor="middle" class="t t-b">WhatsApp, correo, SMS</text>
+  <text x="640" y="104" text-anchor="middle" class="t t-s">según permiso y preferencia</text>
+  <text x="640" y="122" text-anchor="middle" class="t t-s t-mono">oferta_tv</text>
+  <line x1="740" y1="98" x2="778" y2="98" class="ln" marker-end="url(#c13a-f)"/>
+  <rect x="780" y="56" width="190" height="84" rx="8" class="caja"/>
+  <text x="875" y="84" text-anchor="middle" class="t t-b">11 de 98 contra 1 de 23</text>
+  <text x="875" y="104" text-anchor="middle" class="t t-s">tratamiento y control</text>
+  <text x="875" y="122" text-anchor="middle" class="t t-s t-m">11,2 % contra 4,3 %</text>
+
+  
+  <text x="20" y="162" class="t t-s t-b k-red">VENTA DE MEJORA</text>
+  <rect x="20" y="170" width="210" height="84" rx="8" class="c-red"/>
+  <text x="125" y="198" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">hogar_200</text>
+  <text x="125" y="218" text-anchor="middle" class="t t-s">92 clientes con Hogar 200</text>
+  <text x="125" y="236" text-anchor="middle" class="t t-s t-m">12 nov. 2026 · hoy son 95</text>
+  <line x1="230" y1="212" x2="268" y2="212" class="ln" marker-end="url(#c13a-f)"/>
+  <rect x="270" y="170" width="230" height="84" rx="8" class="caja"/>
+  <text x="385" y="198" text-anchor="middle" class="t t-b">«Sube a 500»: de US$30 a US$45</text>
+  <text x="385" y="218" text-anchor="middle" class="t t-s">sin costo de cambio</text>
+  <text x="385" y="236" text-anchor="middle" class="t t-s t-m">el mismo día</text>
+  <line x1="500" y1="212" x2="538" y2="212" class="ln" marker-end="url(#c13a-f)"/>
+  <rect x="540" y="170" width="200" height="84" rx="8" class="caja"/>
+  <text x="640" y="198" text-anchor="middle" class="t t-b">WhatsApp, correo, SMS</text>
+  <text x="640" y="218" text-anchor="middle" class="t t-s">según permiso y preferencia</text>
+  <text x="640" y="236" text-anchor="middle" class="t t-s t-mono">oferta_sube500</text>
+  <line x1="740" y1="212" x2="778" y2="212" class="ln" marker-end="url(#c13a-f)"/>
+  <rect x="780" y="170" width="190" height="84" rx="8" class="caja"/>
+  <text x="875" y="198" text-anchor="middle" class="t t-b">10 de 74 contra 1 de 18</text>
+  <text x="875" y="218" text-anchor="middle" class="t t-s">tratamiento y control</text>
+  <text x="875" y="236" text-anchor="middle" class="t t-s t-m">13,5 % contra 5,6 %</text>
+
+  
+  <text x="20" y="276" class="t t-s t-b k-tra">RECUPERACIÓN</text>
+  <rect x="20" y="284" width="210" height="84" rx="8" class="c-tra"/>
+  <text x="125" y="312" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">recupera-2026-10</text>
+  <text x="125" y="332" text-anchor="middle" class="t t-s">23 exclientes y 14 suspendidos</text>
+  <text x="125" y="350" text-anchor="middle" class="t t-s t-m">37 participantes, 12 de octubre</text>
+  <line x1="230" y1="326" x2="268" y2="326" class="ln" marker-end="url(#c13a-f)"/>
+  <rect x="270" y="284" width="230" height="84" rx="8" class="caja"/>
+  <text x="385" y="312" text-anchor="middle" class="t t-b">Descuento de retención del 20 %</text>
+  <text x="385" y="332" text-anchor="middle" class="t t-s">seis meses: de US$30 a US$24</text>
+  <text x="385" y="350" text-anchor="middle" class="t t-s t-m">Rosa Aguirre, casa 266</text>
+  <line x1="500" y1="326" x2="538" y2="326" class="ln" marker-end="url(#c13a-f)"/>
+  <rect x="540" y="284" width="200" height="84" rx="8" class="caja"/>
+  <text x="640" y="312" text-anchor="middle" class="t t-b">El canal con permiso</text>
+  <text x="640" y="332" text-anchor="middle" class="t t-s">WhatsApp, correo o SMS</text>
+  <text x="640" y="350" text-anchor="middle" class="t t-s t-m">la llamada solo con permiso</text>
+  <line x1="740" y1="326" x2="778" y2="326" class="ln" marker-end="url(#c13a-f)"/>
+  <rect x="780" y="284" width="190" height="84" rx="8" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="875" y="312" text-anchor="middle" class="t t-b">1 de 26 contra 0 de 11</text>
+  <text x="875" y="332" text-anchor="middle" class="t t-s">muy pocos para medir</text>
+  <text x="875" y="350" text-anchor="middle" class="t t-s k-warm">no se puede concluir</text>
+
+  
+  <rect x="20" y="388" width="470" height="52" rx="8" class="d-oper"/>
+  <text x="34" y="410" class="t t-b k-oper">El CRM decide</text>
+  <text x="34" y="428" class="t t-s">quién recibe qué oferta, por qué canal y con qué permiso</text>
+  <rect x="520" y="388" width="450" height="52" rx="8" class="d-sis"/>
+  <text x="534" y="410" class="t t-b k-sis">El ERP ejecuta</text>
+  <text x="534" y="428" class="t t-s">el pedido, la factura y el cobro; los estados vuelven al CRM</text>
+</svg></div><figcaption><b>Tres campañas, tres segmentos, tres cobros.</b> De izquierda a derecha: el segmento que sale del CRM, la oferta con su precio mensual, el canal (WhatsApp, correo o SMS, <i>short message service</i>, el mensaje de texto corto del celular) y la plantilla (<i>template</i>: un mensaje ya escrito y aprobado, con huecos para el nombre) que se usa, y cómo se mide. Arriba, la venta cruzada de televisión (<code>solo_internet</code>, 121 clientes el 14 de septiembre y 141 hoy, +US$12 al mes). En el medio, la venta de mejora «Sube a 500» (<code>hogar_200</code>, 92 clientes el 12 de noviembre y 95 hoy, de US$30 a US$45). Abajo, la recuperación (37 participantes: 23 exclientes y 14 suspendidos, descuento de retención del 20 % por seis meses). En las tres, una parte del segmento queda apartada como grupo de control. La franja inferior recuerda quién ejecuta qué: el CRM decide la oferta; el pedido, la factura y el cobro son del ERP (<i>enterprise resource planning</i>, el sistema que lleva los pedidos, las facturas y los cobros).</figcaption></figure><div class="prose"><p>El pedido que nace cuando el cliente acepta (la televisión, el cambio de plan) sale del CRM y lo sigue el ERP, igual que una venta nueva; el recorrido completo está en el <a href="07-de-la-venta-a-la-activacion.html">capítulo 7</a>. Elena Paredes, la primera clienta de Las Acacias, lo vivió en esta campaña: recibió el WhatsApp de «Sube a 500» el jueves 12 de noviembre a las 10:00, contestó «sí» el domingo 15 a las 20:30 y la oportunidad <code>OP-11039</code> quedó ganada en ese mismo minuto. Antes, en septiembre, había caído en el grupo de control de la campaña de televisión: no recibió nada, y ese silencio es parte del experimento.</p><p>En otra empresa es lo mismo con otros nombres: una empresa de paneles solares le ofrece baterías a quien ya tiene paneles (cruzada) y más paneles a quien los llenó de sol (mejora); una aseguradora, el seguro de vida a quien ya tiene el del auto; una escuela en línea, el curso avanzado a quien terminó el básico; una mueblería, el comedor a quien compró la sala.</p></div></section>
+<section><h2>Recuperación: bajas, morosos y cotizaciones abandonadas</h2><div class="prose"><p>Recuperar a un cliente es más barato que captar uno nuevo y, sobre todo, se sabe más de él. La <b>recuperación</b> (<i>win-back</i>) tiene tres públicos que se tratan distinto:</p><ol class="steps"><li><span><b>Dados de baja.</b> Fibra Ejemplo tiene 32 bajas hasta el 30 de noviembre de 2026: 12 por competencia, 7 por precio, 5 por mala calidad, 4 por mudanza y 4 por mora. El motivo manda en la oferta. A quien se fue por precio se le ofrece un descuento; a quien se fue por calidad, primero una visita técnica de revisión, porque un descuento sobre un servicio que falla no lo trae de vuelta; a quien se mudó fuera de la red, nada, porque no hay qué ofrecerle. Por eso el segmento <code>bajas_recuperables</code> junta solo competencia, precio y mala calidad: 24 de las 32. La campaña real fue más ancha que esa regla: entre sus 23 exclientes hubo 3 bajas por mora y 1 por mudanza, a quienes la regla no les habría escrito.</span></li><li><span><b>Morosos reconectables.</b> Cuentas suspendidas por una factura vencida. Un caso típico es Marcos Ibáñez (cuenta 48037), que quedó suspendido por la factura de octubre de US$45,00: cuando salió la campaña del 12 de octubre todavía no lo era, y sería público de una próxima. El cobro, el corte y la reconexión son del ERP y del curso <a href="https://aaramirez.github.io/bss/10-cobranza.html" target="_blank" rel="noopener">BSS</a>; el CRM decide qué se les dice y por qué canal. La campaña <code>recupera-2026-10</code> escribió a 14 suspendidos entre sus 37 participantes y a todos les ofreció el mismo descuento de retención, no «ponerse al día»: en una próxima habría que decidir si a un moroso le toca primero el aviso de cobro.</span></li><li><span><b>Cotizaciones abandonadas.</b> Oportunidades que llegaron a «Propuesta» y se enfriaron: 113 se perdieron allí en la historia del proyecto. Un recordatorio a los pocos días, con la factibilidad ya confirmada, rescata algunas.</span></li></ol><p><b>Rosa Aguirre</b> es el caso de recuperación de este capítulo. Vivía en la casa 266 con Hogar 200 desde febrero de 2026 y se dio de baja el 21 de agosto por la oferta de un competidor. La campaña <code>recupera-2026-10</code> le propone volver con el <b>descuento de retención</b>, 20 % por seis meses: de US$30,00 a US$24,00 al mes. La cuenta es fácil de hacer: el descuento cuesta US$6,00 al mes durante seis meses, US$36,00 en total. Supón, como ejemplo, que cada mes de Rosa deja US$10,00 de margen (lo que queda después de los costos de servirla): esos US$36,00 se cubren con cuatro meses de margen, y con la permanencia de 12 meses que pide la oferta quedan US$120,00 de margen contra US$36,00 de descuento. Si Rosa se fuera al tercer mes, el descuento no se habría pagado.</p><p>En la historia del proyecto, la campaña salió el lunes 12 de octubre de 2026 (casi dos meses después de la baja). A Rosa le llegó un WhatsApp a las 11:37; lo abrió y no volvió. De los 37 participantes, una sola cuenta, de una excliente dada de baja por competencia, volvió el 4 de noviembre. Un caso entre 26 contactados. Más adelante hay que decidir qué se puede concluir de eso, y la respuesta incómoda es: casi nada.</p></div></section>
+<section><h2>Recorridos: disparadores, esperas, ramas y salidas</h2><div class="prose"><p>Una campaña de un solo mensaje es un envío. Casi todas las campañas útiles son varias cosas encadenadas: escribir, esperar, ver si el cliente contestó, probar otro canal. A eso se le llama <b>recorrido</b> (<i>journey</i>, <i>workflow</i> o <i>flujo de trabajo</i>): un diagrama que cada cliente recorre a su propio ritmo, con cuatro piezas.</p><ul><li><b>Disparador</b> (<i>trigger</i>): lo que mete a un cliente al recorrido. Puede ser un evento (se registró una baja), una fecha (30 días antes de que termine la permanencia), un cambio de campo (el segmento pasó a <code>en_riesgo</code>) o la entrada a una lista.</li><li><b>Espera</b> (<i>wait</i>): una pausa de tiempo («espera 3 días») o hasta que ocurra algo («espera hasta que conteste, con un máximo de 3 días»).</li><li><b>Rama</b> (<i>branch</i>): una condición que reparte a los clientes. Respondió o no respondió; abrió el correo o no; tiene permiso de WhatsApp o no.</li><li><b>Salida</b> (<i>exit</i>): lo que saca al cliente del recorrido antes del final: compró (la meta), pidió que no le escribieran, abrió un caso de servicio, o llegó al último paso sin respuesta.</li></ul><p>Cada cliente es una pequeña <b>máquina de estados</b> (<i>state machine</i>): en cada momento está en un solo paso, y el sistema lo mueve cuando se cumple una condición o pasa el tiempo. No es una lista de envíos: en el mismo minuto, cien clientes del mismo recorrido están en pasos diferentes.</p></div><figure class="fig fig-flujo" id="13-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 690" style="min-width:680px" role="img" aria-label="Diagrama de flujo del recorrido de recuperación de Rosa Aguirre. Disparador: entra al segmento bajas_recuperables. Filtro: si no tiene permiso vigente o está suprimida, sale sin mensaje. Día 0 a las 10:00 sale una plantilla de WhatsApp con el descuento de retención del 20 por ciento. Espera hasta 3 días o hasta que conteste. Si contestó, sale del recorrido y una persona de ventas la llama. Si no, el día 3 sale un correo con la oferta y espera 4 días más. Si contestó o compró, sale. Si no, el día 7 sale un SMS corto y el recorrido termina sin insistir. En cualquier punto, una compra o una baja de suscripción la saca del recorrido.">
+  <defs>
+    <marker id="c13b-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="c13b-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+    <marker id="c13b-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker>
+  </defs>
+
+  
+  <rect x="220" y="14" width="300" height="52" rx="10" class="c-enl"/>
+  <text x="370" y="36" text-anchor="middle" class="t t-b">Disparador</text>
+  <text x="370" y="54" text-anchor="middle" class="t t-s">entra a <tspan class="t-mono">bajas_recuperables</tspan> (Rosa, baja 21 de agosto)</text>
+  <line x1="370" y1="66" x2="370" y2="96" class="ln" marker-end="url(#c13b-f)"/>
+
+  
+  <polygon points="370,98 500,134 370,170 240,134" class="caja"/>
+  <text x="370" y="130" text-anchor="middle" class="t t-s t-b">¿Permiso vigente</text>
+  <text x="370" y="145" text-anchor="middle" class="t t-s t-b">y no suprimida?</text>
+  <line x1="500" y1="134" x2="590" y2="134" class="ln s-warm" marker-end="url(#c13b-w)"/>
+  <text x="545" y="126" text-anchor="middle" class="t t-s k-warm">no</text>
+  <rect x="592" y="112" width="270" height="44" rx="8" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="727" y="131" text-anchor="middle" class="t t-s t-b">Sale sin mensaje</text>
+  <text x="727" y="147" text-anchor="middle" class="t t-s t-m">mora, caso abierto, otro mensaje reciente</text>
+  <line x1="370" y1="170" x2="370" y2="200" class="ln" marker-end="url(#c13b-f)"/>
+  <text x="380" y="190" class="t t-s">sí</text>
+
+  
+  <rect x="220" y="202" width="300" height="56" rx="10" class="c-apl"/>
+  <text x="370" y="224" text-anchor="middle" class="t t-b">① Día 0, 10:00: WhatsApp</text>
+  <text x="370" y="242" text-anchor="middle" class="t t-s">plantilla de marketing con el descuento del 20 %</text>
+  <line x1="370" y1="258" x2="370" y2="284" class="ln" marker-end="url(#c13b-f)"/>
+
+  
+  <rect x="250" y="286" width="240" height="40" rx="20" class="caja" style="stroke-dasharray:5 4"/>
+  <text x="370" y="304" text-anchor="middle" class="t t-s t-b">Espera hasta 3 días</text>
+  <text x="370" y="318" text-anchor="middle" class="t t-s t-m">o hasta que conteste</text>
+  <line x1="370" y1="326" x2="370" y2="350" class="ln" marker-end="url(#c13b-f)"/>
+
+  
+  <polygon points="370,352 470,380 370,408 270,380" class="caja"/>
+  <text x="370" y="384" text-anchor="middle" class="t t-s t-b">¿Contestó?</text>
+  <line x1="470" y1="380" x2="590" y2="380" class="ln s-enl" style="stroke:var(--good)" marker-end="url(#c13b-g)"/>
+  <text x="530" y="372" text-anchor="middle" class="t t-s" style="fill:var(--good)">sí</text>
+  <rect x="592" y="358" width="270" height="44" rx="8" class="caja" style="stroke:var(--good);stroke-width:2"/>
+  <text x="727" y="377" text-anchor="middle" class="t t-s t-b">Sale: ventas la llama</text>
+  <text x="727" y="393" text-anchor="middle" class="t t-s t-m">con permiso de llamada o por su canal</text>
+  <line x1="370" y1="408" x2="370" y2="436" class="ln" marker-end="url(#c13b-f)"/>
+  <text x="380" y="426" class="t t-s">no</text>
+
+  
+  <rect x="220" y="438" width="300" height="56" rx="10" class="c-apl"/>
+  <text x="370" y="460" text-anchor="middle" class="t t-b">② Día 3: correo</text>
+  <text x="370" y="478" text-anchor="middle" class="t t-s">la oferta con el enlace para volver</text>
+  <line x1="370" y1="494" x2="370" y2="518" class="ln" marker-end="url(#c13b-f)"/>
+
+  
+  <rect x="250" y="520" width="240" height="36" rx="18" class="caja" style="stroke-dasharray:5 4"/>
+  <text x="370" y="543" text-anchor="middle" class="t t-s t-b">Espera 4 días más</text>
+  <line x1="370" y1="556" x2="370" y2="578" class="ln" marker-end="url(#c13b-f)"/>
+  <polygon points="370,580 480,606 370,632 260,606" class="caja"/>
+  <text x="370" y="603" text-anchor="middle" class="t t-s t-b">¿Contestó</text>
+  <text x="370" y="617" text-anchor="middle" class="t t-s t-b">o compró?</text>
+  <line x1="480" y1="606" x2="590" y2="606" class="ln" style="stroke:var(--good)" marker-end="url(#c13b-g)"/>
+  <text x="535" y="598" text-anchor="middle" class="t t-s" style="fill:var(--good)">sí</text>
+  <rect x="592" y="584" width="270" height="44" rx="8" class="caja" style="stroke:var(--good);stroke-width:2"/>
+  <text x="727" y="603" text-anchor="middle" class="t t-s t-b">Sale: meta cumplida o respuesta</text>
+  <text x="727" y="619" text-anchor="middle" class="t t-s t-m">se registra en la línea de tiempo</text>
+  <line x1="370" y1="632" x2="370" y2="656" class="ln" marker-end="url(#c13b-f)"/>
+  <text x="380" y="648" class="t t-s">no</text>
+  <rect x="150" y="658" width="440" height="28" rx="8" class="c-apl"/>
+  <text x="370" y="677" text-anchor="middle" class="t t-s t-b">③ Día 7: SMS corto y fin del recorrido, sin insistir más</text>
+
+  
+  <rect x="20" y="206" width="170" height="108" rx="8" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="105" y="230" text-anchor="middle" class="t t-s t-b k-warm">EN CUALQUIER PUNTO</text>
+  <text x="105" y="250" text-anchor="middle" class="t t-s">compra, o pide</text>
+  <text x="105" y="265" text-anchor="middle" class="t t-s">dejar de recibir</text>
+  <text x="105" y="280" text-anchor="middle" class="t t-s">mensajes: sale del</text>
+  <text x="105" y="295" text-anchor="middle" class="t t-s">recorrido al instante</text>
+</svg></div><figcaption><b>El recorrido de recuperación de Rosa.</b> Se lee de arriba hacia abajo. El disparador es la entrada al segmento <code>bajas_recuperables</code>. Primero pasan por los filtros: permiso vigente y supresión. Luego sale una plantilla de WhatsApp con el descuento de retención; el recorrido espera 3 días, o hasta que Rosa conteste. Si contestó, el recorrido termina y una persona de ventas la llama; si no, sale un correo y espera 4 días más; si sigue sin respuesta, sale un SMS corto y el recorrido termina. En cualquier punto, una compra o una baja de suscripción la saca del recorrido. Los rombos son ramas, los rectángulos con borde cálido son salidas.</figcaption></figure><div class="lab" id="13-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diseña un recorrido</h3></div><p class="hint">Cien clientes simulados de Las Acacias (con permisos, canal preferido y reacciones fijas) recorren el recorrido que armas: elige el canal de cada uno de los tres pasos y los días de espera entre ellos, y decide si el recorrido respeta los permisos y el canal preferido. Mira por qué rama sale cada cliente, cuántos compran, cuántos reciben mensajes de más y a cuántos nunca se les pudo escribir.</p><style>
+[id="13-lab-1"] .c13l1-fila{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font:500 .9rem var(--f-display)}
+[id="13-lab-1"] .c13l1-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 14px}
+[id="13-lab-1"] .c13l1-paso{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card)}
+[id="13-lab-1"] .c13l1-paso b{color:var(--ink);font-size:.9rem}
+[id="13-lab-1"] .c13l1-mapa{width:100%;max-width:640px;display:block;margin:0 auto}
+[id="13-lab-1"] .c13l1-mapa svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px}
+[id="13-lab-1"] .c13l1-mapa circle{stroke-width:1.6}
+[id="13-lab-1"] .c13l1-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+[id="13-lab-1"] .c13l1-kpi div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}
+[id="13-lab-1"] .c13l1-kpi b{display:block;font:700 1.25rem var(--f-mono);color:var(--ink)}
+[id="13-lab-1"] .c13l1-kpi span{font:500 .76rem var(--f-display);color:var(--muted)}
+</style>
+<div class="c13l1-pasos" role="group" aria-label="Los tres pasos del recorrido">
+  <label class="c13l1-paso"><b>Paso 1: el día 0</b>Canal
+    <select id="c13l1-c1" aria-label="Canal del paso 1"><option value="pref">el preferido de cada cliente</option><option value="wa" selected>WhatsApp</option><option value="co">correo</option><option value="sm">SMS</option><option value="ll">llamada</option><option value="no">ninguno</option></select></label>
+  <label class="c13l1-paso"><b>Paso 2</b>Canal
+    <select id="c13l1-c2" aria-label="Canal del paso 2"><option value="pref">el preferido de cada cliente</option><option value="wa">WhatsApp</option><option value="co" selected>correo</option><option value="sm">SMS</option><option value="ll">llamada</option><option value="no">ninguno</option></select></label>
+  <label class="c13l1-paso"><b>Paso 3</b>Canal
+    <select id="c13l1-c3" aria-label="Canal del paso 3"><option value="pref">el preferido de cada cliente</option><option value="wa">WhatsApp</option><option value="co">correo</option><option value="sm" selected>SMS</option><option value="ll">llamada</option><option value="no">ninguno</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Espera entre el paso 1 y el 2 <output id="c13l1-w1v">3 días</output><input type="range" id="c13l1-w1" min="0" max="7" step="1" value="3" aria-label="Días de espera entre el paso 1 y el paso 2"></label>
+  <label class="ctl">Espera entre el paso 2 y el 3 <output id="c13l1-w2v">4 días</output><input type="range" id="c13l1-w2" min="0" max="7" step="1" value="4" aria-label="Días de espera entre el paso 2 y el paso 3"></label>
+</div>
+<div class="c13l1-fila">
+  <label><input type="checkbox" id="c13l1-perm" checked> Respetar los permisos (si el canal no tiene permiso, el paso no se envía)</label>
+  <span class="btns"><button type="button" id="c13l1-rosa">El recorrido de Rosa</button><button type="button" id="c13l1-spam">Todo por WhatsApp, sin esperas</button><button type="button" id="c13l1-pref">Siempre el canal preferido</button></span>
+</div>
+<div class="c13l1-mapa"><svg id="c13l1-svg" viewBox="0 0 640 176" role="img" aria-label="Cien clientes simulados, uno por círculo, coloreados por cómo termina cada uno el recorrido"></svg></div>
+<div class="legend" id="c13l1-ley"></div>
+<div class="c13l1-kpi" id="c13l1-kpi"></div>
+<div class="readout texto" id="c13l1-out" aria-live="polite"></div>
+<p class="hint">Cien clientes inventados, siempre los mismos (semilla fija). Cada uno tiene un canal preferido, permisos por canal (la llamada casi nunca los tiene) y una reacción fija a cada canal: si contesta o compra y en cuántos días. «Compra» incluye contestar que sí. Los porcentajes de reacción son supuestos del laboratorio, no medidas del proyecto. Si esperas menos que lo que tarda un cliente en contestar, el siguiente mensaje sale «de más». Al apagar los permisos, los mensajes salen igual y se cuentan los que no debieron salir.</p></div></section>
+<section><h2>Orquestación entre canales</h2><div class="prose"><p>La <b>orquestación</b> (<i>orchestration</i>) decide, para cada cliente y en cada paso, <b>por cuál canal</b> se le escribe. Tiene tres reglas, y la tercera es la que más se olvida:</p><ol class="steps"><li><span><b>Primero el permiso.</b> Un canal sin consentimiento vigente no existe para esa persona (el <a href="14-consentimiento-y-privacidad.html">capítulo 14</a> lo desarrolla).</span></li><li><span><b>Después la preferencia.</b> Entre los canales permitidos, el que el cliente prefiere. El CRM guarda el campo <code>canal_preferido</code>, y los datos del proyecto lo reparten así: WhatsApp 664 contactos, correo 243, llamada 176, SMS 116.</span></li><li><span><b>Preferencia no es permiso.</b> Rosa dijo que prefiere que la llamen, pero en su historial de consentimientos no hay ningún permiso de llamada: solo correo, WhatsApp y SMS. Un recorrido ingenuo la pondría en la cola de llamadas; uno bien hecho usa el primer canal permitido, que en su caso es WhatsApp. Lo mismo le pasa a Julio Rivero, que también prefiere llamada y tampoco tiene ese permiso.</span></li></ol><p>Dos detalles de cada canal cambian lo que el recorrido puede hacer. Fuera de la ventana de 24 horas de WhatsApp (que se abre cuando el cliente escribe, como se vio en el <a href="12-los-canales.html">capítulo 12</a>), solo se puede mandar una plantilla aprobada (el mensaje preaprobado), y una de la categoría marketing tiene un costo por mensaje; el texto libre responde con el código de error 409 (<i>conflict</i>, «no se puede ahora») y el motivo <code>fuera_de_ventana</code>. Y toda campaña tiene un horario: los envíos de las tres campañas con grupo de control salen entre las 10:00 y las 12:00, no a medianoche (la preventa de Los Robles, sin control, salió entre las 09:03 y las 20:59, y el <a href="14-consentimiento-y-privacidad.html">capítulo 14</a> la audita).</p></div><figure class="fig fig-flujo" id="13-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:760px" role="img" aria-label="Diagrama de flujo de cómo se elige el canal de cada paso de un recorrido. Un cliente llega a un paso de envío. Primera pregunta: ¿está suprimido hoy por mora, caso abierto, cliente nuevo u otro mensaje reciente? Si sí, sale sin recibir nada. Si no, segunda pregunta: ¿su canal preferido tiene permiso vigente? Si sí, se usa el preferido. Si no, tercera pregunta: ¿algún canal de la reserva, WhatsApp, correo o SMS, tiene permiso vigente? Si sí, se usa el primero con permiso. Si no, el cliente sale por sin canal y se anota en la ficha para pedirle permiso en la próxima interacción. A la derecha, el caso de Rosa Aguirre: prefiere llamada, solo tiene permisos de correo, WhatsApp y SMS, así que la segunda pregunta da no y la tercera da sí con WhatsApp.">
+  <defs>
+    <marker id="c13c-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="c13c-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+    <marker id="c13c-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker>
+  </defs>
+
+  <rect x="110" y="14" width="260" height="40" rx="20" class="c-enl"/>
+  <text x="240" y="39" text-anchor="middle" class="t t-b">Cliente en un paso de envío</text>
+  <line x1="240" y1="54" x2="240" y2="80" class="ln" marker-end="url(#c13c-f)"/>
+
+  
+  <polygon points="240,82 390,130 240,178 90,130" class="caja"/>
+  <text x="240" y="118" text-anchor="middle" class="t t-s t-b">¿Suprimido hoy?</text>
+  <text x="240" y="133" text-anchor="middle" class="t t-s t-m">mora, caso abierto,</text>
+  <text x="240" y="147" text-anchor="middle" class="t t-s t-m">cliente nuevo, otro mensaje</text>
+  <line x1="390" y1="130" x2="470" y2="130" class="ln s-warm" marker-end="url(#c13c-w)"/>
+  <text x="430" y="122" text-anchor="middle" class="t t-s k-warm">sí</text>
+  <rect x="472" y="110" width="210" height="40" rx="8" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="577" y="134" text-anchor="middle" class="t t-s t-b">Sale sin recibir nada</text>
+  <line x1="240" y1="178" x2="240" y2="206" class="ln" marker-end="url(#c13c-f)"/>
+  <text x="250" y="198" class="t t-s">no</text>
+
+  
+  <polygon points="240,208 390,256 240,304 90,256" class="caja"/>
+  <text x="240" y="244" text-anchor="middle" class="t t-s t-b">¿Su canal preferido</text>
+  <text x="240" y="259" text-anchor="middle" class="t t-s t-b">tiene permiso</text>
+  <text x="240" y="274" text-anchor="middle" class="t t-s t-b">vigente?</text>
+  <line x1="390" y1="256" x2="470" y2="256" class="ln" style="stroke:var(--good)" marker-end="url(#c13c-g)"/>
+  <text x="430" y="248" text-anchor="middle" class="t t-s" style="fill:var(--good)">sí</text>
+  <rect x="472" y="236" width="210" height="40" rx="8" class="c-enl"/>
+  <text x="577" y="260" text-anchor="middle" class="t t-s t-b">Usa el canal preferido</text>
+  <line x1="240" y1="304" x2="240" y2="332" class="ln" marker-end="url(#c13c-f)"/>
+  <text x="250" y="324" class="t t-s">no</text>
+
+  
+  <polygon points="240,334 390,384 240,434 90,384" class="caja"/>
+  <text x="240" y="372" text-anchor="middle" class="t t-s t-b">¿Algún canal de la</text>
+  <text x="240" y="387" text-anchor="middle" class="t t-s t-b">reserva tiene permiso?</text>
+  <text x="240" y="402" text-anchor="middle" class="t t-s t-m">WhatsApp, correo, SMS</text>
+  <line x1="390" y1="384" x2="470" y2="384" class="ln" style="stroke:var(--good)" marker-end="url(#c13c-g)"/>
+  <text x="430" y="376" text-anchor="middle" class="t t-s" style="fill:var(--good)">sí</text>
+  <rect x="472" y="364" width="210" height="40" rx="8" class="c-enl"/>
+  <text x="577" y="388" text-anchor="middle" class="t t-s t-b">Usa el primero con permiso</text>
+  <line x1="240" y1="434" x2="240" y2="466" class="ln s-warm" marker-end="url(#c13c-w)"/>
+  <text x="250" y="456" class="t t-s">no</text>
+
+  <rect x="60" y="468" width="360" height="62" rx="8" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="240" y="492" text-anchor="middle" class="t t-s t-b">Sale por «sin canal»</text>
+  <text x="240" y="508" text-anchor="middle" class="t t-s">se anota en la ficha para pedirle permiso</text>
+  <text x="240" y="522" text-anchor="middle" class="t t-s">en la próxima interacción</text>
+
+  
+  <rect x="712" y="70" width="236" height="440" rx="10" class="caja"/>
+  <text x="830" y="96" text-anchor="middle" class="t t-xs t-b t-m">EL CASO DE ROSA</text>
+  <text x="830" y="120" text-anchor="middle" class="t t-b">Rosa Aguirre</text>
+  <text x="830" y="137" text-anchor="middle" class="t t-s t-mono">cuenta 48266</text>
+  <text x="830" y="170" text-anchor="middle" class="t t-s t-b">Canal preferido</text>
+  <rect x="772" y="178" width="116" height="26" rx="13" class="c-tra"/>
+  <text x="830" y="196" text-anchor="middle" class="t t-s t-b">llamada</text>
+  <text x="830" y="232" text-anchor="middle" class="t t-s t-b">Permisos vigentes</text>
+  <rect x="738" y="242" width="84" height="24" rx="12" class="c-enl"/>
+  <text x="780" y="258" text-anchor="middle" class="t t-s">correo</text>
+  <rect x="828" y="242" width="100" height="24" rx="12" class="c-enl"/>
+  <text x="878" y="258" text-anchor="middle" class="t t-s">WhatsApp</text>
+  <rect x="738" y="274" width="84" height="24" rx="12" class="c-enl"/>
+  <text x="780" y="290" text-anchor="middle" class="t t-s">SMS</text>
+  <rect x="828" y="274" width="100" height="24" rx="12" class="caja" style="stroke:var(--warm);stroke-dasharray:4 3"/>
+  <text x="878" y="290" text-anchor="middle" class="t t-s k-warm">llamada: no hay</text>
+  <text x="830" y="334" text-anchor="middle" class="t t-s t-b">Qué pasa en el diagrama</text>
+  <text x="830" y="354" text-anchor="middle" class="t t-s">1. No está suprimida.</text>
+  <text x="830" y="372" text-anchor="middle" class="t t-s">2. La llamada no tiene</text>
+  <text x="830" y="387" text-anchor="middle" class="t t-s">permiso: la respuesta es no.</text>
+  <text x="830" y="405" text-anchor="middle" class="t t-s">3. WhatsApp sí lo tiene.</text>
+  <rect x="750" y="424" width="160" height="40" rx="8" class="c-apl"/>
+  <text x="830" y="448" text-anchor="middle" class="t t-s t-b">Se le escribe por WhatsApp</text>
+  <text x="830" y="490" text-anchor="middle" class="t t-s t-m">preferir no es poder</text>
+</svg></div><figcaption><b>Cómo se elige el canal de cada paso.</b> Una cadena de decisiones, de arriba hacia abajo, para un cliente que llegó a un paso de envío. ¿Está suprimido hoy (mora, caso abierto, cliente nuevo, otro mensaje reciente)? Si sí, sale sin recibir nada. Si no: ¿su canal preferido tiene permiso vigente? Si sí, se usa. Si no, se prueba el siguiente canal de la reserva (WhatsApp, correo, SMS) con permiso vigente. Si ninguno lo tiene, el cliente sale por «sin canal» y se anota en la ficha para pedirle permiso en la próxima interacción. Al lado, el caso de Rosa: prefiere llamada, no tiene permiso de llamada, el primer canal con permiso es WhatsApp.</figcaption></figure><div class="prose"><p>En la campaña de recuperación del proyecto, las reglas dejan 27 de los 37 participantes con canal: 12 por WhatsApp, 14 por correo y 1 por SMS. Los otros 10 son los que habían recibido otro mensaje de marketing 28 días antes, y ya se habla de ellos en la sección siguiente.</p></div></section>
+<section><h2>Frecuencia máxima y supresión</h2><div class="prose"><p>El peor enemigo de una campaña es la campaña de al lado. Cada área tiene su propio calendario: marketing con su oferta, cobranza con su recordatorio, servicio con su encuesta. Si nadie los junta, el mismo cliente recibe cuatro mensajes en tres días y responde con el botón de «dejar de recibir». Dos reglas lo evitan.</p><p>La <b>frecuencia máxima</b> (<i>frequency cap</i>) limita cuántos mensajes de marketing recibe un cliente en una ventana: por ejemplo, uno cada 30 días. La <b>supresión</b> (<i>suppression</i>) excluye de la campaña a quien en ese momento no debería recibirla:</p><ul><li>el que <b>ya compró</b> lo que se ofrece (a quien ya tiene televisión no se le ofrece televisión);</li><li>el que <b>tiene un caso abierto</b>, porque nadie quiere una oferta mientras no tiene internet;</li><li>el que <b>está en mora</b>: la ofrece el cobrador, no el vendedor;</li><li>el cliente <b>nuevo</b>, con menos de 30 días: está en su bienvenida, no en su segunda venta;</li><li>y, según la campaña, el que está <b>dado de baja</b> (menos en la de recuperación, que es justo para ellos).</li></ul><p>Lo que muestran los datos es incómodo. La campaña «Sube a 500» no aplicó estas reglas, y con ellas habría dejado fuera a 22 de los 92 participantes de noviembre (hoy el segmento tiene 95): 13 en mora, 8 cuentas nuevas y 2 con un caso abierto (una cuenta cae en dos reglas). A la de televisión le habrían sobrado 20 de los 121 de septiembre (hoy son 141): 14 cuentas nuevas, 4 en mora y 2 con un caso abierto. Es la diferencia entre una campaña y un ataque de mensajes.</p></div><figure class="fig fig-esquema" id="13-diagrama-4"><div class="lienzo"><svg viewBox="0 0 980 420" style="min-width:760px" role="img" aria-label="Las supresiones de la campaña Sube a 500, una por una, como barras horizontales. Participantes del segmento hogar_200 el 12 de noviembre de 2026 a las 9:00: 92. Se quitan 13 en mora con una factura vencida sin pagar, 8 cuentas nuevas con menos de 30 días de alta y 2 con un caso de servicio abierto; como una cuenta cae en dos reglas, se quitan 22 cuentas distintas. Quedan 70. A la derecha, una advertencia: la supresión se aplica antes de sortear el grupo de control, porque si se aplica después, control y tratamiento dejan de ser comparables.">
+  <text x="20" y="24" class="t t-xs t-b t-m">REGLA</text>
+  <text x="350" y="24" class="t t-xs t-b t-m">CUENTAS (1 BARRA = 92 PARTICIPANTES COMO MÁXIMO)</text>
+
+  
+  <text x="20" y="62" class="t t-b">Participantes de <tspan class="t-mono" style="font-size:12px">hogar_200</tspan></text>
+  <text x="20" y="78" class="t t-s t-m">12 de noviembre de 2026, 9:00</text>
+  <rect x="350" y="42" width="423" height="40" rx="6" class="c-red"/>
+  <text x="780" y="68" class="t t-b" style="font-size:20px">92</text>
+
+  <text x="20" y="128" class="t t-b">En mora</text>
+  <text x="20" y="144" class="t t-s t-m">factura vencida sin pagar</text>
+  <rect x="350" y="108" width="60" height="40" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="420" y="134" class="t t-b k-warm" style="font-size:20px">13</text>
+
+  <text x="20" y="188" class="t t-b">Cuentas nuevas</text>
+  <text x="20" y="204" class="t t-s t-m">menos de 30 días de alta</text>
+  <rect x="410" y="168" width="37" height="40" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="457" y="194" class="t t-b k-warm" style="font-size:20px">8</text>
+
+  <text x="20" y="248" class="t t-b">Con un caso abierto</text>
+  <text x="20" y="264" class="t t-s t-m">sin internet o Wi-Fi lento sin resolver</text>
+  <rect x="447" y="228" width="9" height="40" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="466" y="254" class="t t-b k-warm" style="font-size:20px">2</text>
+
+  <text x="20" y="308" class="t t-b">Una cuenta en dos reglas</text>
+  <text x="20" y="324" class="t t-s t-m">13 + 8 + 2 = 23, pero son 22 distintas</text>
+  <rect x="350" y="288" width="4" height="40" rx="2" style="fill:var(--warm)"/>
+  <text x="364" y="314" class="t t-s t-m">se cuenta una sola vez</text>
+
+  <text x="20" y="378" class="t t-b">Quedan</text>
+  <text x="20" y="394" class="t t-s t-m">reciben la oferta, o son del control</text>
+  <rect x="350" y="358" width="322" height="40" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+  <text x="682" y="384" class="t t-b" style="font-size:20px;fill:var(--good)">70</text>
+
+  <rect x="720" y="150" width="244" height="172" rx="10" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="842" y="176" text-anchor="middle" class="t t-xs t-b k-warm">ANTES DEL SORTEO</text>
+  <text x="842" y="200" text-anchor="middle" class="t t-s">La supresión se aplica a todos,</text>
+  <text x="842" y="216" text-anchor="middle" class="t t-s">y después se sortea el control</text>
+  <text x="842" y="232" text-anchor="middle" class="t t-s">entre los 70 que quedan.</text>
+  <text x="842" y="258" text-anchor="middle" class="t t-s t-m">Si se suprime solo del tratamiento,</text>
+  <text x="842" y="274" text-anchor="middle" class="t t-s t-m">el control conserva a los morosos</text>
+  <text x="842" y="290" text-anchor="middle" class="t t-s t-m">y a los casos abiertos, y los dos</text>
+  <text x="842" y="306" text-anchor="middle" class="t t-s t-m">grupos dejan de ser comparables.</text>
+</svg></div><figcaption><b>Las supresiones de «Sube a 500», una por una.</b> Un embudo horizontal con las cuentas que entraron en el segmento <code>hogar_200</code> el 12 de noviembre de 2026 a las 9:00: 92 participantes. Cada barra quita a quienes tienen un motivo para no recibir la oferta ese día: 13 en mora (con una factura vencida sin pagar), 8 cuentas nuevas (menos de 30 días de alta), 2 con un caso de servicio abierto. Como una cuenta cae en dos reglas, se quitan 22 cuentas distintas y quedan 70. A la derecha, la advertencia: la supresión se aplica <b>antes</b> de sortear el grupo de control; si se aplica después, el control y el tratamiento dejan de ser comparables.</figcaption></figure><div class="prose"><p>Hay un orden que importa mucho: <b>primero la supresión, después el sorteo del grupo de control</b>. Si se sortea primero y se suprime después solo del tratamiento, el control queda con clientes en mora y casos abiertos que el tratamiento ya no tiene, y la comparación se tuerce. Todos los participantes, de los dos grupos, pasan por las mismas reglas.</p></div><div class="lab" id="13-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Frecuencia y supresión</h3></div><p class="hint">Los 250 participantes de las tres campañas reales del proyecto (televisión del 14 de septiembre, recuperación del 12 de octubre y «Sube a 500» del 12 de noviembre), con la marca de qué regla de supresión les toca. Enciende y apaga cada regla y mueve los días mínimos entre dos mensajes de marketing: mira a cuántos se les deja fuera en cada campaña, cuántos clientes recibieron dos o tres mensajes en dos meses y qué cuentas pasan de recibir varios a recibir uno.</p><style>
+[id="13-lab-2"] .c13l2-fila{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font:500 .9rem var(--f-display)}
+[id="13-lab-2"] .c13l2-camp{display:grid;gap:10px}
+[id="13-lab-2"] .c13l2-c{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);display:grid;gap:5px}
+[id="13-lab-2"] .c13l2-c h4{margin:0;font:700 .9rem var(--f-display);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+[id="13-lab-2"] .c13l2-c h4 small{font:500 .78rem var(--f-display);color:var(--muted)}
+[id="13-lab-2"] .c13l2-barra{display:flex;height:22px;border-radius:5px;overflow:hidden;background:var(--grid)}
+[id="13-lab-2"] .c13l2-barra i{display:block;height:100%;min-width:0;transition:width .25s}
+[id="13-lab-2"] .c13l2-ok{background:var(--good)}
+[id="13-lab-2"] .c13l2-no{background:var(--warm)}
+[id="13-lab-2"] .c13l2-reglas{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .78rem var(--f-mono);color:var(--muted)}
+[id="13-lab-2"] .c13l2-hist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card)}
+[id="13-lab-2"] .c13l2-h{display:grid;gap:4px;text-align:center;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="13-lab-2"] .c13l2-pares{display:flex;gap:6px;align-items:flex-end;justify-content:center;height:110px}
+[id="13-lab-2"] .c13l2-pares div{width:34px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font:700 .75rem var(--f-mono);color:var(--ink);height:100%}
+[id="13-lab-2"] .c13l2-pares i{display:block;width:100%;border-radius:3px 3px 0 0}
+[id="13-lab-2"] .c13l2-sin{background:var(--muted)}
+[id="13-lab-2"] .c13l2-con{background:var(--accent)}
+[id="13-lab-2"] .c13l2-ley{display:flex;gap:14px;justify-content:center;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="13-lab-2"] .c13l2-ley i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style>
+<div class="c13l2-fila" role="group" aria-label="Reglas de supresión">
+  <label><input type="checkbox" id="c13l2-mora" checked> en mora</label>
+  <label><input type="checkbox" id="c13l2-caso" checked> con un caso abierto</label>
+  <label><input type="checkbox" id="c13l2-nuevo" checked> cuenta nueva (menos de 30 días)</label>
+  <span class="btns"><button type="button" id="c13l2-nada">Sin reglas: lo que pasó</button><button type="button" id="c13l2-todas">Todas las reglas, tope de 30 días</button></span>
+</div>
+<div class="ctls">
+  <label class="ctl">Días mínimos entre dos mensajes de marketing <output id="c13l2-nv">30 días</output><input type="range" id="c13l2-n" min="0" max="60" step="1" value="30" aria-label="Días mínimos entre dos mensajes de marketing a la misma cuenta; cero apaga la regla"></label>
+</div>
+<div class="c13l2-camp" id="c13l2-camp"></div>
+<div class="c13l2-hist" id="c13l2-hist"></div>
+<div class="c13l2-ley"><span><i class="c13l2-sin"></i>sin reglas</span><span><i class="c13l2-con"></i>con las reglas</span></div>
+<div class="readout texto" id="c13l2-out" aria-live="polite"></div>
+<p class="hint">Los 250 participantes (tratamiento y control) de las tres campañas con grupo de control del proyecto: televisión (14 de septiembre de 2026, 121), recuperación (12 de octubre, 37) y «Sube a 500» (12 de noviembre, 92). Las marcas de mora (factura vencida sin pagar), caso abierto y cuenta nueva se calculan al inicio de cada campaña, y los días desde el mensaje anterior salen de los envíos reales. En la recuperación no suprimen la mora ni la baja: son el público. El control se evalúa igual que el tratamiento, y por eso el histograma cuenta solo a quienes de verdad habrían recibido el mensaje (el tratamiento). Es lo mismo que calcula <code>python -m cap13.recorrido</code>.</p></div><div class="prose"><p><i>Esta sección tiene código; si no programas, lee los resultados de la práctica y sigue.</i></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mira a quién no se le debió escribir</h3></div><p>Con el proyecto <code>crm-ejemplo</code> vas a aplicar las reglas del capítulo a las campañas reales del proyecto, sin mandar nada, y a ver el recorrido de Elena contra el simulador de WhatsApp. El proyecto se instala como explica el <a href="01-que-es-un-crm.html">capítulo 1</a> y el <code>README.md</code>; los comandos van desde la carpeta <code>crm-ejemplo</code>, con el entorno virtual activado y la base cargada con:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.cargar</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Y ahora, a mirar:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap13.recorrido --campana acacias-sube500-2026-11</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap13.recorrido --campana recupera-2026-10</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Los dos primeros comandos solo leen la base y no escriben nada; el de Elena, el cuarto paso, sí escribe, y se avisa allá. Para cada participante revisa el permiso vigente en el historial de consentimientos, elige el canal con la regla del capítulo (el preferido si tiene permiso; si no, WhatsApp, correo o SMS) y calcula las supresiones al inicio de la campaña. La parte que decide el canal es esta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">preferido = contacto["canal_preferido"]</span>
+<span class="ln">if preferido and permiso_vigente(con, contacto["contacto_id"], preferido, momento):</span>
+<span class="ln">    return preferido, "su canal preferido"</span>
+<span class="ln">for canal in CANALES:                      # la reserva: whatsapp, correo, sms</span>
+<span class="ln">    if permiso_vigente(con, contacto["contacto_id"], canal, momento):</span>
+<span class="ln">        return canal, f"el preferido ({preferido}) no tiene permiso"</span>
+<span class="ln">return None, "no tiene permiso en ningún canal"</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>En «Sube a 500», lee la línea de supresiones por regla y cuántos quedan.</span></li><li><span>En la recuperación, busca la línea de Rosa Aguirre (cuenta 48266): su canal preferido es la llamada y la regla elige WhatsApp.</span></li><li><span>Busca a Julio Rivero (48190): lo mismo, y su canal es el correo.</span></li><li><span>Ahora el recorrido de Elena contra el simulador de WhatsApp. <b>Este paso escribe</b>: crea una actividad en la línea de tiempo de la cuenta 48211 (<code>POST /actividades</code>) y reinicia el simulador (<code>/reiniciar</code>), así que correrlo dos veces duplica la actividad; para volver al principio, recarga la base con <code>python -m crm.cargar</code>. Abre dos terminales más con el entorno activado (puertos 8100 y 8103 por omisión). En una, la API del CRM:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.api</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En otra, el simulador de WhatsApp:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m servicios.whatsapp</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Y en la primera terminal corre:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap13.recorrido --elena</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> en «Sube a 500» el script dice <code>{'mora': 13, 'caso abierto': 2, 'nuevo': 8}</code> y 22 suprimidos de 92: la campaña real escribió a todos. En la recuperación, la única supresión es <code>otro mensaje en 30 días</code> (10 de 37), porque la campaña de televisión había salido 28 días antes; la mora y la baja no suprimen porque son el público. Rosa y Julio prefieren llamada y no tienen permiso de llamada: la regla los pasa a WhatsApp y a correo. En el recorrido de Elena, la plantilla de marketing cuesta US$0,06 (precio de ejemplo del simulador); el texto libre antes de que ella conteste da <code>409 fuera_de_ventana</code>; después de su «SÍ» el texto libre sale gratis y la actividad queda en la línea de tiempo de la cuenta 48211.</p></div></section>
+<section><h2>Grupo de control y pruebas A/B</h2><div class="prose"><p>Una cuenta de cuántos compraron después de la campaña no demuestra nada. Dentro de un mes, en cualquier segmento de 100 clientes, algunos pedirán televisión sin que nadie se lo ofrezca: una mudanza, un partido importante, un vecino que la tiene. Para separar lo que trae la campaña de lo que habría pasado igual hace falta un <b>grupo de control</b> (<i>control group</i> o <i>holdout</i>): una parte del segmento que <b>se aparta a propósito y no recibe el mensaje</b>, elegida al azar, y se mide igual que el resto. A los que sí lo reciben se les llama grupo de <b>tratamiento</b> (<i>treatment</i>).</p><p>La diferencia entre las dos tasas de compra es el <b>efecto</b> de la campaña, y suele llamarse <b>incremento</b> (<i>lift</i> o <i>uplift</i>): cuánto más compra el grupo que recibió la campaña que el que no la recibió. Lo que el grupo de control compra «solo» son las ventas que habrían ocurrido igual: no cuentan como mérito de marketing.</p></div><figure class="fig fig-esquema" id="13-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 490" style="min-width:760px" role="img" aria-label="Tratamiento contra control en la campaña de televisión. Arriba, el segmento solo_internet con 121 clientes se parte por sorteo en dos grupos: tratamiento con 98 que reciben el mensaje y control con 23 apartados al azar. Abajo, dos barras de conversión con su intervalo de confianza del 95 por ciento: tratamiento, 11 de 98 compraron, 11,2 por ciento, con intervalo de 6,4 a 19,0; control, 1 de 23 compró, 4,3 por ciento, con intervalo de 0,8 a 21,0. A la derecha, la diferencia de 6,9 puntos, su intervalo de menos 10,5 a más 15,4 que incluye el cero, el valor p de 0,46 y los unos 238 clientes por grupo que harían falta para notarla con 80 por ciento de potencia.">
+  <defs>
+    <marker id="c13e-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <rect x="270" y="12" width="260" height="44" rx="10" class="c-apl"/>
+  <text x="400" y="32" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">solo_internet</text>
+  <text x="400" y="48" text-anchor="middle" class="t t-s">121 clientes, sorteo al azar</text>
+  <line x1="340" y1="56" x2="215" y2="92" class="ln" marker-end="url(#c13e-f)"/>
+  <line x1="460" y1="56" x2="585" y2="92" class="ln" marker-end="url(#c13e-f)"/>
+  <rect x="80" y="94" width="270" height="44" rx="10" class="c-red"/>
+  <text x="215" y="114" text-anchor="middle" class="t t-b">Tratamiento: 98</text>
+  <text x="215" y="130" text-anchor="middle" class="t t-s">reciben el mensaje</text>
+  <rect x="450" y="94" width="270" height="44" rx="10" class="caja" style="stroke-dasharray:5 4"/>
+  <text x="585" y="114" text-anchor="middle" class="t t-b">Control: 23 (el 19 %)</text>
+  <text x="585" y="130" text-anchor="middle" class="t t-s">apartados al azar, no reciben nada</text>
+
+  
+  <line x1="70" y1="440" x2="740" y2="440" class="ln"/>
+  <line x1="70" y1="190" x2="70" y2="440" class="ln"/>
+  <text x="62" y="444" text-anchor="end" class="t t-s">0 %</text>
+  <text x="62" y="384" text-anchor="end" class="t t-s">5 %</text>
+  <text x="62" y="329" text-anchor="end" class="t t-s">10 %</text>
+  <text x="62" y="274" text-anchor="end" class="t t-s">15 %</text>
+  <text x="62" y="219" text-anchor="end" class="t t-s">20 %</text>
+  <line x1="66" y1="385" x2="740" y2="385" class="ln ln-d" style="stroke:var(--line)"/>
+  <line x1="66" y1="330" x2="740" y2="330" class="ln ln-d" style="stroke:var(--line)"/>
+  <line x1="66" y1="275" x2="740" y2="275" class="ln ln-d" style="stroke:var(--line)"/>
+  <line x1="66" y1="220" x2="740" y2="220" class="ln ln-d" style="stroke:var(--line)"/>
+
+  
+  <rect x="155" y="317" width="120" height="123" rx="4" class="c-red"/>
+  <text x="205" y="339" text-anchor="middle" class="t t-b">11,2 %</text>
+  <text x="215" y="458" text-anchor="middle" class="t t-s">11 de 98 compraron</text>
+  <line x1="256" y1="231" x2="256" y2="370" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+  <line x1="246" y1="231" x2="266" y2="231" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+  <line x1="246" y1="370" x2="266" y2="370" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+  <text x="280" y="235" class="t t-s t-m">19,0 %</text>
+  <text x="280" y="374" class="t t-s t-m">6,4 %</text>
+
+  <rect x="525" y="393" width="120" height="47" rx="4" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+  <text x="575" y="421" text-anchor="middle" class="t t-b">4,3 %</text>
+  <text x="585" y="458" text-anchor="middle" class="t t-s">1 de 23 compró</text>
+  <line x1="626" y1="209" x2="626" y2="431" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+  <line x1="616" y1="209" x2="636" y2="209" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+  <line x1="616" y1="431" x2="636" y2="431" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+  <text x="650" y="213" class="t t-s t-m">21,0 %</text>
+  <text x="650" y="434" class="t t-s t-m">0,8 %</text>
+  <text x="400" y="486" text-anchor="middle" class="t t-s t-m">Las líneas verticales son el intervalo de confianza del 95 % de cada tasa.</text>
+
+  <rect x="750" y="170" width="200" height="270" rx="10" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="850" y="194" text-anchor="middle" class="t t-xs t-b k-warm">LA DIFERENCIA</text>
+  <text x="850" y="224" text-anchor="middle" class="t t-b" style="font-size:22px">+6,9 puntos</text>
+  <text x="850" y="250" text-anchor="middle" class="t t-s">intervalo del 95 %:</text>
+  <text x="850" y="268" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">−10,5 a +15,4</text>
+  <text x="850" y="290" text-anchor="middle" class="t t-s k-warm">incluye el cero:</text>
+  <text x="850" y="306" text-anchor="middle" class="t t-s k-warm">no se puede probar</text>
+  <line x1="770" y1="322" x2="930" y2="322" class="ln" style="stroke:var(--line)"/>
+  <text x="850" y="342" text-anchor="middle" class="t t-s">valor p de Fisher: <tspan class="t-b">0,46</tspan></text>
+  <text x="850" y="372" text-anchor="middle" class="t t-s">Para notar esta diferencia</text>
+  <text x="850" y="388" text-anchor="middle" class="t t-s">con 80 % de potencia</text>
+  <text x="850" y="404" text-anchor="middle" class="t t-s">harían falta unos</text>
+  <text x="850" y="426" text-anchor="middle" class="t t-b" style="font-size:16px">238 por grupo</text>
+</svg></div><figcaption><b>Tratamiento contra control en la campaña de televisión.</b> Arriba, el segmento <code>solo_internet</code> (121 clientes) y la flecha del sorteo que lo parte en dos: tratamiento (98) y control (23, un 19 %). Abajo, dos barras de conversión (<i>conversion</i>: la parte de los clientes que compró): tratamiento, 11 de 98 compraron (11,2 %); control, 1 de 23 compró (4,3 %). Entre las barras, la diferencia de 6,9 puntos y, en grande, la advertencia: el intervalo de confianza del 95 % de esa diferencia va de −10,5 a +15,4 puntos. Como incluye el cero, la campaña pudo no haber hecho nada. A la derecha, el valor p de Fisher (<i>p-value</i>: la probabilidad de ver un reparto así si la campaña no hiciera nada), 0,46, y cuántos clientes por grupo harían falta para notar esa diferencia con 80 % de potencia: unos 238.</figcaption></figure><div class="prose"><p>Con los datos de la campaña de televisión (14 de septiembre al 15 de octubre de 2026) la cuenta sale así. En el tratamiento compraron 11 de 98 clientes: 11,2 %. En el control, 1 de 23: 4,3 %. La diferencia es de 6,9 puntos, y si fuera exacta, de las 11 ventas unas 6,7 las trajo la campaña y 4,3 habrían ocurrido igual. Mariana tenía derecho a celebrar. Pero el control tiene solo 23 clientes: una venta más o una menos mueve su tasa más de 4 puntos. Cuando se calcula el <b>intervalo de confianza</b> (<i>confidence interval</i>, el rango de valores que la muestra todavía permite) de la diferencia, va de −10,5 a +15,4 puntos: puede ser que la campaña haya vendido bastante, o nada, o un poco de lo contrario. La <b>prueba exacta de Fisher</b>, que pregunta qué tan raro sería este reparto si la campaña no hiciera nada, da un valor p de 0,46: si la campaña no hiciera nada, un reparto tan desigual o más ocurriría por puro azar en el 46 % de los casos. Lo que sí se puede decir con honestidad es «la campaña apunta a favor y no se puede probar todavía».</p><p>La de «Sube a 500» (10 de 74 contra 1 de 18, 13,5 % contra 5,6 %) tiene el mismo problema (valor p de 0,69). Su diferencia es de 8,0 puntos con las tasas sin redondear (13,51 y 5,56); restando las ya redondeadas daría 7,9. Y la de recuperación es el ejemplo extremo: 1 compra en 26 contactados y 0 en 11 de control. La diferencia es de 3,8 puntos, con un intervalo de −22,2 a +18,9. Con 37 participantes no se mide <b>nada</b>: ni si el descuento funciona, ni si no. Para notar una diferencia como la de televisión (11,2 % contra 4,3 %) con un 80 % de probabilidad de detectarla (la <b>potencia</b>, <i>statistical power</i>), hacen falta unos 238 clientes por grupo. Fibra Ejemplo tiene 201 clientes activos: con una base así, la lección no es «no midas», sino «mide en serio donde se pueda, y para lo demás usa varias campañas juntas o plazos más largos».</p></div><div class="lab" id="13-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La recuperación con grupo de control</h3></div><p class="hint">Parte del caso real: 37 participantes, 1 compra entre 26 contactados y ninguna entre 11 de control. Cambia cuántos participantes hay, qué parte se aparta como control y qué oferta se hace (con un efecto supuesto en el laboratorio: sin oferta vuelve el 3 %, y cada nivel de descuento suma puntos) y vuelve a sortear 200 veces. Mira cuánto se mueve la diferencia estimada de un sorteo a otro, cuándo el intervalo deja de incluir el cero y cuántas de las ventas se debieron de verdad a la campaña.</p><style>
+[id="13-lab-3"] .c13l3-fila{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font:500 .9rem var(--f-display)}
+[id="13-lab-3"] .c13l3-fila>b{font:700 .74rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:96px}
+[id="13-lab-3"] .c13l3-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+[id="13-lab-3"] .c13l3-g{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);display:grid;gap:2px}
+[id="13-lab-3"] .c13l3-g b{font:700 1.3rem var(--f-mono);color:var(--ink)}
+[id="13-lab-3"] .c13l3-g span{font:500 .8rem var(--f-display);color:var(--muted)}
+[id="13-lab-3"] .c13l3-g.d{border-color:var(--accent)}
+[id="13-lab-3"] .c13l3-svg svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px}
+[id="13-lab-3"] .c13l3-svg{overflow-x:auto}
+[id="13-lab-3"] .c13l3-svg svg{min-width:480px}
+[id="13-lab-3"] .c13l3-svg text{fill:var(--muted);font:11px var(--f-display)}
+[id="13-lab-3"] .c13l3-svg .b{fill:var(--accent);opacity:.55}
+[id="13-lab-3"] .c13l3-svg .bc{fill:var(--warm);opacity:.55}
+[id="13-lab-3"] .c13l3-svg .z{stroke:var(--muted);stroke-dasharray:4 3;stroke-width:1.4}
+[id="13-lab-3"] .c13l3-svg .v{stroke:var(--good);stroke-width:2.4}
+[id="13-lab-3"] .c13l3-svg .e{stroke:var(--ink);stroke-width:2.4}
+[id="13-lab-3"] .c13l3-svg .eje{stroke:var(--line)}
+</style>
+<div class="c13l3-fila" role="group" aria-label="Participantes"><b>Participantes</b><span class="btns"><button type="button" data-n="37" aria-pressed="true">37 (el caso real)</button><button type="button" data-n="370" aria-pressed="false">370</button><button type="button" data-n="3700" aria-pressed="false">3.700</button></span></div>
+<div class="c13l3-fila" role="group" aria-label="Oferta"><b>Oferta</b><span class="btns"><button type="button" data-o="0" aria-pressed="false">sin oferta</button><button type="button" data-o="3" aria-pressed="false">descuento del 10 %</button><button type="button" data-o="6" aria-pressed="true">descuento del 20 %</button><button type="button" data-o="9" aria-pressed="false">descuento del 30 %</button></span></div>
+<div class="ctls">
+  <label class="ctl">Parte del grupo que se aparta como control <output id="c13l3-pv">30 %</output><input type="range" id="c13l3-p" min="5" max="50" step="5" value="30" aria-label="Porcentaje de participantes que se aparta como grupo de control"></label>
+</div>
+<div class="c13l3-fila"><span class="btns"><button type="button" id="c13l3-otro">Otro sorteo</button><button type="button" id="c13l3-real">Volver al caso real</button></span></div>
+<div class="c13l3-dos" id="c13l3-dos"></div>
+<div class="c13l3-svg"><svg id="c13l3-svg" viewBox="0 0 640 230" role="img" aria-label="Histograma de la diferencia estimada entre tratamiento y control en doscientos sorteos con la configuración elegida"></svg></div>
+<div class="readout texto" id="c13l3-out" aria-live="polite"></div>
+<p class="hint">Supuesto del laboratorio (no es una medida del proyecto): sin oferta, vuelve el 3 % de los exclientes; cada descuento suma 3, 6 o 9 puntos a los que reciben el mensaje. «Caso real»: 1 compra entre 26 contactados y 0 entre 11 de control, con la oferta del 20 % (37 participantes). Con los otros tamaños, cada «Otro sorteo» reparte de nuevo a los clientes y repite la campaña. El histograma repite el mismo diseño 200 veces con sorteos distintos: es lo que habrías visto en 200 campañas iguales. La línea verde es el efecto verdadero del supuesto; la negra, lo que midió este sorteo.</p></div><div class="prose"><p>Tres cuidados prácticos con el control. <b>Se sortea y se aparta antes de empezar</b>, no después de ver quién contestó. <b>Se aparta de verdad</b>: si ventas llama al grupo de control por su cuenta, deja de ser control. Y <b>no todo lleva control</b>: un aviso de corte de servicio por una obra, un recordatorio de pago o un mensaje de bienvenida son comunicaciones de servicio, y retenerlas para medir un efecto no sería correcto. El control es para ofertas, donde no recibir un mensaje no le hace daño a nadie.</p><p>La <b>prueba A/B</b> (<i>A/B test</i>) es el mismo mecanismo con dos versiones del mensaje en vez de «mensaje contra nada»: la mitad de los clientes recibe la versión A (por ejemplo, el descuento en dólares) y la otra mitad la B (el descuento en porcentaje), y se compara cuál convierte más. Todas las condiciones, menos una, se mantienen iguales; el tamaño de los grupos importa por la misma razón de antes, y mirar el resultado cada día y detener la prueba cuando conviene es una trampa clásica. En las dos pruebas, la medición de las ventas debe cerrarse con el ingreso real de la factura, no con el clic (<a href="17-atribucion-e-indicadores.html">capítulo 17</a>).</p><p><i>Esta sección tiene código; si no programas, lee los resultados de la práctica y sigue.</i></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>¿Vendió la campaña o solo coincidió?</h3></div><p>Con el proyecto <code>crm-ejemplo</code> vas a medir las tres campañas con grupo de control con las cifras que calcula el capítulo: tasas, diferencia, intervalo de confianza, valor p y tamaño de muestra. Los comandos van desde la carpeta <code>crm-ejemplo</code>, con el entorno virtual activado. El script lee <code>datos/envios.csv</code>, donde cada fila es un cliente al que la campaña quiso llegar, con su grupo y su resultado.</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap13.control</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap13.control --campana recupera-2026-10</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap13.control --todas</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La pieza central es el intervalo de confianza de una proporción con el método de Wilson, que se comporta bien con grupos pequeños como el de control:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def wilson(x: int, n: int) -&gt; tuple[float, float]:</span>
+<span class="ln">    p = x / n</span>
+<span class="ln">    centro = (p + Z95**2 / (2 * n)) / (1 + Z95**2 / n)</span>
+<span class="ln">    mitad = Z95 * sqrt(p * (1 - p) / n + Z95**2 / (4 * n**2)) / (1 + Z95**2 / n)</span>
+<span class="ln">    return centro - mitad, centro + mitad</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>En la campaña de televisión, lee las dos tasas, la diferencia y su intervalo.</span></li><li><span>Compara el intervalo del grupo de control con el del tratamiento: ¿cuál es más ancho y por qué?</span></li><li><span>Lee la línea de «ventas que trajo la campaña» y la del tamaño de muestra.</span></li><li><span>Repite con la recuperación y con <code>--todas</code>.</span></li><li><span>Mira la tabla por canal: es una pista, no una conclusión, porque no hay un control por canal.</span></li></ol><p><b>Qué observar:</b> televisión da <code>11 de 98 = 11.2 %</code> contra <code>1 de 23 = 4.3 %</code>, una diferencia de <code>+6.9 puntos</code> con intervalo de <code>-10.5 a +15.4</code> y valor p de <code>0.46</code>; el script calcula unos 238 clientes por grupo para notarla. La recuperación da <code>1 de 26</code> contra <code>0 de 11</code>, <code>+3.8 puntos</code> y un intervalo de <code>-22.2 a +18.9</code>: con tan pocos participantes el intervalo es tan ancho que no dice nada. «Sube a 500» da <code>+8.0 puntos</code> con intervalo de <code>-13.1 a +18.6</code> (el script resta las tasas sin redondear; con las del texto, 13,5 y 5,6, saldría 7,9). Ninguna de las tres alcanza el 0.05 del valor p. Por eso en la práctica los controles se hacen más grandes (entre el 10 y el 20 % del segmento) o se acumulan varias campañas antes de decidir.</p></div></section>
+<section><h2>Plataformas de automatización de marketing</h2><div class="prose"><p>Casi nadie programa recorridos desde cero. Las plataformas de <b>automatización de marketing</b> (<i>marketing automation</i>) ofrecen el lienzo donde se arrastran disparadores, esperas, ramas y envíos, y los conectan con las listas, las plantillas y las métricas de apertura. Como ejemplos del mercado: los <i>workflows</i> de HubSpot, <i>Journey Builder</i> de Salesforce Marketing Cloud, los <i>Canvas</i> de Braze, y las de código abierto, Mautic y el módulo de Marketing Automation de Odoo, que se enlaza con el CRM del mismo sistema. Twenty también tiene <i>workflows</i>, más orientados a automatizar tareas del CRM que a campañas masivas. En todas aparecen las mismas piezas que viste: segmento, disparador, espera, rama, salida, frecuencia y grupo de control; lo que cambia es dónde se dibuja y quién pasa la factura.</p><p>La decisión que importa no es qué herramienta usar sino dónde vive cada dato. El <b>permiso</b> y la <b>supresión</b> tienen que ser los del CRM, no una copia vieja en la plataforma de envíos: una baja pedida por el enlace del correo debe llegar al CRM y apagar también el WhatsApp. El <b>resultado</b> (quién compró de verdad) vuelve desde el ERP al CRM y de ahí a la medición, no desde el clic. Esa integración (con <i>webhooks</i> y eventos, <a href="02-vista-360-e-integracion.html">capítulo 2</a>) es el trabajo que más tarda y el que más cuesta cuando se omite.</p></div><div class="caso"><b>Un caso real</b><p>Un operador de fibra hasta la casa (FTTH, <i>fiber to the home</i>) de la región lanzó una campaña de recuperación de bajas por precio con un descuento del 20 %. Midió el éxito por el número de exclientes que volvieron en el mes, y marketing celebró. Meses después, al calcular cuántos habrían vuelto sin la oferta, descubrieron que casi todos eran personas que ya habían pedido una reconexión por su cuenta. La campaña le había regalado el 20 % de descuento durante seis meses a clientes que iban a volver igual. En la siguiente edición se apartó un 15 % de la lista como grupo de control, se suprimió a quien ya había pedido volver y el descuento solo se ofreció a quien no había respondido en dos semanas.</p></div><div class="ml"><b>En la práctica</b><p>Antes de lanzar una campaña, Mariana revisa cinco líneas: quién es el público y cuántos son; qué reglas de supresión aplica y cuántos deja fuera; qué porcentaje se aparta como control y con qué tamaño; en cuántos días y con qué métrica se va a decidir; y quién del ERP o de finanzas valida el ingreso. Si no cabe en cinco líneas, todavía no es una campaña.</p></div><div class="prose"><p>Lo que te llevas: <b>una campaña es un segmento, una oferta, una secuencia de canales con permiso y un grupo de control; sin el grupo, no se sabe si vendió.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿En qué se diferencian la venta cruzada y la venta de mejora, con un ejemplo de Fibra Ejemplo?</summary><p>La cruzada vende algo distinto a lo que el cliente ya tiene (la televisión a quien solo tiene internet); la de mejora vende más de lo mismo (de Hogar 200 a Hogar 500).</p></details><details><summary>Rosa Aguirre prefiere que la llamen, pero no tiene ningún permiso de llamada registrado. ¿Por qué canal le escribe el recorrido y por qué?</summary><p>Por el primer canal de la reserva con permiso vigente, WhatsApp en su caso: la preferencia solo decide entre los canales permitidos, y la llamada no lo está.</p></details><details><summary>¿Por qué se aplica la supresión antes de sortear el grupo de control y no después?</summary><p>Porque si se suprime solo del tratamiento, el control queda con clientes en mora o con casos abiertos que el tratamiento ya no tiene, y los dos grupos dejan de ser comparables.</p></details><details><summary>La campaña de televisión tuvo 11 compras de 98 en tratamiento y 1 de 23 en control. ¿Por qué no basta con decir «11,2 % contra 4,3 %»?</summary><p>Porque el control es tan pequeño que una venta más o menos cambia su tasa más de 4 puntos; el intervalo de confianza de la diferencia (de −10,5 a +15,4 puntos) incluye el cero, así que no se puede descartar que la campaña no haya hecho nada.</p></details><details><summary>¿Por qué una comunicación de servicio, como el aviso de un corte, no lleva grupo de control?</summary><p>Porque retenerla le haría daño al cliente; el control es para ofertas, donde no recibir un mensaje no perjudica a nadie.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿En qué casos se prefiere la prueba exacta de Fisher a la prueba de la χ² (<i>chi-square</i>) para comparar dos proporciones?<small>Pista: busca «Fisher exact test vs chi-square small samples».</small></li><li>¿Cómo se calcula el tamaño de muestra de una prueba A/B, y qué se decide antes: la diferencia mínima que importa, la potencia o el nivel de significancia?<small>Pista: busca «sample size calculator A/B test».</small></li><li>¿Qué es el «problema de mirar el resultado cada día» (<i>peeking</i>) en una prueba A/B y cómo se corrige?<small>Pista: busca «A/B testing peeking problem sequential testing».</small></li><li>¿Qué es el modelado de incremento (<i>uplift modeling</i>) y en qué se diferencia de predecir quién va a comprar?<small>Pista: busca «uplift modeling persuadables sure things lost causes».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.odoo.com/documentation/18.0/applications/marketing/marketing_automation.html" target="_blank" rel="noopener">Odoo: Marketing Automation (documentación oficial) <small>referencia</small></a><a class="vid" href="https://docs.mautic.org/" target="_blank" rel="noopener">Mautic: documentación (código abierto) <small>referencia</small></a><a class="vid" href="https://knowledge.hubspot.com/workflows/create-workflows" target="_blank" rel="noopener">HubSpot: crear flujos de trabajo <small>referencia</small></a><a class="vid" href="https://www.braze.com/docs/user_guide/engagement_tools/canvas/" target="_blank" rel="noopener">Braze: Canvas, el lienzo de recorridos <small>referencia</small></a><a class="vid" href="https://www.evanmiller.org/ab-testing/sample-size.html" target="_blank" rel="noopener">Evan Miller: calculadora de tamaño de muestra para pruebas A/B (inglés) <small>herramienta</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Uplift_modelling" target="_blank" rel="noopener">Uplift modelling, Wikipedia (inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/bss/10-cobranza.html" target="_blank" rel="noopener">Cobranza, corte y reconexión: curso BSS <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="13-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const CH=['wa','co','sm','ll'], NOM={wa:'WhatsApp',co:'correo',sm:'SMS',ll:'llamada'};
+  const RESERVA=['wa','co','sm'];
+  function mb(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const rnd=mb(2026);
+  const PPERM={wa:.80,co:.72,sm:.45,ll:.20}, BASE={wa:.10,co:.06,sm:.04,ll:.16};
+  const DEL={wa:[.1,4],co:[.5,6],sm:[.2,4],ll:[0,2]};
+  const clientes=[];
+  for(let i=0;i<100;i++){
+    const u=rnd();
+    const pref=u<.55?'wa':u<.77?'co':u<.87?'sm':'ll';
+    const c={id:i+1,pref,perm:{},r:{},d:{}};
+    CH.forEach(ch=>{c.perm[ch]=rnd()<PPERM[ch];c.r[ch]=rnd();c.d[ch]=DEL[ch][0]+rnd()*(DEL[ch][1]-DEL[ch][0]);});
+    clientes.push(c);
+  }
+  const st={};
+  function resuelve(c,sel,respeta){
+    if(sel==='no')return null;
+    if(sel!=='pref'){return (!respeta||c.perm[sel])?sel:null;}
+    if(!respeta||c.perm[c.pref])return c.pref;
+    for(const ch of RESERVA){if(c.perm[ch])return ch;}
+    return null;
+  }
+  function simula(){
+    const sel=[q('#c13l1-c1').value,q('#c13l1-c2').value,q('#c13l1-c3').value];
+    const w1=+q('#c13l1-w1').value,w2=+q('#c13l1-w2').value;
+    const t=[0,w1,w1+w2];
+    const respeta=q('#c13l1-perm').checked;
+    const res={ids:[],compra:[0,0,0],sinResp:0,sinCanal:0,msgs:0,demas:0,sinPermiso:0,clientesConDemas:0};
+    clientes.forEach(c=>{
+      let conv=Infinity,convPaso=-1,enviados=0,demas=0,sinPerm=false;
+      for(let k=0;k<3;k++){
+        if(conv<=t[k])break;
+        const ch=resuelve(c,sel[k],respeta);
+        if(!ch)continue;
+        enviados++;res.msgs++;
+        if(!c.perm[ch]){res.sinPermiso++;sinPerm=true;}
+        if(conv<Infinity){demas++;res.demas++;}
+        const thr=BASE[ch]*(ch===c.pref?1.5:1);
+        if(c.r[ch]<thr){const tc=t[k]+c.d[ch];if(tc<conv){conv=tc;convPaso=k;}}
+      }
+      let estado;
+      if(enviados===0){estado='sc';res.sinCanal++;}
+      else if(conv<Infinity){estado='p'+(convPaso+1);res.compra[convPaso]++;}
+      else{estado='sr';res.sinResp++;}
+      if(demas>0)res.clientesConDemas++;
+      res.ids.push({c,estado,sinPerm,enviados,demas,conv,convPaso});
+    });
+    return res;
+  }
+  const COL={p1:'var(--good)',p2:'var(--accent)',p3:'var(--c-tra,#7a3fc4)',sr:'var(--line)',sc:'var(--card)'};
+  const ETQ={p1:'compra con el paso 1',p2:'compra con el paso 2',p3:'compra con el paso 3',sr:'recibió mensajes y no contestó',sc:'ningún canal con permiso: no se le escribió'};
+  function dibuja(res){
+    const svg=q('#c13l1-svg');svg.textContent='';
+    res.ids.forEach((o,i)=>{
+      const col=i%20,fil=Math.floor(i/20);
+      const g=document.createElementNS(NS,'circle');
+      g.setAttribute('cx',16+col*32);g.setAttribute('cy',20+fil*32);g.setAttribute('r',11);
+      g.setAttribute('fill',COL[o.estado]);
+      g.setAttribute('stroke',o.sinPerm?'var(--warm)':(o.estado==='sc'?'var(--warm)':'var(--muted)'));
+      if(o.estado==='sc')g.setAttribute('stroke-dasharray','3 3');
+      if(o.sinPerm)g.setAttribute('stroke-width','3.2');
+      const ti=document.createElementNS(NS,'title');
+      ti.textContent='Cliente '+o.c.id+': prefiere '+NOM[o.c.pref]+'; permisos: '+(CH.filter(x=>o.c.perm[x]).map(x=>NOM[x]).join(', ')||'ninguno')+'. '+ETQ[o.estado]+(o.conv<Infinity?' (día '+o.conv.toFixed(1).replace('.',',')+')':'')+(o.demas?'. Recibió '+o.demas+' mensaje(s) de más':'')+(o.sinPerm?'. Se le escribió sin permiso':'')+'.';
+      g.appendChild(ti);svg.appendChild(g);
+    });
+    const ley=q('#c13l1-ley');
+    ley.innerHTML=['p1','p2','p3','sr','sc'].map(k=>'<span><i style="background:'+COL[k]+';border:1.5px solid '+(k==='sc'?'var(--warm)':'var(--muted)')+'"></i>'+ETQ[k]+'</span>').join('')+'<span><i style="background:var(--card);border:3px solid var(--warm)"></i>contorno grueso: se le escribió sin permiso</span>';
+  }
+  const f=n=>String(n).replace('.',',');
+  function actualiza(){
+    q('#c13l1-w1v').textContent=q('#c13l1-w1').value+' días';
+    q('#c13l1-w2v').textContent=q('#c13l1-w2').value+' días';
+    const r=simula();dibuja(r);
+    const compran=r.compra[0]+r.compra[1]+r.compra[2];
+    q('#c13l1-kpi').innerHTML=
+      '<div><b>'+compran+'</b><span>compran</span></div>'+
+      '<div><b>'+r.sinResp+'</b><span>reciben y no contestan</span></div>'+
+      '<div><b>'+r.sinCanal+'</b><span>sin canal con permiso</span></div>'+
+      '<div><b>'+r.msgs+'</b><span>mensajes enviados</span></div>'+
+      '<div><b>'+r.clientesConDemas+'</b><span>clientes con mensajes de más</span></div>'+
+      '<div><b>'+r.sinPermiso+'</b><span>mensajes sin permiso</span></div>';
+    let t='De 100 clientes, '+compran+' compran ('+r.compra[0]+' con el paso 1, '+r.compra[1]+' con el 2 y '+r.compra[2]+' con el 3); '+r.sinResp+' reciben mensajes y no contestan y a '+r.sinCanal+' no se les pudo escribir por falta de permiso. Se enviaron '+r.msgs+' mensajes';
+    t+=r.demas?', '+r.demas+' de ellos de más, a clientes que ya iban a responder al anterior.':'.';
+    if(r.sinPermiso)t+=' Atención: '+r.sinPermiso+' mensajes salieron sin permiso, y eso en la vida real es una infracción.';
+    else if(r.demas>8)t+=' Prueba esperar más días entre los pasos.';
+    const o=q('#c13l1-out');o.textContent='';const sp=document.createElement('span');sp.textContent=t;o.appendChild(sp);
+  }
+  function ajusta(a,b,c,w1,w2,p){q('#c13l1-c1').value=a;q('#c13l1-c2').value=b;q('#c13l1-c3').value=c;q('#c13l1-w1').value=w1;q('#c13l1-w2').value=w2;q('#c13l1-perm').checked=p;actualiza();}
+  q('#c13l1-rosa').addEventListener('click',()=>ajusta('wa','co','sm',3,4,true));
+  q('#c13l1-spam').addEventListener('click',()=>ajusta('wa','wa','wa',0,0,false));
+  q('#c13l1-pref').addEventListener('click',()=>ajusta('pref','pref','pref',3,4,true));
+  R.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',actualiza));
+  R.querySelectorAll('select,input[type=checkbox]').forEach(e=>e.addEventListener('change',actualiza));
+  actualiza();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="13-lab-2"]');
+  const q=s=>R.querySelector(s);
+  /* [cuenta-48000, campaña (0 tv, 1 recuperación, 2 sube500), máscara (1 mora, 2 caso, 4 nueva), días desde el mensaje anterior real (-1 ninguno), 1 si era control] */
+  const D=[[214,0,0,-1,0],[211,0,0,-1,1],[68,0,0,-1,0],[432,0,1,-1,0],[57,0,0,-1,0],[161,0,0,-1,0],[421,0,0,-1,0],[506,0,0,-1,0],[178,0,0,-1,1],[250,0,0,-1,0],[12,0,0,-1,0],[225,0,0,-1,0],[463,0,0,-1,0],[254,0,0,-1,0],[468,0,0,-1,0],[340,0,0,-1,0],[85,0,0,-1,0],[500,0,0,-1,0],[305,0,0,-1,1],[502,0,0,-1,0],[414,0,0,-1,0],[282,0,0,-1,1],[399,0,0,-1,0],[319,0,0,-1,0],[411,0,0,-1,0],[143,0,0,-1,0],[312,0,0,-1,1],[281,0,0,-1,0],[244,0,0,-1,1],[118,0,0,-1,0],[269,0,0,-1,0],[285,0,0,-1,1],[173,0,0,-1,0],[321,0,0,-1,0],[391,0,0,-1,1],[200,0,0,-1,0],[64,0,0,-1,1],[81,0,0,-1,0],[348,0,0,-1,0],[159,0,0,-1,1],[327,0,0,-1,0],[298,0,0,-1,1],[2,0,0,-1,0],[279,0,0,-1,0],[243,0,0,-1,0],[435,0,0,-1,0],[482,0,0,-1,0],[61,0,0,-1,0],[496,0,0,-1,0],[162,0,0,-1,0],[72,0,0,-1,1],[380,0,0,-1,0],[167,0,0,-1,1],[59,0,0,-1,0],[367,0,0,-1,0],[112,0,0,-1,0],[332,0,0,-1,0],[128,0,0,-1,1],[375,0,0,-1,0],[458,0,2,-1,1],[202,0,0,-1,0],[392,0,0,-1,0],[444,0,0,-1,0],[342,0,0,-1,0],[221,0,0,-1,0],[13,0,0,-1,0],[412,0,0,-1,1],[52,0,0,-1,0],[352,0,0,-1,0],[347,0,0,-1,0],[144,0,0,-1,0],[45,0,0,-1,0],[51,0,0,-1,1],[267,0,1,-1,0],[505,0,2,-1,0],[198,0,0,-1,1],[447,0,0,-1,0],[451,0,0,-1,0],[249,0,0,-1,0],[379,0,0,-1,0],[189,0,0,-1,0],[351,0,0,-1,0],[397,0,0,-1,0],[280,0,0,-1,0],[125,0,0,-1,0],[338,0,0,-1,1],[265,0,0,-1,0],[117,0,0,-1,0],[307,0,0,-1,0],[508,0,0,-1,0],[453,0,0,-1,0],[345,0,0,-1,0],[299,0,0,-1,0],[363,0,0,-1,1],[226,0,0,-1,0],[425,0,0,-1,0],[171,0,0,-1,0],[343,0,1,-1,1],[369,0,0,-1,0],[88,0,0,-1,0],[450,0,0,-1,0],[310,0,0,-1,0],[341,0,0,-1,0],[259,0,0,-1,0],[209,0,0,-1,0],[205,0,1,-1,0],[354,0,0,-1,0],[288,0,4,-1,0],[274,0,4,-1,0],[326,0,4,-1,0],[394,0,4,-1,0],[446,0,4,-1,0],[470,0,4,-1,0],[29,0,4,-1,1],[344,0,4,-1,0],[346,0,4,-1,0],[193,0,4,-1,0],[37,0,4,-1,0],[145,0,4,-1,0],[316,0,4,-1,1],[313,0,4,-1,0],[134,1,0,-1,0],[416,1,0,-1,1],[457,1,0,-1,0],[319,1,0,27.9,1],[190,1,0,-1,0],[114,1,0,-1,0],[222,1,0,-1,0],[17,1,0,-1,0],[266,1,0,-1,0],[473,1,0,-1,1],[348,1,0,27.9,0],[492,1,0,-1,1],[43,1,0,-1,0],[448,1,0,-1,1],[395,1,0,-1,1],[481,1,0,-1,0],[261,1,0,-1,1],[243,1,0,27.9,1],[62,1,0,-1,0],[455,1,0,-1,0],[332,1,0,27.9,0],[185,1,0,-1,1],[404,1,0,-1,0],[201,1,0,-1,0],[116,1,0,-1,0],[412,1,0,-1,0],[329,1,0,-1,0],[306,1,0,-1,0],[50,1,0,-1,0],[280,1,0,27.9,1],[356,1,0,-1,1],[363,1,0,-1,0],[425,1,0,27.9,0],[259,1,0,27.9,0],[326,1,0,28.0,0],[394,1,0,28.0,0],[37,1,0,27.9,0],[211,2,0,-1,0],[57,2,0,58.9,0],[149,2,0,-1,0],[506,2,0,59.0,1],[504,2,0,-1,0],[454,2,0,-1,1],[225,2,0,58.9,1],[463,2,0,59.0,0],[426,2,0,-1,0],[468,2,0,58.9,1],[340,2,0,58.9,1],[85,2,0,58.9,0],[500,2,0,58.9,0],[319,2,3,58.9,0],[411,2,0,58.9,0],[139,2,1,-1,0],[244,2,0,-1,0],[251,2,0,-1,0],[269,2,1,58.9,0],[285,2,0,-1,0],[173,2,0,58.9,0],[262,2,0,-1,0],[321,2,0,58.9,0],[200,2,0,59.0,0],[64,2,0,-1,1],[53,2,0,-1,0],[348,2,1,30.9,0],[298,2,0,-1,1],[279,2,1,58.9,0],[328,2,0,-1,0],[243,2,1,58.9,0],[435,2,0,58.9,0],[482,2,1,59.0,0],[380,2,0,58.9,0],[59,2,0,59.0,0],[367,2,0,58.9,0],[112,2,0,58.9,0],[458,2,0,-1,0],[175,2,0,-1,0],[444,2,0,59.0,1],[342,2,0,58.9,0],[13,2,0,58.9,1],[52,2,0,59.0,0],[347,2,0,58.9,1],[144,2,0,58.9,0],[51,2,0,-1,0],[267,2,1,58.9,0],[451,2,0,58.9,0],[452,2,0,-1,1],[379,2,0,58.9,0],[189,2,0,59.0,0],[280,2,1,58.9,0],[125,2,0,58.9,0],[265,2,0,58.9,0],[117,2,0,58.9,1],[307,2,0,59.0,0],[508,2,0,58.9,0],[453,2,0,58.9,0],[509,2,0,-1,0],[345,2,0,58.9,0],[299,2,0,58.9,0],[226,2,0,58.9,0],[425,2,1,30.9,0],[171,2,0,59.0,0],[497,2,0,-1,0],[369,2,0,58.9,0],[88,2,0,58.9,1],[310,2,0,58.9,1],[259,2,1,30.9,1],[205,2,1,59.0,0],[318,2,0,-1,0],[288,2,0,58.9,0],[290,2,0,-1,0],[394,2,1,30.9,1],[446,2,0,59.0,0],[344,2,0,59.0,1],[400,2,0,-1,0],[346,2,0,58.9,0],[193,2,0,58.9,0],[145,2,0,58.9,0],[313,2,2,58.9,0],[491,2,0,-1,0],[302,2,0,-1,0],[386,2,0,-1,0],[49,2,4,-1,0],[230,2,4,-1,0],[366,2,4,-1,1],[271,2,4,-1,0],[291,2,4,-1,0],[71,2,4,-1,0],[73,2,4,-1,0],[511,2,4,-1,0]];
+  const CAMP=[['Televisión','14 de septiembre'],['Recuperación','12 de octubre'],['«Sube a 500»','12 de noviembre']];
+  function evalua(){
+    const m=(q('#c13l2-mora').checked?1:0)|(q('#c13l2-caso').checked?2:0)|(q('#c13l2-nuevo').checked?4:0);
+    const N=+q('#c13l2-n').value;
+    const camp=[0,1,2].map(()=>({n:0,sup:0,mora:0,caso:0,nuevo:0,tope:0}));
+    const base={},con={};
+    D.forEach(r=>{
+      const c=camp[r[1]];c.n++;
+      const mora=!!(r[2]&1&&m&1),caso=!!(r[2]&2&&m&2),nuevo=!!(r[2]&4&&m&4),tope=N>0&&r[3]>=0&&r[3]<=N;
+      if(mora)c.mora++;if(caso)c.caso++;if(nuevo)c.nuevo++;if(tope)c.tope++;
+      const sup=mora||caso||nuevo||tope;
+      if(sup)c.sup++;
+      if(!r[4]){base[r[0]]=(base[r[0]]||0)+1;if(!sup)con[r[0]]=(con[r[0]]||0)+1;}
+    });
+    const hist=a=>{const h=[0,0,0];Object.values(a).forEach(v=>{if(v>=1)h[Math.min(v,3)-1]++;});return h;};
+    return {camp,hb:hist(base),hc:hist(con),N};
+  }
+  const f=n=>String(n).replace('.',',');
+  function pinta(){
+    q('#c13l2-nv').textContent=q('#c13l2-n').value==='0'?'regla apagada':q('#c13l2-n').value+' días';
+    const e=evalua();
+    q('#c13l2-camp').innerHTML=e.camp.map((c,i)=>{
+      const ok=c.n-c.sup;
+      return '<div class="c13l2-c"><h4>'+CAMP[i][0]+' <small>'+CAMP[i][1]+' · '+c.n+' participantes</small></h4>'+
+        '<div class="c13l2-barra" role="img" aria-label="'+ok+' reciben la oferta y '+c.sup+' quedan suprimidos"><i class="c13l2-ok" style="width:'+(ok/c.n*100)+'%"></i><i class="c13l2-no" style="width:'+(c.sup/c.n*100)+'%"></i></div>'+
+        '<div><b>'+ok+'</b> reciben la oferta (o son del control) · <b>'+c.sup+'</b> suprimidos</div>'+
+        '<div class="c13l2-reglas"><span>mora '+c.mora+'</span><span>caso abierto '+c.caso+'</span><span>nueva '+c.nuevo+'</span><span>otro mensaje reciente '+c.tope+'</span></div></div>';
+    }).join('');
+    const mx=Math.max(1,...e.hb,...e.hc);
+    q('#c13l2-hist').innerHTML=[0,1,2].map(k=>'<div class="c13l2-h"><div class="c13l2-pares" role="img" aria-label="Cuentas que recibieron '+(k+1)+(k===2?' o más':'')+' mensajes: '+e.hb[k]+' sin reglas y '+e.hc[k]+' con reglas"><div><span>'+e.hb[k]+'</span><i class="c13l2-sin" style="height:'+(e.hb[k]/mx*80)+'px"></i></div><div><span>'+e.hc[k]+'</span><i class="c13l2-con" style="height:'+(e.hc[k]/mx*80)+'px"></i></div></div>'+(k+1)+(k===2?' o más':'')+(k===0?' mensaje':' mensajes')+'</div>').join('');
+    const sup=e.camp.reduce((a,c)=>a+c.sup,0),dos0=e.hb[1]+e.hb[2],dos1=e.hc[1]+e.hc[2];
+    const o=q('#c13l2-out');o.textContent='';const sp=document.createElement('span');
+    sp.textContent='Con estas reglas se deja fuera a '+sup+' de 250 participantes ('+e.camp[0].sup+' en televisión, '+e.camp[1].sup+' en la recuperación y '+e.camp[2].sup+' en «Sube a 500»). Las cuentas que recibieron dos o más mensajes de marketing en dos meses pasan de '+dos0+' a '+dos1+'.'+(sup===0?' Es lo que pasó de verdad: nadie aplicó ninguna regla.':'')+(e.N>=28&&e.N<31?' Fíjate en la recuperación: a 10 cuentas les llegó 28 días después de la campaña de televisión.':'');
+    o.appendChild(sp);
+  }
+  R.querySelectorAll('input').forEach(x=>{x.addEventListener('input',pinta);x.addEventListener('change',pinta);});
+  q('#c13l2-nada').addEventListener('click',()=>{['mora','caso','nuevo'].forEach(k=>q('#c13l2-'+k).checked=false);q('#c13l2-n').value=0;pinta();});
+  q('#c13l2-todas').addEventListener('click',()=>{['mora','caso','nuevo'].forEach(k=>q('#c13l2-'+k).checked=true);q('#c13l2-n').value=30;pinta();});
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="13-lab-3"]');
+  const q=s=>R.querySelector(s);
+  const Z=1.959964;
+  const st={n:37,o:6,p:30,sem:1,real:true};
+  const REAL={nt:26,xt:1,nc:11,xc:0};
+  function mb(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function bin(r,n,p){let k=0;for(let i=0;i<n;i++)if(r()<p)k++;return k;}
+  function wil(x,n){if(!n)return[0,1];const p=x/n,d=1+Z*Z/n,c=(p+Z*Z/(2*n))/d,h=Z*Math.sqrt(p*(1-p)/n+Z*Z/(4*n*n))/d;return[c-h,c+h];}
+  function dif(xt,nt,xc,nc){const pt=xt/nt,pc=xc/nc,a=wil(xt,nt),b=wil(xc,nc),d=pt-pc;return{d,lo:d-Math.sqrt((pt-a[0])**2+(b[1]-pc)**2),hi:d+Math.sqrt((a[1]-pt)**2+(pc-b[0])**2)};}
+  const f1=x=>(x*100).toFixed(1).replace('.',',');
+  function sorteo(r,N,pc,ef){const nc=Math.max(2,Math.round(N*pc/100)),nt=N-nc;return{nt,nc,xt:bin(r,nt,.03+ef/100),xc:bin(r,nc,.03)};}
+  function pinta(){
+    q('#c13l3-pv').textContent=st.p+' %';
+    const ef=st.o;
+    let s;
+    if(st.real&&st.n===37&&st.p===30&&st.o===6)s=REAL;else s=sorteo(mb(st.sem*7919+st.n+st.p*31+st.o),st.n,st.p,ef);
+    const r=dif(s.xt,s.nt,s.xc,s.nc);
+    q('#c13l3-dos').innerHTML=
+      '<div class="c13l3-g"><b>'+s.xt+' de '+s.nt+'</b><span>tratamiento compra: '+f1(s.xt/s.nt)+' %</span></div>'+
+      '<div class="c13l3-g"><b>'+s.xc+' de '+s.nc+'</b><span>control compra: '+f1(s.xc/s.nc)+' %</span></div>'+
+      '<div class="c13l3-g d"><b>'+(r.d>=0?'+':'−')+f1(Math.abs(r.d))+' puntos</b><span>diferencia estimada; intervalo del 95 %: '+(r.lo>=0?'+':'−')+f1(Math.abs(r.lo))+' a '+(r.hi>=0?'+':'−')+f1(Math.abs(r.hi))+'</span></div>';
+    // 200 repeticiones del mismo diseño
+    const rr=mb(99991+st.n*13+st.p*7+st.o),H=new Array(24).fill(0);let det=0;
+    for(let i=0;i<200;i++){const t=sorteo(rr,st.n,st.p,ef),d=dif(t.xt,t.nt,t.xc,t.nc);if(d.lo>0)det++;const k=Math.max(0,Math.min(23,Math.floor((d.d*100+30)/2.5)));H[k]++;}
+    const svg=q('#c13l3-svg'),mx=Math.max(...H),X=v=>30+(v+30)/65*580;
+    let g='<line class="eje" x1="30" y1="190" x2="610" y2="190"/>';
+    H.forEach((h,k)=>{const x=X(k*2.5-30),w=X(k*2.5-27.5)-x-1,hh=h/mx*150;g+='<rect class="'+(k*2.5-30<0?'bc':'b')+'" x="'+x+'" y="'+(190-hh)+'" width="'+w+'" height="'+hh+'"/>';});
+    for(let v=-30;v<=35;v+=10)g+='<line class="eje" x1="'+X(v)+'" y1="190" x2="'+X(v)+'" y2="195"/><text x="'+X(v)+'" y="208" text-anchor="middle">'+(v>0?'+':v<0?'−':'')+Math.abs(v)+'</text>';
+    g+='<line class="z" x1="'+X(0)+'" y1="20" x2="'+X(0)+'" y2="190"/>';
+    g+='<line class="v" x1="'+X(ef)+'" y1="14" x2="'+X(ef)+'" y2="190"/><text x="'+(X(ef)+5)+'" y="24" style="fill:var(--good)">efecto verdadero: +'+ef+'</text>';
+    const dd=Math.max(-30,Math.min(35,r.d*100));
+    g+='<line class="e" x1="'+X(dd)+'" y1="30" x2="'+X(dd)+'" y2="190"/><text x="'+(X(dd)+5)+'" y="42" style="fill:var(--ink)">este sorteo: '+(r.d>=0?'+':'−')+f1(Math.abs(r.d))+'</text>';
+    g+='<text x="320" y="226" text-anchor="middle">diferencia estimada, en puntos de porcentaje (200 sorteos del mismo diseño)</text>';
+    svg.innerHTML=g;
+    const o=q('#c13l3-out');o.textContent='';const sp=document.createElement('span');
+    const incl=r.lo<=0&&r.hi>=0;
+    const incr=Math.max(0,r.d*s.nt);
+    sp.textContent='Este sorteo: la diferencia estimada es de '+(r.d>=0?'+':'−')+f1(Math.abs(r.d))+' puntos y el intervalo '+(incl?'incluye el cero: no se puede decir si la campaña vendió.':'no incluye el cero: la campaña sí parece haber vendido.')+' Entre las compras del tratamiento ('+s.xt+'), la estimación atribuye '+incr.toFixed(1).replace('.',',')+' a la campaña y '+(s.xt-incr).toFixed(1).replace('.',',')+' a lo que habría pasado igual. Con este diseño, en 200 repeticiones solo '+det+' ('+Math.round(det/2)+' %) detectan el efecto verdadero de +'+ef+' puntos'+(ef===0?' (y con «sin oferta» no hay nada que detectar: cualquier «detección» es casualidad)':'')+'.';
+    o.appendChild(sp);
+  }
+  function marca(attr,val){R.querySelectorAll('button['+attr+']').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute(attr)===String(val)?'true':'false'));}
+  R.querySelectorAll('button[data-n]').forEach(b=>b.addEventListener('click',()=>{st.n=+b.dataset.n;st.real=false;marca('data-n',st.n);pinta();}));
+  R.querySelectorAll('button[data-o]').forEach(b=>b.addEventListener('click',()=>{st.o=+b.dataset.o;st.real=false;marca('data-o',st.o);pinta();}));
+  q('#c13l3-p').addEventListener('input',()=>{st.p=+q('#c13l3-p').value;st.real=false;pinta();});
+  q('#c13l3-otro').addEventListener('click',()=>{st.sem++;st.real=false;pinta();});
+  q('#c13l3-real').addEventListener('click',()=>{st.n=37;st.o=6;st.p=30;st.sem=1;st.real=true;q('#c13l3-p').value=30;marca('data-n',37);marca('data-o',6);pinta();});
+  pinta();
+})();
+</script>
+</body>
+</html>

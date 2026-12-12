@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Embudo y pronóstico · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="oportunidades-embudo-y-pronostico">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 21</span><h1>Oportunidades, embudo y pronóstico de ventas</h1><p class="lede">Cada semana alguien le pregunta a Ciro cuánto va a vender Fibra Ejemplo este mes, y la respuesta sale de sumar las oportunidades abiertas por una probabilidad que alguien escribió hace un año. Este capítulo mide el embudo de verdad con los datos del proyecto, muestra qué etapas están infladas, por qué una sola venta puede ser la quinta parte del pronóstico y cómo se corrige con la historia en lugar de con más optimismo.</p></header>
+<section><div class="prose"><p>El problema del <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente) de Fibra Ejemplo que resuelve este capítulo es una pregunta corta con una respuesta difícil: ¿cuánto vamos a vender? Ciro Bermúdez, el gerente comercial, abre el CRM el lunes 30 de noviembre de 2026 y ve 330 <b>oportunidades</b> (<i>opportunities</i>) abiertas y un pronóstico de US$4.783,20 al mes en mensualidades nuevas. En octubre se ganaron US$737,00. Algo no cuadra, y para saber qué hay que mirar adentro: cómo se mueve una oportunidad de etapa en etapa, qué se pierde y por qué, y qué dice la historia que el optimismo no dice.</p><p>En el capítulo anterior, <a href="https://aaramirez.github.io/sistemas-crm/05-demanda-sin-cobertura.html" target="_blank" rel="noopener">la demanda sin cobertura</a>, vimos qué se hace con quien no se puede atender; aquí seguimos a quien sí. De cómo entra un interesado ya se ocupó <a href="https://aaramirez.github.io/sistemas-crm/03-prospectos.html" target="_blank" rel="noopener">el capítulo de prospectos</a>, y de qué pasa con la venta ganada, <a href="https://aaramirez.github.io/sistemas-crm/07-de-la-venta-a-la-activacion.html" target="_blank" rel="noopener">el de la entrega</a>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina un embudo de cocina por el que echas arroz mezclado con piedritas. Entra mucho por arriba, sale poco por abajo, y lo que te importa no es cuánto entró sino <b>dónde se quedó cada cosa</b>: si las piedritas se atoran en la boca, es un problema de lo que echas; si el arroz se atora en el cuello, es un problema del embudo. Un vendedor mira lo mismo: de cada diez interesados que entran, cuántos pasan a cada etapa y dónde se quedan los que no llegan. Un <b>embudo de ventas</b> (<i>sales funnel</i>, o <i>pipeline</i>, la tubería) es ese recorrido dibujado con números, y lo que enseña es dónde hay que arreglar.</p></div><div class="prose"><p>Así se ve el de Fibra Ejemplo, con los datos del proyecto <code>crm-ejemplo</code>: las <b>ventas nuevas</b> de Las Acacias y sus vecinos entre noviembre de 2025 y el 30 de noviembre de 2026. (Las ventas adicionales, como «+ TV» o «Sube a 500», nacen ya dentro de una cuenta y no pasan por este embudo.)</p></div><figure class="fig fig-esquema" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:780px" role="img" aria-label="Embudo de ventas nuevas de Fibra Ejemplo hasta el 30 de noviembre de 2026. Llegaron 1.174 a Nuevo, 678 a Calificado, 488 a Factibilidad confirmada y 380 a Propuesta; 233 se ganaron. Pasan a la etapa siguiente el 58 %, el 72 %, el 78 % y el 61 %. Se pierden 305, 132, 61 y 113 en cada etapa, sobre todo por falta de respuesta en Nuevo y por precio en las demás. Hay 330 abiertas: 191, 58, 47 y 34. La tasa de cierre es 27,6 %.">
+  <defs>
+    <marker id="g61-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="20" y="24" class="t t-xs t-b t-m">ETAPA Y CUÁNTAS LLEGARON</text>
+  <text x="560" y="24" class="t t-xs t-b t-m">SE PIERDEN AHÍ Y POR QUÉ</text>
+  <text x="940" y="24" text-anchor="end" class="t t-xs t-b t-m">ABIERTAS HOY</text>
+  <rect x="20" y="36" width="460" height="46" rx="6" class="c-apl"/>
+  <text x="30" y="56" class="t t-b">Nuevo</text>
+  <text x="30" y="73" class="t t-s t-mono">1.174 llegaron</text>
+  <rect x="560" y="36" width="150" height="12" rx="3" style="fill:var(--warm)"/>
+  <text x="718.0" y="47" class="t t-s t-b">305 perdidas ahí</text>
+  <text x="560" y="66" class="t t-xs t-m">sin_respuesta 181 · sin_interes 67 · dato_invalido 33</text>
+  <text x="560" y="79" class="t t-xs t-m">sin_cobertura 24</text>
+  <text x="940" y="64" text-anchor="end" class="t t-b t-mono">191</text>
+  <path d="M250 86v14" class="ln" marker-end="url(#g61-f)"/>
+  <text x="260.0" y="98" class="t t-s t-b">pasan a la siguiente: 58 %</text>
+  <rect x="20" y="112" width="266" height="46" rx="6" class="c-apl"/>
+  <text x="30" y="132" class="t t-b">Calificado</text>
+  <text x="30" y="149" class="t t-s t-mono">678 llegaron</text>
+  <rect x="560" y="112" width="65" height="12" rx="3" style="fill:var(--warm)"/>
+  <text x="632.9180327868853" y="123" class="t t-s t-b">132 perdidas ahí</text>
+  <text x="560" y="142" class="t t-xs t-m">precio 47 · sin_respuesta 42 · competencia 20</text>
+  <text x="560" y="155" class="t t-xs t-m">otro 13 · se_mudo 8</text>
+  <text x="940" y="140" text-anchor="end" class="t t-b t-mono">58</text>
+  <path d="M153 162v14" class="ln" marker-end="url(#g61-f)"/>
+  <text x="162.82793867120955" y="174" class="t t-s t-b">pasan a la siguiente: 72 %</text>
+  <rect x="20" y="188" width="191" height="46" rx="6" class="c-apl"/>
+  <text x="30" y="208" class="t t-b">Factibilidad confirmada</text>
+  <text x="30" y="225" class="t t-s t-mono">488 llegaron</text>
+  <rect x="560" y="188" width="30" height="12" rx="3" style="fill:var(--warm)"/>
+  <text x="598.0" y="199" class="t t-s t-b">61 perdidas ahí</text>
+  <text x="560" y="218" class="t t-xs t-m">precio 25 · cita_instalacion 14 · sin_respuesta 14</text>
+  <text x="560" y="231" class="t t-xs t-m">competencia 6</text>
+  <text x="940" y="216" text-anchor="end" class="t t-b t-mono">47</text>
+  <path d="M116 238v14" class="ln" marker-end="url(#g61-f)"/>
+  <text x="125.60477001703578" y="250" class="t t-s t-b">pasan a la siguiente: 78 %</text>
+  <rect x="20" y="264" width="149" height="46" rx="6" class="c-apl"/>
+  <text x="30" y="284" class="t t-b">Propuesta</text>
+  <text x="30" y="301" class="t t-s t-mono">380 llegaron</text>
+  <rect x="560" y="264" width="56" height="12" rx="3" style="fill:var(--warm)"/>
+  <text x="623.5737704918033" y="275" class="t t-s t-b">113 perdidas ahí</text>
+  <text x="560" y="294" class="t t-xs t-m">precio 49 · competencia 28 · sin_respuesta 13</text>
+  <text x="560" y="307" class="t t-xs t-m">cita_instalacion 12 · permanencia 11</text>
+  <text x="940" y="292" text-anchor="end" class="t t-b t-mono">34</text>
+  <path d="M94 314v14" class="ln" marker-end="url(#g61-f)"/>
+  <text x="104.44633730834752" y="326" class="t t-s t-b">pasan a Ganada: 61 % (233 de 380; 34 siguen abiertas)</text>
+  <rect x="20" y="340" width="91" height="46" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+  <text x="30" y="360" class="t t-b">Ganada</text>
+  <text x="30" y="377" class="t t-s t-mono">233 ventas</text>
+  <text x="560" y="358" class="t t-b">Tasa de cierre: 233 ÷ (233 + 611) = 27,6 %</text>
+  <text x="560" y="376" class="t t-s t-m">Las 330 abiertas no cuentan ni como ganadas ni como perdidas.</text>
+</svg></div><figcaption><b>El embudo de ventas nuevas de Fibra Ejemplo.</b> A la izquierda, cuatro etapas con barras proporcionales a cuántas oportunidades llegaron: 1.174 a Nuevo, 678 a Calificado, 488 a Factibilidad confirmada, 380 a Propuesta y 233 ganadas. Entre una etapa y la siguiente, el porcentaje que pasa: 58 %, 72 %, 78 % y 61 %. A la derecha, cuántas se pierden en cada etapa (305, 132, 61 y 113) con sus motivos más frecuentes, y cuántas siguen abiertas hoy (191, 58, 47 y 34). Abajo, la tasa de cierre: 233 ganadas entre 844 cerradas, 27,6 %.</figcaption></figure><div class="prose"><p>Lo primero que muestra la figura es que el embudo no se angosta parejo. De cada 100 que llegan a Nuevo, 26 se pierden ahí mismo, más de la mitad por falta de respuesta, y otras 16 siguen sin moverse: es un problema de la puerta de entrada, no de las ventas. Lo segundo es que Propuesta es la etapa más cara de perder (113 oportunidades con una propuesta hecha), y que ahí no manda la falta de respuesta sino el precio.</p></div></section>
+<section><h2>Etapas con criterios de salida, monto, fecha de cierre y cotización</h2><div class="prose"><p>Una <b>etapa</b> (<i>stage</i>) es un lugar del embudo donde una oportunidad espera hasta que ocurre algo. Fibra Ejemplo usa cuatro etapas abiertas y dos cerradas: Nuevo, Calificado, Factibilidad confirmada y Propuesta, y después Ganada o Perdida. Odoo, Twenty, SuiteCRM, Salesforce, HubSpot, Dynamics 365 y Zoho traen un tablero parecido y cada empresa lo renombra; lo que no cambia es la idea.</p><p>Lo que distingue una etapa útil de una decorativa es su <b>criterio de salida</b> (<i>exit criteria</i>): la condición que se tiene que cumplir para pasar a la siguiente, escrita de forma que se pueda comprobar. Sin criterio, la etapa es una opinión: el vendedor mueve la tarjeta cuando «siente» que avanzó. En el CRM pequeño del curso, los criterios son código, en <code>crm/reglas.py</code>:</p></div><figure class="fig fig-esquema" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 280" style="min-width:780px" role="img" aria-label="Las etapas del embudo y la puerta que hay que cumplir para pasar a la siguiente. Nuevo a Calificado pide un correo o un celular del contacto. Calificado a Factibilidad confirmada y esta a Propuesta piden factibilidad sí, que ya significa cobertura y un puerto libre en la caja. Propuesta a Ganada pide el monto mensual. Desde cualquier etapa abierta se puede pasar a Perdida, pero con un motivo de pérdida. No se puede saltar una etapa.">
+  <defs>
+    <marker id="g62-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="g62-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <rect x="20" y="60" width="140" height="56" rx="8" class="c-apl"/>
+  <text x="90" y="93" text-anchor="middle" class="t t-b">Nuevo</text>
+  <path d="M160 88h55" class="ln" style="stroke-width:2" marker-end="url(#g62-f)"/>
+  <rect x="170" y="22" width="56" height="26" rx="13" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="198" y="40" text-anchor="middle" class="t t-xs t-b" style="fill:var(--warm)">puerta 1</text>
+  <text x="188" y="138" text-anchor="middle" class="t t-s t-b">correo o celular</text>
+  <text x="188" y="152" text-anchor="middle" class="t t-xs t-m">del contacto</text>
+  <rect x="215" y="60" width="140" height="56" rx="8" class="c-apl"/>
+  <text x="285" y="93" text-anchor="middle" class="t t-b">Calificado</text>
+  <path d="M355 88h55" class="ln" style="stroke-width:2" marker-end="url(#g62-f)"/>
+  <rect x="365" y="22" width="56" height="26" rx="13" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="393" y="40" text-anchor="middle" class="t t-xs t-b" style="fill:var(--warm)">puerta 2</text>
+  <text x="383" y="138" text-anchor="middle" class="t t-s t-b">factibilidad «si»</text>
+  <text x="383" y="152" text-anchor="middle" class="t t-xs t-m">cobertura y puerto libre</text>
+  <rect x="410" y="60" width="140" height="56" rx="8" class="c-apl"/>
+  <text x="480" y="85" text-anchor="middle" class="t t-b">Factibilidad</text>
+  <text x="480" y="102" text-anchor="middle" class="t t-b">confirmada</text>
+  <path d="M550 88h55" class="ln" style="stroke-width:2" marker-end="url(#g62-f)"/>
+  <rect x="560" y="22" width="56" height="26" rx="13" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="588" y="40" text-anchor="middle" class="t t-xs t-b" style="fill:var(--warm)">puerta 3</text>
+  <text x="578" y="138" text-anchor="middle" class="t t-s t-b">factibilidad «si»</text>
+  <text x="578" y="152" text-anchor="middle" class="t t-xs t-m">otra vez «si», no una más</text>
+  <rect x="605" y="60" width="140" height="56" rx="8" class="c-apl"/>
+  <text x="675" y="93" text-anchor="middle" class="t t-b">Propuesta</text>
+  <path d="M745 88h55" class="ln" style="stroke-width:2" marker-end="url(#g62-f)"/>
+  <rect x="755" y="22" width="56" height="26" rx="13" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="783" y="40" text-anchor="middle" class="t t-xs t-b" style="fill:var(--warm)">puerta 4</text>
+  <text x="773" y="138" text-anchor="middle" class="t t-s t-b">monto mensual</text>
+  <text x="773" y="152" text-anchor="middle" class="t t-xs t-m">mayor que cero</text>
+  <rect x="800" y="60" width="140" height="56" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+  <text x="870" y="93" text-anchor="middle" class="t t-b">Ganada</text>
+  <path d="M90 116v54" class="ln ln-d" style="stroke:var(--warm)" marker-end="url(#g62-w)"/>
+  <path d="M285 116v54" class="ln ln-d" style="stroke:var(--warm)" marker-end="url(#g62-w)"/>
+  <path d="M480 116v54" class="ln ln-d" style="stroke:var(--warm)" marker-end="url(#g62-w)"/>
+  <path d="M675 116v54" class="ln ln-d" style="stroke:var(--warm)" marker-end="url(#g62-w)"/>
+  <rect x="20" y="172" width="920" height="42" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+  <text x="480" y="190" text-anchor="middle" class="t t-b">Perdida</text>
+  <text x="480" y="207" text-anchor="middle" class="t t-s">desde cualquier etapa abierta, pero siempre con un motivo de pérdida (precio, competencia, sin_respuesta…)</text>
+  <text x="20" y="246" class="t t-s">Se avanza de a una etapa: saltarse una devuelve el error 422 «Desde «Nuevo» solo se pasa a «Calificado» o a «Perdida»».</text>
+  <text x="20" y="264" class="t t-s t-m">Las puertas son las de crm/reglas.py (puede_pasar): si no se cumple, la API responde 422 con el motivo y la oportunidad se queda donde estaba.</text>
+</svg></div><figcaption><b>Las puertas entre etapas.</b> Una cadena de cinco cajas: Nuevo, Calificado, Factibilidad confirmada, Propuesta y Ganada, unidas por flechas con una puerta numerada cada una. Puerta 1 (Nuevo a Calificado): el contacto tiene un correo o un celular. Puerta 2 (a Factibilidad confirmada): la factibilidad de la dirección es «si». Puerta 3 (a Propuesta): otra vez factibilidad «si», que ya significa cobertura y un puerto libre en la caja (capítulo 4), no una condición más. Puerta 4 (a Ganada): el monto mensual es mayor que cero. Desde cada etapa, una flecha punteada baja a Perdida, que siempre exige un motivo. Abajo, una nota: no se puede saltar una etapa.</figcaption></figure><div class="prose"><p><i>Esta sección tiene código; si no programas, lee el primer párrafo y salta al laboratorio.</i></p><p>La función <code>puede_pasar</code> recibe la oportunidad y la etapa a la que se quiere ir, y devuelve si se puede y, si no, el motivo en palabras:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def puede_pasar(op, etapa_nueva):</span>
+<span class="ln">    ...</span>
+<span class="ln">    if etapa_nueva == "Perdida":</span>
+<span class="ln">        return (True, "") if op.get("motivo_perdida") else (False, "Para perderla hace falta el motivo de pérdida.")</span>
+<span class="ln">    if ETAPAS.index(etapa_nueva) != ETAPAS.index(actual) + 1:</span>
+<span class="ln">        return False, f"Desde «{actual}» solo se pasa a «{ETAPAS[ETAPAS.index(actual) + 1]}» o a «Perdida»."</span>
+<span class="ln">    if etapa_nueva == "Calificado" and not (op.get("correo") or op.get("celular")):</span>
+<span class="ln">        return False, "Para calificar hace falta un correo o un celular del contacto."</span>
+<span class="ln">    if etapa_nueva in ("Factibilidad confirmada", "Propuesta") and op.get("factibilidad") != "si":</span>
+<span class="ln">        return False, f"No se pasa a «{etapa_nueva}» sin factibilidad confirmada: la dirección debe tener cobertura."</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La <b>API</b> (<i>Application Programming Interface</i>, interfaz por la que un programa le pide cosas a otro) la llama en <code>PUT /oportunidades/{op_id}/etapa</code> y, si el criterio no se cumple, responde <b>422</b> (el código <b>HTTP</b> (<i>Hypertext Transfer Protocol</i>, el protocolo de la web) de «entendí tu petición, pero no la puedo cumplir») con el motivo. Si el criterio se cumple y la venta se gana, el CRM le avisa al <b>ERP</b> (<i>Enterprise Resource Planning</i>, el sistema que lleva el pedido, la factura y el inventario). El diagrama de abajo sigue una venta ganada, paso a paso:</p></div><figure class="fig fig-flujo" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 530" style="min-width:780px" role="img" aria-label="Secuencia del cambio de etapa de una oportunidad a Ganada entre cinco participantes: el vendedor, el CRM, las reglas, la base de datos y el ERP. Uno: el vendedor pide mover OP-11064 a Ganada. Dos: el CRM consulta las reglas. Tres: si no se cumple el criterio, responde 422 con el motivo. Cuatro: el CRM cierra la etapa anterior y abre la nueva en el historial. Cinco: guarda la actividad de cambio de etapa. Seis: responde 200. Siete: después de responder avisa al ERP con el pedido, y ahí termina el trabajo del CRM.">
+  <defs>
+    <marker id="g63-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="g63-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+  </defs>
+  <rect x="20" y="14" width="140" height="50" rx="10" class="c-apl"/>
+  <text x="90" y="36" text-anchor="middle" class="t t-b">Vendedor</text>
+  <text x="90" y="54" text-anchor="middle" class="t t-s t-mono">Tadeo</text>
+  <line x1="90" y1="64" x2="90" y2="520" class="vida"/>
+  <rect x="210" y="14" width="140" height="50" rx="10" class="c-apl"/>
+  <text x="280" y="36" text-anchor="middle" class="t t-b">CRM</text>
+  <text x="280" y="54" text-anchor="middle" class="t t-s t-mono">API</text>
+  <line x1="280" y1="64" x2="280" y2="520" class="vida"/>
+  <rect x="400" y="14" width="140" height="50" rx="10" class="c-apl"/>
+  <text x="470" y="36" text-anchor="middle" class="t t-b">Reglas</text>
+  <text x="470" y="54" text-anchor="middle" class="t t-s t-mono">puede_pasar</text>
+  <line x1="470" y1="64" x2="470" y2="520" class="vida"/>
+  <rect x="590" y="14" width="140" height="50" rx="10" class="c-apl"/>
+  <text x="660" y="36" text-anchor="middle" class="t t-b">Base de datos</text>
+  <text x="660" y="54" text-anchor="middle" class="t t-s t-mono">SQLite</text>
+  <line x1="660" y1="64" x2="660" y2="520" class="vida"/>
+  <rect x="780" y="14" width="140" height="50" rx="10" class="d-sis"/>
+  <text x="850" y="36" text-anchor="middle" class="t t-b">ERP</text>
+  <text x="850" y="54" text-anchor="middle" class="t t-s t-mono">pedidos</text>
+  <line x1="850" y1="64" x2="850" y2="520" class="vida"/>
+  <line x1="90" y1="100" x2="274" y2="100" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#g63-a)"/>
+  <text x="185.0" y="93" text-anchor="middle" class="t t-s">① PUT /oportunidades/OP-11064/etapa</text>
+  <text x="285" y="116" class="t t-xs t-mono t-m">{"etapa": "Ganada"}</text>
+  <line x1="280" y1="148" x2="464" y2="148" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#g63-a)"/>
+  <text x="375.0" y="141" text-anchor="middle" class="t t-s">② ¿se puede pasar?</text>
+  <rect x="395" y="162" width="150" height="40" rx="6" class="caja"/>  <text x="470" y="178" text-anchor="middle" class="t t-s">monto mensual > 0</text>
+  <text x="470" y="193" text-anchor="middle" class="t t-s">desde «Propuesta»: sí</text>
+
+  <line x1="470" y1="228" x2="286" y2="228" class="ln ln-d" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#g63-a)"/>
+  <text x="375.0" y="221" text-anchor="middle" class="t t-s">③ sí se puede</text>
+  <rect x="20" y="246" width="420" height="22" rx="4" style="fill:var(--warm-soft);stroke:var(--warm)"/>  <text x="30" y="262" class="t t-s" style="fill:var(--warm)">Si no se cumple: ③′ 422 y el motivo; la oportunidad no cambia</text>
+
+  <line x1="280" y1="304" x2="654" y2="304" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#g63-a)"/>
+  <text x="470.0" y="297" text-anchor="middle" class="t t-s">④ cierra la etapa anterior y abre «Ganada» en el historial</text>
+  <line x1="280" y1="346" x2="654" y2="346" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#g63-a)"/>
+  <text x="470.0" y="339" text-anchor="middle" class="t t-s">⑤ guarda la actividad «cambio_etapa» (queda en la línea de tiempo)</text>
+  <line x1="280" y1="392" x2="96" y2="392" class="ln ln-d" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#g63-a)"/>
+  <text x="185.0" y="385" text-anchor="middle" class="t t-s">⑥ 200 con la oportunidad ya en «Ganada»</text>
+  <line x1="280" y1="440" x2="844" y2="440" class="ln" style="stroke:var(--c-red);stroke-width:2" marker-end="url(#g63-r)"/>
+  <text x="565.0" y="433" text-anchor="middle" class="t t-s">⑦ después de responder: POST /pedidos (op_id, dirección, producto, monto)</text>
+  <text x="850" y="468" text-anchor="middle" class="t t-s t-m">ahí termina el trabajo del CRM:</text>
+  <text x="850" y="483" text-anchor="middle" class="t t-s t-m">los estados vuelven por /eventos-pedido</text>
+  <text x="850" y="498" text-anchor="middle" class="t t-s t-m">(capítulo 7)</text>
+</svg></div><figcaption><b>Qué pasa cuando alguien mueve una oportunidad a Ganada.</b> Cinco participantes: el vendedor (Tadeo), el CRM, las reglas, la base de datos y el ERP. ① El vendedor manda <code>PUT /oportunidades/OP-11064/etapa</code> con la etapa «Ganada». ② El CRM le pregunta a las reglas si se puede. ③ Si no se cumple el criterio, el CRM responde 422 con el motivo y no cambia nada. ④ Si se cumple, el CRM cierra la etapa anterior en el historial y abre «Ganada». ⑤ Guarda una actividad «cambio_etapa» para la línea de tiempo. ⑥ Responde 200 con la oportunidad ya ganada. ⑦ Después de responder, avisa al ERP con el pedido: ahí termina el trabajo del CRM.</figcaption></figure><div class="prose"><p>Fíjate en la etapa «Factibilidad confirmada»: no existe porque el vendedor lo decida, existe porque el capítulo <a href="https://aaramirez.github.io/sistemas-crm/04-factibilidad-y-disponibilidad.html" target="_blank" rel="noopener">de factibilidad</a> la convirtió en una pregunta que el inventario de red responde. Una oportunidad con factibilidad «no» o «todavía no» <b>no puede</b> llegar a Propuesta, y eso es lo que evita prometer lo que no se puede entregar. En otra empresa pasa igual con otra pregunta: el vendedor de paneles solares no cotiza hasta que alguien midió el techo; el de seguros, hasta que la aseguradora aceptó el riesgo; el de muebles, hasta que hay stock o fecha de fabricación.</p><h3>Monto, fecha de cierre y cotización</h3><p>Además de la etapa, toda oportunidad lleva dos datos que alimentan el pronóstico: el <b>monto</b> (<i>amount</i>), que en Fibra Ejemplo es la mensualidad del producto, y la <b>fecha de cierre esperada</b> (<i>expected close date</i>). Y lleva una <b>cotización</b> (<i>quote</i>): el documento con lo que se le ofrece al cliente, sus precios y sus condiciones.</p><p>La cotización se arma desde la oportunidad, y el monto de la oportunidad es el de la cotización vigente. Joaquín Jaramillo, la oportunidad <code>OP-11064</code>, quiere Hogar 500. Si además pide televisión y Wi-Fi en malla, el precio mensual lo calcula el catálogo (que en un operador vive en el <b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte del negocio; <a href="https://aaramirez.github.io/bss/04-catalogo-de-productos.html" target="_blank" rel="noopener">su capítulo del catálogo</a>) y en el ERP; en este proyecto, en <code>reglas.py</code>):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&gt;&gt;&gt; from crm import reglas</span>
+<span class="ln">&gt;&gt;&gt; reglas.precio_mensual(500, tv=True, malla=True)</span>
+<span class="ln">65.0</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Son US$45,00 del plan, US$12,00 de la televisión y US$8,00 de la malla, con el impuesto incluido. La cotización agrega lo que no es mensualidad: la instalación (US$40,00, gratis si se contrata por la web), la permanencia de 12 meses, y hasta cuándo vale el precio. Si el cliente pide un cambio, se hace una cotización nueva, y la oportunidad conserva la vigente y el historial de las anteriores. La cotización <b>no es el pedido</b>: el pedido nace cuando la oportunidad se gana y lo recibe el ERP (el pedido comercial de un operador está en <a href="https://aaramirez.github.io/bss/05-el-pedido.html" target="_blank" rel="noopener">BSS</a>).</p></div></section>
+<section><h2>Ganada o perdida: los motivos de pérdida como dato</h2><div class="prose"><p>Una oportunidad abierta no se queda abierta para siempre: termina <b>ganada</b> (<i>won</i>) o <b>perdida</b> (<i>lost</i>). Es la parte del CRM que más se descuida, porque ganar se celebra y perder se archiva. Pero cada pérdida con su <b>motivo de pérdida</b> (<i>loss reason</i>) es la mejor fuente de aprendizaje que tiene el equipo, y es la razón por la que el CRM <b>exige el motivo</b> para cerrar como perdida.</p><p>Estos son los 611 motivos de las ventas nuevas perdidas de Fibra Ejemplo, y de dónde salen:</p><div class="tbl"><table><thead><tr><th>Motivo</th><th>Perdidas</th><th>Dónde estaban</th><th>Qué dice</th></tr></thead><tbody><tr><td><code>sin_respuesta</code></td><td>250</td><td>casi todas en Nuevo (181)</td><td>Nadie contestó: es velocidad y seguimiento, no producto</td></tr><tr><td><code>precio</code></td><td>121</td><td>Calificado, Factibilidad y Propuesta</td><td>Vieron el precio y no les cerró</td></tr><tr><td><code>sin_interes</code></td><td>67</td><td>todas en Nuevo</td><td>Curiosos: la fuente atrae gente que no compra</td></tr><tr><td><code>competencia</code></td><td>54</td><td>Calificado, Factibilidad y Propuesta</td><td>Eligieron a otro</td></tr><tr><td><code>dato_invalido</code></td><td>33</td><td>todas en Nuevo</td><td>Un correo o celular que no existe: es calidad de datos</td></tr><tr><td><code>cita_instalacion</code></td><td>26</td><td>Factibilidad y Propuesta</td><td>No hubo una cita que les sirviera</td></tr><tr><td><code>sin_cobertura</code></td><td>26</td><td>Nuevo (24)</td><td>Eran demanda sin red: debían ir a la lista de espera</td></tr><tr><td><code>permanencia</code></td><td>13</td><td>Propuesta (11)</td><td>No quisieron los 12 meses</td></tr><tr><td><code>otro</code> y <code>se_mudo</code></td><td>21</td><td>Calificado</td><td>Los demás</td></tr></tbody></table></div><p>Cada motivo señala a un responsable distinto. El 41 % se pierde por <code>sin_respuesta</code> y eso lo arreglan los plazos de <a href="https://aaramirez.github.io/sistemas-crm/03-prospectos.html" target="_blank" rel="noopener">prospectos</a>, no una rebaja; el <code>precio</code> es del producto y de la oferta, y de la oferta de recuperación del <a href="https://aaramirez.github.io/sistemas-crm/13-campanas-y-recorridos.html" target="_blank" rel="noopener">capítulo 13</a>; los <code>dato_invalido</code> se evitan en el formulario; las <code>cita_instalacion</code> son de la agenda de campo, y las 26 <code>sin_cobertura</code> son un error de proceso que ya conoces: un «todavía no» que se archivó como «perdida» en lugar de anotarse en <a href="https://aaramirez.github.io/sistemas-crm/05-demanda-sin-cobertura.html" target="_blank" rel="noopener">la lista de espera</a>.</p><p>Un motivo útil tiene una lista cerrada (el vendedor elige, no escribe), un solo valor, y se puede cambiar de «perdida» a «recuperable» si cambian las condiciones. Uno inútil es un campo de texto libre donde todos escriben «no quiso».</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El kanban de Fibra Ejemplo</h3></div><p class="hint">Doce oportunidades reales del proyecto, abiertas al 30 de noviembre de 2026, en un tablero con las seis etapas. Arrastra una tarjeta a otra columna, o elígela con un clic y usa «Pasar a la etapa siguiente» o «Perder» con su motivo. Prueba lo que el CRM rechaza: saltarte una etapa, pasar a Propuesta una oportunidad con factibilidad «todavia_no» o perder sin motivo. Mira cómo cambian la conversión por etapa del tablero (frente a la real) y el pronóstico ponderado.</p><style>
+[id="06-lab-1"] .c6l1-esc{overflow-x:auto}
+[id="06-lab-1"] .c6l1-tab{display:grid;grid-template-columns:repeat(6,minmax(138px,1fr));gap:6px;min-width:860px}
+[id="06-lab-1"] .c6l1-col{background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:6px;display:grid;gap:5px;align-content:start;min-height:210px}
+[id="06-lab-1"] .c6l1-col.sobre{border-color:var(--accent);background:var(--accent-soft)}
+[id="06-lab-1"] .c6l1-col h4{margin:0;font:700 .74rem var(--f-display);letter-spacing:.03em;color:var(--ink);display:flex;justify-content:space-between;gap:4px}
+[id="06-lab-1"] .c6l1-col h4 span{font:600 .7rem var(--f-mono);color:var(--muted)}
+[id="06-lab-1"] .c6l1-col .pr{font:500 .68rem var(--f-mono);color:var(--muted)}
+[id="06-lab-1"] .c6l1-col.gan{border-color:var(--good)}
+[id="06-lab-1"] .c6l1-col.per{border-color:var(--warm)}
+[id="06-lab-1"] button.c6l1-card{text-align:left;display:grid;gap:1px;padding:6px 7px;font:500 .76rem var(--f-display);background:var(--card);border:1.5px solid var(--line);border-radius:7px;cursor:grab;color:var(--ink)}
+[id="06-lab-1"] button.c6l1-card b{font:700 .78rem var(--f-display)}
+[id="06-lab-1"] button.c6l1-card small{font:500 .68rem var(--f-mono);color:var(--muted)}
+[id="06-lab-1"] button.c6l1-card.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+[id="06-lab-1"] button.c6l1-card.f-no{border-left:5px solid var(--warm)}
+[id="06-lab-1"] button.c6l1-card.f-tn{border-left:5px solid #c9a227}
+[id="06-lab-1"] button.c6l1-card.f-si{border-left:5px solid var(--good)}
+[id="06-lab-1"] button.c6l1-card .vj{color:var(--warm);font-weight:700}
+[id="06-lab-1"] .c6l1-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 .86rem var(--f-display)}
+[id="06-lab-1"] .c6l1-act select{max-width:200px;width:auto}
+[id="06-lab-1"] table.c6l1-cv{width:100%;border-collapse:collapse;font:500 .8rem var(--f-mono)}
+[id="06-lab-1"] table.c6l1-cv th,[id="06-lab-1"] table.c6l1-cv td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+[id="06-lab-1"] table.c6l1-cv th:first-child,[id="06-lab-1"] table.c6l1-cv td:first-child{text-align:left;font-family:var(--f-display)}
+[id="06-lab-1"] table.c6l1-cv th{font:700 .68rem var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+</style>
+<div class="c6l1-act" id="c6l1-act" role="group" aria-label="Acciones sobre la oportunidad elegida">
+  <span id="c6l1-quien">Elige una tarjeta (clic) o arrástrala a otra columna.</span>
+  <button type="button" class="primary" id="c6l1-sig" disabled>Pasar a la etapa siguiente</button>
+  <select id="c6l1-mot" aria-label="Motivo de pérdida" disabled>
+    <option value="">motivo de pérdida…</option>
+    <option value="precio">precio</option><option value="competencia">competencia</option><option value="sin_respuesta">sin_respuesta</option>
+    <option value="sin_interes">sin_interes</option><option value="cita_instalacion">cita_instalacion</option><option value="permanencia">permanencia</option><option value="dato_invalido">dato_invalido</option><option value="sin_cobertura">sin_cobertura</option><option value="se_mudo">se_mudo</option><option value="otro">otro</option>
+  </select>
+  <button type="button" id="c6l1-per" disabled>Perder</button>
+  <button type="button" id="c6l1-rei">Reiniciar tablero</button>
+</div>
+<div class="c6l1-esc lab-desliza"><div class="c6l1-tab" id="c6l1-tab"></div></div>
+<div class="legend"><span><i style="background:var(--good)"></i>factibilidad «si»</span><span><i style="background:#c9a227"></i>«todavia_no»</span><span><i style="background:var(--warm)"></i>«no»</span></div>
+<div class="readout texto" id="c6l1-out" aria-live="polite"></div>
+<div style="overflow-x:auto"><table class="c6l1-cv" id="c6l1-cv" aria-label="Conversión por etapa"></table></div>
+<p class="hint">Las doce tarjetas son oportunidades abiertas del proyecto al 30 de noviembre de 2026 (<code>datos/oportunidades.csv</code>), no el embudo completo. Los criterios de salida son los de <code>crm/reglas.py</code> (<code>puede_pasar</code>) y los rechazos llevan el mismo mensaje que la API (422). Las doce tarjetas ya tienen correo o celular, así que el tablero no repite la puerta de Nuevo a Calificado; las demás puertas sí. Una oportunidad que ya llegó a una etapa cuenta como «llegó» aunque el tablero no la haya visto pasar. La probabilidad por etapa es la configurada (10, 25, 65 y 85 %). La columna «real» es el embudo completo de 1.174 ventas nuevas.</p></div><div class="prose"><p>Un tablero así, con una columna por etapa y una tarjeta por oportunidad que se arrastra, se llama <b>kanban</b> (<i>kanban board</i>), y es la vista con la que casi todos los CRM abren su embudo. Prueba con la tarjeta de <b>Carmen Diaz</b>. Es <code>OP-10412</code>, el prospecto de Facebook que llegó el sábado 15 de noviembre de 2025: lleva 379 días en «Nuevo» porque cuando contrató, dieciocho días más tarde, el CRM no la reconoció y creó una oportunidad nueva (<code>OP-10413</code>, ganada el 3 de diciembre). La primera nunca se cerró: es una oportunidad <b>zombi</b> (<i>zombie</i>: sigue abierta aunque nadie la trabaja) que cuenta en el pronóstico por US$4,50 al mes (US$45,00 por el 10 % de «Nuevo»). Los duplicados son el tema del <a href="https://aaramirez.github.io/sistemas-crm/02-vista-360-e-integracion.html" target="_blank" rel="noopener">capítulo 2</a>; aquí se ven por sus consecuencias.</p></div></section>
+<section><h2>Las cuatro palancas: cuántas, cuántas cierran, de cuánto y en cuánto tiempo</h2><div class="prose"><p>Si el embudo se midió bien, lo que Fibra Ejemplo vende en un período depende de cuatro números, las <b>cuatro palancas</b> (<i>levers</i>) de un embudo:</p><ol class="steps"><li><span><b>Cuántas oportunidades</b> hay (cuántas cierran de una u otra manera).</span></li><li><span><b>La tasa de cierre</b> (<i>win rate</i>): de las que cierran, cuántas se ganan.</span></li><li><span><b>El monto medio</b> de cada venta ganada.</span></li><li><span><b>La duración del ciclo de venta</b> (<i>sales cycle</i>), el tiempo desde que nace la oportunidad hasta que se gana, que también se llama <b>velocidad del embudo</b> (<i>pipeline velocity</i>) cuando se la mide en dinero por día.</span></li></ol></div><figure class="fig fig-esquema" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 322" style="min-width:780px" role="img" aria-label="Las cuatro palancas de las ventas nuevas de Fibra Ejemplo: 844 oportunidades cerradas, tasa de cierre de 27,6 por ciento, monto medio de 43,85 dólares y ciclo de 14 días de mediana. Multiplicando las tres primeras salen unos 10.217 dólares de mensualidades nuevas acumuladas en trece meses, unos 786 dólares de mensualidad nueva por mes.">
+  <text x="480" y="26" text-anchor="middle" class="t t-b">Las mensualidades nuevas de un período salen de cuatro números</text>
+  <rect x="20" y="50" width="205" height="150" rx="10" class="c-apl"/>
+  <text x="34" y="74" class="t t-b">1. Cuántas oportunidades</text>
+  <text x="34" y="114" class="t t-b t-mono" style="font-size:24px">844</text>
+  <text x="34" y="136" class="t t-s">cerradas (233 + 611)</text>
+  <text x="34" y="170" class="t t-xs t-b t-m">se mueve con:</text>
+  <text x="34" y="186" class="t t-s">más tráfico y mejores fuentes</text>
+  <text x="238" y="124" text-anchor="middle" class="t t-b" style="font-size:24px">×</text>
+  <rect x="255" y="50" width="205" height="150" rx="10" class="c-apl"/>
+  <text x="269" y="74" class="t t-b">2. Tasa de cierre</text>
+  <text x="269" y="114" class="t t-b t-mono" style="font-size:24px">27,6 %</text>
+  <text x="269" y="136" class="t t-s">233 ganadas de 844</text>
+  <text x="269" y="170" class="t t-xs t-b t-m">se mueve con:</text>
+  <text x="269" y="186" class="t t-s">etapas con criterio, seguimiento</text>
+  <text x="473" y="124" text-anchor="middle" class="t t-b" style="font-size:24px">×</text>
+  <rect x="490" y="50" width="205" height="150" rx="10" class="c-apl"/>
+  <text x="504" y="74" class="t t-b">3. Monto medio</text>
+  <text x="504" y="114" class="t t-b t-mono" style="font-size:24px">US$43,85</text>
+  <text x="504" y="136" class="t t-s">de mensualidad por venta ganada</text>
+  <text x="504" y="170" class="t t-xs t-b t-m">se mueve con:</text>
+  <text x="504" y="186" class="t t-s">TV, malla, plan de 500</text>
+  <text x="708" y="124" text-anchor="middle" class="t t-b" style="font-size:24px">÷</text>
+  <rect x="725" y="50" width="205" height="150" rx="10" class="c-apl"/>
+  <text x="739" y="74" class="t t-b">4. Duración del ciclo</text>
+  <text x="739" y="114" class="t t-b t-mono" style="font-size:24px">14 días</text>
+  <text x="739" y="136" class="t t-s">mediana de la creación al cierre</text>
+  <text x="739" y="170" class="t t-xs t-b t-m">se mueve con:</text>
+  <text x="739" y="186" class="t t-s">responder rápido, agendar la cita</text>
+  <rect x="20" y="222" width="440" height="60" rx="8" class="caja"/>
+  <text x="34" y="246" class="t t-b t-mono">844 × 27,6 % × US$43,85 ≈ US$10.217 de mensualidades nuevas</text>
+  <text x="34" y="266" class="t t-s t-m">acumuladas en 13 meses (≈ US$786 de mensualidad nueva por mes)</text>
+  <rect x="480" y="222" width="460" height="60" rx="8" class="caja"/>
+  <text x="494" y="244" class="t t-s t-b">Subir un 10 % cualquiera de las tres primeras sube un 10 %</text>
+  <text x="494" y="262" class="t t-s t-b">el resultado; acortar un 10 % el ciclo lo acelera un 11 %.</text>
+  <text x="20" y="306" class="t t-s t-m">Las palancas se multiplican: mover una sin cuidar las otras a veces las empeora (más tráfico de baja calidad baja la tasa de cierre).</text>
+</svg></div><figcaption><b>Las cuatro palancas de las ventas nuevas.</b> Cuatro tarjetas con los valores de Fibra Ejemplo: 844 oportunidades cerradas, tasa de cierre de 27,6 %, monto medio de US$43,85 y ciclo de 14 días de mediana. Entre las tres primeras hay signos de multiplicar y antes de la cuarta, de dividir. Debajo de cada tarjeta, qué la mueve: más tráfico y mejores fuentes, etapas con criterio y seguimiento, televisión, malla o plan de 500, y responder rápido y agendar la cita. Abajo, el producto: 844 × 27,6 % × US$43,85, unos US$10.217 de mensualidades nuevas acumuladas en 13 meses (unos US$786 de mensualidad nueva por mes).</figcaption></figure><div class="prose"><p>Las dos primeras salen de la figura del embudo: 233 ganadas y 611 perdidas son 844 cerradas, y 233 ÷ 844 es la tasa de cierre de 27,6 %. Las ganadas suman US$10.217,00 de mensualidades nuevas en los 13 meses (unos US$786 de mensualidad nueva por mes), así que el monto medio es US$43,85: la gente compra, sobre todo, Hogar 200 y Hogar 500, con algo de voz, televisión y malla. Y el ciclo es corto: la mitad de las ventas se gana a los 14 días y ninguna tardó más de 24. Esa cifra es muy importante para lo que sigue: <b>si una venta gana siempre antes de un mes, una oportunidad que lleva dos meses abierta ya no es una venta lenta, es una venta muerta.</b></p><p>Las palancas se multiplican, y por eso conviene mover una a la vez y medir: subir un 10 % el tráfico, o la tasa, o el monto sube un 10 % las mensualidades nuevas, y acortar un 10 % el ciclo acelera un 11 %. Pero una palanca suele empeorar otra: una campaña que trae más interesados baratos sube el número de oportunidades y baja la tasa de cierre (los 67 <code>sin_interes</code> de la tabla de arriba). Por eso se mide el <b>embudo por etapas</b> y no solo el total.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mide el embudo con tablas de datos</h3></div><p>Con el proyecto <code>crm-ejemplo</code> (la instalación está en <a href="https://aaramirez.github.io/sistemas-crm/01-que-es-un-crm.html" target="_blank" rel="noopener">el capítulo 1</a> y en su <code>README.md</code>), vas a leer, con <b>pandas</b> (la biblioteca de Python para trabajar con tablas de datos), las oportunidades y el historial de etapas, y calcular por etapa cuántas llegaron, cuántas pasan a la siguiente, cuánto tardan y qué parte termina ganada, frente a la probabilidad que configuró el equipo. Desde la carpeta <code>crm-ejemplo</code>, con el entorno virtual activado:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.cargar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap06.embudo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap06.embudo --viejas</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El programa escribe antes de medir su definición (universo: las ventas nuevas; «llegaron» según el historial de etapas; probabilidad real: de las que llegaron y ya se cerraron, las ganadas). El núcleo es cuántas pasaron por cada etapa y cuántas de esas terminaron ganadas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">llegaron = set(hist.loc[hist["etapa"] == etapa, "op_id"])</span>
+<span class="ln">cerradas = [o for o in llegaron if cerrada.get(o) in ("Ganada", "Perdida")]</span>
+<span class="ln">ganadas = sum(1 for o in cerradas if cerrada[o] == "Ganada")</span>
+<span class="ln">prob_real = ganadas / len(cerradas)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Compara las columnas <code>prob_config</code> y <code>prob_real</code> de las cuatro etapas.</span></li><li><span>Mira <code>pasan_a_la_siguiente</code> y <code>mediana_dias_en_la_etapa</code>: dónde se frena el embudo y cuánto espera cada etapa.</span></li><li><span>En la tabla de motivos, busca en qué etapa se pierde cada motivo.</span></li><li><span>Al final, mira cuántas abiertas tienen más de 30 días y en qué etapa están.</span></li></ol><p><b>Qué observar:</b> las etapas infladas son las dos últimas: Factibilidad confirmada tiene una probabilidad configurada de 65 % y una real de 57 %; Propuesta, de 85 % contra 67 %. Nuevo (10 % contra 28 %) y Calificado (25 % contra 43 %) salen subestimadas, pero esa lectura es engañosa y la vemos en la sección de historia. El ciclo de las ganadas tiene una mediana de 14 días (máximo 24), y sin embargo hay 132 oportunidades abiertas con más de 30 días de vida: 115 en Nuevo, 15 en Propuesta y 2 en Factibilidad confirmada.</p></div><figure class="fig fig-comparacion" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 356" style="min-width:780px" role="img" aria-label="Comparación entre la probabilidad de ganar que el equipo configuró en cada etapa y la que se midió en los datos. Nuevo: 10 por ciento configurada y 28 real. Calificado: 25 y 43. Factibilidad confirmada: 65 y 57, inflada ocho puntos. Propuesta: 85 y 67, inflada dieciocho puntos.">
+  <text x="20" y="24" class="t t-xs t-b t-m">ETAPA</text>
+  <text x="250" y="24" class="t t-xs t-b t-m">PROBABILIDAD DE GANAR (de las que llegaron a la etapa)</text>
+  <text x="20" y="66" class="t t-b">Nuevo</text>
+  <rect x="250" y="40" width="50" height="22" rx="3" class="c-apl"/>
+  <text x="308" y="56" class="t t-s t-mono">configurada 10 %</text>
+  <rect x="250" y="66" width="140" height="22" rx="3" style="fill:var(--good);opacity:.85"/>
+  <text x="398" y="82" class="t t-s t-b t-mono">real 28 %</text>
+  <text x="700" y="70" class="t t-s t-b" style="fill:var(--muted)">más baja que la real</text>
+  <text x="20" y="132" class="t t-b">Calificado</text>
+  <rect x="250" y="106" width="125" height="22" rx="3" class="c-apl"/>
+  <text x="383" y="122" class="t t-s t-mono">configurada 25 %</text>
+  <rect x="250" y="132" width="215" height="22" rx="3" style="fill:var(--good);opacity:.85"/>
+  <text x="473" y="148" class="t t-s t-b t-mono">real 43 %</text>
+  <text x="700" y="136" class="t t-s t-b" style="fill:var(--muted)">más baja que la real</text>
+  <text x="20" y="198" class="t t-b">Factibilidad confirmada</text>
+  <rect x="250" y="172" width="325" height="22" rx="3" class="c-apl"/>
+  <text x="583" y="188" class="t t-s t-mono">configurada 65 %</text>
+  <rect x="250" y="198" width="285" height="22" rx="3" style="fill:var(--good);opacity:.85"/>
+  <text x="543" y="214" class="t t-s t-b t-mono">real 57 %</text>
+  <text x="700" y="202" class="t t-s t-b" style="fill:var(--warm)">inflada: 8 puntos de más</text>
+  <text x="20" y="264" class="t t-b">Propuesta</text>
+  <rect x="250" y="238" width="425" height="22" rx="3" class="c-apl"/>
+  <text x="683" y="254" class="t t-s t-mono">configurada 85 %</text>
+  <rect x="250" y="264" width="335" height="22" rx="3" style="fill:var(--good);opacity:.85"/>
+  <text x="593" y="280" class="t t-s t-b t-mono">real 67 %</text>
+  <text x="700" y="268" class="t t-s t-b" style="fill:var(--warm)">inflada: 18 puntos de más</text>
+  <text x="20" y="312" class="t t-s t-m">Real = de las que llegaron a la etapa y ya se cerraron, la parte que terminó en «Ganada». Configurada = PROBABILIDAD_ETAPA de crm/reglas.py.</text>
+  <text x="20" y="330" class="t t-s t-m">Nuevo y Calificado salen «bajas» porque el cálculo real solo mira las que ya se cerraron; las Nuevo que llevan semanas abiertas</text>
+  <text x="20" y="346" class="t t-s t-m">casi nunca se ganan (sección «Pronosticar con historia»).</text>
+</svg></div><figcaption><b>Probabilidad configurada frente a probabilidad real.</b> Para cada etapa, dos barras: la probabilidad de ganar que el equipo configuró (10, 25, 65 y 85 %) y la que se midió con los datos (28, 43, 57 y 67 %). Las dos primeras etapas tienen la real más alta que la configurada; en Factibilidad confirmada la configurada está inflada 8 puntos y en Propuesta, 18. Abajo, la definición de «real»: de las que llegaron a la etapa y ya se cerraron, la parte que terminó en Ganada.</figcaption></figure></section>
+<section><h2>El parte meteorológico: pronóstico ponderado y por categorías</h2><div class="analogia"><b>Imagínalo así</b><p>El parte meteorológico no dice «mañana lloverá» ni «mañana no lloverá»: dice «70 % de probabilidad de lluvia». Con ese número tú decides si sacas el paraguas, y el meteorólogo se mide por cuántas veces acertó cuando dijo 70 %. Un pronóstico de ventas funciona igual: no promete una cifra, da una estimación con su probabilidad, y se juzga por su historial, no por la confianza con que se dice.</p></div><div class="prose"><p>El <b>pronóstico</b> (<i>forecast</i>) de ventas es lo que se espera cerrar en un período. Hay dos maneras básicas de calcularlo, y las dos están en uso.</p><p><b>Pronóstico ponderado</b> (<i>weighted forecast</i>). Cada oportunidad aporta su monto multiplicado por la probabilidad de su etapa, y se suma. Es lo que hace <code>GET /pronostico</code>. Con las probabilidades configuradas (10, 25, 65 y 85 %) y sin las oportunidades de factibilidad «no», que no se pueden entregar, el resultado de hoy es de <b>US$4.783,20 al mes</b>. Si en lugar de las probabilidades configuradas se usan las reales por etapa que midió la práctica anterior (28, 43, 57 y 67 %), el mismo cálculo da US$5.086,55 (lo imprime <code>python -m cap06.embudo</code>): sube, pero por la razón equivocada, porque las etapas bajas están subestimadas y las altas infladas, y las dos cosas se compensan a medias.</p><p>El pronóstico deja fuera solo las de factibilidad «no» (sin red y sin obra a la vista: no se pueden entregar). Las <code>todavia_no</code>, que son las de El Mirador, sí cuentan: la red está en construcción y se pueden vender en cuanto llegue. Son 61 abiertas (37 en Nuevo y 24 en Calificado) y suman US$438,90 del pronóstico; no pueden pasar a Factibilidad confirmada hasta que la red exista. Es una decisión de negocio, y conviene saber cuánto pesa:</p></div><figure class="fig fig-esquema" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 292" style="min-width:780px" role="img" aria-label="Composición del pronóstico ponderado de las oportunidades abiertas el 30 de noviembre de 2026, 4.783,20 dólares al mes: Nuevo 284,40; Calificado 650,75; Factibilidad confirmada 1.441,70; Propuesta sin la Torre Acacias 1.454,35 y la Torre Acacias sola 952,00, el 19,9 por ciento del total.">
+  <text x="20" y="24" class="t t-xs t-b t-m">PRONÓSTICO PONDERADO DE HOY: US$4.783,20 AL MES (monto × probabilidad configurada, sin las de factibilidad «no»)</text>
+  <rect x="20" y="40" width="54" height="60" class="c-apl"/>
+  <rect x="74" y="40" width="122" height="60" class="c-apl"/>
+  <rect x="196" y="40" width="271" height="60" class="c-apl"/>
+  <rect x="467" y="40" width="274" height="60" class="c-apl"/>
+  <rect x="741" y="40" width="179" height="60" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+  <text x="134.7343828399398" y="66" text-anchor="middle" class="t t-s t-b">Calificado</text>
+  <text x="134.7343828399398" y="86" text-anchor="middle" class="t t-s t-mono">650,75</text>
+  <text x="331.59056698444556" y="66" text-anchor="middle" class="t t-s t-b">Factibilidad confirmada</text>
+  <text x="331.59056698444556" y="86" text-anchor="middle" class="t t-s t-mono">1.441,70</text>
+  <text x="604.0488585047667" y="66" text-anchor="middle" class="t t-s t-b">Propuesta sin la Torre</text>
+  <text x="604.0488585047667" y="86" text-anchor="middle" class="t t-s t-mono">1.454,35</text>
+  <text x="830.4365278474661" y="66" text-anchor="middle" class="t t-s t-b">Torre Acacias</text>
+  <text x="830.4365278474661" y="86" text-anchor="middle" class="t t-s t-mono">952,00</text>
+  <path d="M47 100v14" class="ln"/>
+  <text x="20" y="128" class="t t-s t-mono">Nuevo 284,40</text>
+  <text x="20" y="200" class="t t-b" style="fill:var(--warm)">Una sola oportunidad, la Torre Acacias (US$1.120 al mes × 85 %), pone US$952,00: el 19,9 % del pronóstico.</text>
+  <text x="20" y="224" class="t t-s">Es una venta de varias personas (la junta de condominio, la constructora y el administrador): no se parece a las casas, y se pronostica aparte.</text>
+  <text x="20" y="256" class="t t-s t-m">Por etapa, lo que cuenta el pronóstico: Nuevo 61 abiertas · Calificado 58 · Factibilidad confirmada 47 · Propuesta 34 (la Torre es una de ellas).</text>
+  <text x="20" y="274" class="t t-s t-m">De las abiertas con factibilidad distinta de «no», 38 tienen una fecha de cierre esperada hasta el 30 de noviembre: US$1.804 al mes que se siguen contando.</text>
+</svg></div><figcaption><b>De dónde sale el pronóstico de hoy.</b> Una barra horizontal con el total de US$4.783,20 al mes dividido en cinco tramos: Nuevo 284,40; Calificado 650,75; Factibilidad confirmada 1.441,70; Propuesta sin la Torre Acacias 1.454,35; y la Torre Acacias sola, 952,00, resaltada. Abajo: esa sola oportunidad es el 19,9 % del pronóstico, y 38 de las abiertas tienen una fecha de cierre esperada que ya pasó (US$1.804 al mes).</figcaption></figure><div class="prose"><p><b>Pronóstico por categorías</b> (<i>forecast categories</i>). Cada oportunidad se coloca a mano o por regla en una categoría: <b>compromiso</b> (<i>commit</i>), lo que el vendedor se juega; <b>mejor caso</b> (<i>best case</i>), lo que podría pasar si todo sale bien; y <b>embudo</b> (<i>pipeline</i>), el resto. Salesforce, por ejemplo, ofrece categorías de pronóstico de este tipo (Pipeline, Best Case, Commit y Closed, a la fecha de este curso; <a href="https://help.salesforce.com/s/articleView?id=sales.forecasts3_forecast_categories.htm" target="_blank" rel="noopener">su página</a> lo explica), y HubSpot y Dynamics 365 tienen herramientas de pronóstico parecidas. No devuelve un número, sino un rango: el compromiso es el piso y compromiso más mejor caso es el techo. En Fibra Ejemplo, con la regla más sencilla (compromiso = Propuesta, mejor caso = compromiso + Factibilidad confirmada), el rango de hoy es de US$2.831,00 a US$5.049,00 (con la Torre Acacias incluida: lo imprime <code>python -m cap06.retrospectiva --hoy --con-edificios</code>).</p><p>Cada método falla de manera distinta. El ponderado trata un 85 % como un hecho y esconde que una sola oportunidad pesa demasiado. Las categorías dependen de lo que cada vendedor siente. El rango de categorías es honesto, pero ancho, y el ponderado es preciso, pero falso. La tercera manera, con la historia, la vemos más abajo.</p></div></section>
+<section><h2>Cuotas, cobertura del embudo y sesgos</h2><div class="prose"><p>Un pronóstico se compara con una <b>cuota</b> (<i>quota</i>): la meta de ventas de una persona, un equipo o un período. Para este capítulo, supón una cuota de ejemplo para el equipo de ventas nuevas de US$1.000 al mes en mensualidades. De junio a octubre de 2026, el equipo ganó US$811, US$704, US$878, US$535 y US$737: ninguna llegó a la cuota.</p><p>La <b>cobertura del embudo</b> (<i>pipeline coverage</i>) es la razón entre lo que hay abierto y la cuota. Una regla práctica muy repetida pide que el embudo <b>sin ponderar</b> cubra la cuota unas tres veces, porque no todo cierra. Hoy, sin la Torre Acacias y sin las de factibilidad «no», hay US$9.376,00 al mes abiertos: 9,4 veces la cuota, que parece de sobra (ponderado son US$3.831,20, 3,8 veces). Pero de esos US$3.831,20 ponderados, US$727,00 son de 33 oportunidades que nacieron hace más de 30 días (17 en Nuevo, 14 en Propuesta y 2 en Factibilidad confirmada). Y mirando solo la etapa Propuesta, que tiene 33 oportunidades sin la Torre (otro «33», no el mismo grupo): 20 llevan más de tres semanas en esa etapa, cuando las oportunidades que salen de ella lo hacen en una mediana de 7,5 días (la <b>mediana</b> es el valor del medio: la mitad sale antes y la mitad después). La cobertura se infla con oportunidades que ya no se mueven.</p><p>Ahí están los <b>sesgos</b> (<i>bias</i>) del pronóstico, los errores sistemáticos de quienes lo hacen:</p><ul><li><b>El optimismo.</b> Las probabilidades de Factibilidad confirmada y Propuesta están por encima de las reales: alguien las eligió en una reunión y nadie las comparó con la historia. El sesgo contrario existe: el vendedor que guarda ventas para «no pasarse» de lo prometido.</li><li><b>La fecha que se corre.</b> De las abiertas con factibilidad distinta de «no», 38 tienen una fecha de cierre esperada hasta el 30 de noviembre (35 antes y 3 ese mismo día): 17 en Calificado, 14 en Factibilidad confirmada y 7 en Propuesta, US$1.804,00 al mes. Cada fin de mes alguien la pasa al siguiente y nadie la cierra.</li><li><b>El fin de mes.</b> En muchos equipos las ventas se agolpan en los últimos días porque hay cuota y bonos. En estos datos no se ve: 76 de las 233 ganadas (el 33 %) cayeron del día 21 al 31, que son el 37 % de los días del mes. Verifícalo antes de suponerlo.</li><li><b>La oportunidad zombi.</b> La que no se cerró ni se perdió, como la de Carmen. En las ventas nuevas hay 115 con más de 30 días, la mayoría en Nuevo.</li></ul><p>El remedio es el mismo para todos: <b>criterios de salida</b> y <b>fechas con historia</b>. Una oportunidad abierta más tiempo del que dura una venta ganada se revisa: se avanza, se pierde con su motivo o se reasigna. Un CRM suele tener una vista de «oportunidades sin movimiento» exactamente para eso.</p></div></section>
+<section><h2>Pronosticar con historia: tasas de cierre reales por etapa y antigüedad</h2><div class="prose"><p>La manera de corregir un pronóstico no es pedir más optimismo ni más pesimismo, es <b>medir lo que pasó con las oportunidades parecidas</b>. «Parecida» significa, como mínimo, la misma etapa; mejor aún, la misma etapa y el mismo <b>tiempo en ella</b> (la antigüedad).</p><p>La tasa real que calculamos arriba (28, 43, 57 y 67 %) se queda corta porque solo cuenta las oportunidades que <b>ya se cerraron</b>. Las 191 de Nuevo que siguen abiertas no ganaron ni perdieron, y no están en la cuenta: hacen que «Nuevo» parezca mejor de lo que es. Lo correcto es mirar el embudo a una fecha y ver qué pasó con todas las que estaban abiertas ese día. Hecho eso con el historial del proyecto, mirando cada semana y 30 días hacia adelante, al 30 de septiembre:</p><div class="tbl"><table><thead><tr><th>Etapa</th><th>Probabilidad configurada</th><th>Ganaron en 30 días</th><th>Observaciones</th></tr></thead><tbody><tr><td>Nuevo, hasta 7 días</td><td>10 %</td><td>20,3 %</td><td>177</td></tr><tr><td>Nuevo, más de 7 días</td><td>10 %</td><td>0 %</td><td>1.245</td></tr><tr><td>Calificado</td><td>25 %</td><td>46,2 %</td><td>158</td></tr><tr><td>Factibilidad confirmada</td><td>65 %</td><td>50,2 %</td><td>211</td></tr><tr><td>Propuesta</td><td>85 %</td><td>64,7 %</td><td>348</td></tr></tbody></table></div><p>(Cada «observación» es una oportunidad abierta en un día de corte semanal, así que una misma oportunidad se cuenta una vez por semana que sigue abierta.) De las 1.422 observaciones de Nuevo, <b>solo ganaron las que tenían menos de una semana</b>: las 1.245 restantes, ni una. Una oportunidad que lleva más de siete días en Nuevo prácticamente no se gana, y le asignarle un 10 % es contar una venta que no va a ocurrir. En cambio, una Calificada se gana casi el doble de lo que dice su configuración, y la Propuesta, bastante menos.</p><p>Con esas tasas se arma el tercer pronóstico: cada oportunidad aporta su monto por la tasa de su etapa y su antigüedad. Para ser justos con él, <b>solo usa lo que se sabía en la fecha de corte</b>: las tasas se miden con semanas anteriores cuyo resultado ya estaba cerrado, nunca con el futuro que se quiere predecir.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tres pronósticos para el mismo embudo</h3></div><p class="hint">Elige una fecha de corte (el 31 de julio, el 31 de agosto, el 30 de septiembre o el 15 de octubre de 2026) y un horizonte de 15, 30 o 45 días. Mira el pronóstico ponderado, el de categorías (el rango compromiso a mejor caso) y el de la historia, frente al monto de lo que de verdad se ganó en ese plazo. Quita o pon las oportunidades de factibilidad «no» y la Torre Acacias, y mira la tabla de tasas por etapa y antigüedad.</p><style>
+[id="06-lab-2"] svg{width:100%;max-width:640px;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="06-lab-2"] svg .tx{fill:var(--muted);font-size:11px}
+[id="06-lab-2"] svg .tn{fill:var(--ink);font-size:12px;font-weight:700}
+[id="06-lab-2"] svg .tv{fill:var(--ink);font:700 11px var(--f-mono)}
+[id="06-lab-2"] svg .fondo{fill:var(--grid)}
+[id="06-lab-2"] svg .b1{fill:var(--accent)}
+[id="06-lab-2"] svg .b2{fill:var(--accent);opacity:.35}
+[id="06-lab-2"] svg .real{stroke:var(--good);stroke-width:2.5}
+[id="06-lab-2"] svg .realt{fill:var(--good);font:700 11px var(--f-display)}
+[id="06-lab-2"] .c6l2-opc{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 .88rem var(--f-display)}
+[id="06-lab-2"] .c6l2-opc label{display:flex;gap:6px;align-items:center}
+[id="06-lab-2"] table.c6l2-t{width:100%;border-collapse:collapse;font:500 .78rem var(--f-mono)}
+[id="06-lab-2"] table.c6l2-t th,[id="06-lab-2"] table.c6l2-t td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+[id="06-lab-2"] table.c6l2-t th:first-child,[id="06-lab-2"] table.c6l2-t td:first-child{text-align:left;font-family:var(--f-display)}
+[id="06-lab-2"] table.c6l2-t th{font:700 .66rem var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+[id="06-lab-2"] .c6l2-tw{overflow-x:auto}
+</style>
+<div class="btns" id="c6l2-cortes" role="group" aria-label="Fecha de corte"></div>
+<div class="ctls">
+  <label class="ctl">Horizonte del pronóstico <output id="c6l2-hv">30 días</output><input type="range" id="c6l2-h" min="1" max="3" step="1" value="2" aria-label="Horizonte del pronóstico en días: 15, 30 o 45"></label>
+</div>
+<div class="c6l2-opc">
+  <label><input type="checkbox" id="c6l2-no" checked> Excluir las de factibilidad «no» (como hace el CRM)</label>
+  <label><input type="checkbox" id="c6l2-to"> Incluir la Torre Acacias</label>
+</div>
+<svg id="c6l2-svg" viewBox="0 0 640 250" role="img" aria-label="Cuatro pronósticos de ventas del mismo embudo frente a lo que de verdad se cerró"></svg>
+<div class="legend"><span><i style="background:var(--accent)"></i>pronóstico</span><span><i style="background:var(--accent);opacity:.35"></i>mejor caso (suma lo que no es compromiso)</span><span><i style="background:var(--good)"></i>lo que se cerró de verdad</span></div>
+<div class="c6l2-tw"><table class="c6l2-t" id="c6l2-t" aria-label="Las oportunidades abiertas ese día por etapa"></table></div>
+<div class="readout texto" id="c6l2-out" aria-live="polite"></div>
+<p class="hint">Datos del proyecto (<code>datos/oportunidades.csv</code> e <code>historial_etapas.csv</code>) con la salida de <code>python -m cap06.retrospectiva</code>: las oportunidades abiertas en cada fecha de corte y cuánto de ellas terminó en «Ganada» dentro del horizonte. La probabilidad «de la historia» se midió solo con lo que ya se sabía en esa fecha (cada semana anterior cuyo resultado ya estaba cerrado) y depende de la etapa y de los días que la oportunidad lleva en ella. El monto es el mensual en US$. La factibilidad es la de hoy.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Compara tres pronósticos con lo que de verdad pasó</h3></div><p>Con el mismo proyecto, vas a pronosticar las ventas de los 15, 30 y 45 días siguientes a cuatro fechas pasadas y a comparar los tres métodos con lo que de verdad se ganó. Desde la carpeta <code>crm-ejemplo</code>, con el entorno virtual activado y la base cargada:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap06.retrospectiva --todos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap06.retrospectiva --corte 2026-09-30 --horizonte 30</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap06.retrospectiva --hoy</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap06.retrospectiva --hoy --con-edificios</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m pytest cap06 -q</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El programa cuenta las oportunidades que estaban abiertas en cada fecha (a partir del historial de etapas) y, para el método de la historia, repite el mismo ejercicio en cada semana anterior. Deja fuera la Torre Acacias (un edificio se pronostica aparte) y las de factibilidad «no», como hace el CRM.</p><ol class="steps"><li><span>En la tabla de <code>--todos</code>, mira por cada fila qué columna se acerca más a <code>real</code>.</span></li><li><span>Compara el error medio de cada método en la última línea.</span></li><li><span>Corre <code>--hoy</code>: sin la Torre da un ponderado de US$3.831,20, un compromiso de US$1.711,00 y un mejor caso de US$3.929,00.</span></li><li><span>Corre <code>--hoy --con-edificios</code>: con la Torre son los US$4.783,20 del CRM, con el rango de US$2.831,00 a US$5.049,00 y una historia de US$4.378,48. Pasa también <code>--incluir-no</code> y mira cuánto cambia.</span></li></ol><p><b>Qué observar:</b> el método de la historia tiene el menor error medio (19 %), frente al 24 % del ponderado, el 26 % del compromiso y el 31 % del mejor caso, pero no gana siempre: el 31 de agosto subestima (340 contra 418 reales) y el 30 de septiembre, con solo 19 oportunidades abiertas, se queda en 211 contra 276. Con tan pocas oportunidades, el azar de una venta más o menos pesa mucho; ningún método sustituye al criterio, pero sí es mejor que uno que nunca se compara con la realidad. <code>--hoy</code> da un pronóstico a 30 días de US$3.706,45 sin la Torre, frente a los US$3.831,20 ponderados: parecidos por casualidad, porque la historia no tiene cómo juzgar las 20 Propuestas que llevan más de tres semanas.</p></div><div class="prose"><p>El pronóstico con historia mejora, pero no resuelve todo. Con un historial más largo se puede ir más lejos: estimar la probabilidad de cierre de cada oportunidad con un modelo (una regresión que usa la etapa, la antigüedad, la fuente, el producto o el vendedor) en lugar de una tabla. Ese paso, el de ajustar y validar un modelo, es el tema de <a href="https://aaramirez.github.io/aprendizaje-estadistico/" target="_blank" rel="noopener">«Aprendizaje automático»</a> y lo retomamos en el <a href="https://aaramirez.github.io/sistemas-crm/19-predecir-y-recomendar.html" target="_blank" rel="noopener">capítulo 19</a>. Odoo, por ejemplo, ya calcula una probabilidad automática por oportunidad con datos del propio negocio (su puntuación predictiva, <a href="https://www.odoo.com/documentation/18.0/applications/sales/crm/track_leads/lead_scoring.html" target="_blank" rel="noopener">documentada aquí</a>). La regla que no cambia: un modelo se juzga como cualquier pronóstico, comparándolo con lo que pasó.</p></div></section>
+<section><h2>Las empresas: ventas a edificios y negocios con varias personas que deciden</h2><div class="prose"><p>Todo lo anterior supone ventas como las de una casa: una persona decide, la compra es pequeña y hay cientos al mes. Una venta a una empresa o a un edificio rompe esos supuestos.</p><p>La <b>Torre Acacias</b> es un edificio nuevo de 40 departamentos en la avenida de entrada al barrio, y Gloria Ledesma, ejecutiva de ventas a empresas y edificios, lleva su oportunidad <code>OP-10881</code> (contacto <code>C-000893</code>): fibra para los 40 departamentos, US$28,00 por departamento, US$1.120,00 al mes. Nació el 14 de septiembre por un referido, se calificó el 16, tuvo la factibilidad confirmada el 2 de octubre y está en Propuesta desde el 20 de octubre, con cierre esperado el 15 de diciembre. Dura mucho más que las ventas de casas (ya lleva 77 días) y <b>la deciden varias personas</b>: la junta de condominio, que aprueba el gasto; la constructora, que es dueña de la obra y de los ductos; y el administrador, que gestionará el servicio. Cada una pesa distinto y ninguna reemplaza a las otras.</p><p>Un CRM lo modela agregando a la oportunidad <b>varios contactos con un rol cada uno</b> (quien decide, quien influye, quien usa, quien podría bloquear) y una <b>cuenta de empresa</b> (el edificio) en lugar de un hogar. En este caso, el contacto <code>C-000893</code> es solo el administrador: de ahí el riesgo de creer que la venta depende de él.</p><p>Tres razones obligan a tratar esta venta aparte:</p><ul><li><b>Pesa demasiado.</b> Con una probabilidad de 85 %, la Torre pone US$952,00 de los US$4.783,20 del pronóstico: el 19,9 %. En las casas, un mes bueno son 20 ventas de US$44; aquí es una sola decisión.</li><li><b>No se parece a la historia.</b> Las tasas por etapa se miden con cientos de casas, y de edificios hay una. Aplicarle el 85 % de Propuesta (o el 67 % real, que en la tabla de 30 días es 64,7 %) es adivinar.</li><li><b>Se pronostica por sus hitos.</b> Para una venta así sirve más una lista de lo que falta (la reunión con la junta, el voto, el acuerdo con la constructora, el permiso de ductos) con una fecha y un responsable por cada uno, y un pronóstico que la incluye o no según se haya cumplido lo anterior.</li></ul><p>Por eso el programa del capítulo deja la Torre fuera de la comparación de métodos, y por eso el laboratorio «Tres pronósticos para el mismo embudo» te deja encenderla y apagarla: con ella, cada pronóstico depende de un solo sí.</p><p>En cualquier empresa pasa lo mismo con otros nombres. Una empresa de paneles solares tiene ventas de casas (cientos, con ciclo de semanas) y de industrias (pocas, con ciclo de meses y comité de compra); una aseguradora, pólizas individuales y colectivas; una escuela, matrículas de familias y convenios con empresas; una tienda de muebles, pedidos de clientes y proyectos de oficinas. En todas, el embudo de las ventas chicas se pronostica con historia, y las grandes, por hitos.</p></div><div class="caso"><b>Un caso real</b><p>Un operador <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta el hogar) de la región comparó durante un trimestre su pronóstico ponderado con lo que realmente cerraba cada mes, y descubrió que sobreestimaba de forma sistemática. Al revisar encontró tres causas: probabilidades por etapa heredadas de un trimestre excepcional, un buen número de oportunidades «zombi» que llevaban meses sin movimiento y un par de contratos de edificios que pesaban por sí solos una parte grande del total. Cambió tres cosas: calculó las probabilidades con las tasas reales de los últimos seis meses, mandó a revisión las oportunidades sin movimiento más allá del ciclo normal y pronosticó los edificios en una hoja aparte. El error del mes siguiente bajó de forma clara. Lo que no cambió fue el optimismo de las reuniones: cambió lo que se hacía con él.</p></div><div class="prose"><p>Lo que te llevas: <b>una etapa sin criterio de salida es una opinión; el pronóstico se corrige con la historia, no con más optimismo.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es un criterio de salida y qué pasa en el CRM del curso si no se cumple?</summary><p>Es la condición comprobable que debe cumplir una oportunidad para pasar a la etapa siguiente (por ejemplo, tener factibilidad «si» para llegar a Propuesta). Si no se cumple, la API responde 422 con el motivo y la oportunidad se queda en su etapa.</p></details><details><summary>¿Por qué el CRM exige un motivo para perder una oportunidad?</summary><p>Porque cada pérdida con su motivo es dato para aprender: 250 de las 611 se perdieron por <code>sin_respuesta</code> (un problema de seguimiento), 121 por precio y 26 por falta de cobertura que debían ir a la lista de espera. Sin motivo, todo es «no quiso».</p></details><details><summary>¿Cuál es la tasa de cierre de Fibra Ejemplo y cómo se calcula?</summary><p>27,6 %: 233 ganadas entre 844 cerradas (233 ganadas más 611 perdidas). Las 330 abiertas no cuentan.</p></details><details><summary>¿Qué etapas tienen la probabilidad configurada inflada y cuánto?</summary><p>Factibilidad confirmada (65 % configurada contra 57 % real) y Propuesta (85 % contra 67 %).</p></details><details><summary>¿Por qué una sola oportunidad, la Torre Acacias, distorsiona el pronóstico?</summary><p>Porque pone US$952,00 de los US$4.783,20 (el 19,9 %), es una venta de varias personas que no se parece a las casas y no tiene historia con la que calcularle una probabilidad. Se pronostica aparte, por hitos.</p></details><details><summary>Una oportunidad lleva 60 días abierta y las ventas ganadas de la empresa nunca tardan más de 24. ¿Qué haces con ella?</summary><p>Se revisa: se avanza con una acción concreta, se pierde con su motivo o se reasigna. Contarla en el pronóstico con la probabilidad de su etapa es contar una venta que la historia dice que no ocurre.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la calibración de un pronóstico (que lo que se dice «70 %» ocurra el 70 % de las veces) y cómo se dibuja un gráfico de calibración?<small>Pista: busca «reliability diagram calibration curve».</small></li><li>¿Qué significa que una oportunidad esté «estancada» (<i>stalled</i>) y qué reglas usan los CRM para marcarla?<small>Pista: busca «stale deals CRM rotting days».</small></li><li>¿Qué es un intervalo de confianza para una proporción y por qué una tasa medida con pocas oportunidades es menos confiable?<small>Pista: busca «intervalo de Wilson».</small></li><li>¿Qué son los aceleradores y los topes de un plan de comisiones, y cómo cambian la conducta del vendedor frente a la cuota?<small>Pista: busca «sales commission accelerators and caps».</small></li><li>¿Qué son los marcos MEDDIC y BANT (<i>Budget, Authority, Need, Timeline</i>: presupuesto, autoridad, necesidad y plazo) para calificar ventas y cómo ayudan a definir los criterios de salida de una venta a una empresa?<small>Pista: busca «MEDDICC calificación de oportunidades».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.odoo.com/documentation/18.0/applications/sales/crm/pipeline.html" target="_blank" rel="noopener">Odoo CRM: el embudo, las etapas y las probabilidades <small>documentación</small></a><a class="vid" href="https://www.odoo.com/documentation/18.0/applications/sales/crm/pipeline/lost_opportunities.html" target="_blank" rel="noopener">Odoo CRM: oportunidades perdidas y sus motivos <small>documentación</small></a><a class="vid" href="https://help.salesforce.com/s/articleView?id=sales.forecasts3_forecast_categories.htm" target="_blank" rel="noopener">Salesforce: categorías de pronóstico <small>documentación</small></a><a class="vid" href="https://knowledge.hubspot.com/forecast/use-the-forecast-tool" target="_blank" rel="noopener">HubSpot: la herramienta de pronóstico <small>documentación</small></a><a class="vid" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html" target="_blank" rel="noopener">pandas: <code>groupby</code> <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="06-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const ET=['Nuevo','Calificado','Factibilidad confirmada','Propuesta','Ganada','Perdida'];
+  const PROB=[0.10,0.25,0.65,0.85,1,0];
+  const REAL=[58,72,78,61];
+  // [op_id, nombre, etapa, factibilidad, monto, producto, vendedor, días desde que nació, zona]
+  const BASE=[["OP-11195","Alicia Zapata",0,"si",30.0,"Hogar 200","berta",0,"ACA-2"],["OP-11194","Esperanza Arce",0,"todavia_no",45.0,"Hogar 500","berta",1,"ACA-2"],["OP-11171","Maribel Zapata",0,"no",30.0,"Hogar 200","octavio",4,"ROB"],["OP-10412","Carmen Diaz",0,"si",45.0,"Hogar 500","",379,"ACA-1"],["OP-11184","Jazmín Montalvo",1,"si",77.0,"Hogar 1000 + TV","tadeo",2,"ACA-1"],["OP-11172","Dayana Montalvo",1,"si",37.0,"Hogar 200 + Voz","tadeo",4,"ACA-1"],["OP-11168","Rebeca Cabrera",1,"todavia_no",38.0,"Hogar 200 + Malla","berta",4,"ACA-2"],["OP-11133","Leticia Iglesias",2,"si",64.0,"Hogar 500 + Voz + TV","tadeo",8,"ACA-1"],["OP-11141","Amelia Yáñez",2,"si",30.0,"Hogar 200","berta",7,"ACA-2"],["OP-11064","Joaquín Jaramillo",3,"si",45.0,"Hogar 500","tadeo",16,"ACA-1"],["OP-11025","Roberto Acosta",3,"si",65.0,"Hogar 1000","tadeo",21,"ACA-1"],["OP-10881","Torre Acacias (administración)",3,"si",1120.0,"Edificio de 40 departamentos","gloria",77,"ACA-1"]];
+  const FN={si:'f-si',no:'f-no',todavia_no:'f-tn'};
+  let C=[],sel=null,msg='';
+  const eur=n=>'US$'+n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function iniciar(){
+    C=BASE.map(b=>({id:b[0],n:b[1],e:b[2],f:b[3],m:b[4],p:b[5],v:b[6],d:b[7],z:b[8],mot:'',lleg:[0,1,2,3].filter(i=>i<=b[2]),perdEn:-1}));
+    sel=null;msg='';
+  }
+  function puede(c,nueva){
+    const act=c.e;
+    if(act>=4)return [false,'La oportunidad ya está cerrada ('+ET[act]+').'];
+    if(nueva===5)return c.mot?[true,'']:[false,'Para perderla hace falta el motivo de pérdida.'];
+    if(nueva!==act+1)return [false,'Desde «'+ET[act]+'» solo se pasa a «'+ET[act+1]+'» o a «Perdida».'];
+    if((nueva===2||nueva===3)&&c.f!=='si')return [false,'No se pasa a «'+ET[nueva]+'» sin factibilidad confirmada: la dirección debe tener cobertura.'];
+    if(nueva===4&&!(c.m>0))return [false,'Para ganar la oportunidad hace falta el monto mensual.'];
+    return [true,''];
+  }
+  function mover(c,nueva){
+    const r=puede(c,nueva);
+    if(!r[0]){msg='<span class="warn">422 · '+esc(c.id)+' ('+esc(c.n)+'): '+esc(r[1])+'</span>';pintar();return;}
+    if(nueva===5){c.perdEn=c.e;}else if(nueva<4&&c.lleg.indexOf(nueva)<0)c.lleg.push(nueva);
+    const antes=ET[c.e];c.e=nueva;
+    msg='<span class="ok">200 · '+esc(c.id)+' pasa de «'+antes+'» a «'+ET[nueva]+'»'+(nueva===5?' (motivo: '+esc(c.mot)+')':'')+'.</span>';
+    pintar();
+  }
+  function pintar(){
+    let h='';
+    ET.forEach((et,i)=>{
+      const xs=C.filter(c=>c.e===i),suma=xs.reduce((a,c)=>a+c.m,0);
+      h+='<div class="c6l1-col'+(i===4?' gan':i===5?' per':'')+'" data-e="'+i+'" role="group" aria-label="Columna '+et+'"><h4>'+et+'<span>'+xs.length+'</span></h4><div class="pr">'+(i<4?'prob. configurada '+Math.round(PROB[i]*100)+' %':eur(suma))+'</div>';
+      xs.forEach(c=>{h+='<button type="button" draggable="true" data-id="'+c.id+'" class="c6l1-card '+FN[c.f]+(sel===c.id?' sel':'')+'"><b>'+esc(c.n)+'</b><span>'+esc(c.p)+'</span><small>'+c.id+' · '+eur(c.m)+(c.d>30&&c.e<4?' · <span class="vj">'+c.d+' d</span>':'')+'</small></button>';});
+      h+='</div>';
+    });
+    q('#c6l1-tab').innerHTML=h;
+    const cs=C.find(c=>c.id===sel);
+    q('#c6l1-quien').textContent=cs?cs.n+' · '+ET[cs.e]+' · factibilidad «'+cs.f+'»':'Elige una tarjeta (clic) o arrástrala a otra columna.';
+    const ab=!!cs&&cs.e<4;
+    q('#c6l1-sig').disabled=!ab;q('#c6l1-per').disabled=!ab;q('#c6l1-mot').disabled=!ab;
+    // pronóstico y conversión
+    const abiertas=C.filter(c=>c.e<4&&c.f!=='no');
+    const pond=abiertas.reduce((a,c)=>a+c.m*PROB[c.e],0);
+    const torre=C.find(c=>c.id==='OP-10881');
+    let t='<span class="big">Pronóstico ponderado del tablero: '+eur(pond)+' al mes</span>';
+    if(torre&&torre.e<4&&torre.f!=='no')t+='<span>La Torre Acacias pone '+eur(torre.m*PROB[torre.e])+' ('+Math.round(torre.m*PROB[torre.e]/pond*100)+' % del total) con una sola oportunidad.</span>';
+    q('#c6l1-out').innerHTML=(msg?msg:'')+t;
+    let tb='<tr><th>Etapa</th><th>llegaron</th><th>pasaron</th><th>perdidas ahí</th><th>conversión</th><th>real</th></tr>';
+    for(let i=0;i<4;i++){
+      const ll=C.filter(c=>c.lleg.indexOf(i)>=0).length;
+      const pa=i<3?C.filter(c=>c.lleg.indexOf(i+1)>=0).length:C.filter(c=>c.e===4).length;
+      const pe=C.filter(c=>c.perdEn===i).length;
+      tb+='<tr><td>'+ET[i]+(i<3?' → '+ET[i+1]:' → Ganada')+'</td><td>'+ll+'</td><td>'+pa+'</td><td>'+pe+'</td><td>'+(ll?Math.round(pa/ll*100)+' %':'—')+'</td><td>'+REAL[i]+' %</td></tr>';
+    }
+    q('#c6l1-cv').innerHTML=tb;
+  }
+  const tab=q('#c6l1-tab');
+  tab.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){sel=b.dataset.id;msg='';pintar();}});
+  tab.addEventListener('dragstart',e=>{const b=e.target.closest('button[data-id]');if(b){e.dataTransfer.setData('text/plain',b.dataset.id);sel=b.dataset.id;}});
+  tab.addEventListener('dragover',e=>{const c=e.target.closest('.c6l1-col');if(c){e.preventDefault();c.classList.add('sobre');}});
+  tab.addEventListener('dragleave',e=>{const c=e.target.closest('.c6l1-col');if(c)c.classList.remove('sobre');});
+  tab.addEventListener('drop',e=>{
+    e.preventDefault();
+    const col=e.target.closest('.c6l1-col'),id=e.dataTransfer.getData('text/plain'),c=C.find(x=>x.id===id);
+    if(!col||!c)return;
+    const nueva=+col.dataset.e;
+    if(nueva===c.e){pintar();return;}
+    if(nueva===5)c.mot=q('#c6l1-mot').value;
+    mover(c,nueva);
+  });
+  q('#c6l1-sig').addEventListener('click',()=>{const c=C.find(x=>x.id===sel);if(c)mover(c,c.e+1);});
+  q('#c6l1-per').addEventListener('click',()=>{const c=C.find(x=>x.id===sel);if(!c)return;c.mot=q('#c6l1-mot').value;mover(c,5);});
+  q('#c6l1-rei').addEventListener('click',()=>{iniciar();pintar();});
+  iniciar();pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="06-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const ET=['Nuevo','Calificado','Factibilidad confirmada','Propuesta'];
+  const PROB=[0.10,0.25,0.65,0.85];
+  const BANDAS=['hasta 7 d','8 a 21 d','más de 21 d'];
+  const CORTES=['2026-07-31','2026-08-31','2026-09-30','2026-10-15'];
+  const HOR=[15,30,45];
+  // filas: [etapa, monto, días en la etapa, factibilidad (0 si, 1 no, 2 todavia_no), días hasta ganar (-1 = no ganó), torre]
+  const D={"filas":{"2026-07-31":[[0,65.0,201.3,1,-1,0],[0,45.0,201.1,1,-1,0],[0,45.0,192.3,1,-1,0],[0,30.0,191.3,1,-1,0],[0,30.0,188.2,1,-1,0],[0,65.0,183.3,1,-1,0],[0,30.0,182.5,1,-1,0],[0,45.0,179.4,2,-1,0],[0,45.0,177.3,1,-1,0],[0,45.0,174.4,2,-1,0],[0,45.0,171.4,1,-1,0],[0,45.0,171.3,1,-1,0],[0,45.0,169.3,1,-1,0],[0,30.0,168.2,1,-1,0],[0,30.0,159.3,1,-1,0],[0,45.0,157.3,1,-1,0],[0,30.0,154.3,1,-1,0],[0,45.0,153.3,2,-1,0],[0,30.0,151.1,1,-1,0],[0,30.0,143.3,1,-1,0],[0,65.0,143.3,1,-1,0],[0,45.0,141.2,1,-1,0],[0,45.0,136.2,1,-1,0],[0,45.0,257.9,0,-1,0],[0,45.0,133.1,1,-1,0],[0,45.0,130.2,1,-1,0],[0,45.0,129.4,1,-1,0],[0,45.0,127.3,1,-1,0],[0,65.0,126.3,1,-1,0],[0,65.0,124.3,1,-1,0],[0,45.0,124.2,1,-1,0],[0,45.0,122.5,1,-1,0],[0,45.0,122.1,1,-1,0],[0,30.0,118.5,1,-1,0],[0,45.0,107.3,1,-1,0],[0,30.0,106.0,1,-1,0],[0,30.0,103.4,2,-1,0],[0,30.0,101.3,1,-1,0],[0,65.0,97.3,1,-1,0],[0,45.0,96.1,1,-1,0],[0,45.0,95.2,1,-1,0],[0,45.0,85.3,1,-1,0],[0,45.0,82.1,1,-1,0],[0,30.0,71.3,1,-1,0],[0,65.0,67.4,1,-1,0],[0,30.0,66.4,1,-1,0],[0,45.0,56.1,1,-1,0],[0,30.0,52.2,1,-1,0],[0,45.0,48.4,1,-1,0],[0,45.0,48.2,1,-1,0],[0,45.0,43.4,1,-1,0],[0,45.0,37.3,1,-1,0],[0,30.0,37.3,2,-1,0],[0,45.0,36.4,1,-1,0],[0,30.0,34.5,1,-1,0],[0,45.0,30.4,1,-1,0],[0,45.0,27.2,1,-1,0],[0,65.0,24.0,1,-1,0],[3,45.0,12.0,0,1.7,0],[0,45.0,20.1,1,-1,0],[0,45.0,17.2,1,-1,0],[3,72.0,5.9,0,5.9,0],[3,52.0,2.4,0,-1,0],[3,72.0,3.8,0,-1,0],[0,45.0,11.0,1,-1,0],[3,57.0,1.1,0,3.6,0],[3,72.0,1.2,0,-1,0],[2,52.0,1.1,0,-1,0],[1,30.0,2.6,0,15.5,0],[1,52.0,3.6,0,15.8,0],[2,45.0,1.9,0,-1,0],[1,38.0,0.5,0,-1,0],[0,30.0,2.2,1,-1,0],[1,52.0,0.0,0,11.8,0],[1,72.0,0.5,0,-1,0],[0,30.0,0.9,0,-1,0],[0,30.0,0.7,0,-1,0],[0,42.0,0.1,0,13.7,0],[0,45.0,0.1,0,-1,0]],"2026-08-31":[[0,65.0,232.3,1,-1,0],[0,45.0,232.1,1,-1,0],[0,45.0,223.3,1,-1,0],[0,30.0,222.3,1,-1,0],[0,30.0,219.2,1,-1,0],[0,65.0,214.3,1,-1,0],[0,30.0,213.5,1,-1,0],[0,45.0,210.4,2,-1,0],[0,45.0,208.3,1,-1,0],[0,45.0,205.4,2,-1,0],[0,45.0,202.4,1,-1,0],[0,45.0,202.3,1,-1,0],[0,45.0,200.3,1,-1,0],[0,30.0,199.2,1,-1,0],[0,30.0,190.3,1,-1,0],[0,45.0,188.3,1,-1,0],[0,30.0,185.3,1,-1,0],[0,45.0,184.3,2,-1,0],[0,30.0,182.1,1,-1,0],[0,30.0,174.3,1,-1,0],[0,65.0,174.3,1,-1,0],[0,45.0,172.2,1,-1,0],[0,45.0,167.2,1,-1,0],[0,45.0,288.9,0,-1,0],[0,45.0,164.1,1,-1,0],[0,45.0,161.2,1,-1,0],[0,45.0,160.4,1,-1,0],[0,45.0,158.3,1,-1,0],[0,65.0,157.3,1,-1,0],[0,65.0,155.3,1,-1,0],[0,45.0,155.2,1,-1,0],[0,45.0,153.5,1,-1,0],[0,45.0,153.1,1,-1,0],[0,30.0,149.5,1,-1,0],[0,45.0,138.3,1,-1,0],[0,30.0,137.0,1,-1,0],[0,30.0,134.4,2,-1,0],[0,30.0,132.3,1,-1,0],[0,65.0,128.3,1,-1,0],[0,45.0,127.1,1,-1,0],[0,45.0,126.2,1,-1,0],[0,45.0,116.3,1,-1,0],[0,45.0,113.1,1,-1,0],[0,30.0,102.3,1,-1,0],[0,65.0,98.4,1,-1,0],[0,30.0,97.4,1,-1,0],[0,45.0,87.1,1,-1,0],[0,30.0,83.2,1,-1,0],[0,45.0,79.4,1,-1,0],[0,45.0,79.2,1,-1,0],[0,45.0,74.4,1,-1,0],[0,45.0,68.3,1,-1,0],[0,30.0,68.3,2,-1,0],[0,45.0,67.4,1,-1,0],[0,30.0,65.5,1,-1,0],[0,45.0,61.4,1,-1,0],[0,45.0,58.2,1,-1,0],[0,65.0,55.0,1,-1,0],[0,45.0,51.1,1,-1,0],[0,45.0,48.2,1,-1,0],[0,45.0,42.0,1,-1,0],[0,30.0,33.2,1,-1,0],[0,45.0,30.4,1,-1,0],[0,30.0,29.2,1,-1,0],[0,30.0,24.2,1,-1,0],[0,30.0,22.2,1,-1,0],[0,45.0,19.2,1,-1,0],[3,30.0,11.7,0,3.8,0],[3,30.0,7.4,0,-1,0],[0,45.0,17.1,1,-1,0],[3,57.0,5.5,0,4.8,0],[3,45.0,1.3,0,7.9,0],[3,37.0,6.4,0,0.9,0],[3,57.0,2.7,0,10.6,0],[3,53.0,2.0,0,0.8,0],[2,52.0,2.5,0,-1,0],[2,30.0,2.7,0,13.0,0],[2,45.0,0.1,0,-1,0],[2,30.0,0.3,0,9.8,0],[2,49.0,2.5,0,5.6,0],[2,30.0,2.6,0,9.9,0],[1,30.0,1.3,0,-1,0],[0,42.0,1.8,0,-1,0],[0,45.0,0.1,2,-1,0]],"2026-09-30":[[0,65.0,262.3,1,-1,0],[0,45.0,262.1,1,-1,0],[0,45.0,253.3,1,-1,0],[0,30.0,252.3,1,-1,0],[0,30.0,249.2,1,-1,0],[0,65.0,244.3,1,-1,0],[0,30.0,243.5,1,-1,0],[0,45.0,240.4,2,-1,0],[0,45.0,238.3,1,-1,0],[0,45.0,235.4,2,-1,0],[0,45.0,232.4,1,-1,0],[0,45.0,232.3,1,-1,0],[0,45.0,230.3,1,-1,0],[0,30.0,229.2,1,-1,0],[0,30.0,220.3,1,-1,0],[0,45.0,218.3,1,-1,0],[0,30.0,215.3,1,-1,0],[0,45.0,214.3,2,-1,0],[0,30.0,212.1,1,-1,0],[0,30.0,204.3,1,-1,0],[0,65.0,204.3,1,-1,0],[0,45.0,202.2,1,-1,0],[0,45.0,197.2,1,-1,0],[0,45.0,318.9,0,-1,0],[0,45.0,194.1,1,-1,0],[0,45.0,191.2,1,-1,0],[0,45.0,190.4,1,-1,0],[0,45.0,188.3,1,-1,0],[0,65.0,187.3,1,-1,0],[0,65.0,185.3,1,-1,0],[0,45.0,185.2,1,-1,0],[0,45.0,183.5,1,-1,0],[0,45.0,183.1,1,-1,0],[0,30.0,179.5,1,-1,0],[0,45.0,168.3,1,-1,0],[0,30.0,167.0,1,-1,0],[0,30.0,164.4,2,-1,0],[0,30.0,162.3,1,-1,0],[0,65.0,158.3,1,-1,0],[0,45.0,157.1,1,-1,0],[0,45.0,156.2,1,-1,0],[0,45.0,146.3,1,-1,0],[0,45.0,143.1,1,-1,0],[0,30.0,132.3,1,-1,0],[0,65.0,128.4,1,-1,0],[0,30.0,127.4,1,-1,0],[0,45.0,117.1,1,-1,0],[0,30.0,113.2,1,-1,0],[0,45.0,109.4,1,-1,0],[0,45.0,109.2,1,-1,0],[0,45.0,104.4,1,-1,0],[0,45.0,98.3,1,-1,0],[0,30.0,98.3,2,-1,0],[0,45.0,97.4,1,-1,0],[0,30.0,95.5,1,-1,0],[0,45.0,91.4,1,-1,0],[0,45.0,88.2,1,-1,0],[0,65.0,85.0,1,-1,0],[0,45.0,81.1,1,-1,0],[0,45.0,78.2,1,-1,0],[0,45.0,72.0,1,-1,0],[0,30.0,63.2,1,-1,0],[0,45.0,60.4,1,-1,0],[0,30.0,59.2,1,-1,0],[0,30.0,54.2,1,-1,0],[0,30.0,52.2,1,-1,0],[0,45.0,49.2,1,-1,0],[0,45.0,47.1,1,-1,0],[0,45.0,30.1,2,-1,0],[0,45.0,26.1,2,-1,0],[0,65.0,26.1,1,-1,0],[0,45.0,21.4,1,-1,0],[0,45.0,20.1,2,-1,0],[0,30.0,18.1,1,-1,0],[1,1120.0,14.4,0,-1,1],[0,45.0,14.3,1,-1,0],[3,42.0,3.5,0,4.6,0],[3,65.0,2.5,0,3.6,0],[2,30.0,0.8,0,-1,0],[2,42.0,1.1,0,10.7,0],[1,52.0,1.5,0,14.6,0],[2,45.0,0.3,0,19.7,0],[1,65.0,0.4,0,-1,0],[0,30.0,1.2,0,15.5,0],[0,45.0,1.1,0,-1,0],[0,72.0,0.7,2,-1,0]],"2026-10-15":[[0,65.0,277.3,1,-1,0],[0,45.0,277.1,1,-1,0],[0,45.0,268.3,1,-1,0],[0,30.0,267.3,1,-1,0],[0,30.0,264.2,1,-1,0],[0,65.0,259.3,1,-1,0],[0,30.0,258.5,1,-1,0],[0,45.0,255.4,2,-1,0],[0,45.0,253.3,1,-1,0],[0,45.0,250.4,2,-1,0],[0,45.0,247.4,1,-1,0],[0,45.0,247.3,1,-1,0],[0,45.0,245.3,1,-1,0],[0,30.0,244.2,1,-1,0],[0,30.0,235.3,1,-1,0],[0,45.0,233.3,1,-1,0],[0,30.0,230.3,1,-1,0],[0,45.0,229.3,2,-1,0],[0,30.0,227.1,1,-1,0],[0,30.0,219.3,1,-1,0],[0,65.0,219.3,1,-1,0],[0,45.0,217.2,1,-1,0],[0,45.0,212.2,1,-1,0],[0,45.0,333.9,0,-1,0],[0,45.0,209.1,1,-1,0],[0,45.0,206.2,1,-1,0],[0,45.0,205.4,1,-1,0],[0,45.0,203.3,1,-1,0],[0,65.0,202.3,1,-1,0],[0,65.0,200.3,1,-1,0],[0,45.0,200.2,1,-1,0],[0,45.0,198.5,1,-1,0],[0,45.0,198.1,1,-1,0],[0,30.0,194.5,1,-1,0],[0,45.0,183.3,1,-1,0],[0,30.0,182.0,1,-1,0],[0,30.0,179.4,2,-1,0],[0,30.0,177.3,1,-1,0],[0,65.0,173.3,1,-1,0],[0,45.0,172.1,1,-1,0],[0,45.0,171.2,1,-1,0],[0,45.0,161.3,1,-1,0],[0,45.0,158.1,1,-1,0],[0,30.0,147.3,1,-1,0],[0,65.0,143.4,1,-1,0],[0,30.0,142.4,1,-1,0],[0,45.0,132.1,1,-1,0],[0,30.0,128.2,1,-1,0],[0,45.0,124.4,1,-1,0],[0,45.0,124.2,1,-1,0],[0,45.0,119.4,1,-1,0],[0,45.0,113.3,1,-1,0],[0,30.0,113.3,2,-1,0],[0,45.0,112.4,1,-1,0],[0,30.0,110.5,1,-1,0],[0,45.0,106.4,1,-1,0],[0,45.0,103.2,1,-1,0],[0,65.0,100.0,1,-1,0],[0,45.0,96.1,1,-1,0],[0,45.0,93.2,1,-1,0],[0,45.0,87.0,1,-1,0],[0,30.0,78.2,1,-1,0],[0,45.0,75.4,1,-1,0],[0,30.0,74.2,1,-1,0],[0,30.0,69.2,1,-1,0],[0,30.0,67.2,1,-1,0],[0,45.0,64.2,1,-1,0],[0,45.0,62.1,1,-1,0],[0,45.0,45.1,2,-1,0],[0,45.0,41.1,2,-1,0],[0,65.0,41.1,1,-1,0],[0,45.0,36.4,1,-1,0],[0,45.0,35.1,2,-1,0],[0,30.0,33.1,1,-1,0],[2,1120.0,13.2,0,-1,1],[0,45.0,29.3,1,-1,0],[3,45.0,10.6,0,4.7,0],[3,65.0,10.9,0,-1,0],[3,30.0,7.6,0,0.5,0],[3,45.0,4.8,0,1.0,0],[0,30.0,13.5,1,-1,0],[0,45.0,12.3,1,-1,0],[3,30.0,2.1,0,9.6,0],[0,45.0,10.4,1,-1,0],[0,45.0,10.4,1,-1,0],[3,42.0,5.2,0,3.0,0],[0,45.0,10.2,1,-1,0],[3,60.0,1.8,0,3.7,0],[0,65.0,10.1,1,-1,0],[3,57.0,3.8,0,2.0,0],[0,30.0,9.4,1,-1,0],[0,30.0,9.3,1,-1,0],[0,65.0,8.3,2,-1,0],[0,45.0,8.3,1,-1,0],[0,45.0,8.1,1,-1,0],[0,45.0,8.1,2,-1,0],[0,30.0,7.2,1,-1,0],[3,42.0,1.3,0,-1,0],[2,57.0,1.3,0,-1,0],[0,65.0,4.5,2,-1,0],[2,45.0,0.3,0,13.7,0],[2,52.0,1.5,0,-1,0],[1,30.0,0.9,0,-1,0],[1,30.0,0.7,0,12.6,0],[1,42.0,0.3,0,17.9,0],[0,30.0,1.1,0,8.9,0],[0,45.0,1.0,1,-1,0]]},"tasas":{"2026-07-31":{"15":[0.117,0.0,0.0,0.299,0.299,0.299,0.44,0.443,0.443,0.63,0.625,0.629],"30":[0.201,0.0,0.0,0.44,0.44,0.44,0.48,0.483,0.483,0.632,0.613,0.628],"45":[0.205,0.0,0.0,0.444,0.444,0.444,0.479,0.482,0.482,0.634,0.621,0.631]},"2026-08-31":{"15":[0.114,0.0,0.0,0.309,0.309,0.309,0.458,0.46,0.46,0.637,0.648,0.64],"30":[0.196,0.0,0.0,0.455,0.455,0.455,0.485,0.487,0.487,0.628,0.638,0.63],"45":[0.204,0.0,0.0,0.448,0.448,0.448,0.478,0.481,0.481,0.63,0.625,0.629]},"2026-09-30":{"15":[0.109,0.0,0.0,0.314,0.314,0.314,0.451,0.456,0.456,0.643,0.675,0.65],"30":[0.203,0.0,0.0,0.462,0.462,0.462,0.498,0.502,0.502,0.641,0.667,0.647],"45":[0.199,0.0,0.0,0.461,0.461,0.461,0.493,0.495,0.495,0.637,0.648,0.64]},"2026-10-15":{"15":[0.107,0.0,0.0,0.321,0.321,0.321,0.458,0.463,0.463,0.641,0.675,0.648],"30":[0.197,0.0,0.0,0.465,0.465,0.465,0.488,0.493,0.493,0.643,0.675,0.65],"45":[0.203,0.0,0.0,0.462,0.462,0.462,0.498,0.502,0.502,0.641,0.667,0.647]}}};
+  const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const f=n=>n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const fecha=s=>{const p=s.split('-');return +p[2]+' '+MES[+p[1]-1]+' 2026';};
+  let ci=2,hi=1;
+  q('#c6l2-cortes').innerHTML=CORTES.map((c,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===ci)+'">'+fecha(c)+'</button>').join('');
+  function calc(){
+    const rows=D.filas[CORTES[ci]],N=HOR[hi],T=D.tasas[CORTES[ci]][N];
+    const sinNo=q('#c6l2-no').checked,conTorre=q('#c6l2-to').checked;
+    const xs=rows.filter(r=>(sinNo?r[3]!==1:true)&&(conTorre||!r[5]));
+    const banda=d=>d<=7?0:d<=21?1:2;
+    let pond=0,hist=0,comp=0,fc=0,real=0;
+    const tab=ET.map(()=>({n:0,m:0,h:0,r:0}));
+    xs.forEach(r=>{
+      pond+=r[1]*PROB[r[0]];
+      const th=T[r[0]*3+banda(r[2])];hist+=r[1]*th;
+      if(r[0]===3)comp+=r[1];if(r[0]===2)fc+=r[1];
+      const gano=r[4]>=0&&r[4]<=N;if(gano)real+=r[1];
+      const t=tab[r[0]];t.n++;t.m+=r[1];t.h+=r[1]*th;if(gano)t.r+=r[1];
+    });
+    const V=[['Ponderado (probabilidad configurada)',pond,0],['Categorías: compromiso y mejor caso',comp,fc],['Con la historia (etapa y días en ella)',hist,0]];
+    const mx=Math.max(real,pond,comp+fc,hist,50)*1.18;
+    const X=v=>200+v/mx*370;
+    let g='';
+    V.forEach((v,i)=>{
+      const y=30+i*52;
+      g+='<text class="tn" x="8" y="'+(y+14)+'">'+v[0].split(' (')[0].split(': ')[0]+'</text><text class="tx" x="8" y="'+(y+28)+'">'+(v[0].indexOf('(')>=0?v[0].split('(')[1].replace(')',''):v[0].split(': ')[1]||'')+'</text>'+
+        '<rect class="fondo" x="200" y="'+y+'" width="370" height="22" rx="3"/>'+
+        '<rect class="b1" x="200" y="'+y+'" width="'+Math.max(1,X(v[1])-200).toFixed(1)+'" height="22" rx="3"/>'+
+        (v[2]?'<rect class="b2" x="'+X(v[1]).toFixed(1)+'" y="'+y+'" width="'+(X(v[1]+v[2])-X(v[1])).toFixed(1)+'" height="22"/>':'')+
+        '<text class="tv" x="'+(X(v[1]+v[2])+6).toFixed(1)+'" y="'+(y+15)+'">'+(v[2]?f(v[1])+' – '+f(v[1]+v[2]):f(v[1]))+'</text>';
+    });
+    g+='<line class="real" x1="'+X(real)+'" x2="'+X(real)+'" y1="16" y2="190"/><text class="realt" x="'+X(real)+'" y="12" text-anchor="middle">real '+f(real)+'</text>';
+    g+='<text class="tx" x="8" y="214">US$ al mes de lo que estaba abierto el '+fecha(CORTES[ci])+'</text>';
+    g+='<text class="tx" x="8" y="230">y ganó en los siguientes '+N+' días ('+xs.length+' oportunidades'+(conTorre?', con la Torre':'')+')</text>';
+    q('#c6l2-svg').innerHTML=g;
+    let tb='<tr><th>Etapa ese día</th><th>abiertas</th><th>monto</th><th>prob. configurada</th><th>tasas de la historia ('+BANDAS.join(' · ')+')</th><th>ganaron</th></tr>';
+    ET.forEach((e,i)=>{const t=tab[i];tb+='<tr><td>'+e+'</td><td>'+t.n+'</td><td>'+f(t.m)+'</td><td>'+Math.round(PROB[i]*100)+' %</td><td>'+[0,1,2].map(b=>Math.round(T[i*3+b]*100)+' %').join(' · ')+'</td><td>'+f(t.r)+'</td></tr>';});
+    q('#c6l2-t').innerHTML=tb;
+    const err=v=>real>0?Math.round(Math.abs(v-real)/real*100):0;
+    const lista=[['ponderado',pond],['compromiso',comp],['mejor caso',comp+fc],['historia',hist]];
+    const mejor=[['ponderado',pond],['historia',hist]].sort((a,b)=>Math.abs(a[1]-real)-Math.abs(b[1]-real))[0][0];
+    let t='<span class="big">Se cerraron US$'+f(real)+' de lo que había abierto.</span>'+
+      '<span>Ponderado: '+f(pond)+' (error '+err(pond)+' %). Compromiso: '+f(comp)+' (error '+err(comp)+' %); mejor caso: '+f(comp+fc)+' (error '+err(comp+fc)+' %). Historia: '+f(hist)+' (error '+err(hist)+' %).</span>';
+    if(conTorre){t+='<span class="warn">La Torre Acacias es una sola venta de US$1.120 al mes en manos de varias personas: con ella, cada pronóstico depende de si se cierra o no, y la historia de las casas no la describe. Se pronostica aparte.</span>';}
+    else t+='<span class="'+(mejor==='historia'?'ok':'warn')+'">En esta fecha y horizonte se acerca más '+(mejor==='historia'?'la historia':'el ponderado')+'. Con tan pocas oportunidades abiertas, ningún método acierta siempre: cambia de fecha y de horizonte y mira cómo se mueve el error.</span>';
+    q('#c6l2-out').innerHTML=t;
+    q('#c6l2-hv').textContent=N+' días';
+  }
+  q('#c6l2-cortes').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;ci=+b.dataset.i;q('#c6l2-cortes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc();});
+  q('#c6l2-h').addEventListener('input',e=>{hi=+e.target.value-1;calc();});
+  q('#c6l2-no').addEventListener('input',calc);q('#c6l2-to').addEventListener('input',calc);
+  calc();
+})();
+</script>
+</body>
+</html>

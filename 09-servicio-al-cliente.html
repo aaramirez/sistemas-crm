@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Servicio al cliente · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="servicio-al-cliente">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 21</span><h1>Servicio al cliente: casos, colas, SLA y base de conocimiento</h1><p class="lede">El miércoles 21 de octubre, a las 7:31, Carmen escribe por WhatsApp que la luz de su equipo está roja. Lucía le contesta a las 7:48 y, a las 12:20, el caso queda resuelto. Este capítulo sigue ese caso para explicar cómo un reclamo se vuelve un caso en el CRM, a quién le toca, cuánto tiempo hay para atenderlo y cómo se mide si el cliente quedó conforme.</p></header>
+<section><div class="prose"><p>El miércoles 21 de octubre, a las 7:31, Carmen Díaz le escribe a Fibra Ejemplo por WhatsApp: la luz de su <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica, el equipo de fibra de su casa) está roja y no tiene internet. Primero le contesta el asistente automático (<i>bot</i>), que le pide reiniciar el equipo; a las 7:48 le responde Lucía, agente de Contacto Uno, y a las 7:50 se crea la orden de visita. Raúl la cierra a las 11:55 y el caso queda resuelto a las 12:20. Esa mañana todo llegó a tiempo, pero no es lo normal: de los 607 casos de los datos del curso, 60 vencieron su plazo de primera respuesta. Un reclamo no vence por descuido, sino porque espera en una fila sin que nada le diga «este es urgente». Este capítulo trata de lo que el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente) guarda entre la queja y la respuesta: <b>el caso</b>, su prioridad, su fila y su reloj.</p></div></section>
+<section><h2>La analogía de la sala de emergencias</h2><div class="analogia"><b>Imagínalo así</b><p>En la sala de emergencias de un hospital nadie atiende por orden de llegada. Una enfermera de triaje mira a cada persona, decide qué tan urgente es (un dolor de pecho pasa antes que un esguince), la manda a la fila de la especialidad que corresponde y recién entonces la atiende el médico disponible. Mientras tanto corre un reloj: hay una meta de minutos para ver a cada paciente según su urgencia. La atención al cliente es lo mismo: el sistema clasifica, pone en fila, asigna y mide el tiempo.</p></div><div class="prose"><p><i>En otra empresa pasa lo mismo:</i> en una empresa de seguros, un reclamo por un siniestro tiene su categoría, su analista y su plazo legal; en un fabricante de muebles, una queja por una pieza dañada va a la fila de postventa con una promesa de visita en cierto número de días. En todos los casos se clasifica, se enruta y se mide.</p></div><figure class="fig fig-esquema" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 330" style="min-width:760px" role="img" aria-label="Dos filas comparadas paso a paso: la sala de emergencias de un hospital y la atención al cliente de Fibra Ejemplo. Primero llegan: pacientes por la puerta, casos por teléfono, WhatsApp, correo, web o tienda. Luego se clasifican: la enfermera de triaje asigna una urgencia; el CRM asigna categoría y prioridad. Luego se ponen en fila: la sala de espera según la especialidad; la cola según el tema. Luego los atiende un profesional: el médico disponible; la agente disponible. Por último se da el alta: el paciente se va curado; el caso se resuelve. Debajo corre un reloj: en urgencias la meta es ver al paciente crítico de inmediato, y en el CRM la meta es el plazo de primera respuesta y de resolución, que depende de la prioridad.">
+  <defs><marker id="g91-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g91-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+  <text x="28" y="26" class="t t-xs t-b t-m">LA SALA DE EMERGENCIAS Y LA ATENCIÓN AL CLIENTE, PASO A PASO</text>
+  <rect x="140" y="44" width="148" height="30" rx="10" class="caja"/>
+  <text x="214.0" y="63.0" text-anchor="middle" class="t t-s t-b">Llegan</text>
+  <rect x="140" y="96" width="148" height="54" rx="10" class="c-fis"/>
+  <text x="214.0" y="127.0" text-anchor="middle" class="t t-s">pacientes</text>
+  <rect x="140" y="176" width="148" height="54" rx="10" class="c-apl"/>
+  <text x="214.0" y="207.0" text-anchor="middle" class="t t-s">casos por 5 canales</text>
+  <line x1="290" y1="123" x2="302" y2="123" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#g91-muted)"/>
+  <line x1="290" y1="203" x2="302" y2="203" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#g91-muted)"/>
+  <rect x="304" y="44" width="148" height="30" rx="10" class="caja"/>
+  <text x="378.0" y="63.0" text-anchor="middle" class="t t-s t-b">Se clasifican</text>
+  <rect x="304" y="96" width="148" height="54" rx="10" class="c-fis"/>
+  <text x="378.0" y="127.0" text-anchor="middle" class="t t-s">triaje de urgencia</text>
+  <rect x="304" y="176" width="148" height="54" rx="10" class="c-apl"/>
+  <text x="378.0" y="207.0" text-anchor="middle" class="t t-s">categoría y prioridad</text>
+  <line x1="454" y1="123" x2="466" y2="123" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#g91-muted)"/>
+  <line x1="454" y1="203" x2="466" y2="203" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#g91-muted)"/>
+  <rect x="468" y="44" width="148" height="30" rx="10" class="caja"/>
+  <text x="542.0" y="63.0" text-anchor="middle" class="t t-s t-b">Se ponen en fila</text>
+  <rect x="468" y="96" width="148" height="54" rx="10" class="c-fis"/>
+  <text x="542.0" y="127.0" text-anchor="middle" class="t t-s">sala por especialidad</text>
+  <rect x="468" y="176" width="148" height="54" rx="10" class="c-apl"/>
+  <text x="542.0" y="207.0" text-anchor="middle" class="t t-s">cola según el tema</text>
+  <line x1="618" y1="123" x2="630" y2="123" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#g91-muted)"/>
+  <line x1="618" y1="203" x2="630" y2="203" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#g91-muted)"/>
+  <rect x="632" y="44" width="148" height="30" rx="10" class="caja"/>
+  <text x="706.0" y="63.0" text-anchor="middle" class="t t-s t-b">Los atiende alguien</text>
+  <rect x="632" y="96" width="148" height="54" rx="10" class="c-fis"/>
+  <text x="706.0" y="127.0" text-anchor="middle" class="t t-s">el médico disponible</text>
+  <rect x="632" y="176" width="148" height="54" rx="10" class="c-apl"/>
+  <text x="706.0" y="207.0" text-anchor="middle" class="t t-s">la agente disponible</text>
+  <line x1="782" y1="123" x2="794" y2="123" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#g91-muted)"/>
+  <line x1="782" y1="203" x2="794" y2="203" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#g91-muted)"/>
+  <rect x="796" y="44" width="148" height="30" rx="10" class="caja"/>
+  <text x="870.0" y="63.0" text-anchor="middle" class="t t-s t-b">Se da el alta</text>
+  <rect x="796" y="96" width="148" height="54" rx="10" class="c-fis"/>
+  <text x="870.0" y="127.0" text-anchor="middle" class="t t-s">alta médica</text>
+  <rect x="796" y="176" width="148" height="54" rx="10" class="c-apl"/>
+  <text x="870.0" y="207.0" text-anchor="middle" class="t t-s">caso resuelto</text>
+  <text x="28" y="127" class="t t-s t-b">Hospital</text>
+  <text x="28" y="207" class="t t-s t-b">Fibra Ejemplo</text>
+  <line x1="140" y1="262" x2="932" y2="262" class="ln" style="stroke-width:2.2;stroke:var(--warm)" marker-end="url(#g91-warm)"/>
+  <text x="140" y="252" class="t t-s k-warm">el reloj corre desde que llega</text>
+  <text x="932" y="252" text-anchor="end" class="t t-s k-warm">meta: primera atención y alta a tiempo</text>
+  <rect x="140" y="278" width="792" height="34" rx="8" class="caja"/>
+  <text x="536" y="300" text-anchor="middle" class="t t-s">Clasificar bien al principio decide todo lo demás: quién lo atiende, cuánto puede esperar y cuándo se vence.</text>
+</svg></div><figcaption><b>La sala de emergencias y la atención al cliente, paso a paso.</b> Dos filas comparadas en cinco pasos. En el hospital: llegan pacientes, el triaje asigna la urgencia, la sala de espera los agrupa por especialidad, los atiende el médico disponible y reciben el alta. En Fibra Ejemplo: llegan casos por cinco canales, el CRM asigna categoría y prioridad, la cola los agrupa por tema, los atiende la agente disponible y el caso se resuelve. Debajo corre un reloj desde que el caso llega, con la meta de primera atención y alta a tiempo. Una franja dice que clasificar bien al principio decide todo lo demás.</figcaption></figure></section>
+<section><h2>El caso: estados, prioridad, categoría y el contacto que lo abrió</h2><div class="prose"><p>Un <b>caso</b> (<i>case</i> o <i>ticket</i>) es la unidad de trabajo del servicio al cliente: un reclamo, una consulta o un pedido de la persona, con alguien responsable y un resultado. Todo lo que ocurre hasta resolverlo (mensajes, llamadas, visitas) cuelga del mismo caso, y el caso cuelga de la línea de tiempo del cliente (<a href="https://aaramirez.github.io/sistemas-crm/08-linea-de-tiempo.html" target="_blank" rel="noopener">capítulo 8</a>).</p><p>Un caso lleva pocos datos, pero cada uno importa:</p><ul><li><b>Contacto y cuenta:</b> quién lo abrió y a qué servicio se refiere. Sin cuenta, el agente no puede ver el plan ni las facturas.</li><li><b>Categoría:</b> el tema (sin internet, Wi-Fi lento, televisión, factura, cambio de plan, mudanza, otro).</li><li><b>Canal:</b> por dónde entró (teléfono, WhatsApp, correo, web o tienda).</li><li><b>Prioridad:</b> qué tan urgente es (alta, media o baja). Sale de la categoría, y el agente puede subirla si hay un motivo.</li><li><b>Cola y agente:</b> de qué fila es y quién lo atiende.</li><li><b>Tiempos:</b> cuándo se abrió, cuándo se respondió por primera vez y cuándo se resolvió.</li><li><b>Causa:</b> el resultado, que sirve después para medir (ONT con falla, configuración del Wi-Fi, consulta).</li></ul><p>Un caso tiene cuatro estados. Nace <b>abierto</b>; si queda esperando algo (que la clienta responda, que llegue el técnico), pasa a <b>en espera</b> y el reloj se detiene; al darle la respuesta queda <b>resuelto</b>, y pasado un plazo sin que la cliente lo reabra, <b>cerrado</b>, que ya no se modifica.</p></div><figure class="fig fig-flujo" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 380" style="min-width:760px" role="img" aria-label="Ciclo de vida de un caso con cuatro estados. Un caso nace abierto cuando entra por un canal. Si queda esperando algo, por ejemplo la respuesta de la cliente o una visita, pasa a en espera y el reloj del plazo se detiene; cuando llega lo que esperaba, vuelve a abierto y el reloj sigue. Cuando se resuelve, pasa a resuelto. Si la cliente no reabre el caso en un plazo, pasa a cerrado, que ya no se modifica; si lo reabre antes, vuelve a abierto. Debajo se anota qué guarda cada estado y los datos de un caso: cuenta, categoría, canal, prioridad, cola, agente, hora de apertura, primera respuesta y resolución, causa y si es masivo.">
+  <defs><marker id="g92-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g92-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+  <text x="28" y="26" class="t t-xs t-b t-m">LOS CUATRO ESTADOS DE UN CASO</text>
+  <rect x="60" y="52" width="180" height="56" rx="10" class="c-apl"/>
+  <text x="150.0" y="76.0" text-anchor="middle" class="t t-b t-mono">abierto</text>
+  <text x="150.0" y="92.0" text-anchor="middle" class="t t-xs">el reloj corre</text>
+  <rect x="280" y="52" width="180" height="56" rx="10" class="c-fis"/>
+  <text x="370.0" y="76.0" text-anchor="middle" class="t t-b t-mono">en_espera</text>
+  <text x="370.0" y="92.0" text-anchor="middle" class="t t-xs">el reloj se detiene</text>
+  <rect x="500" y="52" width="180" height="56" rx="10" class="c-enl"/>
+  <text x="590.0" y="76.0" text-anchor="middle" class="t t-b t-mono">resuelto</text>
+  <text x="590.0" y="92.0" text-anchor="middle" class="t t-xs">puede reabrirse</text>
+  <rect x="720" y="52" width="180" height="56" rx="10" class="c-tra"/>
+  <text x="810.0" y="76.0" text-anchor="middle" class="t t-b t-mono">cerrado</text>
+  <text x="810.0" y="92.0" text-anchor="middle" class="t t-xs">ya no se modifica</text>
+  <line x1="240" y1="80" x2="278" y2="80" class="ln" style="stroke-width:2.2;stroke:var(--muted)" marker-end="url(#g92-muted)"/>
+  <line x1="460" y1="80" x2="498" y2="80" class="ln" style="stroke-width:2.2;stroke:var(--muted)" marker-end="url(#g92-muted)"/>
+  <line x1="680" y1="80" x2="718" y2="80" class="ln" style="stroke-width:2.2;stroke:var(--muted)" marker-end="url(#g92-muted)"/>
+  <path d="M370 108 L370 140 L150 140 L150 112" class="ln" style="stroke-width:2;stroke:var(--warm)" marker-end="url(#g92-warm)"/>
+  <text x="260" y="132" text-anchor="middle" class="t t-s k-warm">llega lo esperado: sigue</text>
+  <path d="M590 108 L590 176 L200 176 L200 112" class="ln" style="stroke-width:2;stroke:var(--warm);stroke-dasharray:4 4" marker-end="url(#g92-warm)"/>
+  <text x="395" y="168" text-anchor="middle" class="t t-s k-warm">la cliente reabre antes de cerrarse</text>
+  <rect x="60" y="212" width="408" height="120" rx="10" class="caja"/>
+  <text x="70" y="252.0" class="t t-s t-b">Quién mueve el caso</text>
+  <text x="70" y="268.0" class="t t-s">a en_espera: la agente, con el motivo</text>
+  <text x="70" y="284.0" class="t t-s">a resuelto: la agente, con la causa</text>
+  <text x="70" y="300.0" class="t t-s">a cerrado: el sistema, tras unos días</text>
+  <rect x="492" y="212" width="408" height="120" rx="10" class="caja"/>
+  <text x="502" y="252.0" class="t t-s t-b">Lo que lleva un caso</text>
+  <text x="502" y="268.0" class="t t-s t-mono">cuenta · categoría · canal · prioridad</text>
+  <text x="502" y="284.0" class="t t-s t-mono">cola · agente · abierto</text>
+  <text x="502" y="300.0" class="t t-s t-mono">primera respuesta · resuelto · causa · masivo</text>
+  <text x="480" y="360" text-anchor="middle" class="t t-s t-m">Cada cambio de estado es una actividad en la línea de tiempo del cliente (capítulo 8).</text>
+</svg></div><figcaption><b>Los cuatro estados de un caso.</b> Una cadena de cuatro estados: abierto, en espera, resuelto y cerrado, con una flecha de ida entre cada uno. Dos flechas de vuelta: de en espera a abierto cuando llega lo esperado y el reloj sigue, y de resuelto a abierto cuando la cliente reabre antes de que se cierre. Debajo, dos cajas: quién mueve el caso (la agente a en espera y a resuelto, el sistema a cerrado) y los campos que lleva un caso. Una nota dice que cada cambio de estado es una actividad en la línea de tiempo.</figcaption></figure><div class="prose"><p><i>Esta sección tiene código; si no programas, lee el primer párrafo y salta a la siguiente.</i> En el CRM del proyecto, crear un caso es una sola llamada: la prioridad y la cola salen de la categoría, salvo que se pida otra cosa.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># crm/reglas.py: de la categoría salen la prioridad y la cola</span>
+<span class="ln">PRIORIDAD_POR_CATEGORIA = {"sin_internet": "alta", "wifi_lento": "media", "tv": "media",</span>
+<span class="ln">                           "factura": "baja", "cambio_plan": "baja", "mudanza": "baja", "otro": "baja"}</span>
+<span class="ln">COLA_POR_CATEGORIA = {"sin_internet": "soporte_tecnico", "wifi_lento": "soporte_tecnico", "tv": "soporte_tecnico",</span>
+<span class="ln">                      "factura": "facturacion", "cambio_plan": "comercial", "mudanza": "comercial", "otro": "general"}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Un detalle sobre los casos que enseñan los datos del proyecto: de los 607 casos, 96 son <b>masivos</b>, es decir, parte de una misma falla que afecta a muchos clientes a la vez (la caída de una tarjeta de la <b>OLT</b>, <i>Optical Line Terminal</i>, terminal de línea óptica, el equipo de la central que atiende a muchas casas, abrió 41 en un día). Un caso masivo no se atiende uno por uno: se agrupa bajo la falla y se avisa a todos juntos. La falla técnica en sí se maneja en el <b>NMS</b> (<i>Network Management System</i>, sistema de gestión de la red; curso «NMS»); el CRM guarda el caso de cada cliente afectado.</p></div></section>
+<section><h2>Colas y enrutamiento: por tema, por habilidad, por idioma y por carga</h2><div class="prose"><p>Una <b>cola</b> (<i>queue</i>) es una fila de casos que comparten tema y atiende un grupo. <b>Enrutar</b> (<i>routing</i>) es decidir a qué cola y a qué persona va cada caso nuevo. Las reglas se aplican en orden y casi todos los CRM del mercado ofrecen las mismas cuatro:</p><ol class="steps"><li><span><b>Por tema:</b> la categoría decide la cola. Sin internet va a soporte técnico; una factura, a facturación.</span></li><li><span><b>Por habilidad</b> (<i>skills-based routing</i>): dentro de la cola, solo reciben el caso quienes saben atenderlo. Lucía sabe de soporte técnico; Gerardo, de comercial.</span></li><li><span><b>Por idioma:</b> si la cliente escribe en otro idioma, va a quien lo habla.</span></li><li><span><b>Por carga:</b> de las personas que cumplen lo anterior, le toca a la que tiene menos trabajo, para repartir parejo.</span></li></ol><p>A esto se suma el <b>orden dentro de la fila</b>: por llegada, o con la prioridad alta primero.</p></div><figure class="fig fig-flujo" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 452" style="min-width:760px" role="img" aria-label="Cuatro reglas de enrutamiento que deciden a quién le toca un caso nuevo. A la izquierda llegan tres casos: sin internet por WhatsApp, una factura por correo y un cambio de plan por teléfono. Al centro, las reglas en orden: por tema, que lleva cada categoría a una cola (sin internet y Wi-Fi a soporte técnico, factura a facturación, cambio de plan a comercial); por habilidad, que exige que la agente sepa atender ese tema; por idioma, que lleva el caso a quien habla el idioma de la cliente; y por carga, que de las agentes que cumplen elige la que tiene menos casos abiertos. A la derecha, las cuatro agentes del proyecto, Lucía, Noemí, Estela y Gerardo, con su carga. Una nota dice que el enrutamiento por carga reparte parejo, pero no sirve si antes no se respetó el tema.">
+  <defs><marker id="g94-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="28" y="26" class="t t-xs t-b t-m">A QUIÉN LE TOCA UN CASO NUEVO: CUATRO REGLAS EN ORDEN</text>
+  <rect x="28" y="60" width="170" height="56" rx="10" class="c-tra"/>
+  <text x="113.0" y="84.0" text-anchor="middle" class="t t-s t-b">Sin internet</text>
+  <text x="113.0" y="100.0" text-anchor="middle" class="t t-xs">WhatsApp · prioridad alta</text>
+  <line x1="198" y1="88" x2="246" y2="88" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#g94-muted)"/>
+  <rect x="28" y="140" width="170" height="56" rx="10" class="c-tra"/>
+  <text x="113.0" y="164.0" text-anchor="middle" class="t t-s t-b">Factura no llega</text>
+  <text x="113.0" y="180.0" text-anchor="middle" class="t t-xs">correo · prioridad baja</text>
+  <line x1="198" y1="168" x2="246" y2="168" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#g94-muted)"/>
+  <rect x="28" y="220" width="170" height="56" rx="10" class="c-tra"/>
+  <text x="113.0" y="244.0" text-anchor="middle" class="t t-s t-b">Cambio de plan</text>
+  <text x="113.0" y="260.0" text-anchor="middle" class="t t-xs">teléfono · prioridad baja</text>
+  <line x1="198" y1="248" x2="246" y2="248" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#g94-muted)"/>
+  <rect x="248" y="56" width="280" height="52" rx="10" class="c-apl"/>
+  <text x="388.0" y="78.0" text-anchor="middle" class="t t-s t-b">1 · Por tema</text>
+  <text x="388.0" y="94.0" text-anchor="middle" class="t t-s">la categoría decide la cola</text>
+  <line x1="388" y1="108" x2="388" y2="118" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#g94-muted)"/>
+  <rect x="248" y="118" width="280" height="52" rx="10" class="c-fis"/>
+  <text x="388.0" y="140.0" text-anchor="middle" class="t t-s t-b">2 · Por habilidad</text>
+  <text x="388.0" y="156.0" text-anchor="middle" class="t t-s">solo quien sabe del tema</text>
+  <line x1="388" y1="170" x2="388" y2="180" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#g94-muted)"/>
+  <rect x="248" y="180" width="280" height="52" rx="10" class="c-red"/>
+  <text x="388.0" y="202.0" text-anchor="middle" class="t t-s t-b">3 · Por idioma</text>
+  <text x="388.0" y="218.0" text-anchor="middle" class="t t-s">quien habla como la cliente</text>
+  <line x1="388" y1="232" x2="388" y2="242" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#g94-muted)"/>
+  <rect x="248" y="242" width="280" height="52" rx="10" class="c-enl"/>
+  <text x="388.0" y="264.0" text-anchor="middle" class="t t-s t-b">4 · Por carga</text>
+  <text x="388.0" y="280.0" text-anchor="middle" class="t t-s">la que tiene menos casos abiertos</text>
+  <text x="572" y="46" class="t t-xs t-b t-m">COLAS</text>
+  <text x="790" y="46" class="t t-xs t-b t-m">AGENTES</text>
+  <rect x="572" y="52" width="150" height="52" rx="10" class="caja"/>
+  <text x="647.0" y="74.0" text-anchor="middle" class="t t-s t-b t-mono">soporte_tecnico</text>
+  <text x="647.0" y="90.0" text-anchor="middle" class="t t-xs">422 casos</text>
+  <rect x="572" y="122" width="150" height="52" rx="10" class="caja"/>
+  <text x="647.0" y="144.0" text-anchor="middle" class="t t-s t-b t-mono">facturacion</text>
+  <text x="647.0" y="160.0" text-anchor="middle" class="t t-xs">96 casos</text>
+  <rect x="572" y="192" width="150" height="52" rx="10" class="caja"/>
+  <text x="647.0" y="214.0" text-anchor="middle" class="t t-s t-b t-mono">comercial</text>
+  <text x="647.0" y="230.0" text-anchor="middle" class="t t-xs">48 casos</text>
+  <rect x="572" y="262" width="150" height="52" rx="10" class="caja"/>
+  <text x="647.0" y="284.0" text-anchor="middle" class="t t-s t-b t-mono">general</text>
+  <text x="647.0" y="300.0" text-anchor="middle" class="t t-xs">41 casos</text>
+  <rect x="790" y="52" width="142" height="52" rx="10" class="c-enl"/>
+  <text x="861.0" y="82.0" text-anchor="middle" class="t t-s t-b">Lucía</text>
+  <rect x="790" y="122" width="142" height="52" rx="10" class="c-enl"/>
+  <text x="861.0" y="152.0" text-anchor="middle" class="t t-s t-b">Noemí</text>
+  <rect x="790" y="192" width="142" height="52" rx="10" class="c-enl"/>
+  <text x="861.0" y="222.0" text-anchor="middle" class="t t-s t-b">Estela</text>
+  <rect x="790" y="262" width="142" height="52" rx="10" class="c-enl"/>
+  <text x="861.0" y="292.0" text-anchor="middle" class="t t-s t-b">Gerardo</text>
+  <line x1="528" y1="82" x2="570" y2="82" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#g94-muted)"/>
+  <line x1="724" y1="172" x2="788" y2="172" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#g94-muted)"/>
+  <text x="756" y="164" text-anchor="middle" class="t t-xs t-m">reglas 2-4</text>
+  <rect x="28" y="344" width="904" height="90" rx="10" class="caja"/>
+  <text x="44" y="368" class="t t-s t-b">Qué pasa si falla una regla</text>
+  <text x="44" y="388" class="t t-s">• sin regla de tema, un caso de factura puede caer en soporte técnico y rebotar entre colas</text>
+  <text x="44" y="406" class="t t-s">• sin regla de carga, la agente más rápida recibe todo y las demás esperan</text>
+  <text x="44" y="424" class="t t-s">• las reglas se prueban con los casos de un día real antes de activarlas (laboratorio de abajo)</text>
+</svg></div><figcaption><b>A quién le toca un caso nuevo.</b> A la izquierda llegan tres casos: sin internet por WhatsApp (prioridad alta), una factura que no llega por correo y un cambio de plan por teléfono. Al centro, cuatro reglas en orden: por tema, por habilidad, por idioma y por carga. A la derecha, las cuatro colas del proyecto (soporte técnico, facturación, comercial y general, con 422, 96, 48 y 41 casos) y las cuatro agentes del proyecto (Lucía, Noemí, Estela y Gerardo; el laboratorio de abajo usa tres para que se vea mejor). Una nota dice qué pasa si falla una regla: sin tema el caso rebota entre colas; sin carga la agente más rápida recibe todo.</figcaption></figure><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Enruta la cola</h3></div><p class="hint">Llegan treinta casos de una mañana de Fibra Ejemplo y tres agentes para atenderlos. Cambia la regla de asignación y el orden de la fila, y mira cuántos casos vencen su plazo de primera respuesta y cuánto espera cada cliente.</p><style>
+[id="09-lab-1"] .c9a-fila{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:8px;align-items:center}
+[id="09-lab-1"] .c9a-fila b{font:700 .84rem var(--f-display)}
+[id="09-lab-1"] .c9a-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+@media (max-width:560px){[id="09-lab-1"] .c9a-res{grid-template-columns:minmax(0,1fr)}}
+[id="09-lab-1"] .c9a-k{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;display:grid;gap:2px}
+[id="09-lab-1"] .c9a-k small{font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="09-lab-1"] .c9a-k b{font:700 1.3rem var(--f-mono);color:var(--ink)}
+[id="09-lab-1"] .c9a-k.mal b{color:var(--warm)}
+[id="09-lab-1"] .c9a-k.bien b{color:var(--good)}
+[id="09-lab-1"] .c9a-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .78rem var(--f-display);color:var(--muted);margin-top:4px}
+[id="09-lab-1"] .c9a-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+[id="09-lab-1"] .c9a-g{width:100%;overflow-x:auto}
+[id="09-lab-1"] .c9a-g svg{display:block;width:100%;min-width:560px;height:auto}
+[id="09-lab-1"] .c9a-g .tx{font:600 11px var(--f-mono);fill:var(--muted)}
+[id="09-lab-1"] .c9a-g .nm{font:700 12px var(--f-display);fill:var(--ink)}
+[id="09-lab-1"] .c9a-g .id{font:700 9px var(--f-mono);fill:#fff}
+</style>
+<div class="opciones">
+  <label>A quién se le asigna<select id="c9a-as" aria-label="Regla de asignación"><option value="t">Por turno, sin mirar el tema</option><option value="h">Por habilidad (turno entre quienes saben)</option><option value="c">Por habilidad y carga (la menos ocupada)</option></select></label>
+  <label>Orden de la fila de cada agente<select id="c9a-or" aria-label="Orden de atención"><option value="l">Por llegada</option><option value="p">Primero las de prioridad alta</option></select></label>
+</div>
+<div class="c9a-res" aria-live="polite">
+  <div class="c9a-k" id="c9a-k1"><small>1.ª respuesta vencida</small><b id="c9a-n1">0</b></div>
+  <div class="c9a-k" id="c9a-k2"><small>Espera promedio</small><b id="c9a-n2">0</b></div>
+  <div class="c9a-k" id="c9a-k3"><small>Casos mal ubicados</small><b id="c9a-n3">0</b></div>
+</div>
+<div class="c9a-g" id="c9a-g"></div>
+<div class="c9a-leg"><span><i style="background:var(--warm)"></i>prioridad alta</span><span><i style="background:var(--accent)"></i>media</span><span><i style="background:var(--good)"></i>baja</span><span><i style="background:transparent;border:2px solid #d33"></i>1.ª respuesta vencida</span><span>franja oscura abajo: lo atiende alguien sin la habilidad</span></div>
+<div class="readout" aria-live="polite" id="c9a-out"></div>
+<p class="hint">Son 30 casos de una mañana de Fibra Ejemplo (los 12 de «sin internet» son los de prioridad alta). Los tiempos de atención son de ejemplo y los plazos de primera respuesta se acortan para que se note: 30 minutos para alta, 90 para media y 180 para baja. Lucía sabe de soporte técnico y de general; Noemí, de soporte técnico y de facturación; Gerardo, de comercial, facturación y general. El que atiende un caso sin tener la habilidad tarda 1,5 veces más y el caso pierde 15 minutos en llegarle (el traspaso). Cada agente atiende un caso a la vez. El proyecto tiene cuatro agentes (con Estela); aquí se usan tres para que el cuadro se lea mejor.</p></div><div class="prose"><p>El laboratorio enseña algo que no se ve en el papel: <b>las reglas se compensan</b>. Asignar por turno sin mirar el tema reparte parejo, pero manda casos a quien no sabe resolverlos y los hace tardar más. Asignar solo por habilidad evita eso, pero puede dejar a una agente con todos los casos largos. Y ordenar la fila por prioridad ayuda a las urgencias, a costa de los casos de baja prioridad que esperan más. No hay una configuración perfecta: hay que <b>probarla con los casos de un día real antes de activarla</b>, justo como se hace aquí.</p></div></section>
+<section><h2>SLA: el reloj de primera respuesta y de resolución, las pausas y el escalamiento</h2><div class="prose"><p>Un <b>SLA</b> (<i>Service Level Agreement</i>, acuerdo de nivel de servicio) es la promesa de cuánto se va a tardar. En atención al cliente suele haber dos relojes por caso:</p><ul><li><b>Primera respuesta</b> (<i>first response</i>): cuánto tarda alguien de la empresa en contestar de verdad (no un mensaje automático).</li><li><b>Resolución</b> (<i>resolution</i>): cuánto tarda en resolverse.</li></ul><p>Los plazos dependen de la prioridad. En Fibra Ejemplo son de ejemplo, en <b>horas hábiles</b>:</p><div class="tbl"><table><thead><tr><th>Prioridad</th><th>Primera respuesta</th><th>Resolución</th></tr></thead><tbody><tr><td>Alta</td><td>1 hora</td><td>8 horas</td></tr><tr><td>Media</td><td>4 horas</td><td>24 horas</td></tr><tr><td>Baja</td><td>8 horas</td><td>48 horas</td></tr></tbody></table></div><p>Lo de «hábiles» es la clave. El reloj <b>solo corre en el horario de atención</b> (aquí, de lunes a sábado, de 8 a 20), y además se <b>detiene</b> cuando el caso está en espera: si la agente necesita que la clienta mande una foto, o que pase el técnico, el tiempo que pasa esperando no es culpa de nadie. Por eso un caso abierto un sábado a las 19:30 con prioridad alta tiene la primera respuesta a las 8:30 del lunes y no a las 20:30 del sábado.</p></div><figure class="fig fig-esquema" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 350" style="min-width:760px" role="img" aria-label="El reloj de un caso real, el CS-20465 de Carmen, en un día. El eje muestra las horas de atención, de 8 a 20, del miércoles 21 de octubre; a la izquierda, una franja para antes de las 8:00, cuando el reloj no corre. Primera fila, el plazo de primera respuesta de una hora hábil: el caso se abre a las 7:31 por WhatsApp y Lucía responde a las 7:48, antes de que el reloj empiece; la meta se cumple. Segunda fila, el plazo de resolución de ocho horas hábiles: a las 7:50 se crea la orden de visita y el caso pasa a en espera hasta las 11:55, cuando Raúl cierra la orden; el reloj corre de 11:55 a 12:20, cuando el caso se resuelve, con 0,42 horas hábiles reales. El plazo vence a las 19:55, y sin la pausa habría vencido a las 16:00. Una nota suma las horas: 0,42 contra un plazo de 8, resolución cumplida.">
+<defs></defs>
+<text x="28" y="26" class="t t-xs t-b t-m">EL RELOJ DEL CASO CS-20465: SOLO CUENTAN LAS HORAS DE ATENCIÓN</text>
+<rect x="92" y="46" width="58" height="214" rx="6" class="caja" style="stroke-dasharray:4 3"/>
+<text x="121" y="150" text-anchor="middle" class="t t-xs t-m">antes de</text><text x="121" y="164" text-anchor="middle" class="t t-xs t-m">las 8:00</text><text x="121" y="178" text-anchor="middle" class="t t-xs t-m">no corre</text>
+<rect x="150" y="46" width="750" height="214" rx="6" class="caja"/>
+<text x="160" y="64" class="t t-s t-b">miércoles 21 de octubre, horario de atención 8:00 a 20:00</text>
+<line x1="150.0" y1="250" x2="150.0" y2="262" class="ln" style="stroke-width:1.4;stroke:var(--muted)"/>
+<text x="150.0" y="276" text-anchor="middle" class="t t-xs t-mono t-m">8:00</text>
+<line x1="400.0" y1="250" x2="400.0" y2="262" class="ln" style="stroke-width:1.4;stroke:var(--muted)"/>
+<text x="400.0" y="276" text-anchor="middle" class="t t-xs t-mono t-m">12:00</text>
+<line x1="650.0" y1="250" x2="650.0" y2="262" class="ln" style="stroke-width:1.4;stroke:var(--muted)"/>
+<text x="650.0" y="276" text-anchor="middle" class="t t-xs t-mono t-m">16:00</text>
+<line x1="900.0" y1="250" x2="900.0" y2="262" class="ln" style="stroke-width:1.4;stroke:var(--muted)"/>
+<text x="900.0" y="276" text-anchor="middle" class="t t-xs t-mono t-m">20:00</text>
+<text x="14" y="112" class="t t-s t-b">1ª respuesta</text><text x="14" y="128" class="t t-xs t-m">plazo 1 h</text>
+<text x="14" y="212" class="t t-s t-b">Resolución</text><text x="14" y="228" class="t t-xs t-m">plazo 8 h</text>
+<rect x="119.8" y="104" width="17.7" height="24" rx="3" class="c-fis"/>
+<text x="98" y="98" class="t t-xs t-b">7:31 se abre</text>
+<text x="145.5" y="118" class="t t-s t-b">7:48 Lucía responde: cumplida</text>
+<text x="160" y="146" class="t t-xs t-m">El plazo de una hora solo habría empezado a correr a las 8:00.</text>
+<rect x="139.6" y="196" width="255.2" height="24" rx="4" class="caja" style="stroke-dasharray:4 3"/>
+<text x="275.2" y="212" text-anchor="middle" class="t t-s t-m">en espera: la orden OT-61384 espera la visita</text>
+<text x="98" y="188" class="t t-xs t-b">7:50 se crea la orden</text>
+<rect x="394.8" y="196" width="26.0" height="24" rx="4" class="c-apl"/>
+<text x="388" y="188" text-anchor="end" class="t t-xs t-b">11:55 Raúl cierra</text>
+<line x1="420.8" y1="168" x2="420.8" y2="236" class="ln" style="stroke-width:2;stroke:var(--c-tra)"/>
+<text x="426.8" y="244" class="t t-xs t-b">12:20 se resuelve</text>
+<line x1="650.0" y1="176" x2="650.0" y2="236" class="ln" style="stroke-width:1.6;stroke:var(--muted);stroke-dasharray:3 4"/>
+<text x="656.0" y="196" class="t t-xs t-m">sin pausa vencería 16:00</text>
+<line x1="894.8" y1="168" x2="894.8" y2="236" class="ln" style="stroke-width:2;stroke:var(--warm);stroke-dasharray:4 4"/>
+<text x="888.8" y="244" text-anchor="end" class="t t-xs k-warm">plazo vence 19:55</text>
+<rect x="28" y="292" width="872" height="48" rx="8" class="c-fis"/>
+<text x="464" y="312" text-anchor="middle" class="t t-s t-b">Horas hábiles reales: 0,42 (de 11:55 a 12:20) contra un plazo de 8 h. Resolución cumplida.</text>
+<text x="464" y="330" text-anchor="middle" class="t t-s">Si la espera de la visita contara, serían 4,33 h (de 8:00 a 12:20): la pausa aparta lo que no depende de la agente.</text>
+</svg></div><figcaption><b>El reloj del caso de Carmen, CS-20465.</b> Un día, el miércoles 21 de octubre, con el eje de 8 a 20 y una franja a la izquierda para antes de las 8:00, cuando el reloj no corre. Primera fila, primera respuesta: el caso se abre a las 7:31 y Lucía responde a las 7:48, antes de que el plazo de una hora empiece a correr: cumplida. Segunda fila, resolución: a las 7:50 se crea la orden y el caso pasa a en espera hasta las 11:55, cuando Raúl la cierra; el reloj corre de 11:55 a 12:20 y el caso se resuelve. El plazo vence a las 19:55; sin la pausa habría vencido a las 16:00. Un recuadro suma las horas hábiles reales: 0,42 contra un plazo de 8.</figcaption></figure><div class="prose"><p>El caso de Carmen lo muestra. Se abrió a las 7:31, antes de que empezara el horario de atención, y Lucía respondió a las 7:48: <b>la primera respuesta se cumplió</b>, porque el reloj de una hora ni había empezado a correr. La resolución también: a las 7:50 el caso pasó a «en espera» porque hacía falta la visita del técnico (la orden <code>OT-61384</code> del CRM, que en el sistema de campo es la <code>OT-30165</code>), y el reloj se detuvo hasta que Raúl la cerró, a las 11:55. El caso se resolvió a las 12:20 con solo 0,42 horas hábiles de las 8 permitidas; sin la pausa serían 4,33 desde las 8:00. Esa pausa es lo que hace justo el SLA.</p><p>El <b>escalamiento</b> (<i>escalation</i>) es lo que pasa <b>antes</b> de que el plazo venza. Una política típica avisa a la supervisora (en Contacto Uno, Mónica) cuando el caso va por el 75 % de su plazo, y a un nivel más alto si vence. El CRM del proyecto calcula los vencimientos; el aviso de escalamiento lo configuras tú en la herramienta de turno.</p></div><figure class="fig fig-flujo" id="09-diagrama-7"><div class="lienzo"><svg viewBox="0 0 960 454" style="min-width:780px" role="img" aria-label="Flujo del escalamiento de un caso, con cuatro participantes: el reloj del CRM, la agente, la supervisora (Mónica) y la jefatura. Uno: cuando el caso lleva el 75 % de su plazo, el reloj avisa a la supervisora con el caso y el tiempo que falta. Dos: la supervisora mira el caso y ayuda o lo reasigna. Tres: la agente lo resuelve y el reloj se detiene, sin más avisos. Si no se resuelve: cuatro, el plazo vence y el CRM avisa a la jefatura; cinco, la jefatura decide qué refuerzo dar y qué decirle a la clienta. A la derecha, las dos fases: a tiempo y vencido.">
+<defs><marker id="f97-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f97-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f97-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="f97-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="20" y="10" width="112" height="46" rx="10" class="d-sis"/>
+<text x="76" y="29" text-anchor="middle" class="t t-b">Reloj</text><text x="76" y="46" text-anchor="middle" class="t t-xs">del CRM</text>
+<line x1="76" y1="56" x2="76" y2="440" class="vida"/>
+<rect x="224" y="10" width="112" height="46" rx="10" class="caja"/>
+<text x="280" y="38" text-anchor="middle" class="t t-b">Agente</text>
+<line x1="280" y1="56" x2="280" y2="440" class="vida"/>
+<rect x="429" y="10" width="112" height="46" rx="10" class="c-fis"/>
+<text x="485" y="29" text-anchor="middle" class="t t-b">Supervisora</text><text x="485" y="46" text-anchor="middle" class="t t-xs">(Mónica)</text>
+<line x1="485" y1="56" x2="485" y2="440" class="vida"/>
+<rect x="633" y="10" width="112" height="46" rx="10" class="c-apl"/>
+<text x="689" y="38" text-anchor="middle" class="t t-b">Jefatura</text>
+<line x1="689" y1="56" x2="689" y2="440" class="vida"/>
+<line x1="78" y1="134" x2="483" y2="134" class="ln" style="stroke:var(--warm);stroke-width:2.2" marker-end="url(#f97-warm)"/>
+<text x="84" y="125" class="t t-s">① el caso lleva el 75 % del plazo: aviso</text>
+<text x="84" y="151" class="t t-xs t-m">caso, cola y tiempo que falta</text>
+<line x1="483" y1="192" x2="282" y2="192" class="ln" style="stroke:var(--c-fis);stroke-width:2.2" marker-end="url(#f97-fis)"/>
+<text x="288" y="183" class="t t-s">② mira el caso, ayuda o reasigna</text>
+<line x1="278" y1="250" x2="78" y2="250" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#f97-sis)"/>
+<text x="84" y="241" class="t t-s">③ resuelve: el reloj se detiene</text>
+<text x="84" y="267" class="t t-xs t-m">sin más avisos</text>
+<rect x="26" y="274" width="713" height="31" rx="8" class="caja"/>
+<text x="382" y="294" text-anchor="middle" class="t t-s t-b">Si no se resuelve a tiempo</text>
+<line x1="78" y1="348" x2="687" y2="348" class="ln" style="stroke:var(--warm);stroke-width:2.2" marker-end="url(#f97-warm)"/>
+<text x="84" y="339" class="t t-s">④ el plazo vence: aviso de caso vencido</text>
+<line x1="687" y1="406" x2="487" y2="406" class="ln" style="stroke:var(--c-apl);stroke-width:2.2" marker-end="url(#f97-apl)"/>
+<text x="493" y="397" class="t t-s">⑤ decide el refuerzo y qué decirle a la clienta</text>
+<path d="M813.0 108v160" class="ln" style="stroke:var(--d-sis);stroke-width:3"/>
+<text x="823.0" y="172" class="t t-xs t-b" style="fill:var(--d-sis)">A TIEMPO</text>
+<text x="823.0" y="186" class="t t-xs t-m">el aviso ayuda a</text>
+<text x="823.0" y="200" class="t t-xs t-m">llegar al plazo</text>
+<path d="M813.0 322v102" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<text x="823.0" y="365" class="t t-xs t-b" style="fill:var(--warm)">VENCIDO</text>
+<text x="823.0" y="379" class="t t-xs t-m">sube un nivel</text>
+</svg></div><figcaption><b>El escalamiento de un caso, paso a paso.</b> Cuatro participantes: el reloj del CRM, la agente, la supervisora (Mónica) y la jefatura. ① Cuando el caso lleva el 75 % de su plazo, el reloj avisa a la supervisora con el caso, la cola y el tiempo que falta. ② La supervisora mira el caso y ayuda o lo reasigna. ③ La agente lo resuelve y el reloj se detiene: no hay más avisos. Si no se resuelve a tiempo: ④ el plazo vence y el CRM avisa a la jefatura; ⑤ la jefatura decide el refuerzo y qué decirle a la clienta. A la derecha, las dos fases: a tiempo y vencido.</figcaption></figure><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El reloj del SLA</h3></div><p class="hint">Cambia la prioridad, el día y la hora en que se abre un caso, y el horario de atención. Agrega una pausa de espera y mira cuándo vence cada plazo y cuándo escala a la supervisora.</p><style>
+[id="09-lab-2"] .c9b-pre{display:flex;flex-wrap:wrap;gap:6px}
+[id="09-lab-2"] .c9b-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+@media (max-width:560px){[id="09-lab-2"] .c9b-res{grid-template-columns:minmax(0,1fr)}}
+[id="09-lab-2"] .c9b-k{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;display:grid;gap:2px}
+[id="09-lab-2"] .c9b-k small{font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="09-lab-2"] .c9b-k b{font:700 1rem var(--f-mono);color:var(--ink)}
+[id="09-lab-2"] .c9b-k span{font:500 .78rem var(--f-display);color:var(--muted)}
+[id="09-lab-2"] .c9b-g{width:100%;overflow-x:auto}
+[id="09-lab-2"] .c9b-g svg{display:block;width:100%;min-width:600px;height:auto}
+[id="09-lab-2"] .c9b-g .tx{font:600 10px var(--f-mono);fill:var(--muted)}
+[id="09-lab-2"] .c9b-g .nm{font:700 11px var(--f-display);fill:var(--ink)}
+[id="09-lab-2"] .c9b-g .mk{font:700 10px var(--f-display)}
+</style>
+<div class="c9b-pre" role="group" aria-label="Casos de ejemplo">
+  <button type="button" data-p="carmen">El caso de Carmen (CS-20465)</button>
+  <button type="button" data-p="sabado">Sábado a las 19:30, sin internet</button>
+  <button type="button" data-p="factura">Una factura el viernes a las 17:00</button>
+</div>
+<div class="opciones">
+  <label>Prioridad<select id="c9b-pr" aria-label="Prioridad del caso"><option value="alta">Alta (1 h y 8 h)</option><option value="media">Media (4 h y 24 h)</option><option value="baja">Baja (8 h y 48 h)</option></select></label>
+  <label>Día de apertura<select id="c9b-di" aria-label="Día en que se abre el caso"><option value="0">Lunes</option><option value="1">Martes</option><option value="2" selected>Miércoles</option><option value="3">Jueves</option><option value="4">Viernes</option><option value="5">Sábado</option><option value="6">Domingo</option></select></label>
+  <label>Horario de atención<select id="c9b-ho" aria-label="Horario de atención"><option value="8-20-6">8 a 20, lunes a sábado</option><option value="8-14-6">8 a 14, lunes a sábado</option><option value="8-20-5">8 a 20, lunes a viernes</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Hora de apertura <output id="c9b-hv">7:31</output><input type="range" id="c9b-h" min="0" max="1439" step="1" value="451" aria-label="Hora en que se abre el caso"></label>
+  <label class="ctl">Pausa: empieza a las <output id="c9b-pv">0:19 h después</output><input type="range" id="c9b-p" min="0" max="720" step="1" value="19" aria-label="Horas después de abrir en que empieza la pausa"></label>
+  <label class="ctl">Pausa: dura <output id="c9b-dv">4:05 h</output><input type="range" id="c9b-d" min="0" max="4320" step="1" value="245" aria-label="Horas de pausa"></label>
+</div>
+<div class="c9b-res" aria-live="polite">
+  <div class="c9b-k"><small>Vence la 1.ª respuesta</small><b id="c9b-v1"></b><span id="c9b-s1"></span></div>
+  <div class="c9b-k"><small>Vence la resolución</small><b id="c9b-v2"></b><span id="c9b-s2"></span></div>
+  <div class="c9b-k"><small>Escala a la supervisora</small><b id="c9b-v3"></b><span id="c9b-s3"></span></div>
+</div>
+<div class="c9b-g" id="c9b-g"></div>
+<div class="readout" aria-live="polite" id="c9b-out"></div>
+<p class="hint">Es la misma cuenta que hace el CRM del proyecto (<code>reglas.vencimiento</code>): solo cuentan las horas de atención y no cuentan las pausas. Los plazos son los del curso: primera respuesta y resolución de 1 y 8 horas hábiles para alta, 4 y 24 para media, 8 y 48 para baja. El escalamiento al 75 % del plazo de resolución es una política de ejemplo: el CRM del proyecto calcula el vencimiento, pero el aviso lo configuras tú. Para comparar con Python, corre <code>python -m cap09.sla --caso CS-20465</code>: con el botón de Carmen salen los mismos vencimientos (miércoles a las 12:55 y a las 19:55).</p></div><div class="prose"><p><i>Esta sección tiene código; si no programas, lee el primer párrafo de la práctica y salta a la siguiente sección.</i> Calcular un vencimiento es repetir una pregunta: ¿cuántas horas hábiles me quedan? Se recorren los tramos hábiles uno por uno, quitando las pausas, hasta consumir el plazo:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># crm/reglas.py (resumido): cuándo se cumplen `horas` hábiles desde que se abrió el caso</span>
+<span class="ln">def vencimiento(abierto, horas, pausas=()):</span>
+<span class="ln">    restante = timedelta(hours=horas)</span>
+<span class="ln">    for x, y in _tramos(abierto, list(pausas)):    # los tramos de 8 a 20, de lunes a sábado, sin las pausas</span>
+<span class="ln">        if y - x &gt;= restante:</span>
+<span class="ln">            return x + restante</span>
+<span class="ln">        restante -= y - x</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cuántos casos vencieron su plazo y por qué</h3></div><p>Vas a calcular, sobre los 607 casos de los datos del curso, cuántos vencieron su primera respuesta y su resolución, y a ver cuánto cambia el número si cambias las reglas del reloj. Después abrirás un caso en el CRM un sábado a las 19:30 y mirarás cuándo vence. Necesitas el proyecto <code>crm-ejemplo</code> con su entorno virtual (el <a href="https://aaramirez.github.io/sistemas-crm/01-que-es-un-crm.html" target="_blank" rel="noopener">capítulo 1</a> y el <code>README.md</code> explican la instalación). El primer programa lee los datos y no necesita el CRM levantado:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap09.sla</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap09.sla --sin-pausas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap09.sla --horario 8-14</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap09.sla --caso CS-20465</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap09.sla --sin-pausas --caso CS-20465</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera corrida mira las dos tablas: por prioridad y por cola. En total, la primera respuesta vence en 60 casos (9,9 %) y la resolución en 58 (9,6 %). Por cola, <b>facturación</b> es la peor en primera respuesta (16,7 %).</span></li><li><span>En la segunda, el mismo cálculo sin descontar las pausas: la resolución vencida sube a 168 casos (27,7 %), casi el triple.</span></li><li><span>En la tercera, con atención solo de 8 a 14: el número <b>baja</b> (27 casos, 4,4 % en primera respuesta, y 17, 2,8 % en resolución). Parece absurdo, y lo es: con menos horas de atención, el «reloj hábil» también corre menos horas, así que un caso que llega por la tarde vence recién al día siguiente.</span></li><li><span>En la cuarta y la quinta, el reloj del caso de Carmen. Con las pausas, la primera respuesta vence a las 12:55 (la pausa de la visita corrió el plazo; se respondió a las 7:48, cumplida) y la resolución a las 19:55 (resuelta a las 12:20, cumplida), con 0,42 horas hábiles reales. Sin pausas, los plazos serían las 9:00 y las 16:00 y el caso habría gastado 4,33 horas: sigue cumplido, pero la comparación muestra cuánto del tiempo es espera de la visita.</span></li></ol><p>Ahora, el caso nuevo. En otra terminal, con el entorno virtual activado y desde la carpeta <code>crm-ejemplo</code>, levanta el CRM y déjalo corriendo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.api</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Desde la primera terminal, abre un caso de «sin internet» de la cuenta de Carmen (<code>48214</code>) el sábado 5 de diciembre de 2026 a las 19:30, como si lo hubiera atendido Lucía. La llamada <b>escribe el caso <code>CS-20608</code> en tu base</b> <code>crm.db</code>; para volver a los datos originales corre <code>python -m crm.cargar</code>, que borra la base y la crea de nuevo.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>Invoke-RestMethod -Uri http://127.0.0.1:8100/casos -Method Post -ContentType "application/json" -Headers @{"X-Usuario"="lucia"} -Body '{"cuenta_id":"48214","categoria":"sin_internet","canal":"whatsapp","abierto":"2026-12-05 19:30"}'</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -s -X POST http://127.0.0.1:8100/casos -H "Content-Type: application/json" -H "X-Usuario: lucia" -d '{"cuenta_id":"48214","categoria":"sin_internet","canal":"whatsapp","abierto":"2026-12-05 19:30"}'</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> cómo se calcula el vencimiento con el horario de atención. La respuesta trae <code>prioridad</code> en <code>alta</code> y <code>cola</code> en <code>soporte_tecnico</code> (los puso la categoría), <code>vence_respuesta</code> el <b>lunes 7 a las 08:30</b> y <code>vence_resolucion</code> el lunes 7 a las 15:30: el sábado solo quedaban 30 minutos hábiles, el domingo no se trabaja y el reloj sigue el lunes a las 8. El campo <code>sla_vencido</code> te dirá <code>true</code> si hoy ya pasó ese lunes, porque el CRM mide contra la hora de ahora y el caso nunca tuvo respuesta. De las corridas de los datos, la de las pausas es la que más importa: <b>un SLA sin pausas castiga al agente por el tiempo que espera a la cliente</b>, y por eso casi todos los CRM las incluyen. Los datos de la práctica son de ejemplo; en un caso real, los plazos salen de lo que la empresa prometió.</p></div></section>
+<section><h2>Base de conocimiento y autoservicio: artículos que el bot y el cliente usan antes de abrir un caso</h2><div class="prose"><p>La <b>base de conocimiento</b> (<i>knowledge base</i>) es el conjunto de artículos con las respuestas a lo que más se pregunta: cómo reiniciar la ONT, qué significa cada luz, cómo leer la factura. La escribe el equipo de atención y la usan tres lectores:</p><ul><li><b>El cliente</b>, en el sitio de ayuda, antes de escribir. Es el <b>autoservicio</b> (<i>self-service</i>).</li><li><b>El asistente automático</b>, que busca ahí lo que contesta (<a href="https://aaramirez.github.io/sistemas-crm/08-linea-de-tiempo.html" target="_blank" rel="noopener">capítulo 8</a>).</li><li><b>La agente</b>, que la consulta mientras atiende y así todas responden lo mismo.</li></ul><p>Cada artículo que resuelve a alguien es un caso que <b>no se abrió</b>, y esa fracción de consultas que no termina en caso se llama <b>deflexión</b> (<i>case deflection</i>). Es la forma más barata de cumplir un SLA, porque lo que no entra a la fila no vence. Por eso un buen CRM mide también los artículos: cuántas veces se leyeron, cuántas veces el lector dijo «me sirvió» y cuántas abrió un caso después de leerlos (señal de que el artículo no alcanzó).</p><p>Una regla para que funcione: <b>un artículo por pregunta, con pasos numerados y con fecha de revisión</b>. Un artículo de hace dos años que manda a un menú que ya no existe es peor que no tener ninguno.</p></div></section>
+<section><h2>Omnicanal: el mismo caso por correo, chat, WhatsApp, redes y teléfono</h2><div class="prose"><p><b>Omnicanal</b> (<i>omnichannel</i>) significa que el cliente puede empezar por un canal y seguir por otro <b>sin perder la historia</b>. Si Carmen escribe por WhatsApp, el técnico la llama al salir hacia su casa y al final recibe un correo de cierre, es <b>un solo caso</b> con tres canales, no tres casos (en los datos del proyecto usó solo WhatsApp; aquí se le suman dos canales para mostrar la idea). La diferencia con <b>multicanal</b> (<i>multichannel</i>) es esa: varios canales que no se hablan entre sí. En el multicanal, cada uno abre su caso y la clienta repite todo.</p></div><figure class="fig fig-flujo" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 630" style="min-width:780px" role="img" aria-label="Flujo del autoservicio y del caso omnicanal, con cinco participantes: la clienta, el asistente automático o sitio de ayuda, la base de conocimiento, el CRM y la agente. Uno: la clienta busca en el sitio o pregunta al asistente. Dos: el asistente pide el artículo a la base de conocimiento. Tres: la base devuelve el artículo con pasos. Cuatro: el asistente se lo muestra a la clienta; si le sirvió, no se abre ningún caso. Cinco: si no le sirvió, el asistente abre un caso en el CRM con lo que ya intentó y el canal que usó. Seis: el caso entra a la cola y le toca a una agente. Siete: la agente responde por el canal que la clienta use. Abajo, un caso de ejemplo con cuatro hechos en tres canales dentro de una sola historia, y una nota: el canal es un dato del caso, no una cola distinta.">
+<defs><marker id="f95-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f95-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-casa)"/></marker><marker id="f95-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f95-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="f95-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="f95-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="20" y="10" width="112" height="46" rx="10" class="d-casa"/>
+<text x="76" y="38" text-anchor="middle" class="t t-b">Clienta</text>
+<line x1="76" y1="56" x2="76" y2="616" class="vida"/>
+<rect x="173" y="10" width="112" height="46" rx="10" class="c-tra"/>
+<text x="229" y="29" text-anchor="middle" class="t t-b">Asistente</text><text x="229" y="46" text-anchor="middle" class="t t-xs">o sitio de ayuda</text>
+<line x1="229" y1="56" x2="229" y2="616" class="vida"/>
+<rect x="326" y="10" width="112" height="46" rx="10" class="c-fis"/>
+<text x="382" y="29" text-anchor="middle" class="t t-b">Base de</text><text x="382" y="46" text-anchor="middle" class="t t-xs">conocimiento</text>
+<line x1="382" y1="56" x2="382" y2="616" class="vida"/>
+<rect x="480" y="10" width="112" height="46" rx="10" class="d-sis"/>
+<text x="536" y="38" text-anchor="middle" class="t t-b">CRM</text>
+<line x1="536" y1="56" x2="536" y2="616" class="vida"/>
+<rect x="633" y="10" width="112" height="46" rx="10" class="caja"/>
+<text x="689" y="38" text-anchor="middle" class="t t-b">Agente</text>
+<line x1="689" y1="56" x2="689" y2="616" class="vida"/>
+<line x1="78" y1="134" x2="227" y2="134" class="ln" style="stroke:var(--d-casa);stroke-width:2.2" marker-end="url(#f95-casa)"/>
+<text x="84" y="125" class="t t-s">① busca en la web o pregunta</text>
+<line x1="231" y1="192" x2="380" y2="192" class="ln" style="stroke:var(--c-tra);stroke-width:2.2" marker-end="url(#f95-tra)"/>
+<text x="237" y="183" class="t t-s">② pide el artículo del tema</text>
+<line x1="380" y1="250" x2="231" y2="250" class="ln" style="stroke:var(--c-fis);stroke-width:2.2" marker-end="url(#f95-fis)"/>
+<text x="237" y="241" class="t t-s">③ devuelve pasos numerados</text>
+<line x1="227" y1="308" x2="78" y2="308" class="ln" style="stroke:var(--c-tra);stroke-width:2.2" marker-end="url(#f95-tra)"/>
+<text x="84" y="299" class="t t-s">④ le muestra el artículo</text>
+<text x="84" y="325" class="t t-xs t-m">¿le sirvió? sí: no hay caso</text>
+<line x1="231" y1="366" x2="534" y2="366" class="ln" style="stroke:var(--warm);stroke-width:2.2" marker-end="url(#f95-warm)"/>
+<text x="237" y="357" class="t t-s">⑤ no sirvió: abre un caso</text>
+<text x="237" y="383" class="t t-xs t-m">con lo que ya intentó y el canal</text>
+<line x1="538" y1="424" x2="687" y2="424" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#f95-sis)"/>
+<text x="544" y="415" class="t t-s">⑥ el caso entra a la cola</text>
+<text x="544" y="441" class="t t-xs t-m">le toca a la agente disponible</text>
+<line x1="687" y1="482" x2="78" y2="482" class="ln" style="stroke:var(--c-apl);stroke-width:2.2" marker-end="url(#f95-apl)"/>
+<text x="84" y="473" class="t t-s">⑦ responde por el canal que ella use</text>
+<rect x="26" y="506" width="713" height="82" rx="8" class="c-apl"/>
+<text x="382" y="526" text-anchor="middle" class="t t-s t-b">Un caso de ejemplo, una sola historia (el de Carmen)</text>
+<text x="382" y="543" text-anchor="middle" class="t t-xs">21 oct 07:31 · WhatsApp · «la luz del equipo está roja»  ·  07:48 · WhatsApp · Lucía responde</text>
+<text x="382" y="560" text-anchor="middle" class="t t-xs">10:57 · teléfono · el técnico llama al ir en camino  ·  12:20 · correo · cierre: latiguillo pisado</text>
+<text x="382" y="577" text-anchor="middle" class="t t-xs">Los dos últimos canales son una idea para mostrar el caso único: en los datos Carmen usó solo WhatsApp.</text>
+<path d="M813.0 108v218" class="ln" style="stroke:var(--c-tra);stroke-width:3"/>
+<text x="823.0" y="201" class="t t-xs t-b" style="fill:var(--c-tra)">AUTOSERVICIO</text>
+<text x="823.0" y="215" class="t t-xs t-m">sin caso si</text>
+<text x="823.0" y="229" class="t t-xs t-m">resolvió</text>
+<path d="M813.0 340v160" class="ln" style="stroke:var(--d-sis);stroke-width:3"/>
+<text x="823.0" y="404" class="t t-xs t-b" style="fill:var(--d-sis)">ATENCIÓN</text>
+<text x="823.0" y="418" class="t t-xs t-m">un caso, una</text>
+<text x="823.0" y="432" class="t t-xs t-m">historia</text>
+</svg></div><figcaption><b>El autoservicio primero, y después un solo caso por cualquier canal.</b> Cinco participantes: la clienta, el asistente automático (o sitio de ayuda), la base de conocimiento, el CRM y la agente. ① La clienta busca en la web o pregunta al asistente. ② El asistente pide el artículo a la base de conocimiento. ③ La base le devuelve los pasos. ④ El asistente se los muestra; si le sirvieron, no hay caso. ⑤ Si no, abre un caso en el CRM con lo que ya intentó. ⑥ El caso entra a la cola y le toca a una agente. ⑦ La agente responde por el canal que la clienta use. Abajo, un caso de ejemplo con cuatro hechos en tres canales dentro de una sola historia.</figcaption></figure><div class="prose"><p>Para que eso funcione hace falta lo del capítulo anterior: reconocer a la persona por su celular o su correo, y colgar cada interacción del mismo caso. Las operaciones del centro de contacto (turnos, colas telefónicas, calidad de las llamadas) se tratan a fondo en «Cómo funciona un call center»; el CRM solo ve el caso y su historia. Y la falla técnica que está detrás de un caso de «sin internet» se maneja en la gestión de red (el NMS): el caso del CRM guarda la queja y el estado, no el diagnóstico de red.</p></div></section>
+<section><h2>Satisfacción: CSAT, NPS y el esfuerzo del cliente</h2><div class="prose"><p>Un caso resuelto a tiempo no es lo mismo que un cliente satisfecho. Para saberlo se le pregunta, y hay tres preguntas que conviene no confundir porque miden cosas distintas:</p><ul><li><b>CSAT</b> (<i>Customer Satisfaction Score</i>, satisfacción): «¿Qué tan satisfecho quedó con la atención?», de 1 a 5. Se reporta como el porcentaje de respuestas de 4 y 5. Mide <b>un momento</b>: el caso de hoy.</li><li><b>NPS</b> (<i>Net Promoter Score</i>): «¿Qué tan probable es que nos recomiende?», de 0 a 10. Los de 9 y 10 son promotores, los de 0 a 6 son detractores, y el resultado es el porcentaje de promotores menos el de detractores. Lo propuso Fred Reichheld en la <i>Harvard Business Review</i> en 2003. Mide <b>la relación</b>, no un caso.</li><li><b>CES</b> (<i>Customer Effort Score</i>, esfuerzo del cliente): «¿Qué tan fácil fue resolver su problema?». Se reporta como el promedio. Salió de un estudio de la misma revista, en 2010, que encontró que reducir el esfuerzo predice la lealtad mejor que «deleitar». La escala depende de la versión: el artículo de 2010 usaba de 1 a 5, y la versión que hoy se usa más, la 2.0, pide estar de acuerdo con «la empresa me lo puso fácil» de 1 a 7. Mide <b>qué tan fácil fue</b>.</li></ul></div><figure class="fig fig-esquema" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 360" style="min-width:760px" role="img" aria-label="Tres preguntas para medir la satisfacción, con la escala y el cálculo de cada una. CSAT, satisfacción: después de un caso se pregunta cómo fue la atención, con una escala de 1 a 5; el resultado es el porcentaje de respuestas de 4 y 5. NPS, recomendación: se pregunta qué tan probable es que recomiende la empresa, de 0 a 10; los de 9 y 10 son promotores, los de 0 a 6 son detractores y el resultado es el porcentaje de promotores menos el de detractores. CES, esfuerzo: se pregunta qué tan fácil fue resolver el problema, de 1 a 7; el resultado es el promedio. Una nota dice que cada una responde otra cosa: CSAT mide un momento, NPS la relación y CES lo fácil que fue.">
+  <defs></defs>
+  <text x="28" y="26" class="t t-xs t-b t-m">TRES PREGUNTAS, TRES COSAS DISTINTAS</text>
+  <rect x="28" y="44" width="292" height="50" rx="10" class="c-apl"/>
+  <text x="174.0" y="65.0" text-anchor="middle" class="t t-b">CSAT</text>
+  <text x="174.0" y="81.0" text-anchor="middle" class="t t-s">satisfacción</text>
+  <rect x="28" y="104" width="292" height="190" rx="8" class="caja"/>
+  <text x="40" y="128" class="t t-xs t-b t-m">Pregunta</text>
+  <text x="40" y="146" class="t t-s">«¿Qué tan satisfecho quedó?»</text>
+  <text x="40" y="176" class="t t-xs t-b t-m">Escala</text>
+  <text x="40" y="194" class="t t-s">escala de 1 a 5</text>
+  <text x="40" y="224" class="t t-xs t-b t-m">Cálculo</text>
+  <text x="40" y="242" class="t t-s">% de respuestas 4 y 5</text>
+  <text x="40" y="272" class="t t-s t-b">mide un momento: el caso de hoy</text>
+  <rect x="332" y="44" width="292" height="50" rx="10" class="c-enl"/>
+  <text x="478.0" y="65.0" text-anchor="middle" class="t t-b">NPS</text>
+  <text x="478.0" y="81.0" text-anchor="middle" class="t t-s">recomendación</text>
+  <rect x="332" y="104" width="292" height="190" rx="8" class="caja"/>
+  <text x="344" y="128" class="t t-xs t-b t-m">Pregunta</text>
+  <text x="344" y="146" class="t t-s">«¿Qué tan probable es que nos recomiende?»</text>
+  <text x="344" y="176" class="t t-xs t-b t-m">Escala</text>
+  <text x="344" y="194" class="t t-s">escala de 0 a 10</text>
+  <text x="344" y="224" class="t t-xs t-b t-m">Cálculo</text>
+  <text x="344" y="242" class="t t-s">promotores menos detractores</text>
+  <text x="344" y="272" class="t t-s t-b">mide la relación: cómo nos ve en general</text>
+  <rect x="636" y="44" width="292" height="50" rx="10" class="c-fis"/>
+  <text x="782.0" y="65.0" text-anchor="middle" class="t t-b">CES</text>
+  <text x="782.0" y="81.0" text-anchor="middle" class="t t-s">esfuerzo</text>
+  <rect x="636" y="104" width="292" height="190" rx="8" class="caja"/>
+  <text x="648" y="128" class="t t-xs t-b t-m">Pregunta</text>
+  <text x="648" y="146" class="t t-s">«¿Qué tan fácil fue resolver su problema?»</text>
+  <text x="648" y="176" class="t t-xs t-b t-m">Escala</text>
+  <text x="648" y="194" class="t t-s">escala de 1 a 7 (versión 2.0)</text>
+  <text x="648" y="224" class="t t-xs t-b t-m">Cálculo</text>
+  <text x="648" y="242" class="t t-s">promedio de las respuestas</text>
+  <text x="648" y="272" class="t t-s t-b">mide lo fácil: cuánto le costó</text>
+  <rect x="28" y="312" width="904" height="34" rx="8" class="caja"/>
+  <text x="480" y="334" text-anchor="middle" class="t t-s">CSAT se pregunta al cerrar el caso; NPS, de vez en cuando; CES, cuando el cliente tuvo que hacer algo para resolver.</text>
+</svg></div><figcaption><b>Tres preguntas, tres cosas distintas.</b> Tres columnas, una por medida. CSAT: pregunta de satisfacción, escala de 1 a 5, se calcula como el porcentaje de respuestas 4 y 5, y mide un momento. NPS: pregunta de recomendación, escala de 0 a 10, se calcula como promotores menos detractores, y mide la relación. CES: pregunta de esfuerzo, escala de 1 a 7 en la versión 2.0, se calcula como el promedio, y mide lo fácil que fue. Una franja dice cuándo se pregunta cada una.</figcaption></figure><figure class="fig fig-flujo" id="09-diagrama-8"><div class="lienzo"><svg viewBox="0 0 960 454" style="min-width:780px" role="img" aria-label="Flujo de la encuesta de satisfacción atada al caso, con cuatro participantes: la agente, el CRM, la clienta y el tablero. Uno: la agente resuelve el caso. El CRM comprueba que la clienta aceptó el canal por el que se le va a preguntar. Dos: el CRM le envía la encuesta, por ejemplo la de satisfacción de 1 a 5. Tres: la clienta responde. El CRM cuelga la respuesta del caso, la agente y la cola. Cuatro: el tablero muestra la satisfacción por cola y por agente, y permite ver si baja en los casos que vencieron su primera respuesta.">
+<defs><marker id="f98-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-casa)"/></marker><marker id="f98-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="f98-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="20" y="10" width="112" height="46" rx="10" class="caja"/>
+<text x="76" y="38" text-anchor="middle" class="t t-b">Agente</text>
+<line x1="76" y1="56" x2="76" y2="440" class="vida"/>
+<rect x="224" y="10" width="112" height="46" rx="10" class="d-sis"/>
+<text x="280" y="38" text-anchor="middle" class="t t-b">CRM</text>
+<line x1="280" y1="56" x2="280" y2="440" class="vida"/>
+<rect x="429" y="10" width="112" height="46" rx="10" class="d-casa"/>
+<text x="485" y="38" text-anchor="middle" class="t t-b">Clienta</text>
+<line x1="485" y1="56" x2="485" y2="440" class="vida"/>
+<rect x="633" y="10" width="112" height="46" rx="10" class="c-tra"/>
+<text x="689" y="38" text-anchor="middle" class="t t-b">Tablero</text>
+<line x1="689" y1="56" x2="689" y2="440" class="vida"/>
+<line x1="78" y1="134" x2="278" y2="134" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#f98-sis)"/>
+<text x="84" y="125" class="t t-s">① resuelve el caso</text>
+<rect x="230" y="158" width="304" height="31" rx="8" class="c-fis"/>
+<text x="383" y="178" text-anchor="middle" class="t t-xs">Antes de enviar, el CRM comprueba el permiso y el canal que la clienta aceptó</text>
+<line x1="282" y1="241" x2="483" y2="241" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#f98-sis)"/>
+<text x="288" y="232" class="t t-s">② le envía la encuesta</text>
+<text x="288" y="258" class="t t-xs t-m">satisfacción de 1 a 5, por el canal aceptado</text>
+<line x1="483" y1="299" x2="282" y2="299" class="ln" style="stroke:var(--d-casa);stroke-width:2.2" marker-end="url(#f98-casa)"/>
+<text x="288" y="290" class="t t-s">③ responde</text>
+<rect x="26" y="323" width="304" height="31" rx="8" class="c-fis"/>
+<text x="178" y="343" text-anchor="middle" class="t t-xs">La respuesta cuelga del caso, de la agente y de la cola</text>
+<line x1="282" y1="406" x2="687" y2="406" class="ln" style="stroke:var(--c-tra);stroke-width:2.2" marker-end="url(#f98-tra)"/>
+<text x="288" y="397" class="t t-s">④ suma la respuesta al indicador</text>
+<text x="288" y="423" class="t t-xs t-m">satisfacción por cola y por agente</text>
+<path d="M813.0 108v209" class="ln" style="stroke:var(--d-sis);stroke-width:3"/>
+<text x="823.0" y="196" class="t t-xs t-b" style="fill:var(--d-sis)">PREGUNTA</text>
+<text x="823.0" y="210" class="t t-xs t-m">después de</text>
+<text x="823.0" y="224" class="t t-xs t-m">resolver</text>
+<path d="M813.0 380v44" class="ln" style="stroke:var(--c-tra);stroke-width:3"/>
+<text x="823.0" y="394" class="t t-xs t-b" style="fill:var(--c-tra)">MEDIDA</text>
+<text x="823.0" y="408" class="t t-xs t-m">por cola</text>
+</svg></div><figcaption><b>La encuesta atada al caso, paso a paso.</b> Cuatro participantes: la agente, el CRM, la clienta y el tablero. ① La agente resuelve el caso. Antes de enviar, el CRM comprueba el permiso y el canal que la clienta aceptó. ② El CRM le envía la encuesta de satisfacción, de 1 a 5. ③ La clienta responde, y la respuesta cuelga del caso, de la agente y de la cola. ④ El CRM suma la respuesta al indicador de satisfacción por cola y por agente.</figcaption></figure><div class="prose"><p>Para que sirvan, la encuesta se ata al caso: la respuesta cuelga del caso, la agente y la cola, y así se puede ver, por ejemplo, que la satisfacción baja justo en los casos que vencieron su primera respuesta. Y un cuidado: <b>la encuesta es una interacción más</b>, así que respeta el permiso y el canal que la cliente aceptó (<a href="https://aaramirez.github.io/sistemas-crm/14-consentimiento-y-privacidad.html" target="_blank" rel="noopener">capítulo 14</a>). Cuando el caso necesita una visita, el seguimiento sigue en el <a href="https://aaramirez.github.io/sistemas-crm/10-ordenes-garantia-y-reincidencias.html" target="_blank" rel="noopener">capítulo 10</a>.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH (<i>Fiber To The Home</i>, fibra hasta la casa) de la región tenía su cumplimiento del SLA de resolución muy por debajo de la meta y empezó a presionar a sus agentes. Al revisar cómo se medía, descubrió que el reloj corría mientras el caso esperaba la visita del técnico o la respuesta del cliente, y que una buena parte de los casos «vencidos» eran en realidad casos detenidos por algo ajeno a la agente. Agregó el estado «en espera» con su motivo y detuvo el reloj en esos tramos: el indicador subió sin que nadie trabajara distinto, y la presión se fue donde correspondía, a la demora de las visitas. El número dejó de castigar a quien no tenía la culpa.</p></div><div class="ml"><b>En la práctica</b><p>Todos los CRM de atención tienen estos mismos bloques con nombres parecidos. En Zendesk y Freshdesk, las políticas de SLA se definen por prioridad y descuentan las horas fuera del calendario de atención; en Salesforce Service Cloud, los hitos de derechos (<i>entitlements</i>); en HubSpot, los tickets con pipeline; en SuiteCRM y Odoo, el módulo de mesa de ayuda con su política de SLA. Casi todos permiten enrutar por habilidad y por carga, y publicar una base de conocimiento para el autoservicio. <b>En otra empresa:</b> una aseguradora clasifica el reclamo y lo enruta al analista de la línea de seguro, con un plazo legal; una empresa de muebles enruta por producto y mide el plazo de la visita de postventa. La mecánica es la misma.</p></div><div class="prose"><p>Lo que te llevas: <b>un caso tiene dueño, cola y reloj; el SLA se cumple con el enrutamiento, no con prisa.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el caso de Carmen cumplió sus dos plazos, si tardó casi cinco horas en resolverse (de 7:31 a 12:20)?</summary><p>La primera respuesta llegó a las 7:48, antes de las 8:00, cuando el reloj de atención aún no corría. La resolución, con un plazo de 8 horas hábiles, gastó solo 0,42, porque de 7:50 a 11:55 el caso estaba en espera de la visita y el reloj se detuvo.</p></details><details><summary>¿Cuándo vence la primera respuesta de un caso de prioridad alta abierto un sábado a las 19:30, con atención de lunes a sábado de 8 a 20?</summary><p>El lunes a las 8:30: el sábado solo quedan 30 minutos hábiles, el domingo no se trabaja y el reloj sigue el lunes a las 8.</p></details><details><summary>¿Por qué el cumplimiento del SLA sube si se reduce el horario de atención de 8 a 20 a 8 a 14?</summary><p>Porque con menos horas de atención, el reloj hábil también corre menos: un caso que llega por la tarde empieza a contar recién al día siguiente. Es una trampa de la medición, no una mejora.</p></details><details><summary>¿Qué problema trae enrutar por turno, sin mirar el tema, y qué trae enrutar solo por habilidad?</summary><p>Por turno, algunos casos le tocan a quien no sabe resolverlos y tardan más. Solo por habilidad, una agente puede acumular los casos largos mientras otra queda libre: hace falta mirar también la carga.</p></details><details><summary>¿En qué se diferencian CSAT, NPS y CES?</summary><p>CSAT mide la satisfacción con un caso (1 a 5), NPS la disposición a recomendar a la empresa (0 a 10, promotores menos detractores) y CES lo fácil que fue resolver el problema (1 a 7).</p></details><details><summary>¿Qué diferencia hay entre multicanal y omnicanal?</summary><p>En multicanal cada canal abre su propio caso y no se hablan; en omnicanal el cliente puede cambiar de canal y el caso y su historia siguen siendo uno.</p></details><details><summary>¿Qué es la deflexión de casos y qué señales muestran que un artículo de la base de conocimiento no alcanzó?</summary><p>Es la fracción de consultas que se resuelven sin abrir un caso. Un artículo que no alcanza se nota porque casi nadie dice «me sirvió» y muchos lectores abren un caso justo después de leerlo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>En una herramienta de mesa de ayuda, ¿cómo se le asigna a cada agente su habilidad y cómo se decide el orden en que se aplican las reglas de enrutamiento?<small>Pista: busca «skills-based routing configuration help desk».</small></li><li>¿Qué diferencia hay entre un SLA, un OLA (<i>Operational Level Agreement</i>) y un contrato de soporte con un proveedor?<small>Pista: busca «SLA vs OLA vs underpinning contract».</small></li><li>¿Cómo calcula una herramienta como Zendesk o Freshdesk el SLA con horario de atención y feriados?<small>Pista: busca «business hours SLA calendar».</small></li><li>¿Qué es el envejecimiento (<i>aging</i>) en una cola de prioridades y cómo evita que los casos de baja prioridad esperen para siempre?<small>Pista: busca «priority queue aging starvation».</small></li><li>¿Qué críticas ha recibido el NPS y por qué algunas empresas usan CES o CSAT en su lugar?<small>Pista: busca «criticism of net promoter score».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/call-center/" target="_blank" rel="noopener">«Cómo funciona un call center»: la operación del centro de contacto <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/nms/" target="_blank" rel="noopener">«NMS: la gestión de la red»: la falla técnica detrás de un caso <small>lectura</small></a><a class="vid" href="https://hbr.org/2003/12/the-one-number-you-need-to-grow" target="_blank" rel="noopener">Reichheld, «The One Number You Need to Grow», Harvard Business Review, 2003 (inglés) <small>lectura</small></a><a class="vid" href="https://hbr.org/2010/07/stop-trying-to-delight-your-customers" target="_blank" rel="noopener">Dixon, Freeman y Toman, «Stop Trying to Delight Your Customers», Harvard Business Review, 2010 (inglés) <small>lectura</small></a><a class="vid" href="https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-and-using-SLA-policies-Professional-and-Enterprise" target="_blank" rel="noopener">Cómo definir políticas de SLA en una herramienta de mesa de ayuda, documentación de Zendesk (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="09-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const CASOS=[[1,4,"wifi_lento","media",19],[2,10,"cambio_plan","baja",18],[3,16,"mudanza","baja",14],[4,20,"cambio_plan","baja",13],[5,26,"factura","baja",14],[6,33,"tv","media",20],[7,36,"factura","baja",12],[8,39,"sin_internet","alta",34],[9,42,"sin_internet","alta",34],[10,52,"otro","baja",11],[11,55,"sin_internet","alta",30],[12,64,"wifi_lento","media",17],[13,76,"sin_internet","alta",24],[14,80,"otro","baja",17],[15,86,"factura","baja",12],[16,94,"wifi_lento","media",16],[17,98,"sin_internet","alta",27],[18,109,"cambio_plan","baja",10],[19,120,"sin_internet","alta",26],[20,132,"otro","baja",15],[21,143,"wifi_lento","media",18],[22,152,"sin_internet","alta",26],[23,161,"sin_internet","alta",29],[24,165,"factura","baja",17],[25,170,"sin_internet","alta",28],[26,182,"sin_internet","alta",25],[27,185,"sin_internet","alta",30],[28,196,"sin_internet","alta",27],[29,203,"factura","baja",17],[30,206,"wifi_lento","media",17]];
+  const COLA={sin_internet:'soporte',wifi_lento:'soporte',tv:'soporte',factura:'facturacion',cambio_plan:'comercial',mudanza:'comercial',otro:'general'};
+  const AG=[{n:'Lucía',h:['soporte','general']},{n:'Noemí',h:['soporte','facturacion']},{n:'Gerardo',h:['comercial','facturacion','general']}];
+  const PLAZO={alta:30,media:90,baja:180};
+  // SIM-INI
+  function simular(asig,orden){
+    const cola=AG.map(()=>[]),carga=AG.map(()=>0);let turno=0,rr={};
+    CASOS.forEach((c,i)=>{
+      const tema=COLA[c[2]],ok=AG.map((a,k)=>a.h.indexOf(tema)>-1?k:-1).filter(k=>k>-1);
+      let k;
+      if(asig==='t'){k=turno%AG.length;turno++;}
+      else if(asig==='h'){rr[tema]=(rr[tema]||0);k=ok[rr[tema]%ok.length];rr[tema]++;}
+      else{k=ok.slice().sort((a,b)=>carga[a]-carga[b]||a-b)[0];}
+      const sin=AG[k].h.indexOf(tema)<0,dur=Math.round(c[4]*(sin?1.5:1));
+      carga[k]+=dur;cola[k].push({id:c[0],lleg:c[1],disp:c[1]+(sin?15:0),cat:c[2],pri:c[3],dur:dur,sin:sin});
+    });
+    const filas=[];let venc=0,esp=0,mal=0;
+    cola.forEach((lista,k)=>{
+      let t=0;const pend=lista.slice(),tr=[];
+      while(pend.length){
+        let disp=pend.filter(x=>x.disp<=t);
+        if(!disp.length){t=Math.min.apply(null,pend.map(x=>x.disp));disp=pend.filter(x=>x.disp<=t);}
+        disp.sort((a,b)=>orden==='p'?((a.pri==='alta'?0:1)-(b.pri==='alta'?0:1)||a.lleg-b.lleg):a.lleg-b.lleg);
+        const x=disp[0];pend.splice(pend.indexOf(x),1);
+        const espera=t-x.lleg,v=espera>PLAZO[x.pri];
+        tr.push({id:x.id,ini:t,fin:t+x.dur,pri:x.pri,sin:x.sin,v:v,espera:espera});
+        if(v)venc++;esp+=espera;if(x.sin)mal++;t+=x.dur;
+      }
+      filas.push(tr);
+    });
+    return {filas:filas,venc:venc,esp:Math.round(esp/CASOS.length),mal:mal};
+  }
+  // SIM-FIN
+  const COL={alta:'var(--warm)',media:'var(--accent)',baja:'var(--good)'};
+  function hora(m){const h=8+Math.floor(m/60);return h+':'+('0'+(m%60)).slice(-2);}
+  function pinta(){
+    const asig=q('#c9a-as').value,orden=q('#c9a-or').value,r=simular(asig,orden);
+    const fin=Math.max.apply(null,r.filas.map(f=>f.length?f[f.length-1].fin:0)),T=Math.max(360,Math.ceil(fin/60)*60);
+    const W=900,L=70,esc=(W-L-10)/T,H=20+AG.length*58+26;
+    let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Línea de tiempo de cada agente con los casos que atiende">';
+    for(let m=0;m<=T;m+=60){const x=L+m*esc;s+='<line x1="'+x+'" y1="14" x2="'+x+'" y2="'+(H-22)+'" stroke="var(--line)"/><text class="tx" x="'+x+'" y="'+(H-6)+'" text-anchor="'+(m===T?'end':'middle')+'">'+hora(m)+'</text>';}
+    r.filas.forEach((tr,k)=>{
+      const y=22+k*58;
+      s+='<text class="nm" x="4" y="'+(y+26)+'">'+AG[k].n+'</text>';
+      tr.forEach(b=>{
+        const x=L+b.ini*esc,w=Math.max(2,(b.fin-b.ini)*esc-1);
+        s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="40" rx="4" fill="'+COL[b.pri]+'" '+(b.v?'stroke="#d33" stroke-width="3"':'stroke="none"')+'/>';
+        if(b.sin)s+='<rect x="'+x+'" y="'+(y+30)+'" width="'+w+'" height="10" rx="2" fill="rgba(0,0,0,.35)"/>';
+        if(w>16)s+='<text class="id" x="'+(x+w/2)+'" y="'+(y+22)+'" text-anchor="middle">'+b.id+'</text>';
+      });
+    });
+    q('#c9a-g').innerHTML=s+'</svg>';
+    q('#c9a-n1').textContent=r.venc+' de '+CASOS.length;
+    q('#c9a-n2').textContent=r.esp+' min';
+    q('#c9a-n3').textContent=r.mal;
+    q('#c9a-k1').className='c9a-k '+(r.venc>5?'mal':r.venc<=2?'bien':'');
+    q('#c9a-k3').className='c9a-k '+(r.mal>0?'mal':'bien');
+    let m;
+    if(asig==='t')m='Por turno, cada agente recibe un caso de cada tres sin importar el tema: '+r.mal+' casos le tocan a alguien sin la habilidad y tardan 1,5 veces más. '+(orden==='p'?'Priorizar ayuda a las de prioridad alta, pero no arregla un enrutamiento ciego.':'Con la fila por llegada, los casos urgentes esperan detrás de los que no lo son.');
+    else if(asig==='h')m='Por habilidad, ningún caso queda con quien no sabe ('+r.mal+'). Pero el turno entre quienes saben ignora cuánto trabajo tiene cada una: la espera baja, pero una agente puede acumular casos largos mientras otra queda libre.';
+    else m='Por habilidad y carga, cada caso va a quien sabe y tiene menos trabajo acumulado, y con tres agentes la fila casi no se forma: el orden de la fila ya casi no importa (con la llegada o con la prioridad alta primero, el resultado es '+r.venc+' de '+CASOS.length+'). El orden pesa cuando el reparto es peor: prueba «Por habilidad» o «Por turno» y cambia el orden de la fila.';
+    m+=' Resultado: '+r.venc+' de '+CASOS.length+' casos con la primera respuesta vencida y una espera promedio de '+r.esp+' minutos.';
+    q('#c9a-out').innerHTML='<span>'+m+'</span>';
+  }
+  q('#c9a-as').addEventListener('change',pinta);q('#c9a-or').addEventListener('change',pinta);
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="09-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const SLA={alta:[1,8],media:[4,24],baja:[8,48]};
+  const DIA=['lun','mar','mié','jue','vie','sáb','dom'];
+  // SIM-INI
+  // minutos desde un lunes a las 0:00; el día 6 (domingo) no se trabaja, y con «lunes a viernes» tampoco el sábado
+  function tramos(desde,ini,fin,dias,pausa,tope){
+    const out=[];
+    for(let d=Math.floor(desde/1440);d*1440<tope;d++){
+      if(d%7>=dias)continue;
+      let a=Math.max(desde,d*1440+ini*60),b=d*1440+fin*60,t=[[a,b]];
+      if(a>=b)continue;
+      if(pausa){const n=[];t.forEach(x=>{if(pausa[1]<=x[0]||pausa[0]>=x[1]){n.push(x);return;}if(pausa[0]>x[0])n.push([x[0],pausa[0]]);if(pausa[1]<x[1])n.push([pausa[1],x[1]]);});t=n;}
+      t.forEach(x=>out.push(x));
+    }
+    return out;
+  }
+  function vence(desde,horas,ini,fin,dias,pausa){
+    let rest=horas*60;
+    const tr=tramos(desde,ini,fin,dias,pausa,desde+60*24*60);
+    for(let i=0;i<tr.length;i++){const l=tr[i][1]-tr[i][0];if(l>=rest)return tr[i][0]+rest;rest-=l;}
+    return null;
+  }
+  // SIM-FIN
+  function fmt(m){const d=Math.floor(m/1440),r=Math.round(m%1440),h=Math.floor(r/60),mi=r%60;return DIA[d%7]+' '+(h<10?'0':'')+h+':'+(mi<10?'0':'')+mi;}
+  function hh(h){const t=Math.round(h*60);return Math.floor(t/60)+':'+('0'+t%60).slice(-2);}
+  function pinta(){
+    const pr=q('#c9b-pr').value,di=+q('#c9b-di').value,hs=q('#c9b-ho').value.split('-').map(Number),ini=hs[0],fin=hs[1],dias=hs[2];
+    const hm=+q('#c9b-h').value,pm=+q('#c9b-p').value,dm=+q('#c9b-d').value,h=hm/60,po=pm/60,du=dm/60;
+    q('#c9b-hv').textContent=hh(h);q('#c9b-pv').textContent=(pm===0?'al abrir':hh(po)+' h después');q('#c9b-dv').textContent=dm?hh(du)+' h':'sin pausa';
+    const ab=di*1440+hm;
+    const pausa=dm?[ab+pm,ab+pm+dm]:null;
+    const v1=vence(ab,SLA[pr][0],ini,fin,dias,pausa),v2=vence(ab,SLA[pr][1],ini,fin,dias,pausa),v3=vence(ab,SLA[pr][1]*0.75,ini,fin,dias,pausa);
+    q('#c9b-v1').textContent=fmt(v1);q('#c9b-v2').textContent=fmt(v2);q('#c9b-v3').textContent=fmt(v3);
+    q('#c9b-s1').textContent='plazo: '+SLA[pr][0]+' h hábiles';q('#c9b-s2').textContent='plazo: '+SLA[pr][1]+' h hábiles';q('#c9b-s3').textContent='al 75 %: '+(SLA[pr][1]*0.75)+' h hábiles';
+    // gráfico por días
+    const d0=Math.floor(ab/1440),d1=Math.floor(v2/1440),nd=Math.min(8,d1-d0+1),W=900,L=70,esc=(W-L-10)/1440,RH=34,H=nd*RH+30;
+    let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Días del caso con el horario de atención, la pausa y los vencimientos">';
+    for(let k=0;k<nd;k++){
+      const d=d0+k,y=8+k*RH,x0=d*1440,lab=DIA[d%7]+' '+(d%7===6?'(cerrado)':'');
+      s+='<text class="nm" x="4" y="'+(y+19)+'">'+lab+'</text><rect x="'+L+'" y="'+y+'" width="'+(1440*esc)+'" height="24" rx="4" fill="var(--grid)"/>';
+      if(d%7<dias)s+='<rect x="'+(L+ini*60*esc)+'" y="'+y+'" width="'+((fin-ini)*60*esc)+'" height="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>';
+      if(pausa){const a=Math.max(pausa[0],x0),b=Math.min(pausa[1],x0+1440);if(b>a)s+='<rect x="'+(L+(a-x0)*esc)+'" y="'+(y+4)+'" width="'+((b-a)*esc)+'" height="16" fill="rgba(0,0,0,.25)"/>';}
+      const mk=[[ab,'var(--ink)','abre'],[v1,'var(--warm)','1.ª'],[v3,'#8b5cf6','esc.'],[v2,'#d33','res.']];
+      mk.forEach(m=>{if(m[0]>=x0&&m[0]<x0+1440){const x=L+(m[0]-x0)*esc;s+='<line x1="'+x+'" y1="'+(y-2)+'" x2="'+x+'" y2="'+(y+26)+'" stroke="'+m[1]+'" stroke-width="2.5"/><text class="mk" x="'+(x+3)+'" y="'+(y+10)+'" fill="'+m[1]+'">'+m[2]+'</text>';}});
+    }
+    for(let hr=0;hr<24;hr+=4)s+='<text class="tx" x="'+(L+hr*60*esc)+'" y="'+(H-4)+'" text-anchor="middle">'+hr+':00</text>';
+    q('#c9b-g').innerHTML=s+'</svg>';
+    // lectura
+    const cal=dias===6?'lunes a sábado':'lunes a viernes';
+    let m='Se abrió el '+fmt(ab)+' con prioridad '+pr+'. ';
+    const hab=tramos(ab,ini,fin,dias,null,ab+2880)[0];
+    if(hab&&hab[0]>ab)m+='Cae fuera del horario de atención ('+ini+' a '+fin+', '+cal+'): el reloj no empieza hasta el '+fmt(hab[0])+'. ';
+    else m+='Cae dentro del horario: el reloj corre desde el primer minuto. ';
+    m+='La primera respuesta vence el '+fmt(v1)+' y la resolución el '+fmt(v2)+'.';
+    if(pausa){const sin=vence(ab,SLA[pr][1],ini,fin,dias,null);m+=' Sin la pausa, la resolución habría vencido el '+fmt(sin)+': la pausa la corrió '+String(Math.round((v2-sin)/60*10)/10).replace('.',',')+' horas de reloj, porque mientras se espera a la cliente o a la visita el plazo no corre.';}
+    q('#c9b-out').innerHTML='<span>'+m+'</span>';
+  }
+  const PRE={carmen:{pr:'alta',di:2,h:451,ho:'8-20-6',p:19,d:245},sabado:{pr:'alta',di:5,h:1170,ho:'8-20-6',p:0,d:0},factura:{pr:'baja',di:4,h:1020,ho:'8-20-6',p:0,d:0}};
+  R.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{
+    const p=PRE[b.dataset.p];q('#c9b-pr').value=p.pr;q('#c9b-di').value=p.di;q('#c9b-h').value=p.h;q('#c9b-ho').value=p.ho;q('#c9b-p').value=p.p;q('#c9b-d').value=p.d;pinta();
+  }));
+  R.querySelectorAll('select,input').forEach(e=>{e.addEventListener('input',pinta);e.addEventListener('change',pinta);});
+  pinta();
+})();
+</script>
+</body>
+</html>

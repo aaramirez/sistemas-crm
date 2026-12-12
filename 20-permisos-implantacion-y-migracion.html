@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Permisos, implantación y migración · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="permisos-implantacion-y-migracion">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 20 DE 21</span><h1>Permisos, implantación y migración</h1><p class="lede">El CRM de Fibra Ejemplo ya sabe mucho de cada cliente, y por eso hay que decidir quién lo ve, cómo se elige y se configura el sistema y cómo llega a él la historia que hoy vive en una hoja de cálculo. Este capítulo migra esa hoja sin duplicar a nadie y sin que un vendedor vea la zona de otro.</p></header>
+<section><div class="prose"><p>Este capítulo resuelve dos problemas del día en que Fibra Ejemplo pone su CRM en marcha. El primero: Tadeo vende en ACA-1 y Berta en ACA-2, y cada uno debe ver sus clientes y no los del otro, mientras Ciro, el gerente comercial, los ve todos. El segundo: las ventas puerta a puerta de los primeros meses viven en una hoja de cálculo de 64 filas, sucia a propósito, y hay que pasarlas al CRM sin duplicar a Carmen, a Elena ni a nadie.</p><p>Los dos problemas son de Nicolás Mena, el administrador del CRM y desarrollador de sistemas comerciales. Y los dos se resuelven con la misma idea: <b>un CRM es una base de datos con reglas sobre quién la toca</b>, y llegar a él es un programa que se ensaya, no un archivo que se sube.</p></div></section>
+<section><h2>El edificio con tarjetas</h2><div class="analogia"><b>Imagínalo así</b><p>Un edificio de oficinas da una tarjeta a cada persona. La tarjeta de Tadeo abre el piso 3, la de Berta el piso 4, la del gerente los dos y la del contador el piso de finanzas. Pero eso no basta: dentro del piso 3 hay una sala de servidores que solo abren dos personas, y en el escritorio de Tadeo hay un cajón con llave. Las tarjetas son los <b>permisos</b>: qué pisos (objetos), qué puertas dentro del piso (registros) y qué cajones (campos). Y hay una regla de oro para quien reparte tarjetas: nadie recibe más de lo que su trabajo necesita, y cuando alguien cambia de piso, se le quita la anterior.</p></div></section>
+<section><h2>Permisos en tres niveles: objeto, registro y campo</h2><div class="prose"><p>Un <b>permiso</b> (<i>permission</i>) responde a la pregunta «¿puede este usuario hacer esto con aquello?». En un CRM esa pregunta se contesta en tres niveles, de lo grueso a lo fino:</p><ol class="steps"><li><span><b>Objeto</b> (<i>object</i>): ¿puede este rol leer o escribir <i>oportunidades</i>? Es la pregunta del piso. Se resuelve con un <b>rol</b> (<i>role</i>), un paquete de permisos con nombre: vendedor, gerente, marketing, soporte, integración y erp (el del ERP).</span></li><li><span><b>Registro</b> (<i>record</i>): dentro de las oportunidades, ¿cuáles puede ver? Aquí entran el <b>propietario</b> (<i>owner</i>) del registro (quien lo creó o a quien se asignó), la <b>jerarquía de roles</b> (<i>role hierarchy</i>: el gerente ve lo de su equipo), los <b>equipos</b> (<i>teams</i>) y los <b>territorios</b> (<i>territories</i>: ACA-1, ACA-2, Los Robles) y las <b>reglas de compartir</b> (<i>sharing rules</i>), que abren una excepción: «marketing ve todas las oportunidades, pero solo para leer».</span></li><li><span><b>Campo</b> (<i>field</i>): dentro de una oportunidad que sí puedo ver, ¿puedo ver o cambiar el campo del sueldo del vendedor, el costo de adquisición o el celular del cliente? Es el cajón con llave.</span></li></ol><p>Los sistemas del mercado dan estas tres capas con nombres propios. Odoo las llama derechos de acceso a un modelo (<code>ir.model.access</code>), reglas de registro (<code>ir.rule</code>) y grupos en un campo; lo explica en <a href="https://www.odoo.com/documentation/18.0/developer/reference/backend/security.html" target="_blank" rel="noopener">su referencia de seguridad</a> y en la página de <a href="https://www.odoo.com/documentation/18.0/applications/general/users/access_rights.html" target="_blank" rel="noopener">derechos de acceso</a>. Salesforce habla de perfiles, conjuntos de permisos, reglas de uso compartido y seguridad a nivel de campo; HubSpot, Dynamics 365 y Zoho, de roles y equipos con sus variantes. Los nombres y los planes cambian con el tiempo: a la fecha de este curso (diciembre de 2026), revisa la documentación del producto que vayas a usar.</p><p>El diseño detrás de esos nombres es el de <b>RBAC</b> (<i>role-based access control</i>, control de acceso por roles) para el primer nivel, y <b>ABAC</b> (<i>attribute-based access control</i>, por atributos) para el segundo: «puedes ver este registro si su zona está entre las tuyas» es una regla sobre atributos. Cómo se programan los dos está en <a href="https://aaramirez.github.io/backend/temario.html" target="_blank" rel="noopener">«Backend y APIs»</a>.</p><h3>Los tres niveles en el CRM pequeño del proyecto</h3><p><b>Esta sección tiene código; si no programas, lee el primer párrafo y salta al laboratorio.</b> El proyecto <code>crm-ejemplo</code> implementa los tres niveles en un archivo corto, <code>crm/permisos.py</code>. El objeto es un diccionario de roles, donde cada permiso se escribe <code>recurso:acción</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">PERMISOS = {</span>
+<span class="ln">    "gerente": {"*"},</span>
+<span class="ln">    "vendedor": {"contactos:leer", "contactos:escribir", "oportunidades:leer", "oportunidades:escribir",</span>
+<span class="ln">                 "actividades:leer", "actividades:escribir", "cuentas:leer", "factibilidad:leer"},</span>
+<span class="ln">    "marketing": {"contactos:leer", "oportunidades:leer", "cuentas:leer", "cuentas:escribir", "segmentos:leer",</span>
+<span class="ln">                  "consentimientos:leer", "consentimientos:escribir", "actividades:leer", "factibilidad:leer"},</span>
+<span class="ln">    "soporte": {"contactos:leer", "cuentas:leer", "cuentas:escribir", "casos:leer", "casos:escribir",</span>
+<span class="ln">                "actividades:leer", "actividades:escribir"},</span>
+<span class="ln">    "integracion": {"contactos:leer", "contactos:escribir", "oportunidades:leer", "oportunidades:escribir",</span>
+<span class="ln">                    "eventos:escribir", "webhooks:escribir", "factibilidad:leer", "cuentas:leer"},</span>
+<span class="ln">    "erp": {"eventos:escribir"},</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El registro es una zona. Un vendedor tiene una lista de zonas en <code>datos/usuarios.csv</code> (<code>ACA-1;ACA-2</code> para Andrés, que atiende la tienda; <code>ACA-1</code> para Tadeo; <code>ROB;SOL;MIR</code> para Octavio, que vende en los barrios sin red), y el resto de los roles, un asterisco:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def zonas(usuario: dict) -&gt; list[str] | None:</span>
+<span class="ln">    """Las zonas que el usuario puede ver; None si las ve todas. Solo el vendedor está limitado a la suya."""</span>
+<span class="ln">    if usuario["rol"] != "vendedor" or usuario["zonas"] == "*":</span>
+<span class="ln">        return None</span>
+<span class="ln">    return usuario["zonas"].split(";")</span>
+<span class="ln"></span>
+<span class="ln">def filtro_zona(usuario: dict, columna: str = "zona") -&gt; tuple[str, list]:</span>
+<span class="ln">    """Un pedacito de SQL para agregar a un WHERE: ('zona IN (?,?)', ['ACA-1', ...]) o ('1=1', [])."""</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ese pedacito de SQL es lo que hace <code>ir.rule</code> en Odoo: se agrega a cada consulta de lista, para que el filtro sea de la base de datos y no del código que se acuerde de aplicarlo. El campo es el tercer nivel: <code>PATCH /cuentas/{id}/campos</code> solo acepta <code>segmento</code>, <code>rfm</code>, <code>clv</code>, <code>riesgo_abandono</code>, <code>riesgo_mora</code> y <code>reincidente</code>; cualquier otro campo da 422.</p><p>La API devuelve un código distinto en cada capa, y eso es parte del diseño:</p></div><figure class="fig fig-flujo" id="20-diagrama-1"><div class="lienzo"><svg viewBox="0 0 1040 520" style="min-width:760px" role="img" aria-label="De arriba hacia abajo, una petición PUT /oportunidades/OP-10987/etapa atraviesa cuatro puertas. La primera: ¿quién eres? Sin la cabecera X-Usuario o con un usuario que no existe, responde 401 («Falta la cabecera X-Usuario.» o «No existe el usuario …»). La segunda, el objeto: ¿el rol tiene oportunidades:escribir? Marketing no lo tiene: 403 con el mensaje «El rol «marketing» no tiene el permiso «oportunidades:escribir».» La tercera, el registro: ¿la oportunidad es de tu zona? Berta pidiendo la de Tadeo, que es de ACA-1, recibe 404 («No existe esa oportunidad (o no es de tu zona).»): no se le confirma ni que existe. La cuarta, el campo y la regla de negocio: ¿puedes cambiar eso? Un campo fuera de la lista da 422 y una etapa que no se cumple, 422 con el motivo. Si pasa las cuatro, se aplica el cambio y queda en la línea de tiempo. A la derecha, el rol de cada puerta en el código: quien(), permisos.exigir(), permisos.ve_zona() y reglas.puede_pasar().">
+<defs><marker id="g201-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g201-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g201-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="30" y="14" class="t t-s t-b t-mono" style="font-size:12px">PUT /oportunidades/OP-10987/etapa  (Berta pide la oportunidad de Tadeo)</text>
+<rect x="30" y="30" width="300" height="66" rx="8" class="c-red"/>
+<text x="180.0" y="58.5" text-anchor="middle" class="t t-b">1 ¿Quién eres?</text>
+<text x="180.0" y="75.5" text-anchor="middle" class="t t-s">cabecera X-Usuario</text>
+<rect x="430" y="30" width="380" height="66" rx="8" class="c-apl"/>
+<text x="620.0" y="52" text-anchor="middle" class="t t-b">401</text>
+<text x="620.0" y="73" text-anchor="middle" class="t t-s">Falta la cabecera X-Usuario.</text>
+<text x="620.0" y="89" text-anchor="middle" class="t t-s">No existe el usuario «…».</text>
+<line x1="330" y1="63" x2="428" y2="63" class="ln s-apl ln-d" style="stroke-width:1.8" marker-end="url(#g201-apl)"/>
+<rect x="850" y="30" width="170" height="66" rx="8" class="caja"/>
+<text x="935.0" y="67.0" text-anchor="middle" class="t t-b">quien()</text>
+<text x="380" y="56" text-anchor="middle" class="t t-xs t-b k-apl">no</text>
+<line x1="180" y1="96" x2="180" y2="130" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g201-red)"/>
+<rect x="30" y="130" width="300" height="66" rx="8" class="c-red"/>
+<text x="180.0" y="158.5" text-anchor="middle" class="t t-b">2 Objeto: ¿tu rol puede?</text>
+<text x="180.0" y="175.5" text-anchor="middle" class="t t-s">oportunidades:escribir</text>
+<rect x="430" y="130" width="380" height="66" rx="8" class="c-apl"/>
+<text x="620.0" y="152" text-anchor="middle" class="t t-b">403</text>
+<text x="620.0" y="173" text-anchor="middle" class="t t-s">El rol «marketing» no tiene el permiso</text>
+<text x="620.0" y="189" text-anchor="middle" class="t t-s">«oportunidades:escribir».</text>
+<line x1="330" y1="163" x2="428" y2="163" class="ln s-apl ln-d" style="stroke-width:1.8" marker-end="url(#g201-apl)"/>
+<rect x="850" y="130" width="170" height="66" rx="8" class="caja"/>
+<text x="935.0" y="167.0" text-anchor="middle" class="t t-b">permisos.exigir()</text>
+<text x="380" y="156" text-anchor="middle" class="t t-xs t-b k-apl">no</text>
+<line x1="180" y1="196" x2="180" y2="230" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g201-red)"/>
+<rect x="30" y="230" width="300" height="66" rx="8" class="c-red"/>
+<text x="180.0" y="258.5" text-anchor="middle" class="t t-b">3 Registro: ¿es de tu zona?</text>
+<text x="180.0" y="275.5" text-anchor="middle" class="t t-s">ACA-1, ACA-2 …</text>
+<rect x="430" y="230" width="380" height="66" rx="8" class="c-apl"/>
+<text x="620.0" y="252" text-anchor="middle" class="t t-b">404</text>
+<text x="620.0" y="273" text-anchor="middle" class="t t-s">No existe esa oportunidad</text>
+<text x="620.0" y="289" text-anchor="middle" class="t t-s">(o no es de tu zona).</text>
+<line x1="330" y1="263" x2="428" y2="263" class="ln s-apl ln-d" style="stroke-width:1.8" marker-end="url(#g201-apl)"/>
+<rect x="850" y="230" width="170" height="66" rx="8" class="caja"/>
+<text x="935.0" y="267.0" text-anchor="middle" class="t t-b">permisos.ve_zona()</text>
+<text x="380" y="256" text-anchor="middle" class="t t-xs t-b k-apl">no</text>
+<line x1="180" y1="296" x2="180" y2="330" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g201-red)"/>
+<rect x="30" y="330" width="300" height="66" rx="8" class="c-red"/>
+<text x="180.0" y="358.5" text-anchor="middle" class="t t-b">4 Campo y regla de negocio</text>
+<text x="180.0" y="375.5" text-anchor="middle" class="t t-s">campo permitido, etapa que se cumple</text>
+<rect x="430" y="330" width="380" height="66" rx="8" class="c-apl"/>
+<text x="620.0" y="358.5" text-anchor="middle" class="t t-b">422</text>
+<text x="620.0" y="375.5" text-anchor="middle" class="t t-s">Campo fuera de la lista o etapa sin cumplir su criterio</text>
+<line x1="330" y1="363" x2="428" y2="363" class="ln s-apl ln-d" style="stroke-width:1.8" marker-end="url(#g201-apl)"/>
+<rect x="850" y="330" width="170" height="66" rx="8" class="caja"/>
+<text x="935.0" y="367.0" text-anchor="middle" class="t t-b">reglas.puede_pasar()</text>
+<text x="380" y="356" text-anchor="middle" class="t t-xs t-b k-apl">no</text>
+<line x1="180" y1="396" x2="180" y2="430" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g201-red)"/>
+<rect x="30" y="430" width="300" height="64" rx="8" class="c-fis"/>
+<text x="180.0" y="457.5" text-anchor="middle" class="t t-b">200: se aplica el cambio</text>
+<text x="180.0" y="474.5" text-anchor="middle" class="t t-s">y queda en la línea de tiempo</text>
+<text x="560" y="470" text-anchor="middle" class="t t-s t-b k-red">pasa las cuatro puertas</text>
+</svg></div><figcaption><b>Las cuatro puertas de una petición.</b> De arriba hacia abajo, una petición <code>PUT /oportunidades/OP-10987/etapa</code> atraviesa cuatro puertas. La primera: ¿quién eres? Sin la cabecera <code>X-Usuario</code> o con un usuario que no existe, responde 401 («Falta la cabecera X-Usuario.» o «No existe el usuario …»). La segunda, el objeto: ¿el rol tiene <code>oportunidades:escribir</code>? Marketing no lo tiene: 403 con el mensaje <code>El rol «marketing» no tiene el permiso «oportunidades:escribir».</code> La tercera, el registro: ¿la oportunidad es de tu zona? Berta pidiendo la de Tadeo, que es de ACA-1, recibe 404 (<code>No existe esa oportunidad (o no es de tu zona).</code>): no se le confirma ni que existe. La cuarta, el campo y la regla de negocio: ¿puedes cambiar eso? Un campo fuera de la lista da 422 y una etapa que no se cumple, 422 con el motivo. Si pasa las cuatro, se aplica el cambio y queda en la línea de tiempo. A la derecha, el rol de cada puerta en el código: <code>quien()</code>, <code>permisos.exigir()</code>, <code>permisos.ve_zona()</code> y <code>reglas.puede_pasar()</code>.</figcaption></figure><div class="prose"><p>Que un registro de otra zona dé 404 y no 403 es una decisión de seguridad: un 403 dice «existe, pero no puedes», que ya le da información a quien explora. Lo mismo vale para la API de un CRM de verdad cuando se lee o se cambia un registro por su identificador: lo que el usuario no puede ver no debe distinguirse de lo que no existe. Hay un límite que el proyecto acepta: «buscar antes de crear» sí filtra existencia. Si Tadeo intenta crear un contacto con el celular de uno de ACA-2, <code>POST /contactos</code> responde 200 con <code>creado: false</code> y solo el identificador del contacto: no le muestra la ficha, pero le confirma que ese cliente ya existe. Es el precio de no duplicar. Crear un contacto en otra zona, o una oportunidad en una dirección ajena, da 403 y no 404.</p><p>Y lo mejor del diseño es que <b>la API respeta las mismas reglas que la pantalla</b>: no existe una puerta trasera para el programa del analista. Cualquier programa que llame a la API (la migración de este capítulo, el modelo de abandono del <a href="https://aaramirez.github.io/sistemas-crm/19-predecir-y-recomendar.html" target="_blank" rel="noopener">capítulo 19</a>) lo hace con un usuario, y un usuario tiene un rol.</p></div><figure class="fig fig-comparacion" id="20-diagrama-2"><div class="lienzo"><svg viewBox="0 0 1040 470" style="min-width:760px" role="img" aria-label="Una tabla con seis filas de roles (gerente, vendedor, marketing, soporte, integración y erp) y ocho columnas de recursos (contactos, oportunidades, cuentas, casos, actividades, consentimientos, eventos y webhooks, y factibilidad). Cada celda dice «leer», «leer y escribir» o queda vacía. El gerente tiene todas las celdas llenas con un asterisco. El vendedor lee y escribe contactos, oportunidades y actividades, lee cuentas y factibilidad, y no ve casos. Marketing lee oportunidades, contactos y actividades, y lee y escribe cuentas (para los puntajes) y consentimientos. Soporte lee y escribe casos y actividades. Integración lee y escribe contactos y oportunidades y, con el gerente, registra eventos del pedido y webhooks. El rol erp solo escribe eventos del pedido. Una nota debajo recuerda que solo el vendedor está además limitado por su zona.">
+<defs><marker id="g202-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g202-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g202-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="205.0" y="28" text-anchor="middle" class="t t-s t-b">contactos</text>
+<text x="315.0" y="28" text-anchor="middle" class="t t-s t-b">oportunidades</text>
+<text x="425.0" y="28" text-anchor="middle" class="t t-s t-b">cuentas</text>
+<text x="535.0" y="28" text-anchor="middle" class="t t-s t-b">casos</text>
+<text x="645.0" y="28" text-anchor="middle" class="t t-s t-b">actividades</text>
+<text x="755.0" y="28" text-anchor="middle" class="t t-s t-b">consentimientos</text>
+<text x="865.0" y="28" text-anchor="middle" class="t t-s t-b">eventos y webhooks</text>
+<text x="975.0" y="28" text-anchor="middle" class="t t-s t-b">factibilidad</text>
+<text x="20" y="71.0" class="t t-b">gerente</text>
+<rect x="153" y="43" width="104" height="46" rx="6" class="c-red"/>
+<text x="205.0" y="70.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="263" y="43" width="104" height="46" rx="6" class="c-red"/>
+<text x="315.0" y="70.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="373" y="43" width="104" height="46" rx="6" class="c-red"/>
+<text x="425.0" y="70.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="483" y="43" width="104" height="46" rx="6" class="c-red"/>
+<text x="535.0" y="70.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="593" y="43" width="104" height="46" rx="6" class="c-red"/>
+<text x="645.0" y="70.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="703" y="43" width="104" height="46" rx="6" class="c-red"/>
+<text x="755.0" y="70.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="813" y="43" width="104" height="46" rx="6" class="c-red"/>
+<text x="865.0" y="70.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="923" y="43" width="104" height="46" rx="6" class="c-red"/>
+<text x="975.0" y="70.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<text x="20" y="123.0" class="t t-b">vendedor</text>
+<rect x="153" y="95" width="104" height="46" rx="6" class="c-red"/>
+<text x="205.0" y="122.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="263" y="95" width="104" height="46" rx="6" class="c-red"/>
+<text x="315.0" y="122.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="373" y="95" width="104" height="46" rx="6" class="caja"/>
+<text x="425.0" y="122.0" text-anchor="middle" class="t t-s">leer</text>
+<rect x="483" y="95" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="593" y="95" width="104" height="46" rx="6" class="c-red"/>
+<text x="645.0" y="122.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="703" y="95" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="813" y="95" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="923" y="95" width="104" height="46" rx="6" class="caja"/>
+<text x="975.0" y="122.0" text-anchor="middle" class="t t-s">leer</text>
+<text x="20" y="175.0" class="t t-b">marketing</text>
+<rect x="153" y="147" width="104" height="46" rx="6" class="caja"/>
+<text x="205.0" y="174.0" text-anchor="middle" class="t t-s">leer</text>
+<rect x="263" y="147" width="104" height="46" rx="6" class="caja"/>
+<text x="315.0" y="174.0" text-anchor="middle" class="t t-s">leer</text>
+<rect x="373" y="147" width="104" height="46" rx="6" class="c-red"/>
+<text x="425.0" y="174.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="483" y="147" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="593" y="147" width="104" height="46" rx="6" class="caja"/>
+<text x="645.0" y="174.0" text-anchor="middle" class="t t-s">leer</text>
+<rect x="703" y="147" width="104" height="46" rx="6" class="c-red"/>
+<text x="755.0" y="174.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="813" y="147" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="923" y="147" width="104" height="46" rx="6" class="caja"/>
+<text x="975.0" y="174.0" text-anchor="middle" class="t t-s">leer</text>
+<text x="20" y="227.0" class="t t-b">soporte</text>
+<rect x="153" y="199" width="104" height="46" rx="6" class="caja"/>
+<text x="205.0" y="226.0" text-anchor="middle" class="t t-s">leer</text>
+<rect x="263" y="199" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="373" y="199" width="104" height="46" rx="6" class="c-red"/>
+<text x="425.0" y="226.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="483" y="199" width="104" height="46" rx="6" class="c-red"/>
+<text x="535.0" y="226.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="593" y="199" width="104" height="46" rx="6" class="c-red"/>
+<text x="645.0" y="226.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="703" y="199" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="813" y="199" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="923" y="199" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<text x="20" y="279.0" class="t t-b">integración</text>
+<rect x="153" y="251" width="104" height="46" rx="6" class="c-red"/>
+<text x="205.0" y="278.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="263" y="251" width="104" height="46" rx="6" class="c-red"/>
+<text x="315.0" y="278.0" text-anchor="middle" class="t t-s">leer y escribir</text>
+<rect x="373" y="251" width="104" height="46" rx="6" class="caja"/>
+<text x="425.0" y="278.0" text-anchor="middle" class="t t-s">leer</text>
+<rect x="483" y="251" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="593" y="251" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="703" y="251" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="813" y="251" width="104" height="46" rx="6" class="caja"/>
+<text x="865.0" y="278.0" text-anchor="middle" class="t t-s">escribir</text>
+<rect x="923" y="251" width="104" height="46" rx="6" class="caja"/>
+<text x="975.0" y="278.0" text-anchor="middle" class="t t-s">leer</text>
+<text x="20" y="331.0" class="t t-b">erp</text>
+<rect x="153" y="303" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="263" y="303" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="373" y="303" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="483" y="303" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="593" y="303" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="703" y="303" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<rect x="813" y="303" width="104" height="46" rx="6" class="caja"/>
+<text x="865.0" y="330.0" text-anchor="middle" class="t t-s">escribir</text>
+<rect x="923" y="303" width="104" height="46" rx="6" class="caja" style="fill:none;stroke:var(--line);stroke-dasharray:3 4"/>
+<text x="20" y="382" class="t t-s t-m">El gerente tiene todos los permisos (un asterisco). Las celdas vacías son permisos que el rol no tiene: la API responde 403.</text>
+<text x="20" y="408" class="t t-s t-b">Además del rol, solo el vendedor está limitado por su zona: Tadeo ve ACA-1, Andrés ACA-1 y ACA-2, Octavio ROB, SOL y MIR.</text>
+<text x="20" y="434" class="t t-s t-m">El usuario svc-erp tiene el rol erp: «escribir» en eventos del pedido es lo único que necesita.</text>
+</svg></div><figcaption><b>Quién puede hacer qué en el CRM pequeño.</b> Una tabla con seis filas de roles (gerente, vendedor, marketing, soporte, integración y erp) y ocho columnas de recursos (contactos, oportunidades, cuentas, casos, actividades, consentimientos, eventos y webhooks, y factibilidad). Cada celda dice «leer», «leer y escribir» o queda vacía. El gerente tiene todas las celdas llenas con un asterisco. El vendedor lee y escribe contactos, oportunidades y actividades, lee cuentas y factibilidad, y no ve casos. Marketing lee oportunidades, contactos y actividades, y lee y escribe cuentas (para los puntajes) y consentimientos. Soporte lee y escribe casos y actividades. Integración lee y escribe contactos y oportunidades y, con el gerente, registra eventos del pedido y webhooks. El rol erp, el del usuario del ERP, solo escribe eventos del pedido. Una nota debajo recuerda que solo el vendedor está además limitado por su zona.</figcaption></figure><div class="lab" id="20-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Qué ve cada uno?</h3></div><p class="hint">Configura los roles de vendedor, gerente, marketing y soporte de Fibra Ejemplo (hasta dónde ven, hasta dónde editan, qué campos ven y si pueden exportar) y mira la misma lista de oportunidades desde cada usuario. La configuración de partida trae varios errores (falla 4 de las 6 comprobaciones): hay roles que ven más de lo que su trabajo pide y otros que pueden llevarse toda la cartera con el celular del cliente. Encuéntralos y corrígelos sin dejar a nadie sin poder trabajar.</p><style>
+[id="20-lab-1"] .c20l1-tw{overflow-x:auto;margin:6px 0}
+[id="20-lab-1"] table{border-collapse:collapse;width:100%;min-width:560px;font:500 .8rem var(--f-display)}
+[id="20-lab-1"] th{font:700 .68rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+[id="20-lab-1"] td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+[id="20-lab-1"] td select{font:inherit;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+[id="20-lab-1"] td.n{font-variant-numeric:tabular-nums;text-align:right}
+[id="20-lab-1"] .c20l1-e{color:var(--accent);font-weight:700}
+[id="20-lab-1"] .c20l1-l{color:var(--muted)}
+[id="20-lab-1"] .c20l1-ck{list-style:none;margin:6px 0 0;padding:0;font:500 .82rem var(--f-display)}
+[id="20-lab-1"] .c20l1-ck li{padding:2px 0}
+[id="20-lab-1"] .c20l1-ck .ok{color:var(--accent);font-weight:700}
+[id="20-lab-1"] .c20l1-ck .no{color:var(--warm);font-weight:700}
+[id="20-lab-1"] .ctl select{font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+</style>
+<div class="c20l1-tw"><table><thead><tr><th>Rol</th><th>Ve</th><th>Edita</th><th>Celular del cliente</th><th>Exporta</th></tr></thead><tbody id="c20l1-cf"></tbody></table></div>
+<div class="btns"><button type="button" id="c20l1-rei">Volver a la configuración de partida</button></div>
+<div class="ctls"><label class="ctl">Mirar las oportunidades como <select id="c20l1-u"></select></label></div>
+<div class="c20l1-tw"><table><thead><tr><th>Oportunidad</th><th>Zona</th><th>Vendedor</th><th>Cliente</th><th>Celular</th><th class="n">US$/mes</th><th>Puede</th></tr></thead><tbody id="c20l1-tb"></tbody></table></div>
+<div class="readout texto" id="c20l1-out" aria-live="polite"></div>
+<p class="hint">Las 24 oportunidades abiertas son filas reales del proyecto (nombres y celulares de ejemplo). «Propias» son las del vendedor que las lleva; «su zona», las de las zonas de su fila en <code>usuarios.csv</code> (Tadeo ACA-1, Berta ACA-2, Octavio ROB, SOL y MIR). En el CRM pequeño, soporte no tiene permisos sobre oportunidades y marketing las lee sin editarlas; aquí lo configuras tú.</p></div></section>
+<section><h2>Inicio de sesión único, doble factor, usuarios de integración y auditoría</h2><div class="prose"><p>Un permiso solo vale si se sabe de verdad quién es el usuario. El proyecto lo simplifica con la cabecera <code>X-Usuario</code>: cualquiera que la escriba es ese usuario. Es práctico para aprender y es peligroso en producción, y el README del proyecto lo dice: en un CRM de verdad sería un inicio de sesión. Un CRM real agrega tres piezas:</p><ul><li><b>Inicio de sesión único</b> (<i>single sign-on</i>, SSO): el empleado entra con la cuenta de la empresa (la del directorio, que administra TI) y el CRM le cree a ese proveedor de identidad mediante un estándar de identidad como SAML (<i>Security Assertion Markup Language</i>) u OpenID Connect (OIDC). Así, cuando alguien deja la empresa, se le da de baja en un lugar y pierde el acceso a todo, incluido el CRM. Sin SSO, la baja de un vendedor depende de que alguien se acuerde del CRM. El intercambio tiene pasos, y el CRM nunca ve la clave:</li></ul></div><figure class="fig fig-flujo" id="20-diagrama-7"><div class="lienzo"><svg viewBox="0 0 1040 480" style="min-width:760px" role="img" aria-label="De izquierda a derecha, tres participantes: el empleado con su navegador, el CRM y el proveedor de identidad (el directorio de la empresa). Uno: el empleado abre el CRM. Dos: el CRM no le pide clave, lo manda a identificarse en el directorio. Tres: el empleado se identifica ante el directorio con su clave y su segundo factor. Cuatro: el directorio devuelve una constancia firmada de quién es. Cinco: el empleado entrega la constancia al CRM. Seis: el CRM comprueba la firma y abre la sesión con el rol de esa persona. A la derecha, tres fases: pedir entrada, identificarse y entrar. La clave solo la ve el directorio.">
+<defs><marker id="g207-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g207-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<rect x="40" y="16" width="180" height="56" rx="8" class="c-fis"/>
+<text x="130" y="39.5" text-anchor="middle" class="t t-b">Empleado</text>
+<text x="130" y="56.5" text-anchor="middle" class="t t-s">con su navegador</text>
+<line x1="130" y1="72" x2="130" y2="460" class="vida"/>
+<rect x="340" y="16" width="180" height="56" rx="8" class="c-apl"/>
+<text x="430" y="39.5" text-anchor="middle" class="t t-b">CRM</text>
+<text x="430" y="56.5" text-anchor="middle" class="t t-s">decide con el rol</text>
+<line x1="430" y1="72" x2="430" y2="460" class="vida"/>
+<rect x="640" y="16" width="180" height="56" rx="8" class="c-red"/>
+<text x="730" y="39.5" text-anchor="middle" class="t t-b">Directorio</text>
+<text x="730" y="56.5" text-anchor="middle" class="t t-s">proveedor de identidad</text>
+<line x1="730" y1="72" x2="730" y2="460" class="vida"/>
+<line x1="132" y1="116" x2="428" y2="118" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#g207-apl)"/>
+<text x="140" y="108" class="t t-s">① abre el CRM</text>
+<line x1="428" y1="176" x2="132" y2="178" class="ln s-apl ln-d" style="stroke-width:2.2" marker-end="url(#g207-apl)"/>
+<text x="140" y="166" class="t t-s">② «identifícate en el directorio»</text>
+<line x1="132" y1="236" x2="728" y2="238" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g207-red)"/>
+<text x="140" y="226" class="t t-s">③ clave y segundo factor (código del celular)</text>
+<line x1="728" y1="294" x2="132" y2="296" class="ln s-red ln-d" style="stroke-width:2.2" marker-end="url(#g207-red)"/>
+<text x="140" y="284" class="t t-s">④ constancia firmada de quién eres</text>
+<line x1="132" y1="352" x2="428" y2="354" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#g207-apl)"/>
+<text x="140" y="342" class="t t-s">⑤ entrega la constancia</text>
+<rect x="290" y="388" width="280" height="56" rx="6" class="caja"/>
+<text x="430" y="412" text-anchor="middle" class="t t-b">⑥ comprueba la firma</text>
+<text x="430" y="430" text-anchor="middle" class="t t-s">y abre la sesión con su rol</text>
+<text x="860" y="124" class="t t-b">Pedir entrada</text>
+<text x="860" y="142" class="t t-xs t-m">el CRM no maneja claves</text>
+<text x="860" y="262" class="t t-b">Identificarse</text>
+<text x="860" y="280" class="t t-xs t-m">la clave solo la ve</text>
+<text x="860" y="294" class="t t-xs t-m">el directorio</text>
+<text x="860" y="392" class="t t-b">Entrar</text>
+<text x="860" y="410" class="t t-xs t-m">si el directorio da de baja</text>
+<text x="860" y="424" class="t t-xs t-m">a la persona, ya no entra</text>
+</svg></div><figcaption><b>Cómo entra un empleado con la cuenta de la empresa.</b> De izquierda a derecha, tres participantes: el empleado con su navegador, el CRM y el directorio de la empresa (el proveedor de identidad). Uno: el empleado abre el CRM. Dos: el CRM no le pide clave y lo manda a identificarse en el directorio. Tres: el empleado se identifica ante el directorio con su clave y un segundo factor. Cuatro: el directorio devuelve una constancia firmada de quién es. Cinco: el empleado la entrega al CRM. Seis: el CRM comprueba la firma y abre la sesión con el rol de esa persona. A la derecha, tres fases: pedir entrada, identificarse y entrar. Se lee de arriba hacia abajo, siguiendo los números.</figcaption></figure><div class="prose"><ul><li><b>Doble factor</b> (<i>two-factor authentication</i>, 2FA): además de la clave, un código del celular o una llave física. Un CRM guarda los datos de todos los clientes; una clave robada no debería bastar.</li><li><b>Usuarios de integración</b> (<i>service accounts</i>): los programas también son usuarios. En el proyecto, <code>svc-erp</code> es el usuario con el que el ERP avisa los estados del pedido, y <code>nicolas</code>, con rol de integración, hace las cargas. Un usuario de integración recibe <b>solo</b> lo que su trabajo necesita: <code>svc-erp</code> tiene su propio rol, <code>erp</code>, con un único permiso, <code>eventos:escribir</code>, y nada más (si pide la lista de oportunidades, recibe 403). Si se filtra su clave, lo peor que se puede hacer es mandar estados falsos, no llevarse la cartera.</li></ul><p>Además de los tres niveles de permisos hay una capa que no impide nada, pero permite enterarse: la <b>auditoría</b> (<i>audit trail</i>). Quién cambió qué y cuándo, qué usuario exportó cuántos clientes y desde qué lugar. Un cambio de etapa del proyecto deja una fila en <code>actividades</code> (<code>cambio_etapa</code>), con el momento y el texto «Pasa de Calificado a Propuesta»; las exportaciones no existen en el proyecto, y en un CRM real son lo que más conviene registrar, porque exportar es la forma más fácil de llevarse la cartera a la competencia. Las normas de protección de datos (en <a href="https://aaramirez.github.io/proteccion-de-datos/" target="_blank" rel="noopener">«Protección de datos»</a>) también piden saber quién accedió a datos personales.</p></div></section>
+<section><h2>Comprar, alquilar, código abierto o construir</h2><div class="prose"><p>Antes de configurar nada hay una decisión de fondo: ¿de dónde sale el CRM? Hay cuatro caminos, que cada empresa pesa según su tamaño, su dinero y su gente:</p><ul><li><b>Comprar</b> una licencia y ponerlo en servidores propios (<i>on-premise</i>). Es el camino clásico de Siebel en los años noventa; hoy es raro, y se justifica cuando los datos no pueden salir de la empresa.</li><li><b>Alquilar en la nube</b> (<i>software as a service</i>, SaaS): se paga por usuario al mes y el proveedor se encarga de los servidores y de las actualizaciones. Salesforce, HubSpot, Dynamics 365 y Zoho son ejemplos del mercado. Es el camino más rápido y el más común.</li><li><b>Código abierto</b> (<i>open source</i>) alojado por uno mismo o por un proveedor: Odoo, SuiteCRM y Twenty son ejemplos. No hay licencia por usuario, pero sí hay quien instale, actualice y respalde. El código se puede cambiar (y a veces, eso es la trampa).</li><li><b>Construir</b> uno a la medida, como el del <a href="https://aaramirez.github.io/sistemas-crm/21-construir-un-crm.html" target="_blank" rel="noopener">capítulo 21</a>. Da control total y cuesta lo que cuesta mantener durante años un producto que no es el negocio de la empresa.</li></ul></div><figure class="fig fig-comparacion" id="20-diagrama-3"><div class="lienzo"><svg viewBox="0 0 1040 420" style="min-width:760px" role="img" aria-label="Una tabla de cuatro columnas (comprar, alquilar en la nube, código abierto, construir) y seis criterios en filas, cada celda con uno a cuatro puntos: rapidez para empezar, control sobre los datos, libertad para personalizar, costo inicial bajo, esfuerzo de mantenimiento bajo y madurez de las funciones. Alquilar saca puntaje alto en rapidez, mantenimiento y madurez, y bajo en control y libertad. Construir es el opuesto: máximo control y libertad, mínimo en rapidez, costo inicial y mantenimiento. Código abierto queda en el medio, con control y libertad altos y mantenimiento propio. Comprar se parece a código abierto pero con costo inicial alto. Una nota dice que los puntos son una guía para discutir y no una medida.">
+<defs><marker id="g203-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g203-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g203-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="290" y="14" width="175" height="40" rx="8" class="c-red"/>
+<text x="377.5" y="38.0" text-anchor="middle" class="t t-b">Comprar licencia</text>
+<rect x="475" y="14" width="175" height="40" rx="8" class="c-red"/>
+<text x="562.5" y="38.0" text-anchor="middle" class="t t-b">Alquilar en la nube</text>
+<rect x="660" y="14" width="175" height="40" rx="8" class="c-red"/>
+<text x="747.5" y="38.0" text-anchor="middle" class="t t-b">Código abierto</text>
+<rect x="845" y="14" width="175" height="40" rx="8" class="c-apl"/>
+<text x="932.5" y="38.0" text-anchor="middle" class="t t-b">Construir</text>
+<text x="20" y="96" class="t t-s t-b">Rapidez para empezar</text>
+<line x1="20" y1="110" x2="1020" y2="110" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="320" cy="90" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="350" cy="90" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="380" cy="90" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="410" cy="90" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="505" cy="90" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="535" cy="90" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="565" cy="90" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="595" cy="90" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="690" cy="90" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="720" cy="90" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="750" cy="90" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="780" cy="90" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="875" cy="90" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="905" cy="90" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="935" cy="90" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="965" cy="90" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<text x="20" y="144" class="t t-s t-b">Control sobre los datos</text>
+<line x1="20" y1="158" x2="1020" y2="158" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="320" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="350" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="380" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="410" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="505" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="535" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="565" cy="138" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="595" cy="138" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="690" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="720" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="750" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="780" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="875" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="905" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="935" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="965" cy="138" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="20" y="192" class="t t-s t-b">Libertad para personalizar</text>
+<line x1="20" y1="206" x2="1020" y2="206" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="320" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="350" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="380" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="410" cy="186" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="505" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="535" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="565" cy="186" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="595" cy="186" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="690" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="720" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="750" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="780" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="875" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="905" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="935" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="965" cy="186" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="20" y="240" class="t t-s t-b">Costo inicial bajo</text>
+<line x1="20" y1="254" x2="1020" y2="254" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="320" cy="234" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="350" cy="234" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="380" cy="234" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="410" cy="234" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="505" cy="234" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="535" cy="234" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="565" cy="234" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="595" cy="234" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="690" cy="234" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="720" cy="234" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="750" cy="234" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="780" cy="234" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="875" cy="234" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="905" cy="234" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="935" cy="234" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="965" cy="234" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<text x="20" y="288" class="t t-s t-b">Mantenimiento bajo</text>
+<line x1="20" y1="302" x2="1020" y2="302" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="320" cy="282" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="350" cy="282" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="380" cy="282" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="410" cy="282" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="505" cy="282" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="535" cy="282" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="565" cy="282" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="595" cy="282" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="690" cy="282" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="720" cy="282" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="750" cy="282" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="780" cy="282" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="875" cy="282" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="905" cy="282" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="935" cy="282" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="965" cy="282" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<text x="20" y="336" class="t t-s t-b">Madurez de las funciones</text>
+<line x1="20" y1="350" x2="1020" y2="350" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="320" cy="330" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="350" cy="330" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="380" cy="330" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="410" cy="330" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="505" cy="330" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="535" cy="330" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="565" cy="330" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="595" cy="330" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="690" cy="330" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="720" cy="330" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="750" cy="330" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="780" cy="330" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="875" cy="330" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="905" cy="330" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="935" cy="330" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="965" cy="330" r="9" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<text x="20" y="394" class="t t-s t-m">Los puntos son una guía para discutir y no una medida: cada empresa los reparte según su tamaño, su dinero y su gente.</text>
+</svg></div><figcaption><b>Cuatro caminos para tener un CRM.</b> Una tabla de cuatro columnas (comprar, alquilar en la nube, código abierto, construir) y seis criterios en filas, cada celda con uno a cuatro puntos: rapidez para empezar, control sobre los datos, libertad para personalizar, costo inicial bajo, esfuerzo de mantenimiento bajo y madurez de las funciones. Alquilar saca puntaje alto en rapidez, mantenimiento y madurez, y bajo en control y libertad. Construir es el opuesto: máximo control y libertad, mínimo en rapidez, costo inicial y mantenimiento. Código abierto queda en el medio, con control y libertad altos y mantenimiento propio. Comprar se parece a código abierto pero con costo inicial alto. Una nota dice que los puntos son una guía para discutir y no una medida.</figcaption></figure><div class="prose"><p>Cuatro preguntas ordenan la decisión. ¿Qué tan parecido es nuestro proceso al de cualquier empresa que vende? Si es muy parecido (captar, calificar, cotizar, cerrar), un CRM del mercado resuelve el 80 % y construir es un desperdicio. ¿Quién va a mantenerlo? Un sistema sin dueño envejece en meses. ¿Dónde pueden vivir los datos? Las leyes de protección de datos de cada país a veces lo deciden. Y ¿cuánto cuesta cambiar de opinión? Migrar de un CRM a otro es, como verás abajo, un proyecto en sí mismo.</p></div></section>
+<section><h2>Del proceso al sistema: configurar antes de programar</h2><div class="prose"><p>Elegido el sistema, la tentación es programarle lo que falta. El orden correcto es el inverso: <b>primero se escribe el proceso</b> (las etapas del embudo, quién califica, cuándo se pasa a Propuesta, qué cuenta como caso resuelto), <b>después se configura</b> el sistema con sus propias herramientas (etapas, campos, reglas, vistas, automatizaciones) y <b>solo al final se programa</b> lo que la configuración no alcanza.</p><p>Cada línea de código a la medida es una <b>deuda de personalizaciones</b> (<i>customization debt</i>): hay que probarla en cada actualización, la entiende solo quien la escribió y complica el cambio de proveedor. La pregunta que sirve para frenar una personalización es: «¿qué proceso cambiaría si no la tuviéramos?». Si la respuesta es «ninguno, solo sería más cómodo», se pospone.</p><p>En el CRM de Fibra Ejemplo, la regla «no se pasa a Propuesta sin factibilidad confirmada» es una configuración del proceso: un criterio de salida de etapa. En un CRM comercial se hace con una regla de validación; en el proyecto es una función de cinco líneas (el <a href="https://aaramirez.github.io/sistemas-crm/21-construir-un-crm.html" target="_blank" rel="noopener">capítulo 21</a> la desarma). Lo importante es que el proceso estaba escrito antes de la regla.</p></div></section>
+<section><h2>La migración: de la hoja de cálculo al CRM</h2><div class="prose"><p>Una <b>migración de datos</b> (<i>data migration</i>) es pasar la información de un sistema viejo al nuevo, y casi siempre sale mal por un motivo: se trata como un archivo que se sube una vez. En realidad es un programa que se escribe, se ensaya muchas veces y se corre al final. Sus pasos son seis:</p><ol class="steps"><li><span><b>Inventario de fuentes.</b> ¿Dónde vive hoy cada dato? En Fibra Ejemplo hay una hoja de ventas puerta a puerta, el sistema de la tienda y los correos de atención. Cada una tiene un dueño y una fecha de corte.</span></li><li><span><b>Mapeo de campos.</b> Cada columna vieja corresponde a un campo nuevo, a ninguno o a varios. La hoja tiene <code>nombre</code>, <code>telefono</code>, <code>correo</code>, <code>direccion</code>, <code>plan</code>, <code>fecha</code>, <code>vendedor</code> y <code>notas</code>. El CRM tiene contacto, oportunidad y dirección.</span></li><li><span><b>Limpieza.</b> La hoja está sucia a propósito y se arregla en el código, no a mano, para que sea repetible.</span></li><li><span><b>Carga en orden de dependencias.</b> Primero lo que no depende de nada y después lo que apunta a lo anterior.</span></li><li><span><b>Tabla de equivalencias</b> (<i>crosswalk</i>): para cada registro viejo, el identificador que recibió en el sistema nuevo. Sin ella no se puede repetir la carga sin duplicar, ni hablar con el ERP de un cliente cuyo número antes era otro.</span></li><li><span><b>Reconciliación</b> (<i>reconciliation</i>). Contar: cuántas filas entraron, cuántas se rechazaron y por qué, cuántas ya existían.</span></li></ol></div><figure class="fig fig-flujo" id="20-diagrama-4"><div class="lienzo"><svg viewBox="0 0 1040 400" style="min-width:760px" role="img" aria-label="De izquierda a derecha. La hoja de cálculo (64 filas) entra al programa de migración. Uno: se limpia cada fila (nombre en orden, celular y correo normalizados, plan, fecha y dirección). Dos: se descartan las filas repetidas dentro de la hoja (4). Tres: se consulta la tabla de equivalencias; si la fila ya fue migrada, se salta. Cuatro: se llama a POST /contactos, que busca antes de crear: 200 con el contacto que ya existe (44 filas, clientes que ya estaban en el CRM) o 201 con uno nuevo (16). Cinco: a los nuevos se les crea una oportunidad en etapa «Nuevo» con POST /oportunidades. Seis: se guarda en equivalencias.csv el resultado de cada fila. Una flecha de vuelta indica que una segunda corrida pasa por la tabla y no vuelve a crear nada. Si el CRM responde 403, la fila queda marcada como rechazada y se reintenta en la siguiente corrida.">
+<defs><marker id="g204-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g204-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g204-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="40" y="20" width="210" height="92" rx="8" class="c-fis"/>
+<text x="145.0" y="61.5" text-anchor="middle" class="t t-b">Hoja de cálculo</text>
+<text x="145.0" y="78.5" text-anchor="middle" class="t t-s">64 filas</text>
+<line x1="250" y1="66" x2="288" y2="66" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g204-red)"/>
+<rect x="290" y="20" width="210" height="92" rx="8" class="c-red"/>
+<text x="395.0" y="53.0" text-anchor="middle" class="t t-b">1 Limpiar</text>
+<text x="395.0" y="70.0" text-anchor="middle" class="t t-s">nombre, celular, correo,</text>
+<text x="395.0" y="87.0" text-anchor="middle" class="t t-s">plan, fecha, dirección</text>
+<line x1="500" y1="66" x2="538" y2="66" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g204-red)"/>
+<rect x="540" y="20" width="210" height="92" rx="8" class="c-red"/>
+<text x="645.0" y="53.0" text-anchor="middle" class="t t-b">2 Quitar repetidas</text>
+<text x="645.0" y="70.0" text-anchor="middle" class="t t-s">4 dentro de la hoja</text>
+<text x="645.0" y="87.0" text-anchor="middle" class="t t-s">quedan 60 personas</text>
+<line x1="750" y1="66" x2="788" y2="66" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g204-red)"/>
+<rect x="790" y="20" width="210" height="92" rx="8" class="c-tra"/>
+<text x="895.0" y="53.0" text-anchor="middle" class="t t-b">3 Tabla de equivalencias</text>
+<text x="895.0" y="70.0" text-anchor="middle" class="t t-s">¿ya se migró esta fila?</text>
+<text x="895.0" y="87.0" text-anchor="middle" class="t t-s">si sí, se salta</text>
+<path d="M895 112 V148 H145 V178" class="ln s-red" style="stroke-width:2.2;fill:none" marker-end="url(#g204-red)"/>
+<rect x="40" y="180" width="300" height="92" rx="8" class="c-apl"/>
+<text x="190.0" y="213.0" text-anchor="middle" class="t t-b">4 POST /contactos</text>
+<text x="190.0" y="230.0" text-anchor="middle" class="t t-s">busca antes de crear</text>
+<text x="190.0" y="247.0" text-anchor="middle" class="t t-s">200: ya existía (44) · 201: nuevo (16)</text>
+<line x1="340" y1="226" x2="368" y2="226" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g204-red)"/>
+<rect x="370" y="180" width="300" height="92" rx="8" class="c-apl"/>
+<text x="520.0" y="213.0" text-anchor="middle" class="t t-b">5 POST /oportunidades</text>
+<text x="520.0" y="230.0" text-anchor="middle" class="t t-s">etapa «Nuevo»</text>
+<text x="520.0" y="247.0" text-anchor="middle" class="t t-s">solo para los 16 nuevos</text>
+<line x1="670" y1="226" x2="698" y2="226" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g204-red)"/>
+<rect x="700" y="180" width="300" height="92" rx="8" class="c-fis"/>
+<text x="850.0" y="213.0" text-anchor="middle" class="t t-b">6 equivalencias.csv</text>
+<text x="850.0" y="230.0" text-anchor="middle" class="t t-s">la fila, el contacto y la</text>
+<text x="850.0" y="247.0" text-anchor="middle" class="t t-s">oportunidad que recibió</text>
+<path d="M850 272 V300 H950 V114" class="ln s-warm ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#g204-warm)"/>
+<text x="520" y="304" text-anchor="middle" class="t t-s k-warm">una segunda corrida pasa por la tabla y no vuelve a crear nada</text>
+<text x="520" y="350" text-anchor="middle" class="t t-s t-m">Si el CRM responde 403 (la zona no es del usuario), la fila queda «rechazada» y se reintenta en la siguiente corrida.</text>
+<text x="520" y="372" text-anchor="middle" class="t t-s t-b">Resultado de ejemplo: 64 filas → 60 personas → 44 ya existían y 16 nuevas → 16 oportunidades.</text>
+</svg></div><figcaption><b>La migración de la hoja vieja, paso a paso.</b> De izquierda a derecha. La hoja de cálculo (64 filas) entra al programa de migración. Uno: se limpia cada fila (nombre en orden, celular y correo normalizados, plan, fecha y dirección). Dos: se descartan las filas repetidas dentro de la hoja (4). Tres: se consulta la tabla de equivalencias; si la fila ya fue migrada, se salta. Cuatro: se llama a <code>POST /contactos</code>, que busca antes de crear: 200 con el contacto que ya existe (44 filas, clientes que ya estaban en el CRM) o 201 con uno nuevo (16). Cinco: a los nuevos se les crea una oportunidad en etapa «Nuevo» con <code>POST /oportunidades</code>. Seis: se guarda en <code>equivalencias.csv</code> el resultado de cada fila. Una flecha de vuelta indica que una segunda corrida pasa por la tabla y no vuelve a crear nada. Si el CRM responde 403, la fila queda marcada como rechazada y se reintenta en la siguiente corrida.</figcaption></figure><div class="prose"><h3>Limpiar: lo que hace el proyecto con la hoja</h3><p><b>Esta sección tiene código; si no programas, lee los dos primeros párrafos y salta al laboratorio.</b> Las filas de <code>datos/hoja_vieja.csv</code> traen todos los males del mundo real:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">nombre,telefono,correo,direccion,plan,fecha,vendedor,notas</span>
+<span class="ln">OCHOA IGNACIO,09 555 0362,ignacio.ochoa@ejemplo.com,Mz 14 Casa 224,200mb,2026-01-11,tadeo,</span>
+<span class="ln">norma ortiz ,(09) 555-1380,norma.ortiz@ejemplo.com,Mz 30 Casa 479,200mb,27/12/2025,Andres,pagó en efectivo</span>
+<span class="ln">IVÁN RAMOS,555-1369, IVAN.RAMOS@EJEMPLO.COM ,mza. 7 c/ 98 Las Acacias,h500,31/01/2026,tadeo,pidió voz</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Hay nombres en mayúsculas, en minúsculas con un espacio al final y con el apellido primero; el celular en seis formatos, algunos sin el <code>09</code> inicial; correos con espacios y en mayúsculas; el plan escrito de cuatro maneras (<code>h500</code>, <code>500mb</code>, <code>Hogar 500</code>, <code>500</code>); dos formatos de fecha; el vendedor como <code>Andres</code>, <code>andrés</code> o <code>andres</code>; y la dirección escrita de tres maneras. El programa <code>cap20/migrar.py</code> arregla cada una con una función pequeña, y <code>cap20/test_limpiar.py</code> las prueba. Una de las más interesantes es la del nombre invertido, porque no hay una regla universal: aquí se usa el correo para saber el orden.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def nombre_en_orden(nombre: str, correo: str) -&gt; str:</span>
+<span class="ln">    """'OCHOA IGNACIO' con el correo ignacio.ochoa@... es 'Ignacio Ochoa': el correo dice en qué orden va el nombre."""</span>
+<span class="ln">    limpio = " ".join(nombre.split()).title()</span>
+<span class="ln">    partes = limpio.split()</span>
+<span class="ln">    local = normalizar.correo(correo).split("@")[0].split(".")</span>
+<span class="ln">    sin = [normalizar.sin_tildes(p).lower() for p in partes]</span>
+<span class="ln">    if len(partes) == 2 and len(local) == 2 and sin == local[::-1] != local:</span>
+<span class="ln">        return f"{partes[1]} {partes[0]}"</span>
+<span class="ln">    return limpio</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Y la del celular de 7 dígitos (<code>555-1369</code>), que perdió su <code>09</code> inicial al teclearlo: se le agrega, y la suposición queda escrita en el código y en la documentación de la migración, porque es una decisión del negocio y no del programador. Lo que no se puede arreglar con una regla (un nombre sin correo y con el apellido primero) se deja como está y se anota para revisión humana.</p><h3>Buscar antes de crear, y recordar con la tabla de equivalencias</h3><p>Dos garantías hacen que la carga se pueda repetir. La primera es de la API, que ya conoces de los capítulos <a href="https://aaramirez.github.io/sistemas-crm/02-vista-360-e-integracion.html" target="_blank" rel="noopener">02</a> y <a href="https://aaramirez.github.io/sistemas-crm/03-prospectos.html" target="_blank" rel="noopener">03</a>: <code>POST /contactos</code> busca por correo y celular normalizados antes de crear, y devuelve <b>200</b> con el contacto que ya existe o <b>201</b> con el nuevo. La segunda es de la migración: una tabla <code>equivalencias.csv</code> con la clave de cada fila de la hoja (su correo, o su celular si no tiene correo) y el contacto y la oportunidad que recibió.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">if f_["clave"] in tabla and tabla[f_["clave"]]["resultado"] != "rechazada":</span>
+<span class="ln">    cuenta["ya_migradas"] += 1                      # la tabla de equivalencias lo recuerda: no se vuelve a crear</span>
+<span class="ln">    continue</span>
+<span class="ln">...</span>
+<span class="ln">r = httpx.post(f"{crm}/contactos", json={...}, headers=cabecera, timeout=5)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La primera garantía protege a las personas (no se crean dos Carmen); la segunda protege a las oportunidades (que no tienen una clave natural: crear dos para la misma persona sería posible sin ella). Juntas, repetir la carga no cambia nada. Es el mismo principio de <b>idempotencia</b> (<i>idempotency</i>) que el CRM aplica a los eventos del ERP en el <a href="https://aaramirez.github.io/sistemas-crm/07-de-la-venta-a-la-activacion.html" target="_blank" rel="noopener">capítulo 07</a>: hacer la misma operación dos veces deja el mismo resultado que hacerla una.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Migra la hoja vieja respetando las zonas</h3></div><p>Con el proyecto <code>crm-ejemplo</code> vas a migrar <code>datos/hoja_vieja.csv</code> al CRM por su API, primero con los permisos de un vendedor (que solo puede crear en su zona) y después con los del usuario de integración, y a comprobar que repetir la carga no duplica nada. Necesitas el proyecto instalado como explica el <a href="https://aaramirez.github.io/sistemas-crm/01-que-es-un-crm.html" target="_blank" rel="noopener">capítulo 01</a>, el entorno virtual activado y la terminal en la carpeta <code>crm-ejemplo</code>. Abre dos terminales: en la primera deja el CRM andando (después de cargar la base) y en la segunda corres la migración.</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.cargar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m crm.api</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En la segunda terminal:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap20.migrar --ensayo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap20.migrar --como tadeo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap20.ver tadeo berta octavio ciro</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap20.migrar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap20.migrar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap20.ver tadeo berta octavio ciro</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El primer comando es un <b>ensayo</b>: solo mira, no escribe nada. El segundo migra con los permisos de Tadeo, el vendedor de ACA-1. El tercero muestra cuántas oportunidades ve cada usuario. El cuarto migra lo que faltó con el usuario de integración (<code>nicolas</code>, por omisión). El quinto repite la carga y el último vuelve a contar. Al terminar queda <code>cap20/equivalencias.csv</code>: ábrelo con un editor de texto.</p><p><b>Qué observar:</b> el ensayo dice 64 filas, 4 repetidas dentro de la hoja, 44 personas que ya existían en el CRM (clientes que la hoja registraba y el CRM también) y 16 nuevas. Con los permisos de Tadeo se crean 11 y se <b>rechazan 5</b>: son casas de ACA-2, que no es su zona, y la API responde 403. Tadeo ve entonces 11 oportunidades de la hoja, Berta 0 y Ciro 11. La corrida con el usuario de integración crea las 5 que faltaban y salta las otras 55 porque la tabla las recuerda; la siguiente corrida salta las 60 y no crea nada: el total queda en 16 oportunidades de la hoja. Al final cada usuario ve lo suyo: Tadeo 11, Berta 5, Octavio 0 y Ciro las 16. La API respeta las mismas reglas que la pantalla. Una limitación honesta: la fecha de cada venta de la hoja (de 2025 y principios de 2026) no se puede conservar en la oportunidad, porque la API del proyecto pone la fecha de hoy al crearla; por eso la fecha original se guarda en la tabla de equivalencias. Decidir esto antes de migrar, no después, es parte de planear.</p></div><div class="prose"><h3>El orden de carga</h3><p>Lo último que decide una migración es el orden. Un registro que apunta a otro (una oportunidad que apunta a un contacto) no puede cargarse antes de que el otro exista, o queda huérfano o se rechaza. Esa columna que apunta a la fila de otra tabla se llama <b>llave foránea</b> (<i>foreign key</i>), y una base de datos real puede obligar a que la fila apuntada exista. El orden sale de las dependencias:</p></div><figure class="fig fig-esquema" id="20-diagrama-5"><div class="lienzo"><svg viewBox="0 0 1040 450" style="min-width:760px" role="img" aria-label="Un grafo de dependencias con siete tablas en tres columnas. En la primera, las que no dependen de nadie: usuarios (14 filas) y direcciones (933). En la segunda: cuentas (233), que apuntan a una dirección, y contactos (1.199), que apuntan a una cuenta si la tienen (235 sí y 964 son solo prospectos). En la tercera: oportunidades (1.198), que necesitan contacto, dirección y vendedor; actividades (6.480), que cuelgan de un contacto y a veces de una cuenta; y consentimientos (3.133), que cuelgan de un contacto. Las flechas van de la tabla que depende a la que necesita. Una nota dice que la base de ejemplo no declara llaves foráneas (columnas que apuntan a otra tabla) y carga en cualquier orden, pero un CRM real las exige y rechaza la fila huérfana.">
+<defs><marker id="g205-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g205-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g205-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="40" y="150" width="210" height="70" rx="8" class="c-fis"/>
+<text x="145.0" y="180.5" text-anchor="middle" class="t t-b">direcciones</text>
+<text x="145.0" y="197.5" text-anchor="middle" class="t t-s">933 filas</text>
+<rect x="40" y="310" width="210" height="70" rx="8" class="c-fis"/>
+<text x="145.0" y="340.5" text-anchor="middle" class="t t-b">usuarios</text>
+<text x="145.0" y="357.5" text-anchor="middle" class="t t-s">14 filas</text>
+<rect x="420" y="100" width="210" height="70" rx="8" class="c-red"/>
+<text x="525.0" y="130.5" text-anchor="middle" class="t t-b">cuentas</text>
+<text x="525.0" y="147.5" text-anchor="middle" class="t t-s">233 · apuntan a una dirección</text>
+<rect x="420" y="270" width="210" height="70" rx="8" class="c-red"/>
+<text x="525.0" y="300.5" text-anchor="middle" class="t t-b">contactos</text>
+<text x="525.0" y="317.5" text-anchor="middle" class="t t-s">1.199 · 235 con cuenta</text>
+<rect x="800" y="60" width="210" height="70" rx="8" class="c-apl"/>
+<text x="905.0" y="90.5" text-anchor="middle" class="t t-b">oportunidades</text>
+<text x="905.0" y="107.5" text-anchor="middle" class="t t-s">1.198 · contacto, dirección, vendedor</text>
+<rect x="800" y="190" width="210" height="70" rx="8" class="c-apl"/>
+<text x="905.0" y="220.5" text-anchor="middle" class="t t-b">actividades</text>
+<text x="905.0" y="237.5" text-anchor="middle" class="t t-s">6.480 · cuelgan de un contacto</text>
+<rect x="800" y="320" width="210" height="70" rx="8" class="c-apl"/>
+<text x="905.0" y="350.5" text-anchor="middle" class="t t-b">consentimientos</text>
+<text x="905.0" y="367.5" text-anchor="middle" class="t t-s">3.133 · cuelgan de un contacto</text>
+<line x1="420" y1="135" x2="252" y2="178" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g205-red)"/>
+<line x1="520" y1="270" x2="520" y2="172" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g205-red)"/>
+<line x1="800" y1="95" x2="632" y2="300" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g205-red)"/>
+<line x1="800" y1="225" x2="632" y2="308" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g205-red)"/>
+<line x1="800" y1="355" x2="632" y2="325" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g205-red)"/>
+<path d="M905 60 C 800 0, 400 0, 252 152" class="ln s-red ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#g205-red)"/>
+<line x1="800" y1="120" x2="252" y2="340" class="ln s-red ln-d" style="stroke-width:2.2" marker-end="url(#g205-red)"/>
+<text x="40" y="30" class="t t-xs t-b t-m">SIN DEPENDENCIAS</text>
+<text x="420" y="30" class="t t-xs t-b t-m">DEPENDEN DE UNA</text>
+<text x="800" y="30" class="t t-xs t-b t-m">DEPENDEN DE VARIAS</text>
+<text x="20" y="420" class="t t-s t-m">Cada flecha apunta a lo que la tabla necesita: se carga primero lo apuntado. La base de ejemplo no declara llaves foráneas;</text>
+<text x="20" y="438" class="t t-s t-m">un CRM real las exige y rechaza la fila huérfana.</text>
+</svg></div><figcaption><b>Quién necesita a quién.</b> Un grafo de dependencias con siete tablas en tres columnas. En la primera, las que no dependen de nadie: usuarios (14 filas) y direcciones (933). En la segunda: cuentas (233), que apuntan a una dirección, y contactos (1.199), que apuntan a una cuenta si la tienen (235 sí y 964 son solo prospectos). En la tercera: oportunidades (1.198), que necesitan contacto, dirección y vendedor; actividades (6.480), que cuelgan de un contacto y a veces de una cuenta; y consentimientos (3.133), que cuelgan de un contacto. Las flechas van de la tabla que depende a la que necesita. Una nota dice que la base de ejemplo no declara llaves foráneas y carga en cualquier orden, pero un CRM real las exige y rechaza la fila huérfana.</figcaption></figure><div class="lab" id="20-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ordena la carga</h3></div><p class="hint">Siete tablas de la migración (usuarios, direcciones, cuentas, contactos, oportunidades, actividades y consentimientos) con las filas reales del proyecto. Muévelas con las flechas para ponerlas en un orden, corre la carga y mira cuántas filas entran y cuántas se rechazan por apuntar a algo que todavía no existe.</p><style>
+[id="20-lab-2"] .c20l2-l{list-style:none;margin:6px 0;padding:0}
+[id="20-lab-2"] .c20l2-l li{display:grid;grid-template-columns:2rem 1fr auto;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 8px;margin:4px 0;font:500 .86rem var(--f-display)}
+[id="20-lab-2"] .c20l2-l li b{font-variant-numeric:tabular-nums;color:var(--muted)}
+[id="20-lab-2"] .c20l2-l .sub{display:block;color:var(--muted);font-size:.74rem}
+[id="20-lab-2"] .c20l2-l button{padding:2px 8px}
+[id="20-lab-2"] .c20l2-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:3px;display:flex}
+[id="20-lab-2"] .c20l2-bar i{display:block;height:100%}
+[id="20-lab-2"] .c20l2-bar .a{background:var(--accent)}
+[id="20-lab-2"] .c20l2-bar .r{background:var(--warm)}
+[id="20-lab-2"] .c20l2-r{font-variant-numeric:tabular-nums;font-size:.78rem;text-align:right;min-width:9.5rem}
+</style>
+<div class="btns"><button type="button" class="primary" id="c20l2-go">Cargar en este orden</button><button type="button" id="c20l2-ok">Mostrar un orden válido</button><button type="button" id="c20l2-rei">Orden de partida</button></div>
+<ol class="c20l2-l" id="c20l2-l"></ol>
+<div class="readout texto" id="c20l2-out" aria-live="polite"></div>
+<p class="hint">Las filas son las de los CSV del proyecto (14 usuarios, 933 direcciones, 233 cuentas, 1.199 contactos, 1.198 oportunidades, 6.480 actividades y 3.133 consentimientos). Una fila se rechaza si apunta a algo que todavía no se cargó: una oportunidad apunta a un contacto, una dirección, un vendedor y a veces una cuenta; un contacto, a veces, a una cuenta. La base de ejemplo no declara llaves foráneas (<i>foreign keys</i>: columnas que apuntan a una fila de otra tabla y que la base obliga a que exista) y aceptaría igual la fila huérfana; un CRM real las exige. El laboratorio no encadena los rechazos (una oportunidad cuyo contacto se rechazó también fallaría).</p></div></section>
+<section><h2>Pruebas, ensayo general y el corte</h2><div class="prose"><p>Una migración se ensaya sobre una <b>copia</b> del sistema nuevo, tantas veces como haga falta, y cada ensayo mide lo mismo: cuántas filas entraron, cuántas se rechazaron y por qué, y qué muestra de registros se ve igual en el sistema viejo y en el nuevo. Un ensayo que falla no es un fracaso: es la razón de ensayar. Antes del corte hay tres cosas:</p><ul><li><b>El ensayo general</b> (<i>dress rehearsal</i>): una corrida completa, con las mismas personas, en el mismo orden y con el mismo reloj que tendrá el día real, para saber cuánto dura de verdad.</li><li><b>El congelamiento</b> (<i>freeze</i>): desde cierta hora nadie edita en el sistema viejo, o lo que se edite se anota aparte, para que no queden cambios sin migrar.</li><li><b>El plan de vuelta atrás</b> (<i>rollback</i>): qué se hace si al día siguiente se descubre un error grave. Con una tabla de equivalencias, volver atrás es borrar solo lo que la tabla marca como creado por la migración (las filas con <code>resultado = nueva</code>) y repetir. Ojo: la tabla también lista las 44 filas <code>ya_existia</code>, que son clientes reales del CRM, y esas no se borran nunca. El proyecto no trae esa ruta de vuelta atrás: su API no tiene borrado, así que en la práctica se restaura la copia.</li></ul><p>El <b>corte</b> (<i>cutover</i>) es el momento en que el sistema nuevo pasa a ser el oficial. Puede ser <b>de una vez</b> (<i>big bang</i>): todos pasan el mismo día; es más limpio y más arriesgado. O <b>por equipos</b> (<i>phased</i>): primero un equipo piloto y después los demás. En Fibra Ejemplo, el corte natural es por zona: primero Tadeo (ACA-1), después Berta (ACA-2) y por último Octavio y los barrios sin red. La corrida del paso anterior, primero como Tadeo y después con el usuario de integración, es exactamente ese corte en miniatura.</p></div><figure class="fig fig-esquema" id="20-diagrama-6"><div class="lienzo"><svg viewBox="0 0 1040 340" style="min-width:760px" role="img" aria-label="Una línea de tiempo de seis semanas. Semanas 1 y 2: dos ensayos sobre una copia, con la lista de problemas que sale de cada uno (nombres invertidos, celulares sin el 09, direcciones que no existen). Semana 3: corregir y ensayar otra vez; la tasa de filas rechazadas baja de un ensayo a otro. Semana 4: el ensayo general, con cronómetro. Semana 5, viernes: se congela la hoja vieja; sábado: el corte de la zona ACA-1, y el lunes los vendedores trabajan en el CRM. Semana 6: ACA-2 y los barrios sin red, y se mantiene la hoja de solo lectura durante un mes. Debajo, una franja marca la ventana de vuelta atrás, que se cierra cuando la reconciliación coincide.">
+<defs><marker id="g206-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g206-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g206-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="98" y="24" text-anchor="middle" class="t t-s t-b">Semana 1</text>
+<rect x="20" y="36" width="156" height="100" rx="8" class="c-red"/>
+<text x="98.0" y="73.0" text-anchor="middle" class="t t-b">Primer ensayo</text>
+<text x="98.0" y="90.0" text-anchor="middle" class="t t-s">sobre una copia</text>
+<text x="98.0" y="107.0" text-anchor="middle" class="t t-s">lista de problemas</text>
+<line x1="176" y1="86" x2="186" y2="86" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g206-red)"/>
+<text x="266" y="24" text-anchor="middle" class="t t-s t-b">Semana 2</text>
+<rect x="188" y="36" width="156" height="100" rx="8" class="c-red"/>
+<text x="266.0" y="73.0" text-anchor="middle" class="t t-b">Segundo ensayo</text>
+<text x="266.0" y="90.0" text-anchor="middle" class="t t-s">nombres invertidos,</text>
+<text x="266.0" y="107.0" text-anchor="middle" class="t t-s">celulares sin 09</text>
+<line x1="344" y1="86" x2="354" y2="86" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g206-red)"/>
+<text x="434" y="24" text-anchor="middle" class="t t-s t-b">Semana 3</text>
+<rect x="356" y="36" width="156" height="100" rx="8" class="c-red"/>
+<text x="434.0" y="73.0" text-anchor="middle" class="t t-b">Se corrige</text>
+<text x="434.0" y="90.0" text-anchor="middle" class="t t-s">y se ensaya otra vez</text>
+<text x="434.0" y="107.0" text-anchor="middle" class="t t-s">bajan los rechazos</text>
+<line x1="512" y1="86" x2="522" y2="86" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g206-red)"/>
+<text x="602" y="24" text-anchor="middle" class="t t-s t-b">Semana 4</text>
+<rect x="524" y="36" width="156" height="100" rx="8" class="c-tra"/>
+<text x="602.0" y="81.5" text-anchor="middle" class="t t-b">Ensayo general</text>
+<text x="602.0" y="98.5" text-anchor="middle" class="t t-s">con cronómetro</text>
+<line x1="680" y1="86" x2="690" y2="86" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g206-red)"/>
+<text x="770" y="24" text-anchor="middle" class="t t-s t-b">Semana 5</text>
+<rect x="692" y="36" width="156" height="100" rx="8" class="c-apl"/>
+<text x="770.0" y="81.5" text-anchor="middle" class="t t-b">Vie: se congela la hoja</text>
+<text x="770.0" y="98.5" text-anchor="middle" class="t t-s">Sáb: corte de ACA-1</text>
+<line x1="848" y1="86" x2="858" y2="86" class="ln s-red" style="stroke-width:1.6" marker-end="url(#g206-red)"/>
+<text x="938" y="24" text-anchor="middle" class="t t-s t-b">Semana 6</text>
+<rect x="860" y="36" width="156" height="100" rx="8" class="c-apl"/>
+<text x="938.0" y="73.0" text-anchor="middle" class="t t-b">ACA-2 y los barrios</text>
+<text x="938.0" y="90.0" text-anchor="middle" class="t t-s">sin red; la hoja queda</text>
+<text x="938.0" y="107.0" text-anchor="middle" class="t t-s">de solo lectura</text>
+<rect x="20" y="180" width="1000" height="34" rx="8" class="c-fis"/>
+<text x="520.0" y="201.0" text-anchor="middle" class="t t-b">Ventana de vuelta atrás: se cierra cuando la reconciliación coincide</text>
+<text x="20" y="248" class="t t-s t-m">Reconciliación: filas que entraron + filas rechazadas = filas de la hoja; y una muestra se ve igual en el sistema viejo y en el nuevo.</text>
+<text x="20" y="272" class="t t-s t-m">Con la tabla de equivalencias, volver atrás es borrar lo que ella dice y repetir.</text>
+</svg></div><figcaption><b>Ensayos, congelamiento y corte.</b> Una línea de tiempo de seis semanas. Semanas 1 y 2: dos ensayos sobre una copia, con la lista de problemas que sale de cada uno (nombres invertidos, celulares sin el 09, direcciones que no existen). Semana 3: corregir y ensayar otra vez; la tasa de filas rechazadas baja de un ensayo a otro. Semana 4: el ensayo general, con cronómetro. Semana 5, viernes: se congela la hoja vieja; sábado: el corte de la zona ACA-1, y el lunes los vendedores trabajan en el CRM. Semana 6: ACA-2 y los barrios sin red, y se mantiene la hoja de solo lectura durante un mes. Debajo, una franja marca la ventana de vuelta atrás, que se cierra cuando la reconciliación coincide.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Rompe los permisos y mira qué pruebas lo notan</h3></div><p>Las reglas de zona están protegidas por pruebas (<code>tests/test_permisos.py</code>). Para sentir qué protege cada prueba, vas a romper a propósito la función que limita al vendedor a su zona y a ver cuáles fallan. Desde la carpeta <code>crm-ejemplo</code>, con el entorno virtual activado:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m pytest tests/test_permisos.py -q</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Ahora abre <code>crm/permisos.py</code> y agrega <code>return None</code> como <b>primera línea</b> de la función <code>zonas</code> (arriba de la línea <code>if usuario["rol"] != "vendedor" ...</code>). Guarda y corre otra vez:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m pytest tests/test_permisos.py -q</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Cuando termines, deshaz el cambio (borra esa línea) y vuelve a correr las pruebas: deben pasar las nueve.</p><p><b>Qué observar:</b> con el cambio, 4 de las 9 pruebas fallan y las otras 5 pasan: <code>test_el_vendedor_ve_solo_su_zona</code>, <code>test_un_vendedor_no_abre_la_oportunidad_de_otra_zona</code>, <code>test_un_vendedor_no_crea_en_otra_zona</code> y <code>test_la_matriz_de_permisos</code>. Las cinco que no notan nada miran otros niveles: el 401 sin cabecera, que el gerente y marketing ven todo, el 403 de marketing al escribir, el 403 de soporte al vendedor y el de los webhooks. Una sola línea de código dejó a todos los vendedores ver todas las zonas y el programa no se quejó: solo las pruebas lo hicieron. Por eso los permisos se prueban con la misma seriedad que las ventas.</p></div></section>
+<section><h2>La adopción y el gobierno</h2><div class="prose"><p>Un CRM perfecto que nadie usa es una hoja de cálculo cara. La <b>adopción</b> (<i>adoption</i>) es que la gente lo use todos los días, y se decide en tres frentes que no son técnicos:</p><ul><li><b>Capacitación para el trabajo, no para el menú.</b> Se enseña «cómo atiendo a un prospecto que llegó por WhatsApp», con casos reales de Las Acacias, y no «dónde está el botón de crear».</li><li><b>Menos campos obligatorios.</b> Cada campo obligatorio es un minuto del vendedor y un dato falso cuando el vendedor tiene prisa. Se exigen solo los que alguien usa (la fuente, la zona, el contacto) y el resto se llena con lo que el sistema ya sabe.</li><li><b>Medir el uso.</b> Cuántos prospectos se crean en el CRM y cuántos siguen llegando por la hoja; cuántas actividades se registran por vendedor; cuánto tarda el primer contacto. Es un indicador, no un castigo.</li></ul><p>El <b>gobierno</b> (<i>governance</i>) es quién decide los cambios al sistema. Sin él, cada jefe pide un campo y el CRM se llena de cien campos que nadie recuerda para qué sirven. Funciona un comité chico (Nicolás, Mariana, Ciro y un vendedor) que se reúne cada mes con tres reglas: un campo nuevo necesita un dueño, un uso y una fecha de revisión; un campo que nadie usa en seis meses se retira; y un permiso se pide con su motivo y se revisa cada año.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región migró sus ventas a un CRM nuevo con una carga hecha en una noche: se subió el archivo de la hoja, el sistema dio «éxito» y el lunes los vendedores empezaron a trabajar. A las dos semanas apareció el problema: cientos de clientes estaban duplicados, porque la hoja los tenía con el celular en dos formatos y el sistema nuevo no normalizaba antes de comparar. Además, los vendedores de una zona veían a los clientes de otra, porque el rol «vendedor» se había copiado de un ambiente de pruebas. Corregirlo costó un mes de trabajo manual y una disculpa a los clientes que recibieron dos avisos. En la siguiente migración, la del módulo de órdenes, el mismo equipo ensayó cuatro veces sobre una copia, guardó una tabla de equivalencias, y pasó por zonas. La lección: el éxito de una carga no es que termine, sino que se pueda repetir y que se pueda probar.</p></div><div class="ml"><b>En la práctica</b><p>En otra empresa se ve igual. Una empresa de paneles solares migra sus cotizaciones de una hoja y debe decidir si el instalador de una ciudad ve las cotizaciones de otra; una aseguradora distingue lo que ve un agente (sus pólizas) de lo que ve el área de siniestros (los reclamos de todos); una academia de cursos migra sus alumnos de tres plataformas y descubre al mismo estudiante con tres correos; una mueblería elige entre alquilar un CRM y usar el módulo que ya trae su ERP. Las cuatro preguntas (quién ve, de dónde sale, en qué orden se carga y cómo se repite) son las mismas.</p></div><div class="prose"><p>Lo que te llevas: <b>privado por omisión y abierto por regla; una migración es un programa que se ensaya varias veces, no un archivo que se sube una vez.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre un permiso de objeto, de registro y de campo? Da un ejemplo de cada uno.</summary><p>El de objeto dice si un rol puede leer o escribir un tipo de registro (oportunidades); el de registro, cuáles de ellos puede ver (solo los de su zona); el de campo, qué columnas de un registro que sí ve puede leer o cambiar (solo <code>riesgo_abandono</code>, <code>segmento</code>, <code>rfm</code>, <code>clv</code>, <code>riesgo_mora</code> y <code>reincidente</code> de una cuenta).</p></details><details><summary>¿Por qué un vendedor que pide una oportunidad de otra zona recibe 404 y no 403?</summary><p>Porque el 403 confirma que el registro existe; el 404 no distingue lo que no existe de lo que no se puede ver, y así no se le da información a quien explora. (Buscar antes de crear sí filtra existencia: es un límite aceptado.)</p></details><details><summary>¿Por qué el usuario del ERP (<code>svc-erp</code>) tiene un rol propio, <code>erp</code>, con solo el permiso <code>eventos:escribir</code>?</summary><p>Por el mínimo privilegio: si su clave se filtra, lo peor que puede pasar es que alguien mande estados falsos, no que se lleve la cartera de clientes.</p></details><details><summary>¿Cuándo conviene construir un CRM en lugar de alquilar uno?</summary><p>Cuando el proceso es muy distinto del de cualquier empresa que vende, los datos no pueden salir de la empresa, y hay un equipo que lo mantenga durante años. Si el proceso es parecido al de otras empresas, un CRM del mercado cubre casi todo.</p></details><details><summary>Una migración se corre dos veces por error. ¿Qué evita que Carmen quede duplicada?</summary><p>Dos cosas: el CRM busca por correo y celular normalizados antes de crear (200 con el contacto existente), y la tabla de equivalencias recuerda qué filas ya se migraron.</p></details><details><summary>¿Qué pasa si cargas las oportunidades antes que los contactos en un CRM con llaves foráneas?</summary><p>Las oportunidades apuntan a contactos que todavía no existen y se rechazan (o quedan huérfanas). El orden de carga sale de las dependencias: primero lo que no depende de nada.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es OpenID Connect y qué diferencia hay entre autenticación y autorización?<small>Pista: busca «OpenID Connect autenticación autorización».</small></li><li>¿Qué son SAML y SCIM, y por qué un CRM con SSO sigue necesitando dar de alta y de baja a los usuarios?<small>Pista: busca «SCIM provisioning usuarios».</small></li><li>¿Qué es una escalada de privilegios (<i>privilege escalation</i>) y qué configuración de roles mal pensada permitiría una en un CRM?<small>Pista: busca «privilege escalation vulnerability examples».</small></li><li>Al borrar un contacto que tiene oportunidades, ¿qué diferencia hay entre <code>ON DELETE CASCADE</code>, <code>ON DELETE SET NULL</code> y <code>ON DELETE RESTRICT</code>, y cuál elegirías para el CRM?<small>Pista: busca «SQLite foreign key actions ON DELETE».</small></li><li>¿Qué es el costo total de propiedad (<i>TCO</i>) de un software y qué costos se olvidan al comparar «alquilar» contra «construir»?<small>Pista: busca «total cost of ownership software».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.odoo.com/documentation/18.0/developer/reference/backend/security.html" target="_blank" rel="noopener">Seguridad en Odoo: derechos de acceso, reglas de registro y permisos de campo (inglés) <small>referencia</small></a><a class="vid" href="https://www.odoo.com/documentation/18.0/applications/general/users/access_rights.html" target="_blank" rel="noopener">Derechos de acceso en Odoo (inglés) <small>lectura</small></a><a class="vid" href="https://www.odoo.com/documentation/18.0/applications/essentials/export_import_data.html" target="_blank" rel="noopener">Importar y exportar datos en Odoo (inglés) <small>lectura</small></a><a class="vid" href="https://owasp.org/Top10/A01_2021-Broken_Access_Control/" target="_blank" rel="noopener">OWASP: control de acceso roto, el primer riesgo del Top 10 (inglés) <small>lectura</small></a><a class="vid" href="https://www.sqlite.org/foreignkeys.html" target="_blank" rel="noopener">SQLite: llaves foráneas (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="20-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const O=[{"op":"OP-10927","z":"ACA-1","v":"tadeo","e":"Propuesta","m":57.0,"n":"Leandro Pineda","c":"(09) 555-1185"},{"op":"OP-10942","z":"ACA-1","v":"tadeo","e":"Propuesta","m":57.0,"n":"Walter Ochoa","c":"(09) 555-1210"},{"op":"OP-10952","z":"ACA-1","v":"tadeo","e":"Propuesta","m":30.0,"n":"Bruno Delgado","c":"(09) 555-1196"},{"op":"OP-10961","z":"ACA-1","v":"tadeo","e":"Propuesta","m":57.0,"n":"Ignacio Pacheco","c":"(09) 555-1198"},{"op":"OP-10966","z":"ACA-1","v":"tadeo","e":"Propuesta","m":37.0,"n":"Karina Zapata","c":"(09) 555-1208"},{"op":"OP-10968","z":"ACA-1","v":"tadeo","e":"Propuesta","m":45.0,"n":"Cristina Llanos","c":"(09) 555-1186"},{"op":"OP-10987","z":"ACA-1","v":"tadeo","e":"Factibilidad confirmada","m":45.0,"n":"Leandro Yáñez","c":""},{"op":"OP-10954","z":"ACA-1","v":"andres","e":"Propuesta","m":57.0,"n":"Gustavo Pineda","c":"(09) 555-1197"},{"op":"OP-10991","z":"ACA-1","v":"andres","e":"Propuesta","m":57.0,"n":"Pablo Ortiz","c":"(09) 555-1206"},{"op":"OP-10881","z":"ACA-1","v":"gloria","e":"Propuesta","m":1120.0,"n":"Administrador Torre Acacias","c":"(09) 555-1350"},{"op":"OP-10899","z":"ACA-2","v":"berta","e":"Propuesta","m":65.0,"n":"Ignacio Delgado","c":"(09) 555-1202"},{"op":"OP-10926","z":"ACA-2","v":"berta","e":"Propuesta","m":42.0,"n":"Pablo Galarza","c":"(09) 555-1203"},{"op":"OP-10930","z":"ACA-2","v":"berta","e":"Propuesta","m":52.0,"n":"Zoila Toledo","c":"(09) 555-1188"},{"op":"OP-10933","z":"ACA-2","v":"berta","e":"Propuesta","m":30.0,"n":"Bernardo Falcón","c":"(09) 555-1184"},{"op":"OP-10946","z":"ACA-2","v":"berta","e":"Propuesta","m":57.0,"n":"Alberto Urbina","c":"(09) 555-1187"},{"op":"OP-10978","z":"ACA-2","v":"berta","e":"Propuesta","m":42.0,"n":"Magdalena Espinoza","c":"(09) 555-1195"},{"op":"OP-10979","z":"ACA-2","v":"berta","e":"Propuesta","m":52.0,"n":"Bruno Echeverría","c":"(09) 555-1207"},{"op":"OP-11060","z":"ACA-2","v":"andres","e":"Factibilidad confirmada","m":30.0,"n":"Alicia Cabrera","c":"(09) 555-1076"},{"op":"OP-11137","z":"ACA-2","v":"andres","e":"Factibilidad confirmada","m":45.0,"n":"Verónica Uribe","c":"(09) 555-1072"},{"op":"OP-10129","z":"ROB","v":"octavio","e":"Nuevo","m":65.0,"n":"Bernardo Benítez","c":"(09) 555-1218"},{"op":"OP-10169","z":"ROB","v":"octavio","e":"Nuevo","m":45.0,"n":"Bruno Navarro","c":"(09) 555-1298"},{"op":"OP-10178","z":"ROB","v":"octavio","e":"Nuevo","m":30.0,"n":"Fátima Zapata","c":"(09) 555-1295"},{"op":"OP-10133","z":"SOL","v":"octavio","e":"Nuevo","m":45.0,"n":"Tania Maldonado","c":"(09) 555-1328"},{"op":"OP-10233","z":"MIR","v":"octavio","e":"Nuevo","m":45.0,"n":"Tania Cedeño","c":"(09) 555-1343"}];
+  const U=[['tadeo','Tadeo, vendedor (ACA-1)','vendedor',['ACA-1']],['berta','Berta, vendedora (ACA-2)','vendedor',['ACA-2']],['octavio','Octavio, vendedor (ROB, SOL, MIR)','vendedor',['ROB','SOL','MIR']],['mariana','Mariana, marketing','marketing',null],['lucia','Lucía, soporte','soporte',null],['ciro','Ciro, gerente comercial','gerente',null]];
+  const NIV=[['ninguna','ninguna'],['propias','solo las propias'],['zona','las de su zona'],['todas','todas']];
+  const CEL=[['completo','completo'],['mascara','enmascarado'],['oculto','oculto']];
+  const INI={vendedor:{ve:'todas',ed:'zona',cel:'completo',ex:'si'},gerente:{ve:'todas',ed:'todas',cel:'completo',ex:'si'},marketing:{ve:'todas',ed:'todas',cel:'completo',ex:'no'},soporte:{ve:'todas',ed:'ninguna',cel:'completo',ex:'si'}};
+  let CF=JSON.parse(JSON.stringify(INI));
+  const ROLES=['vendedor','gerente','marketing','soporte'];
+  function opts(l,v){return l.map(o=>'<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+o[1]+'</option>').join('');}
+  function tabla(){
+    q('#c20l1-cf').innerHTML=ROLES.map(r=>'<tr><td><b>'+r+'</b></td><td><select data-r="'+r+'" data-k="ve">'+opts(NIV,CF[r].ve)+'</select></td><td><select data-r="'+r+'" data-k="ed">'+opts(NIV,CF[r].ed)+'</select></td><td><select data-r="'+r+'" data-k="cel">'+opts(CEL,CF[r].cel)+'</select></td><td><select data-r="'+r+'" data-k="ex">'+opts([['no','no'],['si','sí']],CF[r].ex)+'</select></td></tr>').join('');
+    q('#c20l1-cf').querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{CF[s.dataset.r][s.dataset.k]=s.value;pintar();}));
+  }
+  function regla(n,u,o){return n==='todas'||(n==='zona'&&(!u[3]||u[3].indexOf(o.z)>=0))||(n==='propias'&&o.v===u[0]);}
+  function nivelNum(n){return {ninguna:0,propias:1,zona:2,todas:3}[n];}
+  function pintar(){
+    const u=U.find(x=>x[0]===q('#c20l1-u').value),c=CF[u[2]];
+    const vis=O.filter(o=>regla(c.ve,u,o));
+    q('#c20l1-tb').innerHTML=vis.length?vis.map(o=>{
+      const ed=regla(c.ed,u,o),cel=c.cel==='completo'?(o.c||'—'):(c.cel==='mascara'?(o.c?o.c.slice(0,11)+'•••':'—'):'—');
+      return '<tr><td>'+o.op+'</td><td>'+o.z+'</td><td>'+o.v+'</td><td>'+o.n+'</td><td>'+cel+'</td><td class="n">'+o.m.toFixed(0)+'</td><td>'+(ed?'<span class="c20l1-e">ver y editar</span>':'<span class="c20l1-l">solo ver</span>')+'</td></tr>';
+    }).join(''):'<tr><td colspan="7" class="c20l1-l">No ve ninguna oportunidad.</td></tr>';
+    const v=CF.vendedor,g=CF.gerente,m=CF.marketing,s=CF.soporte;
+    const chk=[
+      ['Solo el gerente puede exportar',ROLES.every(r=>r==='gerente'||CF[r].ex==='no')],
+      ['El vendedor no ve más allá de su zona',nivelNum(v.ve)<=2],
+      ['El vendedor puede trabajar: ve y edita al menos sus propias',nivelNum(v.ve)>=1&&nivelNum(v.ed)>=1&&nivelNum(v.ed)<=nivelNum(v.ve)],
+      ['Marketing ve todas y no edita',m.ve==='todas'&&m.ed==='ninguna'],
+      ['Soporte no ve oportunidades (atiende casos)',s.ve==='ninguna'&&s.ed==='ninguna'],
+      ['El gerente ve y edita todas, y puede exportar',g.ve==='todas'&&g.ed==='todas'&&g.ex==='si']
+    ];
+    q('#c20l1-out').innerHTML='<b>'+u[1]+' ve '+vis.length+' de 24 oportunidades.</b> '+
+      (c.ex==='si'?'Puede exportar: se llevaría '+vis.length+' filas'+(c.cel==='completo'?' con el celular del cliente':(c.cel==='mascara'?' con el celular enmascarado':' sin el celular'))+'.':'No puede exportar.')+
+      '<ul class="c20l1-ck">'+chk.map(k=>'<li class="'+(k[1]?'ok':'no')+'">'+(k[1]?'✓ ':'✗ ')+k[0]+'</li>').join('')+'</ul>'+
+      (chk.every(k=>k[1])?'<b>Configuración lista:</b> cada rol ve y edita lo que su trabajo necesita y solo el gerente se puede llevar la cartera.':'<span class="warn">Aún hay un hueco: arregla lo marcado con ✗ sin quitarle a nadie lo que necesita para trabajar.</span>');
+  }
+  q('#c20l1-u').innerHTML=U.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');
+  q('#c20l1-u').addEventListener('change',pintar);
+  q('#c20l1-rei').onclick=()=>{CF=JSON.parse(JSON.stringify(INI));tabla();pintar();};
+  tabla();pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="20-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const D={"usuarios":{"n":14,"dep":{}},"direcciones":{"n":933,"dep":{}},"cuentas":{"n":233,"dep":{"direcciones":233}},"contactos":{"n":1199,"dep":{"cuentas":235}},"oportunidades":{"n":1198,"dep":{"contactos":1198,"direcciones":1198,"usuarios":1172,"cuentas":257,"contactos,direcciones":1198,"contactos,usuarios":1198,"contactos,cuentas":1198,"direcciones,usuarios":1198,"cuentas,direcciones":1198,"cuentas,usuarios":1197,"contactos,direcciones,usuarios":1198,"contactos,cuentas,direcciones":1198,"contactos,cuentas,usuarios":1198,"cuentas,direcciones,usuarios":1198,"contactos,cuentas,direcciones,usuarios":1198}},"actividades":{"n":6480,"dep":{"contactos":6480,"cuentas":3780,"contactos,cuentas":6480}},"consentimientos":{"n":3133,"dep":{"contactos":3133}}};
+  const INI=['oportunidades','actividades','consentimientos','contactos','cuentas','usuarios','direcciones'];
+  const DEP={usuarios:[],direcciones:[],cuentas:['direcciones'],contactos:['cuentas'],oportunidades:['contactos','direcciones','usuarios','cuentas'],actividades:['contactos','cuentas'],consentimientos:['contactos']};
+  const OK=['usuarios','direcciones','cuentas','contactos','oportunidades','actividades','consentimientos'];
+  let ord=INI.slice(),res=null;
+  const f=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  function lista(){
+    q('#c20l2-l').innerHTML=ord.map((t,i)=>{
+      const r=res&&res[t];
+      return '<li><b>'+(i+1)+'</b><div>'+t+'<span class="sub">'+f(D[t].n)+' filas · necesita: '+(DEP[t].join(', ')||'nada')+'</span>'+(r?'<div class="c20l2-bar"><i class="a" style="width:'+(100*(D[t].n-r.rech)/D[t].n)+'%"></i><i class="r" style="width:'+(100*r.rech/D[t].n)+'%"></i></div>':'')+'</div><div>'+(r?'<div class="c20l2-r">'+f(D[t].n-r.rech)+' entran'+(r.rech?'<br><span class="warn">'+f(r.rech)+' rechazadas</span>':'')+'</div>':'')+'<button type="button" data-i="'+i+'" data-d="-1" aria-label="Subir '+t+'">↑</button><button type="button" data-i="'+i+'" data-d="1" aria-label="Bajar '+t+'">↓</button></div></li>';
+    }).join('');
+    q('#c20l2-l').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,j=i+ +b.dataset.d;if(j<0||j>=ord.length)return;
+      const x=ord[i];ord[i]=ord[j];ord[j]=x;res=null;lista();q('#c20l2-out').innerHTML='Cambia el orden y pulsa «Cargar en este orden».';
+    });
+  }
+  function cargar(){
+    res={};const cargadas=[];let rech=0,tot=0;
+    ord.forEach(t=>{
+      const faltan=DEP[t].filter(p=>cargadas.indexOf(p)<0).sort();
+      let r=0;
+      if(faltan.length){r=D[t].dep[faltan.join(',')]||0;}
+      res[t]={rech:r};rech+=r;tot+=D[t].n;cargadas.push(t);
+    });
+    lista();
+    const malas=ord.filter(t=>res[t].rech>0);
+    q('#c20l2-out').innerHTML='<span><b>Entran '+f(tot-rech)+' de '+f(tot)+' filas.</b> '+(rech?'<span class="warn">Se rechazan '+f(rech)+' filas</span> (de '+malas.join(', ')+'): apuntaban a algo que todavía no existía. Mueve primero lo que no depende de nada.':'No se rechaza ninguna: cada tabla llegó después de las que necesita. Hay más de un orden válido; lo que importa es que las flechas del diagrama apunten siempre hacia atrás.')+'</span>';
+  }
+  q('#c20l2-go').onclick=cargar;
+  q('#c20l2-ok').onclick=()=>{ord=OK.slice();res=null;lista();cargar();};
+  q('#c20l2-rei').onclick=()=>{ord=INI.slice();res=null;lista();q('#c20l2-out').innerHTML='Orden de partida: lo que más depende de otros está primero. Pulsa «Cargar en este orden» y mira qué se rechaza.';};
+  lista();q('#c20l2-out').innerHTML='Orden de partida: lo que más depende de otros está primero. Pulsa «Cargar en este orden» y mira qué se rechaza.';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UTM y analítica web · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="utm-y-analitica-web">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 15 DE 21</span><h1>UTM y analítica web: de dónde viene cada visita</h1><p class="lede">El CRM sabe quién compró; la analítica web sabe qué miró antes de comprar. Entre las dos está una etiqueta pequeña, el UTM, que dice de qué anuncio vino la visita. Este capítulo enseña a armarla bien, a guardarla en el prospecto el mismo día y a no perderla.</p></header>
+<section><div class="prose"><p><b>El problema que resuelve en el CRM de Fibra Ejemplo:</b> el CRM tiene un campo «fuente» en cada oportunidad, y de 1.198 oportunidades del proyecto, 448 no tienen ni fuente ni medio de UTM, 1.070 no tienen campaña y 85 de las que se ganaron no dicen de dónde vinieron. Sin ese dato, marketing no sabe qué anuncio funcionó y finanzas no sabe qué anuncio pagar. Este capítulo muestra cómo el dato nace en el enlace, viaja por la página y el formulario y se queda guardado en la ficha. <i>En otra empresa es lo mismo con otros nombres: una escuela en línea que quiere saber qué canal trajo a cada alumno, una tienda de muebles que quiere saber qué anuncio llevó gente a la sala de ventas, una clínica que quiere saber qué campaña llenó la agenda de enero.</i></p><p>Es el martes 15 de septiembre de 2026. Mariana Lozano pone el reporte de la semana en la pantalla y se encuentra con tres líneas que no deberían existir: <code>facebook / paid_social</code> con 203 visitas, <code>fb / paid-social</code> con 8 y <code>Facebook / paid-social</code> con 1. Son la misma campaña. Alguien escribió «fb» en vez de «facebook», otro puso el guion donde iba el guion bajo, y el reporte, que no se equivoca, las cuenta por separado. Pero hay un problema peor: de las 1.014 visitas del proyecto que sí traen UTM, 888 no dicen a qué campaña pertenecen. Para saber a cuál, hay que ir a preguntarle a quien armó el enlace, si se acuerda.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un sobre con remitente. Un sobre sin remitente se abre igual, pero no sabes a quién contestar; un sobre con un remitente mal escrito («J. Perez», «Juan P.», «Perez Juan») acaba en tres cajones distintos. Un UTM es el remitente que la campaña pone en cada carta antes de mandarla: de quién viene, por qué medio y con qué motivo. No cambia lo que dice la carta ni a dónde llega, pero cuando la carta vuelve convertida en un cliente, permite saber quién la mandó. Y se escribe siempre igual, porque quien los junta en un cajón es una máquina, y para ella «FB» y «facebook» son dos personas.</p></div></section>
+<section><h2>Anatomía de un UTM</h2><div class="prose"><p>Un <b>UTM</b> (<i>Urchin Tracking Module</i>, el nombre que le puso la empresa que lo inventó antes de que Google la comprara) es un conjunto de parámetros que se agregan al final de una dirección web. Cuando la persona hace clic, la dirección llega con esas etiquetas y la página (o la herramienta de analítica) las lee. Son cinco:</p><ul><li><code>utm_source</code>: <b>quién</b> manda la visita (facebook, google, tiktok, volante).</li><li><code>utm_medium</code>: <b>qué tipo de canal</b> es (paid_social, cpc, email, qr).</li><li><code>utm_campaign</code>: <b>cuál campaña</b> (acacias-lanzamiento-2025-11).</li><li><code>utm_content</code>: <b>cuál anuncio o versión</b> dentro de la campaña (video-vecinos, carrusel-planes).</li><li><code>utm_term</code>: la palabra clave, solo para búsquedas de pago.</li></ul><p>Las tres primeras son las que no pueden faltar. La cuarta sirve para comparar dos anuncios de la misma campaña, y la quinta, para saber qué buscaba la persona.</p></div><figure class="fig fig-esquema" id="15-diagrama-1"><div class="lienzo"><svg viewBox="0 0 920 470" style="min-width:740px" role="img" aria-label="Anatomía de un enlace con UTM de la campaña de lanzamiento de Las Acacias. La dirección es la página www.fibraejemplo.example/acacias seguida de cuatro parámetros. utm_source=facebook dice quién manda la visita. utm_medium=paid_social dice el tipo de canal. utm_campaign=acacias-lanzamiento-2025-11 dice la campaña. utm_content=video-vecinos dice qué anuncio o versión. Un quinto parámetro, utm_term, es opcional y sirve para la palabra clave de una búsqueda de pago. Aparte, la plataforma agrega por su cuenta un identificador de clic, como fbclid o gclid, que no es un UTM.">
+  <text x="20" y="26" class="t t-xs t-b t-m">UNA DIRECCIÓN, CUATRO ETIQUETAS</text>
+  <rect x="20" y="40" width="880" height="64" rx="8" class="caja"/>
+  <text x="34" y="66" class="t t-mono" style="font-size:14px">https://www.fibraejemplo.example/acacias</text>
+  <text x="34" y="92" class="t t-s t-m">la página a la que llega la persona; lo que sigue al «?» son las etiquetas</text>
+
+  <rect x="20" y="120" width="440" height="42" rx="8" class="c-enl"/>
+  <text x="34" y="146" class="t t-mono" style="font-size:14px">?utm_source=facebook</text>
+  <text x="480" y="138" class="t t-b">utm_source: quién manda la visita</text>
+  <text x="480" y="155" class="t t-s t-m">la plataforma o el sitio: facebook, google, tiktok, volante</text>
+  <rect x="20" y="178" width="440" height="42" rx="8" class="c-apl"/>
+  <text x="34" y="204" class="t t-mono" style="font-size:14px">&amp;utm_medium=paid_social</text>
+  <text x="480" y="196" class="t t-b">utm_medium: el tipo de canal</text>
+  <text x="480" y="213" class="t t-s t-m">paid_social, cpc, email, qr, whatsapp, sms</text>
+  <rect x="20" y="236" width="440" height="42" rx="8" class="c-tra"/>
+  <text x="34" y="262" class="t t-mono" style="font-size:14px">&amp;utm_campaign=acacias-lanzamiento-2025-11</text>
+  <text x="480" y="254" class="t t-b">utm_campaign: cuál campaña</text>
+  <text x="480" y="271" class="t t-s t-m">el nombre que dice qué, dónde y cuándo</text>
+  <rect x="20" y="294" width="440" height="42" rx="8" class="c-red"/>
+  <text x="34" y="320" class="t t-mono" style="font-size:14px">&amp;utm_content=video-vecinos</text>
+  <text x="480" y="312" class="t t-b">utm_content: cuál anuncio o versión</text>
+  <text x="480" y="329" class="t t-s t-m">sirve para comparar dos mensajes de la misma campaña</text>
+  <rect x="20" y="352" width="440" height="42" rx="8" class="caja" style="stroke-dasharray:5 4"/>
+  <text x="34" y="378" class="t t-mono t-m" style="font-size:14px">&amp;utm_term=fibra+barata</text>
+  <text x="480" y="370" class="t t-b">utm_term: opcional</text>
+  <text x="480" y="387" class="t t-s t-m">la palabra clave de una búsqueda de pago</text>
+
+  <rect x="20" y="410" width="880" height="46" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+  <text x="34" y="430" class="t t-s t-b k-warm">No son UTM: fbclid y gclid</text>
+  <text x="34" y="447" class="t t-s">Los agrega la plataforma sola al hacer clic; identifican el clic, no la campaña. Se guardan aparte, y las mayúsculas importan en todo.</text>
+</svg></div><figcaption><b>Una dirección, cuatro etiquetas.</b> La página de Fibra Ejemplo y los cuatro UTM de la campaña de lanzamiento de Las Acacias, cada uno con lo que dice: <code>utm_source=facebook</code> (quién), <code>utm_medium=paid_social</code> (qué canal), <code>utm_campaign=acacias-lanzamiento-2025-11</code> (cuál campaña) y <code>utm_content=video-vecinos</code> (cuál anuncio). Abajo, un quinto parámetro opcional, <code>utm_term</code>, y una advertencia: <code>fbclid</code> y <code>gclid</code> los agrega la plataforma sola y no son UTM.</figcaption></figure><div class="prose"><p>Los UTM son <b>solo etiquetas</b>: no hacen nada por sí solos. Si nadie los lee, la visita llega igual y se pierden. Y como las agrega una persona, lo único que la máquina sabe de ellas es lo que dicen sus letras, mayúsculas incluidas.</p></div></section>
+<section><h2>Convenciones de nombres y el constructor de enlaces</h2><div class="prose"><p>Una convención de nombres es la parte aburrida y la que más se nota. Las de Fibra Ejemplo son cuatro:</p><ol class="steps"><li><span><b>Todo en minúsculas.</b> Los reportes distinguen mayúsculas: <code>Facebook</code> y <code>facebook</code> son filas distintas.</span></li><li><span><b>Sin espacios ni tildes.</b> Un espacio se convierte en <code>%20</code> o en <code>+</code> dentro de la dirección, y ninguna de las dos formas se lee bien.</span></li><li><span><b>Guion en la campaña, guion bajo en el medio.</b> <code>acacias-lanzamiento-2025-11</code>, <code>paid_social</code>. Es una convención como cualquier otra, y vale por ser la misma en todos lados.</span></li><li><span><b>Vocabulario cerrado.</b> Hay una lista corta de fuentes y medios permitidos, y quien necesite uno nuevo lo pide. En Fibra Ejemplo: de fuente, google, facebook, instagram, tiktok, whatsapp, volante, correo, sms (mensajes de texto cortos) y referido; de medio, cpc, paid_social, social (publicaciones sin pago en redes), whatsapp, qr, email, sms y referido.</span></li></ol><p>La campaña lleva un nombre que dice <b>qué, dónde y cuándo</b> (<code>robles-preventa-2026-10</code>), para que dentro de un año se entienda sin preguntarle a nadie. Y hay una regla que se rompe más de lo que parece: <b>nunca se pone un UTM en un enlace de la propia página</b>. Un botón del menú que lleve a otra sección con <code>?utm_source=menu</code> hace que la herramienta de analítica lea <code>menu</code> como la fuente de la visita y reemplace la real: la persona que venía de un anuncio de Google queda registrada como llegada «desde el menú». En Google Analytics 4 (GA4) eso no abre una sesión nueva (una <b>sesión</b>, <i>session</i>, es una visita completa de una persona al sitio, de la primera página a la última; la <a href="https://support.google.com/analytics/answer/11242841" target="_blank" rel="noopener">documentación</a> dice que no se inicia otra al encontrar una fuente nueva), pero sí pisa la fuente de esa visita; en Universal Analytics, la versión anterior, además se abría una sesión nueva.</p><p>El <b>constructor de enlaces</b> (<i>URL builder</i>; una URL es la dirección web completa de una página, <i>uniform resource locator</i>) es una página donde se escriben las etiquetas y devuelve la dirección completa, con las comas y los símbolos bien codificados. Hay uno de Google y todas las plataformas de publicidad tienen el suyo; son cómodos, pero <b>no conocen el vocabulario de tu empresa</b>: te dejan escribir <code>Facebook</code> o <code>paid social</code> sin objetar. Por eso muchas empresas mantienen una hoja de cálculo con el catálogo de campañas, y todos los enlaces salen de ahí.</p></div><div class="lab" id="15-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El constructor de UTM</h3></div><p class="hint">Arma un enlace para la preventa de Los Robles de Fibra Ejemplo. Parte del enlace bien armado y comete los errores típicos: mayúsculas, un espacio, «fb» en vez de «facebook», un guion en vez del guion bajo, y un UTM en un enlace interno. Mira la lista de revisión y el reporte de visitas de la semana: cuándo tu enlace se suma a una fila que ya existía, cuándo la parte en dos y cuándo le quita visitas a otro canal.</p><style>
+[id="15-lab-1"] .c15l1-fila{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:500 .9rem var(--f-display)}
+[id="15-lab-1"] .c15l1-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px 12px}
+[id="15-lab-1"] .c15l1-campos label{display:grid;gap:3px;font:600 .8rem var(--f-mono);color:var(--muted)}
+[id="15-lab-1"] .c15l1-campos input{font:500 .92rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:0}
+[id="15-lab-1"] .c15l1-url{font:500 .84rem var(--f-mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;word-break:break-all}
+[id="15-lab-1"] .c15l1-chk{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+[id="15-lab-1"] .c15l1-chk li{font:500 .86rem var(--f-display);padding:4px 10px;border-radius:6px;border-left:5px solid var(--good);background:var(--good-soft)}
+[id="15-lab-1"] .c15l1-chk li.mal{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="15-lab-1"] .c15l1-rep{overflow-x:auto}
+[id="15-lab-1"] .c15l1-rep table{border-collapse:collapse;width:100%;min-width:420px;font:500 .84rem var(--f-mono)}
+[id="15-lab-1"] .c15l1-rep th,[id="15-lab-1"] .c15l1-rep td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}
+[id="15-lab-1"] .c15l1-rep td:last-child,[id="15-lab-1"] .c15l1-rep th:last-child{text-align:right}
+[id="15-lab-1"] .c15l1-rep th{font:700 .72rem var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+[id="15-lab-1"] .c15l1-rep tr.tu td{background:var(--accent-soft);font-weight:700}
+[id="15-lab-1"] .c15l1-rep tr.perd td{color:var(--warm)}
+</style>
+<div class="c15l1-campos">
+  <label>utm_source<input id="c15l1-s" type="text" value="facebook" autocomplete="off" spellcheck="false"></label>
+  <label>utm_medium<input id="c15l1-m" type="text" value="paid_social" autocomplete="off" spellcheck="false"></label>
+  <label>utm_campaign<input id="c15l1-c" type="text" value="robles-preventa-2026-10" autocomplete="off" spellcheck="false"></label>
+  <label>utm_content<input id="c15l1-n" type="text" value="carrusel-planes" autocomplete="off" spellcheck="false"></label>
+</div>
+<div class="c15l1-fila"><label><input type="checkbox" id="c15l1-i"> El enlace está dentro de la propia página de Fibra Ejemplo (un botón del menú)</label></div>
+<div class="c15l1-fila"><span class="btns"><button type="button" data-p="0">Bien armado</button><button type="button" data-p="1">Con mayúsculas</button><button type="button" data-p="2">Con un espacio</button><button type="button" data-p="3">Alias: «fb» y «paid-social»</button><button type="button" data-p="4">En un enlace interno</button></span></div>
+<div class="c15l1-url" id="c15l1-u" aria-live="polite"></div>
+<ul class="c15l1-chk" id="c15l1-l"></ul>
+<div class="c15l1-rep" id="c15l1-r"></div>
+<div class="readout texto" id="c15l1-out" aria-live="polite"></div>
+<p class="hint">El vocabulario cerrado de Fibra Ejemplo: fuentes google, facebook, instagram, tiktok, whatsapp, volante, correo, sms y referido; medios cpc, paid_social, social (publicaciones sin pago), whatsapp, qr, email, sms y referido; todo en minúsculas, sin espacios, con guion en la campaña y guion bajo en el medio. El reporte de abajo es inventado pero tiene el tamaño de una semana de Las Acacias: tu enlace trae 40 visitas. Los reportes de analítica distinguen mayúsculas de minúsculas, así que cada variante es una fila distinta. Ojo: la tabla agrupa solo por fuente y medio; los errores de la campaña o del contenido (mayúsculas, espacios) marcan «Ojo» en la lista pero no se ven aquí, porque parten el reporte por campaña, que no se muestra.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Arma un enlace con el constructor de Google</h3></div><p>Abre el <a href="https://ga-dev-tools.google/ga4/campaign-url-builder/" target="_blank" rel="noopener">constructor de URL de campañas de Google Analytics</a> (está en inglés: <i>website URL</i> es la dirección de la página; <i>campaign source</i>, <i>medium</i>, <i>name</i>, <i>term</i> y <i>content</i> son los UTM de este capítulo; <i>campaign ID</i> es un identificador de la campaña publicitaria, <code>utm_id</code>).</p><ol class="steps"><li><span>En <i>website URL</i> escribe <code>https://www.fibraejemplo.example/robles</code>. En <i>campaign source</i>, <code>facebook</code>; en <i>campaign medium</i>, <code>paid_social</code>; en <i>campaign name</i>, <code>robles-preventa-2026-10</code>; en <i>campaign content</i>, <code>carrusel-planes</code>. Copia la dirección generada.</span></li><li><span>Ahora cambia la fuente a <code>Facebook</code> y el medio a <code>paid social</code>, y el nombre a <code>Robles Preventa 2026-10</code>. Copia la dirección otra vez.</span></li><li><span>Compara las dos con la de la figura 1 de este capítulo.</span></li></ol><p><b>Qué observar:</b> el constructor arma lo que le escribas, sin objetar (la salida de abajo se comprobó con un navegador sin interfaz el 11 de diciembre de 2026; la página de Google puede cambiar). En el segundo intento la fuente sale con mayúscula (<code>utm_source=Facebook</code>) y los espacios salen como <code>+</code> (<code>utm_medium=paid+social</code>, <code>utm_campaign=Robles+Preventa+2026-10</code>). Cada uno de esos enlaces, publicado, crearía una fila distinta en el reporte. El constructor es una comodidad; la disciplina es tuya, y se cumple dejando salir los enlaces de un solo catálogo.</p></div></section>
+<section><h2>Etiquetado automático y manual</h2><div class="prose"><p>Los UTM son <b>etiquetado manual</b>: alguien los escribe. Las plataformas de publicidad tienen también <b>etiquetado automático</b> (<i>auto-tagging</i>): agregan solas un identificador a cada clic, y ese identificador no dice nada legible, solo que «este clic existió»:</p><ul><li><b><code>gclid</code></b> (<i>Google Click ID</i>): lo agrega Google Ads.</li><li><b><code>fbclid</code></b> (<i>Facebook Click ID</i>): lo agrega Meta a los enlaces que salen de sus apps.</li><li><b><code>ttclid</code></b>: el equivalente de TikTok.</li></ul><p>Un identificador de clic sirve para algo que el UTM no puede: la plataforma de anuncios lo reconoce, y con él se le puede devolver «este clic terminó en una venta» (el capítulo <a href="16-el-pixel.html">El píxel</a> cuenta cómo). Para eso hay que guardarlo, junto con la fecha. En los datos del proyecto, 441 visitas traen <code>gclid</code> y 610 traen <code>fbclid</code>.</p><p>Los dos no se excluyen: lo habitual es usar los dos a la vez. El identificador automático es el que entiende la plataforma; el UTM es el que entiende <b>tu</b> reporte, y el que le permite al CRM contar la campaña en sus propias palabras. Y como en la analítica de Google el etiquetado automático puede chocar con el manual, conviene revisar en la documentación de cada herramienta cuál manda cuando los dos están.</p></div></section>
+<section><h2>Del enlace al prospecto</h2><div class="prose"><p>Hasta aquí el UTM vive en una dirección. Para que llegue al CRM hay que seguir seis pasos, y en cada uno puede perderse.</p><ol class="steps"><li><span><b>El anuncio</b> sale con el enlace etiquetado.</span></li><li><span><b>El clic</b> lleva a la dirección con los UTM y el <code>fbclid</code>. Algunos acortadores de enlaces y algunas redirecciones quitan los parámetros.</span></li><li><span><b>La página</b> lee los UTM y los guarda. Un lugar típico es el almacenamiento del navegador (<code>localStorage</code>, un espacio donde la página guarda datos en el navegador de la persona, o una <i>cookie</i>, un archivito con el mismo fin): el <b>primer toque</b> se guarda la primera vez y no se sobrescribe; el <b>último toque</b> se actualiza en cada visita con etiquetas.</span></li><li><span><b>El formulario</b> lleva los UTM en <b>campos ocultos</b> (<i>hidden fields</i>): campos que la persona no ve y que se envían con el resto de los datos.</span></li><li><span><b>El servicio</b> que recibe el formulario limpia y valida los valores contra el vocabulario cerrado.</span></li><li><span><b>El CRM</b> guarda el contacto, la oportunidad con los <code>utm_*</code> y los identificadores, y una nota con el último toque.</span></li></ol></div><figure class="fig fig-flujo" id="15-diagrama-2"><div class="lienzo"><svg viewBox="0 0 920 440" style="min-width:740px" role="img" aria-label="Seis pasos para que el UTM de un anuncio llegue al prospecto, y dónde se pierde en cada uno. Uno: el anuncio de Facebook con su enlace etiquetado. Dos: el clic, que lleva la dirección con los UTM y el fbclid; se pierde si un acortador o una redirección quita los parámetros. Tres: la página lee los UTM y guarda el primer toque en el navegador; se pierde si la página redirige sin conservarlos o la persona usa otro navegador. Cuatro: el formulario lleva los UTM en campos ocultos y la casilla de consentimiento sin marcar; se pierde si no hay campos ocultos. Cinco: el servicio puente limpia y valida los valores contra el vocabulario cerrado; se pierde si los valores llegan sucios y nadie los arregla. Seis: el CRM guarda el contacto, la oportunidad con los utm y una nota con el último toque; se pierde si la oportunidad no tiene dónde guardarlos.">
+  <defs>
+    <marker id="c15b-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="20" y="24" class="t t-xs t-b t-m">DEL ANUNCIO AL PROSPECTO</text>
+  <rect x="14" y="40" width="130" height="86" rx="10" class="c-enl"/>
+  <text x="79" y="64" text-anchor="middle" class="t t-b">1 Anuncio</text>
+  <text x="79" y="84" text-anchor="middle" class="t t-s">Facebook,</text><text x="79" y="100" text-anchor="middle" class="t t-s">«video-vecinos»</text>
+  <line x1="144" y1="83" x2="166" y2="83" class="ln" marker-end="url(#c15b-f)"/>
+  <rect x="168" y="40" width="130" height="86" rx="10" class="c-apl"/>
+  <text x="233" y="64" text-anchor="middle" class="t t-b">2 El clic</text>
+  <text x="233" y="84" text-anchor="middle" class="t t-s">URL con UTM</text><text x="233" y="100" text-anchor="middle" class="t t-s">y fbclid</text>
+  <line x1="298" y1="83" x2="320" y2="83" class="ln" marker-end="url(#c15b-f)"/>
+  <rect x="322" y="40" width="130" height="86" rx="10" class="c-tra"/>
+  <text x="387" y="64" text-anchor="middle" class="t t-b">3 La página</text>
+  <text x="387" y="84" text-anchor="middle" class="t t-s">lee los UTM y</text><text x="387" y="100" text-anchor="middle" class="t t-s">guarda el 1.er toque</text>
+  <line x1="452" y1="83" x2="474" y2="83" class="ln" marker-end="url(#c15b-f)"/>
+  <rect x="476" y="40" width="130" height="86" rx="10" class="c-red"/>
+  <text x="541" y="64" text-anchor="middle" class="t t-b">4 Formulario</text>
+  <text x="541" y="84" text-anchor="middle" class="t t-s">campos ocultos,</text><text x="541" y="100" text-anchor="middle" class="t t-s">casilla sin marcar</text>
+  <line x1="606" y1="83" x2="628" y2="83" class="ln" marker-end="url(#c15b-f)"/>
+  <rect x="630" y="40" width="130" height="86" rx="10" class="c-enl"/>
+  <text x="695" y="64" text-anchor="middle" class="t t-b">5 El puente</text>
+  <text x="695" y="84" text-anchor="middle" class="t t-s">limpia y valida</text><text x="695" y="100" text-anchor="middle" class="t t-s">con el vocabulario</text>
+  <line x1="760" y1="83" x2="782" y2="83" class="ln" marker-end="url(#c15b-f)"/>
+  <rect x="784" y="40" width="122" height="86" rx="10" class="c-apl"/>
+  <text x="845" y="64" text-anchor="middle" class="t t-b">6 El CRM</text>
+  <text x="845" y="84" text-anchor="middle" class="t t-s">contacto, oportu-</text><text x="845" y="100" text-anchor="middle" class="t t-s">nidad y nota</text>
+
+  <text x="20" y="166" class="t t-xs t-b k-warm">DÓNDE SE PIERDE EN CADA PASO</text>
+  <rect x="14" y="180" width="130" height="150" rx="8" class="caja" style="stroke:var(--warm)"/>
+  <text x="26" y="204" class="t t-s">El enlace se</text><text x="26" y="220" class="t t-s">publicó sin</text><text x="26" y="236" class="t t-s">etiquetas o con</text><text x="26" y="252" class="t t-s">el nombre mal</text><text x="26" y="268" class="t t-s">escrito</text>
+  <rect x="168" y="180" width="130" height="150" rx="8" class="caja" style="stroke:var(--warm)"/>
+  <text x="180" y="204" class="t t-s">Un acortador</text><text x="180" y="220" class="t t-s">o una redirección</text><text x="180" y="236" class="t t-s">quita los</text><text x="180" y="252" class="t t-s">parámetros</text>
+  <rect x="322" y="180" width="130" height="150" rx="8" class="caja" style="stroke:var(--warm)"/>
+  <text x="334" y="204" class="t t-s">La página no los</text><text x="334" y="220" class="t t-s">lee, o la persona</text><text x="334" y="236" class="t t-s">vuelve otro día</text><text x="334" y="252" class="t t-s">desde otro</text><text x="334" y="268" class="t t-s">navegador</text>
+  <rect x="476" y="180" width="130" height="150" rx="8" class="caja" style="stroke:var(--warm)"/>
+  <text x="488" y="204" class="t t-s">El formulario no</text><text x="488" y="220" class="t t-s">tiene campos</text><text x="488" y="236" class="t t-s">ocultos: los UTM</text><text x="488" y="252" class="t t-s">se quedan en</text><text x="488" y="268" class="t t-s">la página</text>
+  <rect x="630" y="180" width="130" height="150" rx="8" class="caja" style="stroke:var(--warm)"/>
+  <text x="642" y="204" class="t t-s">«FB», «Google»,</text><text x="642" y="220" class="t t-s">«paid-social»:</text><text x="642" y="236" class="t t-s">el reporte los</text><text x="642" y="252" class="t t-s">cuenta como</text><text x="642" y="268" class="t t-s">fuentes distintas</text>
+  <rect x="784" y="180" width="122" height="150" rx="8" class="caja" style="stroke:var(--warm)"/>
+  <text x="796" y="204" class="t t-s">La ficha no tiene</text><text x="796" y="220" class="t t-s">campos para el</text><text x="796" y="236" class="t t-s">último toque ni</text><text x="796" y="252" class="t t-s">para el clic</text>
+
+  <rect x="14" y="352" width="892" height="70" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+  <text x="460" y="378" text-anchor="middle" class="t t-b" style="fill:var(--good)">Cada paso que se pierde no se puede arreglar después</text>
+  <text x="460" y="398" text-anchor="middle" class="t t-s">Si el UTM no se guarda en la entrada, el prospecto queda como «web» a secas.</text>
+  <text x="460" y="414" text-anchor="middle" class="t t-s t-m">Lo que no se anotó cuando llegó la visita no se puede reconstruir el día de la venta.</text>
+</svg></div><figcaption><b>Del anuncio al prospecto, y dónde se pierde.</b> Seis pasos de izquierda a derecha: el anuncio de Facebook con su enlace, el clic con la dirección etiquetada, la página que lee y guarda el primer toque, el formulario con campos ocultos y la casilla de consentimiento sin marcar, el servicio puente que limpia y valida, y el CRM que guarda el contacto, la oportunidad y una nota. Debajo de cada paso, qué se pierde si falla. Abajo, la regla que lo resume: lo que no se anotó cuando llegó la visita no se puede reconstruir el día de la venta.</figcaption></figure><div class="prose"><p>Los dos toques tienen sentido distinto. El <b>primer toque</b> (<i>first touch</i>) es el anuncio que presentó al cliente a la empresa; el <b>último toque</b> (<i>last touch</i>) es el que estaba cuando decidió. Carmen Díaz es el ejemplo del proyecto: entra el 15 de noviembre de 2025 por un anuncio de Facebook («video-vecinos»), llama a Contacto Uno (el centro de atención por teléfono) cinco días después, y el 3 de diciembre vuelve por un anuncio de búsqueda de Google, deja sus datos y compra. Dos toques, dos campañas. Cuál se lleva el mérito es el tema del capítulo <a href="17-atribucion-e-indicadores.html">Atribución e indicadores</a>; aquí lo que importa es que los <b>dos</b> estén guardados.</p></div><figure class="fig fig-esquema" id="15-diagrama-3"><div class="lienzo"><svg viewBox="0 0 920 400" style="min-width:740px" role="img" aria-label="Línea de tiempo de Carmen Díaz con sus tres toques de marketing y qué canal se lleva el crédito según el modelo. El 15 de noviembre de 2025 a las 21:12 entra por un anuncio de Facebook, campaña acacias-lanzamiento-2025-11, y se crea la oportunidad OP-10412. El 20 de noviembre a las 10:32 llama por teléfono a Contacto Uno. El 3 de diciembre a las 20:04 vuelve por un anuncio de búsqueda de Google, campaña promo-web-2025-12, y se crea la oportunidad OP-10413, que queda ganada. El 5 de diciembre a las 11:05 el servidor registra la compra, de 52 dólares. Si el reporte usa el primer toque, el crédito es de Facebook; si usa el último, de Google.">
+  <line x1="60" y1="120" x2="860" y2="120" class="ln"/>
+  <circle cx="110" cy="120" r="9" style="fill:var(--accent)"/>
+  <circle cx="330" cy="120" r="9" class="caja"/>
+  <circle cx="600" cy="120" r="9" style="fill:var(--accent)"/>
+  <circle cx="800" cy="120" r="9" style="fill:var(--good)"/>
+  <text x="110" y="48" text-anchor="middle" class="t t-b">15 nov 2025, 21:12</text>
+  <text x="110" y="68" text-anchor="middle" class="t t-s">anuncio de Facebook</text>
+  <text x="110" y="86" text-anchor="middle" class="t t-s t-m">acacias-lanzamiento-2025-11</text>
+  <text x="330" y="48" text-anchor="middle" class="t t-b">20 nov, 10:32</text>
+  <text x="330" y="68" text-anchor="middle" class="t t-s">llamada a Contacto Uno</text>
+  <text x="330" y="86" text-anchor="middle" class="t t-s t-m">sin UTM</text>
+  <text x="600" y="48" text-anchor="middle" class="t t-b">3 dic, 20:04</text>
+  <text x="600" y="68" text-anchor="middle" class="t t-s">anuncio de Google</text>
+  <text x="600" y="86" text-anchor="middle" class="t t-s t-m">promo-web-2025-12 · texto-1</text>
+  <text x="800" y="48" text-anchor="middle" class="t t-b">5 dic, 11:05</text>
+  <text x="800" y="68" text-anchor="middle" class="t t-s">compra: US$52,00</text>
+  <text x="800" y="86" text-anchor="middle" class="t t-s t-m">evento del servidor</text>
+  <text x="110" y="152" text-anchor="middle" class="t t-xs t-m">OP-10412 (prospecto)</text>
+  <text x="600" y="152" text-anchor="middle" class="t t-xs t-m">OP-10413 (ganada)</text>
+
+  <rect x="40" y="190" width="400" height="110" rx="10" class="c-enl"/>
+  <text x="240" y="216" text-anchor="middle" class="t t-b">Primer toque</text>
+  <text x="240" y="240" text-anchor="middle" class="t t-s">el crédito es de Facebook</text>
+  <text x="240" y="260" text-anchor="middle" class="t t-s">«quién me la presentó»: sirve para saber</text>
+  <text x="240" y="276" text-anchor="middle" class="t t-s">qué canal capta clientes nuevos</text>
+  <rect x="480" y="190" width="400" height="110" rx="10" class="c-apl"/>
+  <text x="680" y="216" text-anchor="middle" class="t t-b">Último toque</text>
+  <text x="680" y="240" text-anchor="middle" class="t t-s">el crédito es de Google</text>
+  <text x="680" y="260" text-anchor="middle" class="t t-s">«quién cerró»: sirve para saber qué canal</text>
+  <text x="680" y="276" text-anchor="middle" class="t t-s">empuja la decisión</text>
+
+  <rect x="40" y="322" width="840" height="58" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+  <text x="460" y="346" text-anchor="middle" class="t t-s t-b k-warm">Los dos son verdad, y ninguno cuenta la llamada</text>
+  <text x="460" y="364" text-anchor="middle" class="t t-s">La atribución entre varios toques es el tema del capítulo 17; aquí lo importante es que los dos toques estén guardados.</text>
+</svg></div><figcaption><b>Los tres toques de Carmen.</b> Facebook el 15 de noviembre de 2025 a las 21:12 (campaña <code>acacias-lanzamiento-2025-11</code>), una llamada a Contacto Uno el 20 de noviembre y Google el 3 de diciembre a las 20:04 (campaña <code>promo-web-2025-12</code>), con la compra de US$52,00 registrada por el servidor el 5 de diciembre. Si el reporte usa el primer toque, el crédito es de Facebook; si usa el último, de Google.</figcaption></figure><div class="prose"><p>El proyecto lo guarda así. La oportunidad tiene los campos <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code> y <code>utm_content</code>, más <code>primer_toque</code> y <code>ultimo_toque</code>. Una tabla <code>toques</code> guarda la secuencia completa de cada contacto, con la fecha y el canal. Los datos de Carmen están ahí: Facebook, llamada y Google. Pero la API (<i>application programming interface</i>, la puerta por la que otros programas le piden cosas al CRM) del proyecto, cuando se crea una oportunidad, copia la fuente a los dos campos, el primero y el último, y no hay una llamada para cambiarlos después. Por eso, en la práctica de abajo, el <b>último toque</b> viaja como una nota en la línea de tiempo del contacto, con su referencia a la oportunidad. Es una limitación del proyecto de ejemplo, y es honesta: en otros CRM los toques suelen guardarse en campos o en objetos propios, y habría que conectarlos con la página.</p></div><div class="lab" id="15-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Del clic al prospecto</h3></div><p class="hint">Carmen ve un anuncio de Facebook. Elige cómo sigue: llena el formulario de inmediato, vuelve otro día directo, vuelve desde otro aparato o vuelve desde un anuncio de Google. Apaga y enciende las piezas de la página (guardar el primer toque en el navegador, los campos ocultos, la limpieza de valores, un anuncio con «FB / paid-social») y mira qué valores quedan en la ficha del prospecto y cuándo el origen se pierde para siempre.</p><style>
+[id="15-lab-2"] .c15l2-fila{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:500 .9rem var(--f-display)}
+[id="15-lab-2"] .c15l2-fila>b{font:700 .74rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:80px}
+[id="15-lab-2"] .c15l2-pasos{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+[id="15-lab-2"] .c15l2-pasos li{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:6px 10px;background:var(--card);font:500 .86rem var(--f-display)}
+[id="15-lab-2"] .c15l2-pasos li code{font:500 .78rem var(--f-mono);word-break:break-all}
+[id="15-lab-2"] .c15l2-ficha{border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);display:grid;gap:2px}
+[id="15-lab-2"] .c15l2-ficha.si{border-color:var(--good)}
+[id="15-lab-2"] .c15l2-ficha.no{border-color:var(--warm)}
+[id="15-lab-2"] .c15l2-ficha h4{margin:0 0 4px;font:700 .9rem var(--f-display)}
+[id="15-lab-2"] .c15l2-ficha div{display:flex;justify-content:space-between;gap:10px;font:500 .84rem var(--f-mono);border-bottom:1px dotted var(--line);padding:2px 0}
+[id="15-lab-2"] .c15l2-ficha div span:first-child{color:var(--muted)}
+[id="15-lab-2"] .c15l2-ficha div span:last-child{text-align:right;word-break:break-all}
+</style>
+<div class="c15l2-fila" role="group" aria-label="Qué hace la persona"><b>Escenario</b><span class="btns" id="c15l2-e"></span></div>
+<div class="c15l2-fila"><b>La página</b>
+  <label><input type="checkbox" id="c15l2-g" checked> guarda el primer toque en el navegador</label>
+  <label><input type="checkbox" id="c15l2-h" checked> el formulario lleva campos ocultos</label>
+  <label><input type="checkbox" id="c15l2-l" checked> el servicio limpia los valores</label>
+  <label><input type="checkbox" id="c15l2-s"> el anuncio salió con «FB / paid-social»</label>
+</div>
+<ol class="c15l2-pasos" id="c15l2-p"></ol>
+<div class="c15l2-ficha" id="c15l2-f"></div>
+<div class="readout texto" id="c15l2-out" aria-live="polite"></div>
+<p class="hint">Es la misma lógica de la página de aterrizaje y del servicio puente de la práctica (<code>cap15/pagina</code> y <code>cap15.servicio</code>). El primer toque va en los campos <code>utm_*</code> de la oportunidad; el último toque queda como una nota en la línea de tiempo, porque la oportunidad del proyecto solo tiene un juego de campos. Cuando la persona vuelve por otro dispositivo, el navegador nuevo no sabe nada de la primera visita.</p></div><div class="prose"><p><i>Esta sección tiene código; si no programas, lee el primer párrafo y salta al laboratorio.</i></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Monta una página de aterrizaje que envía al CRM</h3></div><p>Con el proyecto <code>crm-ejemplo</code> vas a servir una página local, abrirla con UTM, llenar el formulario y ver el prospecto en el CRM. Hacen falta <b>cuatro terminales</b> con el entorno virtual activado, desde la carpeta <code>crm-ejemplo</code> (el proyecto se instala como explica el <a href="01-que-es-un-crm.html">capítulo 1</a> y el <code>README.md</code>). Esta práctica <b>escribe</b> en tu base: usa tu copia. Si no está cargada, hazlo antes:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.cargar</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La API del CRM, en la primera terminal:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.api</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El servicio puente, en la segunda (puerto 8106):</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap15.servicio</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La página, en la tercera, con el servidor de archivos de Python (puerto 8120):</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m http.server 8120 --bind 127.0.0.1 --directory cap15/pagina</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La cuarta terminal queda libre para el último paso.</p><p>El puente existe por dos razones. Una: la página corre en un navegador, y el navegador no deja que una página llame a la API de otro origen (otro puerto o dominio) si esa API no lo permite; esa política se llama CORS (<i>cross-origin resource sharing</i>). Dos: la API del CRM decide quién eres con la cabecera <code>X-Usuario</code>, y esa identidad la pone un programa de servidor, el puente, no una página que cualquiera puede abrir y editar. El puente recibe el formulario, limpia los UTM con el vocabulario cerrado (<code>cap15/utm.py</code>) y habla con el CRM: crea el contacto y la oportunidad con el primer toque, registra el consentimiento (la casilla de correo queda <code>pendiente</code> hasta la doble confirmación) y deja una nota con el último toque y los identificadores de clic. La página es un <code>index.html</code> y un <code>app.js</code> de menos de cien líneas, sin librerías. El pedazo que decide qué se guarda es este:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">if (url) {                       // llegó con UTM</span>
+<span class="ln">  if (!guardado('fe_primer_toque')) localStorage.setItem('fe_primer_toque', JSON.stringify(toque));</span>
+<span class="ln">  localStorage.setItem('fe_ultimo_toque', JSON.stringify(toque));</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Abre en el navegador esta dirección (una sola línea; observa que el anuncio salió sucio, con «FB», guion en el medio y espacios en la campaña): <code>http://127.0.0.1:8120/?utm_source=FB&amp;utm_medium=paid-social&amp;utm_campaign=Acacias%20Lanzamiento&amp;utm_content=video-vecinos&amp;fbclid=IwAR0prueba</code></span></li><li><span>Mira el panel de la derecha: la URL, lo guardado en el navegador y lo que viajaría con el formulario.</span></li><li><span>Pulsa «Consultar cobertura», llena el nombre, el celular y un correo, marca la casilla del correo y envía. El mensaje trae el código de la oportunidad (por ejemplo <code>OP-11199</code>) y los avisos del puente.</span></li><li><span>Pulsa «Volver otro día, sin UTM», llena otro nombre y celular y envía otra vez.</span></li><li><span>Pulsa «Borrar lo guardado (otro navegador)», llena otro nombre y celular y envía una tercera vez.</span></li><li><span>En la cuarta terminal, con el entorno activado, corre:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap15.ver_prospecto</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> el primer prospecto tiene <code>source=facebook</code>, <code>medium=paid_social</code> y <code>campaign=acacias-lanzamiento</code>, corregidos por el puente (el aviso dice qué cambió), con el <code>fbclid</code> en la nota del último toque y el correo <code>pendiente</code>. El segundo, que volvió sin UTM, <b>conserva el primer toque</b> porque la página lo guardó la primera vez. El tercero, que llegó desde «otro navegador» sin nada guardado, quedó con los cuatro <code>utm_*</code> vacíos y <code>primer_toque=web</code>: el origen no se recupera desde la página ni desde el CRM, porque nadie lo anotó cuando llegó (otros registros, como los del servidor web, podrían ayudar a atribuirlo, con límites: ver «Para investigar»). Dos detalles más: la campaña salió con minúsculas y guion, y el puente no pudo arreglar <code>Acacias Lanzamiento</code> hasta <code>acacias-lanzamiento-2025-11</code>, porque eso no es una letra mal puesta sino un dato que faltaba.</p></div><div class="prose"><p>La moraleja práctica son tres reglas: guardar el primer toque <b>en la entrada</b> y no después; llenar siempre los campos ocultos; y hacer que el servicio que recibe el formulario sea el único que escribe en el CRM, con la limpieza de valores adentro. La limpieza no reemplaza el vocabulario cerrado: lo refuerza. Y el consentimiento viaja en el mismo formulario: la casilla del correo empieza sin marcar y escribe una fila <code>pendiente</code>, como vimos en el capítulo <a href="14-consentimiento-y-privacidad.html">Consentimiento y privacidad</a>. Los identificadores de clic y el visitante son datos personales: se guardan con la base legal que corresponde.</p></div></section>
+<section><h2>Analítica web con Google Analytics 4</h2><div class="prose"><p>La <b>analítica web</b> (<i>web analytics</i>) mide lo que ocurre dentro de la página. <b>Google Analytics 4</b> (GA4) es la más usada; <b>Matomo</b> y <b>Plausible</b> son alternativas de código abierto que se pueden alojar en servidores propios, y la elección suele depender de la privacidad y del costo. Los tres funcionan con la misma idea.</p><p>En GA4 todo es un <b>evento</b> (<i>event</i>): algo que la persona hizo en la página, con un nombre y unos <b>parámetros</b> que lo describen. <code>page_view</code> (se vio una página) se mide automáticamente; <code>generate_lead</code> (dejó sus datos) es un evento recomendado por Google; y los demás se definen. Los eventos que importan al negocio se marcan como <b>eventos clave</b> (<i>key events</i>, antes llamados «conversiones»): para Fibra Ejemplo, dejar los datos y la compra. En los datos del proyecto los eventos tienen otros nombres, que son los del píxel (<code>PageView</code>, <code>ViewContent</code>, <code>CoberturaConsultada</code>, <code>Lead</code>, <code>Purchase</code>), y el capítulo <a href="16-el-pixel.html">El píxel</a> los explica.</p><p>Un <b>embudo</b> (<i>funnel</i>) cuenta cuánta gente llega a cada paso de un camino, y dónde se cae. GA4 tiene una <i>exploración de embudo</i> donde se eligen los pasos y se ve el porcentaje que pasa de uno al siguiente. El de Fibra Ejemplo tiene cuatro pasos: entrar a la página, consultar la cobertura, dejar los datos y comprar. Con los eventos de <code>visitas.csv</code>, contando por visitante los que cumplen los pasos <b>en orden</b>:</p></div><figure class="fig fig-esquema" id="15-diagrama-4"><div class="lienzo"><svg viewBox="0 0 920 400" style="min-width:740px" role="img" aria-label="El embudo de la página de Fibra Ejemplo con los eventos del proyecto, contando visitantes que cumplen los pasos en orden. Visitan la página: 1.508. Consultan la cobertura después: 440. Dejan sus datos (Lead) después de consultar: 293. Compran después (Purchase, registrado por el servidor): 24. Aparte, hay 851 Lead en total: 558 no tienen una consulta de cobertura anterior con el mismo identificador de visitante, así que el embudo cerrado no los ve.">
+  <text x="20" y="26" class="t t-xs t-b t-m">VISITANTES QUE LLEGAN A CADA PASO, EN ORDEN</text>
+  <text x="20" y="66" class="t t-b">PageView</text><text x="20" y="84" class="t t-s t-m">entra a la página</text>
+  <rect x="200" y="46" width="690" height="46" rx="6" class="c-enl"/><text x="214" y="76" class="t t-b" style="font-size:18px">1.508</text>
+  <text x="20" y="136" class="t t-b">CoberturaConsultada</text><text x="20" y="154" class="t t-s t-m">¿llega la fibra a mi casa?</text>
+  <rect x="200" y="116" width="201" height="46" rx="6" class="c-apl"/><text x="414" y="146" class="t t-b" style="font-size:18px">440</text>
+  <text x="480" y="146" class="t t-s t-m">29 % de los que entraron</text>
+  <text x="20" y="206" class="t t-b">Lead</text><text x="20" y="224" class="t t-s t-m">deja sus datos</text>
+  <rect x="200" y="186" width="134" height="46" rx="6" class="c-tra"/><text x="347" y="216" class="t t-b" style="font-size:18px">293</text>
+  <text x="410" y="216" class="t t-s t-m">67 % de los que consultaron</text>
+  <text x="20" y="276" class="t t-b">Purchase</text><text x="20" y="294" class="t t-s t-m">compra, desde el servidor</text>
+  <rect x="200" y="256" width="11" height="46" rx="3" style="fill:var(--good);stroke:var(--good)"/><text x="224" y="286" class="t t-b" style="font-size:18px;fill:var(--good)">24</text>
+  <text x="270" y="286" class="t t-s t-m">8 % de los que dejaron datos</text>
+  <rect x="20" y="326" width="880" height="56" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+  <text x="34" y="350" class="t t-s t-b k-warm">El embudo cerrado y la realidad no coinciden: hay 851 Lead y 79 Purchase en total.</text>
+  <text x="34" y="368" class="t t-s">558 de los 851 Lead no tienen una consulta de cobertura anterior con el mismo identificador de visitante.</text>
+</svg></div><figcaption><b>El embudo de la página.</b> Cuatro barras horizontales con los visitantes que llegan a cada paso en orden: 1.508 entran a la página, 440 consultan la cobertura después, 293 dejan sus datos después de consultar y 24 compran después. Debajo, una advertencia: hay 851 eventos de dejar datos en total, y 558 de ellos no tienen una consulta de cobertura anterior con el mismo identificador de visitante.</figcaption></figure><div class="prose"><p>El embudo cerrado cuenta una cosa; los números totales, otra. Hay 851 eventos de <code>Lead</code> y 79 de <code>Purchase</code>, pero solo 293 y 24 pasan por el camino completo. Las razones posibles son varias (un visitante que cambia de identificador, gente que llega por WhatsApp o por un volante y no usa la página de cobertura, ventas que se registran desde el servidor sin visita previa), y por eso un embudo se lee junto con los totales y no solo.</p><p><i>Esta sección tiene código; si no programas, lee el primer párrafo y salta al laboratorio.</i></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Revisa los UTM de un año de visitas</h3></div><p>El script lee <code>datos/visitas.csv</code> (los eventos de la página) y compara el reporte tal cual con el reporte después de aplicar el vocabulario cerrado. Solo lee.</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap15.revisar_utm</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap15.revisar_utm --oportunidades</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera salida, mira cuántas combinaciones distintas hay tal cual y cuántas después de normalizar.</span></li><li><span>Lee la lista de valores fuera del vocabulario: ¿qué variantes se repiten?</span></li><li><span>Mira la línea «sin ningún UTM» y la de «con UTM pero sin campaña».</span></li><li><span>Corre la segunda y compara: ¿tienen las oportunidades los mismos errores?</span></li></ol><p><b>Qué observar:</b> de 1.509 <code>PageView</code>, 1.014 traen UTM y 495 no traen ninguno; esas 495 no se pueden recuperar con certeza. De las 1.014, 888 no dicen la campaña. Hay 25 combinaciones de fuente y medio tal cual y 9 después de normalizar, y 62 <code>PageView</code> (106 en todas las visitas) traen valores fuera del vocabulario (<code>WhatsApp</code>, <code>fb / paid-social</code>, <code>Google / ppc</code>, <code>IG</code>…). Normalizar suma, por ejemplo, 13 visitas a <code>google / cpc</code> que el reporte contaba aparte. Las oportunidades no tienen valores sucios (el CRM las recibió ya limpias), pero 448 de 1.198 no tienen ningún UTM. La limpieza arregla lo que se escribió mal; no inventa lo que nunca se escribió.</p></div></section>
+<section><h2>Unir la analítica con el CRM</h2><div class="prose"><p>La analítica sabe qué hizo un <b>visitante</b> anónimo; el CRM sabe qué compró una <b>persona</b>. Para unirlas hace falta un puente, y son tres:</p><ol class="steps"><li><span><b>El identificador del visitante viaja con el formulario.</b> La cookie de la analítica (en GA4, <code>client_id</code>, el identificador que pone al navegador de cada visitante) se manda como campo oculto y se guarda en el prospecto. En los datos del proyecto, el visitante <code>v-c4a7e210</code> es Carmen.</span></li><li><span><b>El contacto vuelve a la analítica.</b> GA4 acepta un identificador de usuario (<code>user_id</code>, el que tú le mandas) para reconocer a la misma persona en varios aparatos; se manda el identificador del CRM, nunca el correo ni el nombre.</span></li><li><span><b>Las ventas ganadas vuelven.</b> Cuando el CRM registra una venta, se manda a la analítica (por el <i>Measurement Protocol</i> de GA4, la puerta con que recibe eventos desde un servidor) como un evento, con el mismo identificador. Así los reportes de campañas pueden ver ventas reales y no solo formularios. Es el mismo mecanismo de las conversiones del lado del servidor, que el capítulo <a href="16-el-pixel.html">El píxel</a> explica con más calma.</span></li></ol><p>Además, los eventos de la analítica se pueden <b>exportar a la bodega de datos</b> (<i>data warehouse</i>, donde se juntan copias de los sistemas para analizarlas; GA4 lo permite con BigQuery, el almacén de datos de Google), y ahí se cruzan con el CRM, el ERP (el sistema que factura y cobra) y la facturación, sin que ninguna herramienta lo haga sola. El resultado es lo que le interesa a finanzas: cuánto costó cada anuncio y cuánto ganó la venta que trajo.</p></div><figure class="fig fig-esquema" id="15-diagrama-5"><div class="lienzo"><svg viewBox="0 0 920 400" style="min-width:740px" role="img" aria-label="Cómo se unen la analítica web y el CRM. A la izquierda, la analítica web (Google Analytics 4, Matomo o Plausible) conoce a un visitante por un identificador anónimo guardado en una cookie y por los eventos que hace. A la derecha, el CRM conoce a una persona por su identificador de contacto. Tres puentes: uno, al llenar el formulario, el identificador del visitante viaja con los datos y se guarda en el CRM; dos, el identificador del contacto vuelve a la analítica como identificador de usuario; tres, las ventas ganadas del CRM vuelven a la analítica como conversiones fuera de línea y los eventos se exportan a la bodega de datos para cruzarlos con todo lo demás.">
+  <defs>
+    <marker id="c15e-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <rect x="20" y="30" width="260" height="190" rx="12" class="c-apl"/>
+  <text x="150" y="58" text-anchor="middle" class="t t-b">Analítica web</text>
+  <text x="150" y="76" text-anchor="middle" class="t t-s t-m">GA4, Matomo o Plausible</text>
+  <text x="150" y="108" text-anchor="middle" class="t t-s">conoce a un <tspan class="t-b">visitante</tspan></text>
+  <text x="150" y="126" text-anchor="middle" class="t t-s">por un identificador anónimo</text>
+  <text x="150" y="144" text-anchor="middle" class="t t-s">(una cookie) y sus eventos:</text>
+  <text x="150" y="162" text-anchor="middle" class="t t-s t-mono">page_view, generate_lead</text>
+  <text x="150" y="190" text-anchor="middle" class="t t-s t-m">no sabe cómo se llama</text>
+  <rect x="640" y="30" width="260" height="190" rx="12" class="c-tra"/>
+  <text x="770" y="58" text-anchor="middle" class="t t-b">CRM</text>
+  <text x="770" y="76" text-anchor="middle" class="t t-s t-m">la ficha del cliente</text>
+  <text x="770" y="108" text-anchor="middle" class="t t-s">conoce a una <tspan class="t-b">persona</tspan></text>
+  <text x="770" y="126" text-anchor="middle" class="t t-s">por su contacto (<tspan class="t-mono">C-000003</tspan>)</text>
+  <text x="770" y="144" text-anchor="middle" class="t t-s">y todo lo que hizo con la</text>
+  <text x="770" y="162" text-anchor="middle" class="t t-s">empresa: ventas, casos, facturas</text>
+  <text x="770" y="190" text-anchor="middle" class="t t-s t-m">no sabe qué página miró</text>
+
+  <line x1="282" y1="90" x2="638" y2="90" class="ln" marker-end="url(#c15e-f)"/>
+  <text x="460" y="80" text-anchor="middle" class="t t-s t-b">1 El formulario lleva el identificador del visitante</text>
+  <line x1="638" y1="140" x2="282" y2="140" class="ln" marker-end="url(#c15e-f)"/>
+  <text x="460" y="130" text-anchor="middle" class="t t-s t-b">2 El contacto vuelve como identificador de usuario</text>
+  <line x1="638" y1="190" x2="282" y2="190" class="ln" marker-end="url(#c15e-f)"/>
+  <text x="460" y="180" text-anchor="middle" class="t t-s t-b">3 Las ventas ganadas vuelven como conversiones</text>
+
+  <rect x="320" y="244" width="280" height="62" rx="10" class="c-red"/>
+  <text x="460" y="270" text-anchor="middle" class="t t-b">Bodega de datos</text>
+  <text x="460" y="290" text-anchor="middle" class="t t-s">recibe los eventos de la analítica</text>
+  <line x1="150" y1="222" x2="150" y2="275" class="ln"/><line x1="150" y1="275" x2="318" y2="275" class="ln" marker-end="url(#c15e-f)"/>
+  <line x1="770" y1="222" x2="770" y2="275" class="ln"/><line x1="770" y1="275" x2="602" y2="275" class="ln" marker-end="url(#c15e-f)"/>
+  <text x="460" y="334" text-anchor="middle" class="t t-s">Ahí se cruzan los dos mundos sin que ninguna de las dos herramientas lo haga sola.</text>
+  <rect x="20" y="350" width="880" height="38" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+  <text x="460" y="374" text-anchor="middle" class="t t-s t-b k-warm">Cada puente exige permiso: el identificador de usuario y los datos de la persona los cubre el consentimiento del capítulo 14.</text>
+</svg></div><figcaption><b>Cómo se unen la analítica y el CRM.</b> A la izquierda la analítica web, que conoce a un visitante anónimo por una cookie; a la derecha el CRM, que conoce a una persona por su contacto. Tres puentes entre las dos: el identificador del visitante viaja con el formulario, el contacto vuelve como identificador de usuario y las ventas ganadas vuelven como conversiones. Abajo, la bodega de datos recibe los eventos de la analítica, y una advertencia: cada puente exige permiso.</figcaption></figure><div class="prose"><p>Cada puente mueve datos personales, y el permiso que se pidió para el correo no cubre el que se pidió para las cookies de analítica. Las herramientas lo contemplan con un <b>modo de consentimiento</b> (<i>consent mode</i>): la etiqueta de analítica se entera de lo que la persona aceptó y se ajusta. El mecanismo se explica en <a href="16-el-pixel.html">el capítulo del píxel</a>, y el Reglamento General de Protección de Datos (RGPD) y las leyes de la región, en el capítulo <a href="https://aaramirez.github.io/proteccion-de-datos/11-leyes-en-el-mundo-y-la-region.html" target="_blank" rel="noopener">Las leyes en el mundo y en la región</a> del curso de Protección de datos.</p></div><div class="caso"><b>Un caso real</b><p>Un operador de fibra hasta la casa (FTTH, <i>fiber to the home</i>) de la región pagó una campaña en una red social durante un mes y el reporte del CRM la mostraba como la peor: casi ninguna venta con esa fuente. Revisaron los enlaces y encontraron que los anuncios salían con las etiquetas bien puestas, pero el formulario de contacto de la página no tenía campos ocultos: los UTM llegaban a la página y se quedaban ahí. Las ventas de esa campaña estaban en el CRM como «web» a secas. Poner los campos ocultos fue cosa de una tarde; las ventas del mes anterior no se pudieron reclasificar, porque nadie había guardado de dónde habían venido.</p></div><div class="ml"><b>En la práctica</b><p>Antes de publicar una campaña, Mariana revisa cuatro cosas: que el enlace salga del catálogo y use el vocabulario cerrado; que la página abra con ese enlace y el panel muestre los UTM; que un formulario de prueba deje la fuente, el medio y la campaña en la ficha del prospecto; y que el identificador del clic (<code>fbclid</code>, <code>gclid</code>) quede guardado junto a la fecha. Si alguna falla, la campaña espera: arreglarlo después no recupera las visitas que ya pasaron.</p></div><div class="prose"><p>Lo que te llevas: <b>un UTM bien armado viaja del anuncio al formulario y se queda en el prospecto; si no se guarda en la entrada, no se puede recuperar con certeza.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué <code>Facebook / paid-social</code> y <code>facebook / paid_social</code> salen como dos filas distintas en un reporte?</summary><p>Porque la herramienta distingue mayúsculas y compara letra por letra: para ella son dos valores distintos, aunque para una persona sean lo mismo. Por eso se usa un vocabulario cerrado y todo en minúsculas.</p></details><details><summary>¿Por qué no se pone un UTM en un enlace de la propia página?</summary><p>Porque la analítica lee ese UTM como la fuente de la visita y reemplaza la real: quien venía de un anuncio queda registrado como llegado desde ese enlace interno.</p></details><details><summary>¿En qué se diferencian el primer toque y el último toque, con Carmen?</summary><p>El primer toque es el anuncio de Facebook que la presentó a la empresa; el último es el de Google, que estaba cuando se decidió. Son dos campañas, y un reporte puede dar el crédito a una o a la otra.</p></details><details><summary>Una persona hace clic en un anuncio, mira la página, y vuelve dos días después escribiendo la dirección. ¿Qué hay que haber hecho para no perder el UTM?</summary><p>Haberlo guardado en la primera visita, en el navegador (almacenamiento local o cookie), y mandarlo como campo oculto con el formulario. Si vuelve desde otro aparato, el dato no está y se pierde.</p></details><details><summary>¿Por qué el servicio que recibe el formulario debe limpiar los UTM antes de guardarlos?</summary><p>Porque una vez en el CRM, un valor sucio parte los reportes, y no hay quien lo arregle a mano en miles de filas. Arreglarlo en la entrada lo hace una sola vez.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>Si el UTM manual y el etiquetado automático de Google Ads dicen cosas distintas, ¿cuál manda en GA4 y cómo se cambia?<small>Pista: busca «Google Ads auto-tagging vs manual tagging UTM overwrite».</small></li><li>¿Por qué GA4 usa <code>utm_id</code> para unir los costos de las campañas que se importan con sus visitas?<small>Pista: busca «GA4 import campaign cost data utm_id».</small></li><li>¿Qué son las cookies de primera y de tercera parte y por qué la analítica con cookies de primera parte sigue funcionando cuando las de tercera desaparecen?<small>Pista: busca «first-party vs third-party cookies analytics».</small></li><li>¿Qué registros pueden ayudar a atribuir una visita que llegó sin UTM, y con qué límites?<small>Pista: piensa en qué otros registros guardan las visitas (el servidor web, la analítica, el referente) y qué tan fiables son.</small></li><li>¿Qué diferencia hay entre alojar Matomo en servidores propios y usar GA4 en cuanto a quién ve los datos?<small>Pista: busca «Matomo self-hosted vs Google Analytics data ownership».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://support.google.com/analytics/answer/10917952" target="_blank" rel="noopener">URL builders: recoger datos de campañas con enlaces personalizados, Google Analytics (inglés) <small>referencia</small></a><a class="vid" href="https://ga-dev-tools.google/ga4/campaign-url-builder/" target="_blank" rel="noopener">Constructor de URL de campañas de Google Analytics (inglés) <small>herramienta</small></a><a class="vid" href="https://support.google.com/analytics/answer/11242841" target="_blank" rel="noopener">Campañas y fuentes de tráfico en GA4 (inglés) <small>referencia</small></a><a class="vid" href="https://support.google.com/analytics/answer/9267568" target="_blank" rel="noopener">Eventos clave en GA4 (inglés) <small>referencia</small></a><a class="vid" href="https://support.google.com/analytics/answer/9327974" target="_blank" rel="noopener">Exploración de embudo en GA4 (inglés) <small>referencia</small></a><a class="vid" href="https://support.google.com/analytics/answer/9976101" target="_blank" rel="noopener">Consent mode en sitios web y apps, Google Analytics (inglés) <small>referencia</small></a><a class="vid" href="https://matomo.org/guide/" target="_blank" rel="noopener">Matomo: guías (inglés) <small>referencia</small></a><a class="vid" href="https://developer.matomo.org/guides/tracking-javascript-guide" target="_blank" rel="noopener">Matomo: guía del rastreo con JavaScript para desarrolladores (inglés) <small>referencia</small></a><a class="vid" href="https://plausible.io/docs" target="_blank" rel="noopener">Plausible: documentación (inglés) <small>referencia</small></a><a class="vid" href="https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams" target="_blank" rel="noopener">URLSearchParams, MDN (inglés) <small>referencia</small></a><a class="vid" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" rel="noopener">localStorage, MDN (inglés) <small>referencia</small></a><a class="vid" href="17-atribucion-e-indicadores.html" target="_blank" rel="noopener">Atribución e indicadores <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="15-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const FUENTES=['google','facebook','instagram','tiktok','whatsapp','volante','correo','sms','referido'];
+  const MEDIOS=['cpc','paid_social','social','whatsapp','qr','email','sms','referido'];
+  const BASE=[['google / cpc',120],['facebook / paid_social',90],['whatsapp / whatsapp',60],['volante / qr',30]];
+  const P=[['facebook','paid_social','robles-preventa-2026-10','carrusel-planes',false],['Facebook','Paid_Social','Robles-Preventa-2026-10','carrusel-planes',false],['facebook','paid_social','robles preventa 2026-10','carrusel planes',false],['fb','paid-social','robles-preventa-2026-10','carrusel-planes',false],['facebook','paid_social','robles-preventa-2026-10','carrusel-planes',true]];
+  function arma(){
+    const v=['s','m','c','n'].map(k=>q('#c15l1-'+k).value);
+    const interno=q('#c15l1-i').checked;
+    const pares=[['utm_source',v[0]],['utm_medium',v[1]],['utm_campaign',v[2]],['utm_content',v[3]]].filter(p=>p[1]!=='');
+    const qs=pares.map(p=>p[0]+'='+encodeURIComponent(p[1])).join('&');
+    return {v,interno,qs,url:'https://www.fibraejemplo.example/robles'+(qs?'?'+qs:'')};
+  }
+  function revisa(a){
+    const [s,m,c,n]=a.v,L=[];
+    const add=(ok,t)=>L.push([ok,t]);
+    add(!!(s&&m&&c),(s&&m&&c)?'Están las tres etiquetas obligatorias: fuente, medio y campaña.':'Falta al menos una de las tres obligatorias (fuente, medio, campaña): el reporte las dejará «sin establecer».');
+    const may=a.v.some(x=>x!==x.toLowerCase());
+    add(!may,may?'Hay mayúsculas: «Facebook» y «facebook» son dos filas distintas en el reporte.':'Todo en minúsculas.');
+    const esp=a.v.some(x=>/\s/.test(x));
+    add(!esp,esp?'Hay espacios: salen como «%20» o «+» en la dirección y el valor queda ilegible.':'Sin espacios.');
+    const sl=s.toLowerCase().trim(),ml=m.toLowerCase().trim().replace(/-/g,'_');
+    const enVoc=FUENTES.includes(s)&&MEDIOS.includes(m);
+    add(enVoc,enVoc?'La fuente y el medio están en el vocabulario cerrado.':(FUENTES.includes(sl)&&MEDIOS.includes(ml)?'La fuente o el medio no están tal cual en el vocabulario («'+s+' / '+m+'»), aunque se entienden: se arreglan con minúsculas y guion bajo.':'«'+s+' / '+m+'» no está en el vocabulario cerrado: nadie sabrá si es lo mismo que otra fila.'));
+    const guion=/_/.test(c);
+    add(!guion,guion?'La campaña lleva guion bajo; la convención es guion (acacias-lanzamiento-2025-11).':'La campaña usa guiones, como la convención.');
+    add(!a.interno,a.interno?'Un UTM en un enlace de la propia página reemplaza la fuente real de la visita por la de este botón: las visitas de otros anuncios aparecen como de aquí.':'El enlace es externo: los UTM van en los enlaces que traen gente de fuera, nunca en los internos.');
+    return L;
+  }
+  function reporte(a){
+    const clave=(a.v[0]||'(sin fuente)')+' / '+(a.v[1]||'(sin medio)');
+    const norm=(a.v[0].toLowerCase().trim().replace(/\s+/g,'-'))+' / '+(a.v[1].toLowerCase().trim().replace(/[\s-]+/g,'_'));
+    const filas=BASE.map(b=>[b[0],b[1],false,false]);
+    if(a.interno){ filas[0][1]-=40; filas[0][3]=true; }
+    let idx=filas.findIndex(f=>f[0]===clave);
+    if(idx>=0){filas[idx][1]+=40;filas[idx][2]=true;}
+    else filas.push([clave,40,true,false]);
+    return {filas,clave,norm,suma:idx>=0};
+  }
+  function pinta(){
+    const a=arma(),L=revisa(a),r=reporte(a);
+    q('#c15l1-u').textContent=a.url;
+    q('#c15l1-l').innerHTML=L.map(x=>'<li class="'+(x[0]?'':'mal')+'">'+(x[0]?'Bien. ':'Ojo. ')+x[1].replace(/</g,'&lt;')+'</li>').join('');
+    let h='<table><thead><tr><th>fuente / medio</th><th>visitas</th></tr></thead><tbody>';
+    r.filas.forEach(f=>{h+='<tr class="'+(f[2]?'tu':f[3]?'perd':'')+'"><td>'+f[0].replace(/</g,'&lt;')+(f[2]?'  ← tu enlace':'')+(f[3]?'  (perdió 40 por tu enlace interno)':'')+'</td><td>'+f[1]+'</td></tr>';});
+    q('#c15l1-r').innerHTML=h+'</tbody></table>';
+    const malos=L.filter(x=>!x[0]).length;
+    const partido=!r.suma&&BASE.some(b=>b[0]===r.norm);
+    const o=q('#c15l1-out');o.textContent='';const sp=document.createElement('span');
+    sp.textContent=(malos===0?'Enlace limpio: las 40 visitas se suman a una fila que ya existe o forman una nueva, con nombre claro.':malos+' problema'+(malos>1?'s':'')+' en el enlace.')+(partido?' Además, las 40 visitas quedan en una fila aparte de «'+r.norm+'», que es donde debían sumarse: el reporte de esa fuente se ve más chico de lo que es.':'')+(a.interno?' Y las 40 visitas del enlace interno se las llevó otra fila, que ahora parece menos rentable de lo que es.':'');
+    o.appendChild(sp);
+  }
+  R.querySelectorAll('input').forEach(e=>{e.addEventListener('input',pinta);e.addEventListener('change',pinta);});
+  R.querySelectorAll('button[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=P[+b.dataset.p];['s','m','c','n'].forEach((k,i)=>q('#c15l1-'+k).value=p[i]);q('#c15l1-i').checked=p[4];pinta();}));
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="15-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const FB={utm_source:'facebook',utm_medium:'paid_social',utm_campaign:'acacias-lanzamiento-2025-11',utm_content:'video-vecinos'};
+  const FBS={utm_source:'FB',utm_medium:'paid-social',utm_campaign:'acacias-lanzamiento-2025-11',utm_content:'video-vecinos'};
+  const GO={utm_source:'google',utm_medium:'cpc',utm_campaign:'promo-web-2025-12',utm_content:'texto-1'};
+  const ESC=[
+    {t:'En la misma visita',v:[['celular',FB]],f:0,d:'Carmen ve el anuncio, hace clic y llena el formulario en la misma visita.'},
+    {t:'Vuelve otro día, directo',v:[['celular',FB],['celular',null]],f:1,d:'Carmen hace clic, se va, y al día siguiente escribe la dirección en el mismo celular y llena el formulario.'},
+    {t:'Vuelve desde otro aparato',v:[['celular',FB],['computador',null]],f:1,d:'Carmen hace clic en el celular y llena el formulario en el computador de la casa.'},
+    {t:'Vuelve desde un anuncio de Google',v:[['celular',FB],['celular',GO]],f:1,d:'Carmen hace clic en el anuncio de Facebook; días después hace clic en uno de Google y llena el formulario.'}
+  ];
+  const st={e:0};
+  const bx=q('#c15l2-e');
+  ESC.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s.t;b.setAttribute('aria-pressed',i===0?'true':'false');b.addEventListener('click',()=>{st.e=i;R.querySelectorAll('#c15l2-e button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i?'true':'false'));pinta();});bx.appendChild(b);});
+  const txt=t=>t?[t.utm_source,t.utm_medium,t.utm_campaign,t.utm_content].join(' / '):'(ninguno)';
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function limpia(t){
+    if(!t)return null;
+    const f=t.utm_source.toLowerCase().replace(/^fb$/,'facebook'),m=t.utm_medium.toLowerCase().replace(/-/g,'_');
+    return Object.assign({},t,{utm_source:f,utm_medium:m});
+  }
+  function pinta(){
+    const e=ESC[st.e],guarda=q('#c15l2-g').checked,oc=q('#c15l2-h').checked,lim=q('#c15l2-l').checked,sucio=q('#c15l2-s').checked;
+    const adaptar=t=>t===FB&&sucio?FBS:t;
+    const alm={};let ptos=[];
+    e.v.forEach((x,i)=>{
+      const disp=x[0],t=adaptar(x[1]);
+      alm[disp]=alm[disp]||{primer:null,ultimo:null};
+      if(t&&guarda){if(!alm[disp].primer)alm[disp].primer=t;alm[disp].ultimo=t;}
+      const ultima=i===e.v.length-1;
+      ptos.push('Visita '+(i+1)+' ('+disp+'): '+(t?'llega con <code>'+esc(txt(t))+'</code>':'llega sin UTM, directo')+(ultima?', y deja sus datos.':'.')+(t&&guarda?' La página guarda el toque en este '+(disp==='celular'?'celular':'computador')+'.':(t?' La página no lo guarda.':'')));
+    });
+    q('#c15l2-p').innerHTML=ptos.map(x=>'<li>'+x+'</li>').join('');
+    const u=e.v[e.v.length-1],disp=u[0],t=adaptar(u[1]);
+    const a=alm[disp];
+    let primer=null,ultimo=null;
+    if(oc){primer=guarda?a.primer:t;ultimo=t||(guarda?a.ultimo:null);}
+    if(lim){primer=limpia(primer);ultimo=limpia(ultimo);}
+    const ok=!!primer;
+    const f=q('#c15l2-f');f.className='c15l2-ficha '+(ok?'si':'no');
+    f.innerHTML='<h4>La ficha del prospecto en el CRM</h4>'+
+      '<div><span>utm_source</span><span>'+esc(primer?primer.utm_source:'(vacío)')+'</span></div>'+
+      '<div><span>utm_medium</span><span>'+esc(primer?primer.utm_medium:'(vacío)')+'</span></div>'+
+      '<div><span>utm_campaign</span><span>'+esc(primer?primer.utm_campaign:'(vacío)')+'</span></div>'+
+      '<div><span>utm_content</span><span>'+esc(primer?primer.utm_content:'(vacío)')+'</span></div>'+
+      '<div><span>primer_toque</span><span>'+esc(primer?primer.utm_source:'web')+'</span></div>'+
+      '<div><span>último toque (en una nota)</span><span>'+esc(ultimo?ultimo.utm_source+' / '+ultimo.utm_medium+' / '+ultimo.utm_campaign:'(sin nota)')+'</span></div>';
+    const o=q('#c15l2-out');o.textContent='';const sp=document.createElement('span');
+    let m=e.d+' ';
+    if(!ok)m+='Resultado: el prospecto queda como «web» a secas, con todos los UTM vacíos. '+(!oc?'El formulario no tiene campos ocultos: los UTM se quedaron en la página.':(!guarda&&e.f?'La página no guardó el primer toque, y al volver la dirección ya no traía nada.':'El navegador desde el que llenó el formulario nunca vio los UTM.'))+' Esa información no se recupera nunca.';
+    else{m+='Resultado: el origen quedó en la ficha ('+primer.utm_source+', campaña «'+primer.utm_campaign+'»).';if(ultimo&&ultimo.utm_source!==primer.utm_source)m+=' El último toque, de '+ultimo.utm_source+', quedó aparte: son dos historias distintas.';if(sucio&&!lim)m+=' Pero llegó sucio («FB / paid-social») y el reporte lo contará como otra fuente.';}
+    sp.textContent=m;o.appendChild(sp);
+  }
+  R.querySelectorAll('input[type=checkbox]').forEach(x=>x.addEventListener('change',pinta));
+  pinta();
+})();
+</script>
+</body>
+</html>

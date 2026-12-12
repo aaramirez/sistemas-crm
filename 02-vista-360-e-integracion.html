@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vista 360 e integración · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="vista-360-e-integracion">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 21</span><h1>La vista 360: integrar sistemas y cuidar la calidad de los datos</h1><p class="lede">Una sola ficha con todo lo que se sabe de un cliente no se compra: se arma conectando sistemas y cuidando que cada persona exista una sola vez. Este capítulo explica quién es dueño de cada dato, cómo se conectan los sistemas y cómo se evitan los duplicados.</p></header>
+<section><div class="prose"><p>En el <a href="01-que-es-un-crm.html">capítulo 1</a> vimos que Carmen terminó con tres fichas. Este capítulo resuelve ese problema del CRM de Fibra Ejemplo: cómo mostrar todo lo que se sabe de un cliente en una sola ficha, de dónde sale cada pedazo y cómo se evita que una misma persona exista tres veces.</p></div></section>
+<section><h2>La vista 360: qué se muestra y de qué sistema viene cada pedazo</h2><div class="analogia"><b>Imagínalo así</b><p>El tablero de un auto junta en un solo lugar la velocidad, el combustible, la temperatura del motor y la presión de las llantas. Pero el conductor no mide nada: cada dato lo mide un sensor distinto, y el tablero solo los muestra. Si un sensor falla, el tablero miente con total seguridad. La vista 360 del cliente es ese tablero: lo que muestra viene de sensores (sistemas) distintos, y su calidad depende de ellos.</p></div><div class="prose"><p>La <b>vista 360</b> (<i>360-degree customer view</i>) es la ficha del cliente que junta, en una pantalla, todo lo que la empresa sabe de él: quién es, qué contrató, cuánto debe, qué problemas tuvo, qué se habló y qué se le va a ofrecer. Se llama «360» porque pretende mostrar el cliente por todos lados, no solo por el lado de la venta.</p><p>Para que sirva, la ficha tiene una disposición que repetiremos en todos los laboratorios del curso: arriba, una cabecera con el nombre, el número de cuenta, el plan y el estado de ciclo de vida; a la izquierda, los datos y los puntajes; a la derecha, la línea de tiempo con todo lo que pasó.</p><p>Lo importante es que <b>la ficha es una vista, no un depósito</b>. De los pedazos de la ficha de Carmen, solo una parte nace en el CRM: sus datos de contacto, los casos, las notas y sus puntajes. El plan y el precio vienen del <b>ERP</b> (<i>Enterprise Resource Planning</i>, el sistema que lleva el pedido, la factura y el inventario) y la facturación; la dirección y el estado del servicio, del <b>OSS</b> (<i>Operations Support Systems</i>, los sistemas que manejan la red); la visita, de la fuerza de campo; las llamadas, del centro de contacto. Un agente que mira la pantalla ve todo junto, pero cada pedazo tiene un dueño distinto.</p></div><figure class="fig fig-arquitectura" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:760px" role="img" aria-label="La ficha 360 de Carmen Díaz y de qué sistema viene cada pedazo. En el centro, la ficha en el CRM: nombre, contacto, cuenta 48214, plan Hogar 500 más Voz, estado activo, línea de tiempo y puntajes. A la izquierda llegan tres sistemas: la web y los pedidos aportan el pedido PC-48213; el ERP y la facturación aportan el plan, el precio y el saldo; el OSS aporta la dirección, el estado del servicio y el equipo de la casa. A la derecha llegan la fuerza de campo, con la instalación y la reparación, y Contacto Uno, con las llamadas. Línea continua: copia que llega por un evento. Línea punteada: se consulta en el momento y no se copia.">
+  <defs><marker id="c02a-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c02a-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c02a-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c02a-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c02a-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="300" y="70" width="300" height="300" rx="14" class="c-apl"/>
+  <text x="450" y="100" text-anchor="middle" class="t t-b k-apl">Ficha 360 en el CRM</text>
+  <text x="450" y="118" text-anchor="middle" class="t t-s t-m">Carmen Díaz · cuenta 48214</text>
+  <rect x="316" y="132" width="268" height="38" rx="8" class="caja"/>
+  <text x="450.0" y="148.0" text-anchor="middle" class="t t-b">Contacto y permisos</text>
+  <text x="450.0" y="163.0" text-anchor="middle" class="t t-s t-m">dueño: CRM</text>
+  <rect x="316" y="178" width="268" height="38" rx="8" class="caja"/>
+  <text x="450.0" y="194.0" text-anchor="middle" class="t t-b">Plan, precio y saldo</text>
+  <text x="450.0" y="209.0" text-anchor="middle" class="t t-s t-m">copia del ERP</text>
+  <rect x="316" y="224" width="268" height="38" rx="8" class="caja"/>
+  <text x="450.0" y="240.0" text-anchor="middle" class="t t-b">Dirección y servicio</text>
+  <text x="450.0" y="255.0" text-anchor="middle" class="t t-s t-m">copia del OSS</text>
+  <rect x="316" y="270" width="268" height="38" rx="8" class="caja"/>
+  <text x="450.0" y="286.0" text-anchor="middle" class="t t-b">Línea de tiempo</text>
+  <text x="450.0" y="301.0" text-anchor="middle" class="t t-s t-m">casos y actividades</text>
+  <rect x="316" y="316" width="268" height="38" rx="8" class="caja"/>
+  <text x="450.0" y="332.0" text-anchor="middle" class="t t-b">Puntajes</text>
+  <text x="450.0" y="347.0" text-anchor="middle" class="t t-s t-m">los calcula el CRM</text>
+  <rect x="20" y="30" width="200" height="56" rx="10" class="d-casa"/>
+  <text x="120.0" y="54.0" text-anchor="middle" class="t t-b">Web y pedidos</text>
+  <text x="120.0" y="71.0" text-anchor="middle" class="t t-s t-m">pedido PC-48213</text>
+  <line x1="222" y1="58" x2="296" y2="210" class="ln s-apl" style="stroke-width:2" marker-end="url(#c02a-fa)"/>
+  <rect x="20" y="150" width="200" height="56" rx="10" class="d-sis"/>
+  <text x="120.0" y="174.0" text-anchor="middle" class="t t-b">ERP y facturación</text>
+  <text x="120.0" y="191.0" text-anchor="middle" class="t t-s t-m">plan, precio y saldo</text>
+  <line x1="222" y1="178" x2="296" y2="240" class="ln s-apl" style="stroke-width:2" marker-end="url(#c02a-fa)"/>
+  <rect x="20" y="270" width="200" height="56" rx="10" class="d-oper"/>
+  <text x="120.0" y="294.0" text-anchor="middle" class="t t-b">OSS</text>
+  <text x="120.0" y="311.0" text-anchor="middle" class="t t-s t-m">dirección, estado, equipo</text>
+  <line x1="222" y1="298" x2="296" y2="270" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#c02a-fa)"/>
+  <rect x="680" y="110" width="200" height="56" rx="10" class="d-casa"/>
+  <text x="780.0" y="134.0" text-anchor="middle" class="t t-b">Fuerza de campo</text>
+  <text x="780.0" y="151.0" text-anchor="middle" class="t t-s t-m">instalación y reparación</text>
+  <line x1="678" y1="138" x2="604" y2="196" class="ln s-apl" style="stroke-width:2" marker-end="url(#c02a-fa)"/>
+  <rect x="680" y="250" width="200" height="56" rx="10" class="d-oper"/>
+  <text x="780.0" y="274.0" text-anchor="middle" class="t t-b">Contacto Uno</text>
+  <text x="780.0" y="291.0" text-anchor="middle" class="t t-s t-m">llamadas y chats</text>
+  <line x1="678" y1="278" x2="604" y2="243" class="ln s-apl" style="stroke-width:2" marker-end="url(#c02a-fa)"/>
+  <line x1="30" y1="412" x2="70" y2="412" class="ln s-apl" style="stroke-width:2"/>
+  <text x="78" y="416" class="t t-s t-m">copia que llega por un evento</text>
+  <line x1="300" y1="412" x2="340" y2="412" class="ln s-apl ln-d" style="stroke-width:2"/>
+  <text x="348" y="416" class="t t-s t-m">se consulta en el momento</text>
+  <text x="570" y="416" class="t t-s t-m">El CRM guarda el identificador del dueño.</text>
+</svg></div><figcaption><b>La ficha 360 de Carmen y sus fuentes.</b> En el centro, la ficha en el CRM con cinco bloques: contacto y permisos, plan precio y saldo, dirección y servicio, línea de tiempo y puntajes. A la izquierda, tres sistemas que le aportan: la web y los pedidos (el pedido PC-48213), el ERP y la facturación (plan, precio y saldo) y el OSS (dirección, estado del servicio y equipo de la casa). A la derecha, la fuerza de campo (instalación y reparación) y Contacto Uno (llamadas y chats). Las líneas continuas son copias que llegan por eventos; las punteadas, datos que se consultan en el momento y no se copian.</figcaption></figure><div class="prose"><p>Abre la ficha de Carmen y recórrela. Haz clic en cada dato y en cada renglón de la línea de tiempo, y mira qué sistema es el dueño y cada cuánto se copia.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿De dónde viene cada dato?</h3></div><p class="hint">La ficha 360 de Carmen Díaz (cuenta 48214), con la disposición que usan los demás laboratorios del curso: cabecera, datos y puntajes a la izquierda, línea de tiempo a la derecha. Haz clic en cualquier dato o renglón para ver su dueño, de qué sistema viene y cada cuánto se copia. Con los botones de colores filtras la ficha por sistema, y con «Mostrar el dueño de cada dato» pintas cada pedazo con el color de su sistema. Fíjate en cuántos pedazos son del CRM y cuántos no, y en cuáles el CRM ni siquiera guarda copia.</p><style>
+[id="02-lab-1"]{--s-crm:var(--c-apl);--s-erp:var(--d-sis);--s-oss:var(--c-red);--s-campo:var(--d-casa);--s-cc:var(--c-tra);--s-web:var(--c-enl)}
+/* La ficha del cliente: plantilla de los laboratorios del curso (cabecera, datos y puntajes a la izquierda, línea de tiempo a la derecha) */
+[id="02-lab-1"] .ficha{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+[id="02-lab-1"] .ficha-cab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+[id="02-lab-1"] .ficha-av{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--card);display:grid;place-items:center;font:700 1rem var(--f-display)}
+[id="02-lab-1"] .ficha-nombre{font:700 1.1rem var(--f-display);color:var(--ink);line-height:1.1}
+[id="02-lab-1"] .ficha-sub{font-size:.82rem;color:var(--muted)}
+[id="02-lab-1"] .ficha-pill{margin-left:auto;font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--good-soft);color:var(--good);border:1px solid var(--good)}
+[id="02-lab-1"] .ficha-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+@media (max-width:640px){[id="02-lab-1"] .ficha-cuerpo{grid-template-columns:minmax(0,1fr)}}
+[id="02-lab-1"] .ficha-izq{padding:10px 12px;border-right:1px solid var(--line);display:grid;gap:10px;align-content:start}
+@media (max-width:640px){[id="02-lab-1"] .ficha-izq{border-right:0;border-bottom:1px solid var(--line)}}
+[id="02-lab-1"] .ficha-der{padding:10px 12px;display:grid;gap:6px;align-content:start;max-height:430px;overflow-y:auto}
+[id="02-lab-1"] h4{margin:0 0 4px;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="02-lab-1"] .dato,[id="02-lab-1"] .evento{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;border:1px solid transparent;border-radius:8px;background:transparent;padding:4px 6px;font:inherit;color:var(--ink);cursor:pointer;min-height:0}
+[id="02-lab-1"] .dato:hover,[id="02-lab-1"] .evento:hover{background:var(--paper)}
+[id="02-lab-1"] .dato.sel,[id="02-lab-1"] .evento.sel{border-color:var(--accent);background:var(--accent-soft)}
+[id="02-lab-1"] .dato.visto::after,[id="02-lab-1"] .evento.visto::after{content:"";}
+[id="02-lab-1"] .dato .k{font-size:.78rem;color:var(--muted);min-width:7.4em}
+[id="02-lab-1"] .dato .v{font:600 .9rem var(--f-display)}
+[id="02-lab-1"] .chip{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--line)}
+[id="02-lab-1"] .colorear .chip{background:var(--sc)}
+[id="02-lab-1"] .evento{grid-template-columns:auto 1fr}
+[id="02-lab-1"] .evento .m{font:500 .74rem var(--f-mono);color:var(--muted);white-space:nowrap}
+[id="02-lab-1"] .evento .r{font-size:.86rem}
+[id="02-lab-1"] .opaco{opacity:.25}
+[id="02-lab-1"] .leyenda{display:flex;flex-wrap:wrap;gap:6px}
+[id="02-lab-1"] .leyenda button{font-size:.78rem;padding:3px 9px;min-height:30px;border-color:var(--sc)}
+[id="02-lab-1"] .leyenda button[aria-pressed="true"]{background:var(--sc);color:var(--card)}
+[id="02-lab-1"] .leyenda button .chip{background:var(--sc)}
+[id="02-lab-1"] .leyenda button[aria-pressed="true"] .chip{background:var(--card)}
+[id="02-lab-1"] .detalle{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;background:var(--card);display:grid;gap:3px;font-size:.9rem}
+[id="02-lab-1"] .detalle b{font-family:var(--f-display)}
+</style>
+<div class="leyenda" id="c2a-ley" role="group" aria-label="Sistemas: filtra la ficha por dueño"></div>
+<div class="ficha" id="c2a-ficha">
+  <div class="ficha-cab">
+    <div class="ficha-av" id="c2a-av"></div>
+    <div><div class="ficha-nombre" id="c2a-nom"></div><div class="ficha-sub" id="c2a-sub"></div></div>
+    <span class="ficha-pill" id="c2a-estado"></span>
+  </div>
+  <div class="ficha-cuerpo">
+    <div class="ficha-izq" id="c2a-izq"></div>
+    <div class="ficha-der"><h4>Línea de tiempo</h4><div id="c2a-lt"></div></div>
+  </div>
+</div>
+<div class="detalle" id="c2a-det" aria-live="polite"></div>
+<div class="btns">
+  <button type="button" class="primary" id="c2a-color" aria-pressed="false">Mostrar el dueño de cada dato</button>
+  <button type="button" id="c2a-reset">Reiniciar</button>
+</div>
+<div class="readout texto" id="c2a-out" aria-live="polite"></div>
+<p class="hint">Todo lo que se ve es de Carmen Díaz (cuenta 48214), con los datos del proyecto del curso. Los puntajes dicen «sin calcular» porque se calculan en capítulos posteriores.</p></div></section>
+<section><h2>Un dueño por dato: el cliente comercial en el CRM, el producto, el precio y el saldo en el ERP y la facturación, la red en el OSS</h2><div class="prose"><p>La regla que ordena todo lo demás es corta: <b>cada dato tiene un solo dueño</b>, el sistema donde nace y donde se corrige. Los otros sistemas pueden guardar una <b>copia</b>, pero con el identificador del dueño y sin editarla. Cuando dos sistemas creen ser dueños del mismo dato, tarde o temprano dicen cosas distintas, y nadie sabe cuál es la verdad.</p><p>En Fibra Ejemplo el reparto es este:</p><div class="tbl"><table><thead><tr><th>Dato</th><th>Dueño</th><th>Qué guardan los demás</th></tr></thead><tbody><tr><td>Persona, contactos, fuente y campaña, etapa, casos, permisos y puntajes</td><td><b>CRM</b></td><td>Una copia del correo o del celular con el id del contacto (<code>C-000003</code>)</td></tr><tr><td>Plan, precio, descuentos, pedido, factura y saldo</td><td><b>ERP y facturación</b></td><td>El CRM guarda el número de pedido (<code>PC-48213</code>) y un resumen («al día», «en mora»)</td></tr><tr><td>Dirección, cobertura, caja y puerto, equipo de la casa (<b>ONT</b>, <i>Optical Network Terminal</i>, el aparato que recibe la fibra) y activación</td><td><b>OSS</b></td><td>El CRM guarda el identificador de la dirección (<code>DIR-ACA-14-214</code>) y la consulta cuando hace falta</td></tr><tr><td>La visita: técnico, hora y cierre</td><td><b>Fuerza de campo</b></td><td>El CRM sigue el estado de la orden (<code>OT-61384</code>)</td></tr><tr><td>La llamada y su grabación</td><td><b>Contacto Uno</b></td><td>El CRM guarda el resumen y la referencia, no el audio</td></tr></tbody></table></div><p>El <b>cliente</b> se identifica en todos los sistemas con el mismo número de cuenta, el 48214 de Carmen; la dirección, con <code>DIR-ACA-14-214</code>; el pedido, con <code>PC-48213</code>. Esos identificadores son el pegamento de la integración: sin ellos, cada sistema tendría que adivinar de quién habla el otro. El curso <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/02-fuente-de-verdad.html" target="_blank" rel="noopener">Arquitectura de los sistemas de un telco</a> dibuja el mismo principio para todo el operador, con el nombre de «fuente de verdad».</p></div><figure class="fig fig-comparacion" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 490" style="min-width:760px" role="img" aria-label="Un dueño por dato. Una tabla con diez datos de Fibra Ejemplo en las filas y cinco sistemas en las columnas: CRM, ERP y facturación, OSS, fuerza de campo y Contacto Uno. Un círculo lleno marca al dueño y un círculo vacío, a quien guarda solo una copia o una referencia. El CRM es dueño de la persona y sus contactos, la fuente y la campaña, la etapa de la oportunidad y los casos. El ERP y la facturación son dueños del plan y el precio, el pedido, la factura y el saldo. El OSS es dueño de la dirección y la cobertura y del equipo y el puerto. La fuerza de campo es dueña de la visita. Contacto Uno es dueño de la grabación de la llamada. Cada dato tiene un solo círculo lleno.">
+  <defs><marker id="c02b-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c02b-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c02b-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c02b-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c02b-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="320" y="14" width="102" height="40" rx="8" class="caja"/>
+  <text x="371.0" y="38.5" text-anchor="middle" class="t t-b t-s">CRM</text>
+  <rect x="430" y="14" width="102" height="40" rx="8" class="caja"/>
+  <text x="481.0" y="38.5" text-anchor="middle" class="t t-b t-s">ERP y facturación</text>
+  <rect x="540" y="14" width="102" height="40" rx="8" class="caja"/>
+  <text x="591.0" y="38.5" text-anchor="middle" class="t t-b t-s">OSS</text>
+  <rect x="650" y="14" width="102" height="40" rx="8" class="caja"/>
+  <text x="701.0" y="38.5" text-anchor="middle" class="t t-b t-s">Campo</text>
+  <rect x="760" y="14" width="102" height="40" rx="8" class="caja"/>
+  <text x="811.0" y="38.5" text-anchor="middle" class="t t-b t-s">Contacto Uno</text>
+  <rect x="14" y="60" width="872" height="36" rx="6" class="caja" style="fill:var(--paper);stroke:none"/>
+  <text x="24" y="83" class="t">Persona y contactos</text>
+  <circle cx="371" cy="78" r="9" style="fill:var(--c-apl);stroke:none"/>
+  <circle cx="481" cy="78" r="8" class="caja" style="stroke-width:2"/>
+  <circle cx="811" cy="78" r="8" class="caja" style="stroke-width:2"/>
+  <text x="24" y="121" class="t">Fuente y campaña de origen</text>
+  <circle cx="371" cy="116" r="9" style="fill:var(--c-apl);stroke:none"/>
+  <rect x="14" y="136" width="872" height="36" rx="6" class="caja" style="fill:var(--paper);stroke:none"/>
+  <text x="24" y="159" class="t">Etapa y pronóstico</text>
+  <circle cx="371" cy="154" r="9" style="fill:var(--c-apl);stroke:none"/>
+  <text x="24" y="197" class="t">Casos del cliente</text>
+  <circle cx="371" cy="192" r="9" style="fill:var(--c-apl);stroke:none"/>
+  <circle cx="811" cy="192" r="8" class="caja" style="stroke-width:2"/>
+  <rect x="14" y="212" width="872" height="36" rx="6" class="caja" style="fill:var(--paper);stroke:none"/>
+  <text x="24" y="235" class="t">Plan, precio y descuentos</text>
+  <circle cx="371" cy="230" r="8" class="caja" style="stroke-width:2"/>
+  <circle cx="481" cy="230" r="9" style="fill:var(--d-sis);stroke:none"/>
+  <text x="24" y="273" class="t">Pedido y factura</text>
+  <circle cx="371" cy="268" r="8" class="caja" style="stroke-width:2"/>
+  <circle cx="481" cy="268" r="9" style="fill:var(--d-sis);stroke:none"/>
+  <rect x="14" y="288" width="872" height="36" rx="6" class="caja" style="fill:var(--paper);stroke:none"/>
+  <text x="24" y="311" class="t">Dirección y cobertura</text>
+  <circle cx="371" cy="306" r="8" class="caja" style="stroke-width:2"/>
+  <circle cx="591" cy="306" r="9" style="fill:var(--d-oper);stroke:none"/>
+  <text x="24" y="349" class="t">Equipo (ONT) y puerto</text>
+  <circle cx="591" cy="344" r="9" style="fill:var(--d-oper);stroke:none"/>
+  <circle cx="701" cy="344" r="8" class="caja" style="stroke-width:2"/>
+  <rect x="14" y="364" width="872" height="36" rx="6" class="caja" style="fill:var(--paper);stroke:none"/>
+  <text x="24" y="387" class="t">La visita de instalación</text>
+  <circle cx="371" cy="382" r="8" class="caja" style="stroke-width:2"/>
+  <circle cx="591" cy="382" r="8" class="caja" style="stroke-width:2"/>
+  <circle cx="701" cy="382" r="9" style="fill:var(--d-casa);stroke:none"/>
+  <text x="24" y="425" class="t">Grabación de la llamada</text>
+  <circle cx="371" cy="420" r="8" class="caja" style="stroke-width:2"/>
+  <circle cx="811" cy="420" r="9" style="fill:var(--c-tra);stroke:none"/>
+  <circle cx="40" cy="466" r="6" class="c-apl"/>
+  <text x="54" y="470" class="t t-s t-m">dueño: el dato nace y se edita aquí</text>
+  <circle cx="330" cy="466" r="7" class="caja" style="stroke-width:2"/>
+  <text x="344" y="470" class="t t-s t-m">guarda una copia o una referencia, con el identificador del dueño</text>
+</svg></div><figcaption><b>Quién es dueño de qué.</b> Una tabla con diez datos de Fibra Ejemplo en las filas y cinco sistemas en las columnas (CRM, ERP y facturación, OSS, fuerza de campo y Contacto Uno). Un círculo lleno marca al dueño; un círculo vacío, a quien guarda una copia o una referencia. Cada fila tiene exactamente un círculo lleno. Se lee por filas: «el plan y el precio son del ERP, y el CRM guarda una copia».</figcaption></figure><div class="prose"><p>Esto vale en cualquier empresa. En una aseguradora, el CRM es dueño de quién es el cliente y qué se le ofreció; la póliza, la prima y los siniestros son de los sistemas de pólizas y de reclamos. En una escuela, el CRM sabe quién preguntó por el curso; las notas son del sistema académico.</p></div></section>
+<section><h2>Tres maneras de conectarse: API, <i>webhooks</i> y eventos</h2><div class="prose"><p>Para que el CRM muestre el plan de Carmen sin ser su dueño, tiene que enterarse de lo que pasa en el ERP. Hay tres maneras, y las tres se usan en el mismo sistema:</p><ol class="steps"><li><span><b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones): el CRM <b>pregunta</b> y el otro sistema responde. Es como llamar por teléfono a la panadería para saber si hay pan: la respuesta es de ese momento. Sirve para consultar cuando hace falta: «¿llega la fibra a esta dirección?». Si se pregunta todo el tiempo, «¿cambió algo?», se gasta mucho para saber casi siempre «no».</span></li><li><span><b><i>Webhook</b></i> (gancho web): el otro sistema <b>avisa</b>. Cuando el pedido cambia de estado, el ERP hace una petición <b>HTTP</b> (<i>HyperText Transfer Protocol</i>, el idioma con el que hablan navegadores y APIs) a una dirección que el CRM le dio, con el dato del cambio. Es como el timbre de la puerta: no hay que estar mirando. El que recibe tiene que verificar que el aviso viene de quien dice (con una <b>firma</b>) y aguantar que el mismo aviso llegue dos veces.</span></li><li><span><b>Evento en una cola</b> (<i>event</i>, <i>message queue</i>): el sistema que cambia <b>publica</b> un mensaje en una cola, y los que lo necesitan, el CRM, la bodega de datos, el servicio de WhatsApp, lo <b>leen a su ritmo</b>. Es como el buzón del edificio: cada vecino recoge su correo cuando puede. Es lo que conviene cuando muchos sistemas necesitan enterarse de lo mismo y ninguno debe frenar a los demás.</span></li></ol></div><figure class="fig fig-flujo" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:780px" role="img" aria-label="Tres maneras de conectar el CRM con otro sistema. Primera, la API: el CRM pregunta y el ERP responde, como llamar por teléfono; sirve para consultar en el momento. Segunda, el webhook: cuando algo cambia, el ERP avisa al CRM con una petición firmada; sirve para enterarse sin preguntar todo el tiempo. Tercera, el evento en una cola: el ERP publica un mensaje y varios suscriptores, el CRM, la bodega de datos y el servicio de WhatsApp, lo leen cuando pueden; sirve cuando muchos sistemas necesitan enterarse y ninguno debe frenar al otro.">
+  <defs><marker id="c02c-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c02c-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c02c-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c02c-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c02c-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="20" y="14" width="270" height="396" rx="12" class="caja"/>
+  <text x="155" y="42" text-anchor="middle" class="t t-b">1. API: preguntar</text>
+  <text x="155" y="60" text-anchor="middle" class="t t-s t-m">como llamar por teléfono</text>
+  <rect x="320" y="14" width="270" height="396" rx="12" class="caja"/>
+  <text x="455" y="42" text-anchor="middle" class="t t-b">2. Webhook: que te avisen</text>
+  <text x="455" y="60" text-anchor="middle" class="t t-s t-m">como el timbre de la puerta</text>
+  <rect x="620" y="14" width="270" height="396" rx="12" class="caja"/>
+  <text x="755" y="42" text-anchor="middle" class="t t-b">3. Evento en una cola</text>
+  <text x="755" y="60" text-anchor="middle" class="t t-s t-m">como el buzón del edificio</text>
+  <rect x="40" y="84" width="90" height="40" rx="10" class="c-apl"/>
+  <text x="85.0" y="108.5" text-anchor="middle" class="t t-b k-apl">CRM</text>
+  <rect x="180" y="84" width="90" height="40" rx="10" class="d-sis"/>
+  <text x="225.0" y="108.5" text-anchor="middle" class="t t-b k-sis">ERP</text>
+  <line x1="85" y1="124" x2="85" y2="330" class="vida" style="stroke-width:1.4"/>
+  <line x1="225" y1="124" x2="225" y2="330" class="vida" style="stroke-width:1.4"/>
+  <line x1="85" y1="170" x2="221" y2="170" class="ln s-apl" style="stroke-width:2" marker-end="url(#c02c-fa)"/>
+  <text x="153" y="160" text-anchor="middle" class="t t-xs">GET /pedidos/PC-48213</text>
+  <line x1="221" y1="215" x2="89" y2="215" class="ln" style="stroke-width:2" marker-end="url(#c02c-fl)"/>
+  <text x="153" y="205" text-anchor="middle" class="t t-xs">{estado: instalación_hecha}</text>
+  <line x1="85" y1="260" x2="221" y2="260" class="ln s-apl" style="stroke-width:2" marker-end="url(#c02c-fa)"/>
+  <text x="153" y="250" text-anchor="middle" class="t t-xs">GET /pedidos/PC-48213</text>
+  <line x1="221" y1="300" x2="89" y2="300" class="ln" style="stroke-width:2" marker-end="url(#c02c-fl)"/>
+  <text x="153" y="290" text-anchor="middle" class="t t-xs">{estado: servicio_activo}</text>
+  <text x="155" y="350" text-anchor="middle" class="t t-s t-m">Pregunta cada vez.</text>
+  <text x="155" y="365" text-anchor="middle" class="t t-s t-m">Sirve para consultar en el</text>
+  <text x="155" y="380" text-anchor="middle" class="t t-s t-m">momento; si se hace seguido,</text>
+  <text x="155" y="395" text-anchor="middle" class="t t-s t-m">se vuelve ruido.</text>
+  <rect x="340" y="84" width="90" height="40" rx="10" class="d-sis"/>
+  <text x="385.0" y="108.5" text-anchor="middle" class="t t-b k-sis">ERP</text>
+  <rect x="480" y="84" width="90" height="40" rx="10" class="c-apl"/>
+  <text x="525.0" y="108.5" text-anchor="middle" class="t t-b k-apl">CRM</text>
+  <line x1="385" y1="124" x2="385" y2="330" class="vida" style="stroke-width:1.4"/>
+  <line x1="525" y1="124" x2="525" y2="330" class="vida" style="stroke-width:1.4"/>
+  <line x1="385" y1="175" x2="521" y2="175" class="ln s-apl" style="stroke-width:2" marker-end="url(#c02c-fa)"/>
+  <text x="455" y="160" text-anchor="middle" class="t t-xs">POST /eventos-pedido</text>
+  <text x="455" y="190" text-anchor="middle" class="t t-xs t-m">X-Firma: sha256=…</text>
+  <line x1="521" y1="232" x2="389" y2="232" class="ln" style="stroke-width:2" marker-end="url(#c02c-fl)"/>
+  <text x="455" y="222" text-anchor="middle" class="t t-xs">200: lo recibí</text>
+  <line x1="385" y1="275" x2="521" y2="275" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#c02c-fa)"/>
+  <text x="455" y="265" text-anchor="middle" class="t t-xs">si no hay 200, reintenta</text>
+  <text x="455" y="350" text-anchor="middle" class="t t-s t-m">Avisa cuando algo cambia.</text>
+  <text x="455" y="365" text-anchor="middle" class="t t-s t-m">El receptor debe verificar</text>
+  <text x="455" y="380" text-anchor="middle" class="t t-s t-m">la firma y aguantar</text>
+  <text x="455" y="395" text-anchor="middle" class="t t-s t-m">avisos repetidos.</text>
+  <rect x="710" y="84" width="90" height="40" rx="10" class="d-sis"/>
+  <text x="755.0" y="108.5" text-anchor="middle" class="t t-b k-sis">ERP</text>
+  <line x1="755" y1="126" x2="755" y2="168" class="ln s-tra" style="stroke-width:2" marker-end="url(#c02c-fl)"/>
+  <text x="763" y="152" class="t t-xs">publica</text>
+  <rect x="640" y="172" width="230" height="44" rx="10" class="c-tra"/>
+  <text x="755.0" y="198.5" text-anchor="middle" class="t t-b k-tra">Cola de eventos</text>
+  <rect x="636" y="262" width="78" height="44" rx="8" class="caja"/>
+  <text x="675.0" y="288.5" text-anchor="middle" class="t t-s t-b">CRM</text>
+  <line x1="675" y1="260" x2="675" y2="220" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c02c-fl)"/>
+  <rect x="722" y="262" width="78" height="44" rx="8" class="caja"/>
+  <text x="761.0" y="281.5" text-anchor="middle" class="t t-s t-b">Bodega</text>
+  <text x="761.0" y="295.5" text-anchor="middle" class="t t-s t-b">de datos</text>
+  <line x1="761" y1="260" x2="761" y2="220" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c02c-fl)"/>
+  <rect x="808" y="262" width="78" height="44" rx="8" class="caja"/>
+  <text x="847.0" y="281.5" text-anchor="middle" class="t t-s t-b">Servicio</text>
+  <text x="847.0" y="295.5" text-anchor="middle" class="t t-s t-b">WhatsApp</text>
+  <line x1="847" y1="260" x2="847" y2="220" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c02c-fl)"/>
+  <text x="755" y="246" text-anchor="middle" class="t t-xs t-m">leen a su ritmo</text>
+  <text x="755" y="340" text-anchor="middle" class="t t-s t-m">Cada suscriptor lee cuando</text>
+  <text x="755" y="355" text-anchor="middle" class="t t-s t-m">puede. Ninguno frena al</text>
+  <text x="755" y="370" text-anchor="middle" class="t t-s t-m">ERP ni a los demás.</text>
+</svg></div><figcaption><b>Tres maneras de conectar dos sistemas.</b> Tres paneles. En el primero, la API: el CRM pregunta «GET /pedidos/PC-48213» y el ERP responde el estado; cada pregunta vuelve a recibir la respuesta del momento. En el segundo, el webhook: el ERP hace «POST /eventos-pedido» al CRM con la firma en la cabecera <code>X-Firma</code>; el CRM responde 200 y, si no hay respuesta, el ERP reintenta. En el tercero, la cola: el ERP publica un evento y tres suscriptores (el CRM, la bodega de datos y el servicio de WhatsApp) lo leen cada uno a su ritmo.</figcaption></figure><div class="prose"><p>En el proyecto del curso, la API del CRM firma los avisos de sus <i>webhooks</i> con <b>HMAC-SHA256</b> (<i>Hash-based Message Authentication Code</i>, código de autenticación de mensajes): una cuenta matemática que mezcla el cuerpo del aviso con un secreto que solo conocen el CRM y el receptor. Si alguien cambia una letra del cuerpo o no sabe el secreto, la firma no coincide. Cómo se diseñan las APIs, las colas, la firma y la idempotencia a fondo está en el curso <a href="https://aaramirez.github.io/backend/" target="_blank" rel="noopener">Backend y APIs</a>.</p><p><i>Esta sección tiene código; si no programas, lee el primer párrafo de la práctica y salta al laboratorio de la sección siguiente.</i></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Recibe los avisos del CRM en un servicio en Python</h3></div><p>Vas a levantar un pequeño servicio que recibe los <i>webhooks</i> del CRM, verifica su firma y muestra qué datos traen. Twenty y Odoo tienen la misma función (Twenty en su configuración de API y <i>webhooks</i>, Odoo con acciones automatizadas que llaman a una dirección; mira sus documentaciones en <code>https://docs.twenty.com</code> y <code>https://www.odoo.com/documentation/18.0/</code>); aquí la haces con el CRM del proyecto, que no necesita Docker ni cuentas. Hace falta el proyecto instalado como se explicó en el <a href="01-que-es-un-crm.html">capítulo 1</a>. Abre <b>tres terminales</b> en la carpeta <code>crm-ejemplo</code>, cada una con el entorno virtual activado.</p><p>En la primera, levanta el CRM:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.api</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En la segunda, levanta el receptor (queda esperando avisos):</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap02.receptor</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En la tercera, registra el receptor como <i>webhook</i> y cambia un contacto:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap02.registrar</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El receptor valida la firma con este código, que es el mismo cálculo con el que el CRM la fabrica:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def firma_valida(cuerpo: bytes, firma: str | None) -&gt; bool:</span>
+<span class="ln">    esperada = "sha256=" + hmac.new(SECRETO.encode(), cuerpo, hashlib.sha256).hexdigest()</span>
+<span class="ln">    return bool(firma) and hmac.compare_digest(esperada, firma)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>En la tercera terminal verás que el CRM aceptó el registro (201) y los dos cambios del contacto <code>C-000003</code> (Carmen).</span></li><li><span>En la segunda terminal aparece un aviso por cada cambio.</span></li><li><span>Cambia el valor de <code>SECRETO</code> en <code>cap02/receptor.py</code>, reinicia el receptor y vuelve a correr el paso 3: el receptor rechaza los avisos con «la firma no coincide».</span></li><li><span>Mira <code>crm/api.py</code>, en la función <code>avisar_webhooks</code>: el aviso sale después de responder, y si el receptor está caído, el CRM lo ignora.</span></li></ol><p>Cada vez que repitas el registro (también en el paso 3), recarga la base con <code>python -m crm.cargar</code> y reinicia el receptor: cada corrida registra un <i>webhook</i> más, y el receptor descarta los avisos con un cuerpo idéntico a uno que ya vio (los marca «AVISO REPETIDO»).</p><p>El receptor imprime esto por cada aviso:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">AVISO contacto.cambiado 165fdc7c91a7: C-000003 'Carmen Díaz' correo='carmen.diaz@ejemplo.com' celular='(09) 555-0199'</span>
+<span class="ln">  campos que trae: canal_preferido, celular, celular_norm, contacto_id, correo, correo_norm, creado, cuenta_id, nombre, nombre_norm, rol, zona</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> que el aviso trae <b>el registro completo</b> y no solo el campo que cambió, así que el receptor no sabe qué cambió si no compara con lo que ya tenía. Que la huella del cuerpo es distinta en cada aviso porque el contenido cambia, y que ese cuerpo repetido sería el mismo aviso: por eso conviene identificar cada aviso, como se verá en la sección siguiente. Y que el receptor no confía en nadie: sin firma válida, no procesa nada.</p></div></section>
+<section><h2>Sincronizar en dos sentidos: identificadores externos, conflictos y reintentos que no duplican</h2><div class="prose"><p>Los datos no viajan en un solo sentido. El CRM le manda al ERP la venta ganada; el ERP le devuelve los estados del pedido. Cada ida y vuelta tiene tres problemas clásicos:</p><ul><li><b>Reintentos.</b> Si el CRM manda un pedido y la respuesta se pierde, no sabe si el ERP lo creó. Si reintenta a ciegas, puede crear dos pedidos. La solución es la <b>idempotencia</b> (<i>idempotency</i>): que repetir una petición dé el mismo resultado que hacerla una sola vez. El que llama manda una <b>clave</b> (por ejemplo, <code>op-10413-v1</code>, una por intención de crear «este» pedido), y el que recibe la recuerda: si llega otra petición con la misma clave, devuelve el pedido que ya había creado. Así lo hace un ERP real; el ERP simulado del proyecto no implementa esta clave, y la figura y el laboratorio muestran lo que haría uno de verdad.</li><li><b>Duplicados y desorden.</b> Los avisos se repiten y llegan fuera de orden. Cada evento lleva un <b>identificador</b> único (<code>evento_id</code>) para no aplicarlo dos veces y una <b>secuencia</b> (1 <code>pedido_creado</code>, 2 <code>orden_en_curso</code>, 3 <code>instalacion_hecha</code>, 4 <code>servicio_activo</code>) para descartar el que llega tarde con un estado ya superado.</li><li><b>Conflictos.</b> Si el correo de Carmen se edita a la vez en el CRM y en el ERP, cada sistema le manda su cambio al otro y los dos se pisan. La defensa es la regla del dueño: el correo es del CRM, y el ERP no lo edita.</li></ul><p>Los <b>identificadores externos</b> (<i>external IDs</i>) hacen todo esto posible: la oportunidad <code>OP-10413</code> guarda el pedido <code>PC-48213</code>, y el pedido guarda <code>OP-10413</code>. Así cada sistema puede decir «de qué hablo» sin adivinar por el nombre. Sin ellos, el único camino es comparar textos, que es justo lo que falla en el resto del capítulo.</p></div><figure class="fig fig-flujo" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 560" style="min-width:780px" role="img" aria-label="Aviso: la clave de idempotencia es lo que haría un ERP real; el ERP simulado del proyecto no la implementa. Sincronizar sin duplicar, con identificadores externos. Participantes: el CRM y el ERP. Uno: el CRM manda el pedido de la oportunidad OP-10413 con una clave de idempotencia. Dos: el ERP crea el pedido PC-48213 pero su respuesta se pierde. Tres: el CRM reintenta con la misma clave. Cuatro: el ERP reconoce la clave y devuelve el pedido que ya existe, sin crear otro. Cinco: el CRM guarda PC-48213 en la oportunidad como identificador externo. Seis: el ERP publica el evento E-1, secuencia 2, orden en curso. Siete: el CRM lo aplica. Ocho: el evento E-1 llega otra vez y el CRM lo ignora porque ya lo vio.">
+  <defs><marker id="c02d-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c02d-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c02d-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c02d-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c02d-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="80" y="14" width="140" height="44" rx="10" class="c-apl"/>
+  <text x="150.0" y="40.5" text-anchor="middle" class="t t-b k-apl">CRM</text>
+  <rect x="400" y="14" width="140" height="44" rx="10" class="d-sis"/>
+  <text x="470.0" y="40.5" text-anchor="middle" class="t t-b k-sis">ERP</text>
+  <line x1="150" y1="58" x2="150" y2="540" class="vida" style="stroke-width:1.4"/>
+  <line x1="470" y1="58" x2="470" y2="540" class="vida" style="stroke-width:1.4"/>
+  <line x1="154" y1="104" x2="466" y2="104" class="ln s-apl" style="stroke-width:2" marker-end="url(#c02d-fa)"/>
+  <text x="310.0" y="96" text-anchor="middle" class="t t-s">① POST /pedidos  {op_id: OP-10413, clave: op-10413-v1}</text>
+  <text x="478" y="140" class="t t-s k-sis">② crea PC-48213</text>
+  <line x1="466" y1="160" x2="300" y2="160" class="ln ln-d" style="stroke-width:2"/>
+  <text x="383" y="152" text-anchor="middle" class="t t-s t-m">201 {pedido_id: PC-48213}</text>
+  <text x="300" y="164" text-anchor="middle" class="t t-b" style="fill:var(--warm)">✗</text>
+  <text x="306" y="182" class="t t-xs t-m">la respuesta se pierde</text>
+  <line x1="154" y1="222" x2="466" y2="222" class="ln s-apl" style="stroke-width:2" marker-end="url(#c02d-fa)"/>
+  <text x="310.0" y="214" text-anchor="middle" class="t t-s">③ reintento: misma clave op-10413-v1</text>
+  <text x="478" y="252" class="t t-s k-sis">④ ya existe esa clave</text>
+  <line x1="466" y1="274" x2="154" y2="274" class="ln" style="stroke-width:2" marker-end="url(#c02d-fl)"/>
+  <text x="310.0" y="266" text-anchor="middle" class="t t-s">200 {pedido_id: PC-48213}  (no crea otro)</text>
+  <text x="160" y="306" class="t t-s k-apl">⑤ guarda pedido_id = PC-48213</text>
+  <text x="160" y="322" class="t t-s k-apl">en la oportunidad (id externo)</text>
+  <line x1="466" y1="366" x2="154" y2="366" class="ln" style="stroke-width:2" marker-end="url(#c02d-fl)"/>
+  <text x="310.0" y="358" text-anchor="middle" class="t t-s">⑥ POST /eventos-pedido  {evento_id: E-1, secuencia: 2}</text>
+  <text x="160" y="394" class="t t-s k-apl">⑦ aplica E-1: «orden en curso»</text>
+  <line x1="466" y1="430" x2="154" y2="430" class="ln" style="stroke-width:2" marker-end="url(#c02d-fl)"/>
+  <text x="310.0" y="422" text-anchor="middle" class="t t-s">⑧ POST /eventos-pedido  {evento_id: E-1}  (repetido)</text>
+  <text x="160" y="458" class="t t-s k-apl">ya vi E-1: responde 200</text>
+  <text x="160" y="474" class="t t-s k-apl">y no hace nada</text>
+  <rect x="660" y="80" width="224" height="170" rx="10" class="caja"/>
+  <text x="672" y="102" class="t t-s t-b">Reintento seguro</text>
+  <text x="672" y="120" class="t t-s t-m">La clave la crea quien llama,</text>
+  <text x="672" y="135" class="t t-s t-m">una por intención («este</text>
+  <text x="672" y="150" class="t t-s t-m">pedido»). El que recibe</text>
+  <text x="672" y="165" class="t t-s t-m">recuerda las claves y</text>
+  <text x="672" y="180" class="t t-s t-m">devuelve lo mismo.</text>
+  <rect x="660" y="262" width="224" height="58" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+  <text x="672" y="282" class="t t-s t-b">Ojo: así lo hace un ERP real;</text>
+  <text x="672" y="297" class="t t-s t-m">el simulador del proyecto</text>
+  <text x="672" y="312" class="t t-s t-m">no implementa la clave.</text>
+  <rect x="660" y="330" width="224" height="140" rx="10" class="caja"/>
+  <text x="672" y="352" class="t t-s t-b">Evento sin duplicados</text>
+  <text x="672" y="370" class="t t-s t-m">evento_id: único, nunca se</text>
+  <text x="672" y="385" class="t t-s t-m">aplica dos veces.</text>
+  <text x="672" y="400" class="t t-s t-m">secuencia: un evento viejo</text>
+  <text x="672" y="415" class="t t-s t-m">que llega tarde se descarta.</text>
+</svg></div><figcaption><b>Sincronizar sin duplicar.</b> Secuencia entre el CRM y el ERP, de arriba abajo. ① El CRM manda el pedido de <code>OP-10413</code> con la clave <code>op-10413-v1</code>. ② El ERP crea <code>PC-48213</code>, pero la respuesta se pierde. ③ El CRM reintenta con la misma clave. ④ El ERP reconoce la clave y devuelve el pedido que ya existe, sin crear otro. ⑤ El CRM guarda <code>PC-48213</code> en la oportunidad. ⑥ El ERP publica el evento <code>E-1</code>, secuencia 2. ⑦ El CRM lo aplica. ⑧ El mismo evento llega otra vez: el CRM lo reconoce y no hace nada. A la derecha, dos recuadros resumen las dos defensas: la clave de idempotencia y el id con secuencia de cada evento, y una nota avisa de que el simulador del proyecto no implementa la clave.</figcaption></figure><div class="prose"><p>Ahora rompe la integración a propósito y mira cuáles defensas la sostienen.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Rompe la sincronización</h3></div><p class="hint">Ganas la venta de Carmen y el CRM se la manda al ERP. Marca qué sale mal (el ERP apagado, una respuesta perdida, un aviso duplicado o en desorden, una edición en los dos lados) y corre la simulación sin ninguna defensa: cuenta los pedidos, los avisos que recibe Carmen y el estado final. Después activa las defensas una por una (reintentos, identificadores externos con clave y secuencia, un dueño por dato) y mira cuál arregla cuál falla. Fíjate en que reintentar sin clave es peor que no reintentar.</p><style>
+[id="02-lab-2"] .c2b-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+[id="02-lab-2"] .c2b-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:6px;align-content:start}
+[id="02-lab-2"] .c2b-caja h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="02-lab-2"] .c2b-opc{display:grid;gap:5px}
+[id="02-lab-2"] .c2b-opc label{display:flex;gap:8px;align-items:flex-start;font:500 .86rem/1.3 var(--f-display);color:var(--ink)}
+[id="02-lab-2"] .c2b-opc label input{margin-top:3px}
+[id="02-lab-2"] .c2b-log{margin:0;padding:0;list-style:none;display:grid;gap:3px;font-size:.84rem}
+[id="02-lab-2"] .c2b-log li{padding:3px 8px;border-radius:6px;background:var(--paper);color:var(--ink)}
+[id="02-lab-2"] .c2b-log li.mal{background:var(--warm-soft);color:var(--ink);border-left:3px solid var(--warm)}
+[id="02-lab-2"] .c2b-log li.bien{background:var(--good-soft);border-left:3px solid var(--good)}
+[id="02-lab-2"] .c2b-fila{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.88rem}
+[id="02-lab-2"] .c2b-fila .k{color:var(--muted)}
+[id="02-lab-2"] .c2b-fila .v{font:600 .9rem var(--f-display);color:var(--ink)}
+[id="02-lab-2"] .c2b-fila .v.mal{color:var(--warm)}
+[id="02-lab-2"] .c2b-fila .v.bien{color:var(--good)}
+</style>
+<div class="c2b-cols">
+  <div class="c2b-caja">
+    <h4>Qué sale mal</h4>
+    <div class="c2b-opc" id="c2b-fallas">
+      <label><input type="checkbox" data-f="apagado"> El ERP está apagado dos minutos cuando el CRM le manda el pedido</label>
+      <label><input type="checkbox" data-f="tarde"> El ERP crea el pedido, pero su respuesta se pierde en el camino</label>
+      <label><input type="checkbox" data-f="duplicado"> El aviso «instalación hecha» llega dos veces</label>
+      <label><input type="checkbox" data-f="desorden"> Los avisos de estado llegan en desorden</label>
+      <label><input type="checkbox" data-f="edicion"> Alguien cambia el correo de Carmen en el ERP mientras otro lo cambia en el CRM</label>
+    </div>
+  </div>
+  <div class="c2b-caja">
+    <h4>Qué defensas tiene la integración</h4>
+    <div class="c2b-opc" id="c2b-defensas">
+      <label><input type="checkbox" data-d="reintento"> Reintenta si no recibe respuesta</label>
+      <label><input type="checkbox" data-d="id"> Identificador externo: clave de idempotencia en el pedido, id y secuencia en cada evento</label>
+      <label><input type="checkbox" data-d="dueno"> Un dueño por dato: el correo es del CRM</label>
+    </div>
+    <div class="btns" style="margin-top:6px">
+      <button type="button" class="primary" id="c2b-run">Ganar la venta de Carmen</button>
+      <button type="button" id="c2b-todo">Activar las tres defensas</button>
+      <button type="button" id="c2b-nada">Quitarlas</button>
+    </div>
+  </div>
+</div>
+<div class="c2b-cols">
+  <div class="c2b-caja"><h4>Lo que pasó, en orden</h4><ol class="c2b-log" id="c2b-log"></ol></div>
+  <div class="c2b-caja"><h4>Cómo quedaron los sistemas</h4><div class="c2b-fila" id="c2b-est"></div></div>
+</div>
+<div class="readout texto" id="c2b-out" aria-live="polite"></div>
+<p class="hint">Es una simulación con reglas fijas, no un servidor: cada falla produce el mismo resultado cada vez. En el proyecto del curso, el ERP simulado tiene los interruptores <code>duplicar</code>, <code>desordenar</code> y <code>fallar_reserva</code>; la clave de idempotencia de aquí la simula este laboratorio como lo haría un ERP real, y el simulador del proyecto no la implementa. Las secuencias de los avisos son 2, 3 y 4, como en el texto (la 1 es «pedido creado»).</p></div></section>
+<section><h2>Cómo nacen los duplicados, y normalizar antes de comparar</h2><div class="prose"><p>Los duplicados no son un descuido de nadie: son la consecuencia natural de tener muchas puertas de entrada. Carmen entró primero por un anuncio de Facebook (<code>C-000001</code>, «Carmen Diaz», sin tilde, correo con mayúscula); después llamó a Contacto Uno (<code>C-000002</code>, «Carmen Díaz R.», solo con celular); y por último contrató por la web (<code>C-000003</code>). Los tres registros son ella, y el sistema no lo vio. Los orígenes típicos de un duplicado son:</p><ul><li><b>Varios canales</b> sin buscar antes de crear: el formulario, la llamada, la tienda y la web crean cada uno su ficha.</li><li><b>Variantes de escritura:</b> «Carmen Díaz», «CARMEN DIAZ», «Carmen Diaz R.»; <code>Carmen.Diaz@ejemplo.com</code> y <code>carmen.diaz@ejemplo.com</code>; <code>(09) 555-0199</code>, <code>0995550199</code> y <code>+593 9 555 0199</code>.</li><li><b>Datos incompletos:</b> una ficha con solo el correo y otra con solo el celular no tienen nada en común que compararse.</li><li><b>Importaciones y migraciones</b> que cargan una lista sin mirar lo que ya hay.</li></ul><p>Antes de comparar, hay que <b>normalizar</b> (<i>normalize</i>): llevar cada dato a una forma canónica, para que dos escrituras de lo mismo se vean iguales. El proyecto del curso lo hace así, en <code>crm/normalizar.py</code>:</p><div class="tbl"><table><thead><tr><th>Dato</th><th>Escrito en la ficha</th><th>Normalizado</th></tr></thead><tbody><tr><td>Correo</td><td><code> Carmen.Diaz@Ejemplo.com </code></td><td><code>carmen.diaz@ejemplo.com</code> (minúsculas, sin espacios)</td></tr><tr><td>Celular</td><td><code>(09) 555-0199</code> o <code>+593 9 555 0199</code></td><td><code>095550199</code> (solo dígitos; el prefijo del país se cambia por el 0)</td></tr><tr><td>Nombre</td><td><code>CARMEN DÍAZ R.</code></td><td><code>carmen diaz r</code> (sin tildes, sin puntos, minúsculas, un solo espacio)</td></tr><tr><td>Dirección</td><td><code>Los Sauces, Mz. 14 C 214</code></td><td><code>los sauces manzana 14 casa 214</code> (abreviaturas expandidas)</td></tr></tbody></table></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def celular(texto: str) -&gt; str:</span>
+<span class="ln">    digitos = re.sub(r"\D", "", texto or "")</span>
+<span class="ln">    if digitos.startswith("593") and len(digitos) == 11:</span>
+<span class="ln">        digitos = "0" + digitos[3:]</span>
+<span class="ln">    return digitos</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La normalización se guarda <b>al lado</b> del dato original (el CRM tiene <code>correo</code> y <code>correo_norm</code>): el original se muestra, el normalizado se compara. Normalizar con cuidado no cambia lo que la persona escribió; solo prepara la comparación. Y se hace <b>en la entrada</b>, antes de guardar: es mucho más barato evitar un duplicado que deshacerlo.</p></div></section>
+<section><h2>Coincidencia exacta y difusa, y fusionar: qué registro sobrevive y qué campo gana</h2><div class="prose"><p>Con los datos normalizados, hay dos clases de comparación:</p><ul><li><b>Coincidencia exacta</b> (<i>exact match</i>): dos fichas tienen el mismo correo normalizado, o el mismo celular normalizado. Es muy confiable, pero no perfecta: un celular compartido entre dos familiares da una coincidencia exacta entre personas distintas.</li><li><b>Coincidencia difusa</b> (<i>fuzzy match</i>): se mide cuánto se parecen dos textos, de 0 a 100. Sirve cuando no hay un dato exacto en común: «Carmen Díaz» y «Carmen Díaz R.» (92) son probablemente la misma persona; «Norma Ramos» y «Norma Ríos» (86: mismo nombre de pila, apellidos distintos) quedan en la zona gris. La biblioteca <code>rapidfuzz</code> calcula estos parecidos; el más usado para nombres es <code>token_sort_ratio</code>, que ordena las palabras antes de comparar, así que «Díaz Carmen» y «Carmen Díaz» valen 100.</li></ul><p>El umbral es una decisión del negocio. Si es bajo, se unen personas distintas, y <b>una fusión equivocada es peor que un duplicado que se escapa</b>: mezcla dos historias, dos consentimientos y dos saldos. Si es alto, se escapan los duplicados. Por eso, en la práctica: lo exacto se puede fusionar casi solo; lo difuso se manda a una lista para que lo revise una persona.</p><p><b>Fusionar</b> (<i>merge</i>) es elegir un <b>registro sobreviviente</b> y pasarle lo mejor de los otros. Hay que decidir, campo por campo, quién gana:</p><ul><li>el nombre y el correo, del registro verificado (el de la clienta con cuenta, o el que confirmó con doble confirmación);</li><li>el celular, el más reciente;</li><li>la fuente y la campaña, la <b>más antigua</b> para el primer toque, y la más reciente para el último;</li><li>las actividades, los casos y los consentimientos de todas las fichas pasan al sobreviviente (nada se pierde), y los registros descartados quedan marcados como fusionados, con un enlace al que sobrevivió, para poder deshacer.</li></ul></div><figure class="fig fig-flujo" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 500" style="min-width:780px" role="img" aria-label="De tres fichas de Carmen a una sola. Las tres fichas: C-000001, «Carmen Diaz» con correo Carmen.Diaz@ejemplo.com, del anuncio de Facebook; C-000002, «Carmen Díaz R.» con celular (09) 555-0199, de la llamada; y C-000003, «Carmen Díaz» con ambos datos, de la compra por la web. Primero se normalizan: el correo queda en minúsculas, el celular solo con dígitos y el nombre sin tildes ni puntos. Después se comparan: el correo igual une la primera con la tercera y el celular igual une la segunda con la tercera. Se fusionan en un registro maestro, el golden record: nombre y correo del registro verificado, celular de la llamada y la fuente más antigua, Facebook, como primer toque.">
+  <defs><marker id="c02e-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c02e-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c02e-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c02e-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c02e-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="14" y="24" width="230" height="86" rx="10" class="caja"/>
+  <text x="26" y="44" class="t t-s t-b t-mono">C-000001</text>
+  <text x="26" y="62" class="t t-b">Carmen Diaz</text>
+  <text x="26" y="78" class="t t-s">Carmen.Diaz@ejemplo.com</text>
+  <text x="26" y="92" class="t t-s t-m">sin celular · Facebook, 15 nov</text>
+  <rect x="14" y="124" width="230" height="86" rx="10" class="caja"/>
+  <text x="26" y="144" class="t t-s t-b t-mono">C-000002</text>
+  <text x="26" y="162" class="t t-b">Carmen Díaz R.</text>
+  <text x="26" y="178" class="t t-s">sin correo</text>
+  <text x="26" y="192" class="t t-s t-m">(09) 555-0199 · llamada, 20 nov</text>
+  <rect x="14" y="224" width="230" height="86" rx="10" class="caja"/>
+  <text x="26" y="244" class="t t-s t-b t-mono">C-000003</text>
+  <text x="26" y="262" class="t t-b">Carmen Díaz</text>
+  <text x="26" y="278" class="t t-s">carmen.diaz@ejemplo.com</text>
+  <text x="26" y="292" class="t t-s t-m">(09) 555-0199 · web, 3 dic</text>
+  <text x="129" y="14" text-anchor="middle" class="t t-xs t-b">1. Tres fichas</text>
+  <rect x="290" y="60" width="150" height="190" rx="12" class="c-tra"/>
+  <text x="365" y="82" text-anchor="middle" class="t t-s t-b k-tra">2. Normalizar</text>
+  <text x="365" y="106" text-anchor="middle" class="t t-s">correo en minúsculas</text>
+  <text x="365" y="123" text-anchor="middle" class="t t-s">celular solo dígitos</text>
+  <text x="365" y="140" text-anchor="middle" class="t t-s">nombre sin tildes</text>
+  <text x="365" y="157" text-anchor="middle" class="t t-s">ni puntos</text>
+  <text x="365" y="190" text-anchor="middle" class="t t-xs t-mono t-m">carmen.diaz@…</text>
+  <text x="365" y="205" text-anchor="middle" class="t t-xs t-mono t-m">095550199</text>
+  <text x="365" y="220" text-anchor="middle" class="t t-xs t-mono t-m">carmen diaz r</text>
+  <line x1="246" y1="66" x2="288" y2="105" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c02e-fl)"/>
+  <line x1="246" y1="166" x2="288" y2="135" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c02e-fl)"/>
+  <line x1="246" y1="266" x2="288" y2="165" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#c02e-fl)"/>
+  <rect x="486" y="60" width="170" height="190" rx="12" class="c-red"/>
+  <text x="571" y="82" text-anchor="middle" class="t t-s t-b k-red">3. Comparar</text>
+  <text x="571" y="106" text-anchor="middle" class="t t-s">Exacto:</text>
+  <text x="571" y="123" text-anchor="middle" class="t t-s">mismo correo normalizado</text>
+  <text x="571" y="140" text-anchor="middle" class="t t-s">→ 001 y 003</text>
+  <text x="571" y="157" text-anchor="middle" class="t t-s">mismo celular</text>
+  <text x="571" y="174" text-anchor="middle" class="t t-s">→ 002 y 003</text>
+  <text x="571" y="206" text-anchor="middle" class="t t-xs t-m">Difuso (nombre):</text>
+  <text x="571" y="220" text-anchor="middle" class="t t-xs t-m">«carmen diaz» ~ «carmen</text>
+  <text x="571" y="234" text-anchor="middle" class="t t-xs t-m">diaz r»: 92 %</text>
+  <line x1="442" y1="155" x2="484" y2="155" class="ln s-red" style="stroke-width:2" marker-end="url(#c02e-fr)"/>
+  <rect x="702" y="60" width="184" height="190" rx="12" class="c-apl"/>
+  <text x="794" y="82" text-anchor="middle" class="t t-s t-b k-apl">4. Fusionar</text>
+  <text x="794" y="106" text-anchor="middle" class="t t-s">Se revisa el par</text>
+  <text x="794" y="123" text-anchor="middle" class="t t-s">(o se fusiona solo si es</text>
+  <text x="794" y="140" text-anchor="middle" class="t t-s">exacto) y se elige qué</text>
+  <text x="794" y="157" text-anchor="middle" class="t t-s">registro sobrevive.</text>
+  <line x1="658" y1="155" x2="700" y2="155" class="ln s-apl" style="stroke-width:2" marker-end="url(#c02e-fa)"/>
+  <rect x="290" y="290" width="596" height="190" rx="12" class="caja" style="stroke-width:2;stroke:var(--accent)"/>
+  <text x="588" y="314" text-anchor="middle" class="t t-b k-apl">Registro maestro (golden record): una sola Carmen</text>
+  <text x="310" y="342" class="t t-s t-b">Nombre</text>
+  <text x="390" y="342" class="t t-s t-mono">Carmen Díaz</text>
+  <text x="610" y="342" class="t t-s t-m">del registro con cuenta (C-000003)</text>
+  <text x="310" y="368" class="t t-s t-b">Correo</text>
+  <text x="390" y="368" class="t t-s t-mono">carmen.diaz@ejemplo.com</text>
+  <text x="610" y="368" class="t t-s t-m">el verificado con doble confirmación</text>
+  <text x="310" y="394" class="t t-s t-b">Celular</text>
+  <text x="390" y="394" class="t t-s t-mono">(09) 555-0199</text>
+  <text x="610" y="394" class="t t-s t-m">el más reciente</text>
+  <text x="310" y="420" class="t t-s t-b">Fuente</text>
+  <text x="390" y="420" class="t t-s t-mono">Facebook → Google</text>
+  <text x="610" y="420" class="t t-s t-m">la más antigua es el primer toque; la última, el último</text>
+  <text x="310" y="446" class="t t-s t-b">Historial</text>
+  <text x="390" y="446" class="t t-s t-mono">las actividades de las tres</text>
+  <text x="610" y="446" class="t t-s t-m">se reasignan al sobreviviente</text>
+</svg></div><figcaption><b>De tres fichas a una.</b> De izquierda a derecha, cuatro etapas. Primero, las tres fichas de Carmen: <code>C-000001</code> (Facebook, solo correo), <code>C-000002</code> (llamada, solo celular) y <code>C-000003</code> (web, correo y celular). Segundo, normalizar: correo en minúsculas, celular solo con dígitos, nombre sin tildes ni puntos. Tercero, comparar: el mismo correo normalizado une la 001 con la 003; el mismo celular, la 002 con la 003; el nombre difuso confirma el parecido. Cuarto, fusionar. Abajo, el registro maestro (<i>golden record</i>): nombre y correo del registro con cuenta, celular el más reciente, fuente de más antigua a más reciente (Facebook y después Google) y el historial de las tres fichas reasignado al sobreviviente.</figcaption></figure><div class="prose"><p>Ahora ajusta tú el umbral sobre doscientos contactos del proyecto y mira qué se gana y qué se pierde.</p></div><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Caza duplicados</h3></div><p class="hint">Doscientos contactos de Fibra Ejemplo, entre ellos las tres fichas de Carmen y otros veinte pares de duplicados sembrados. Mueve el umbral de parecido del nombre y mira los aciertos, los duplicados que se escapan y las fusiones equivocadas. Prueba primero sin normalizar y después normalizando. Desactiva «contar el mismo correo o celular» y mira qué pasa. Busca el umbral con el que no unas a nadie por error, y cuántos duplicados te cuesta.</p><style>
+[id="02-lab-3"] .c2c-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+[id="02-lab-3"] .c2c-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:6px;align-content:start}
+[id="02-lab-3"] .c2c-caja h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="02-lab-3"] .c2c-barras{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font:500 .84rem var(--f-display)}
+[id="02-lab-3"] .c2c-b{height:14px;border-radius:7px;background:var(--grid);overflow:hidden}
+[id="02-lab-3"] .c2c-b i{display:block;height:100%;transition:width .25s}
+[id="02-lab-3"] .c2c-b i.ok{background:var(--good)}
+[id="02-lab-3"] .c2c-b i.no{background:var(--warm)}
+[id="02-lab-3"] .c2c-b i.es{background:var(--accent)}
+[id="02-lab-3"] .c2c-lista{margin:0;padding:0;list-style:none;display:grid;gap:3px;font-size:.84rem;max-height:210px;overflow-y:auto}
+[id="02-lab-3"] .c2c-lista li{padding:3px 8px;border-radius:6px;background:var(--paper);color:var(--ink)}
+[id="02-lab-3"] .c2c-lista li small{color:var(--muted);font-family:var(--f-mono)}
+[id="02-lab-3"] .c2c-opc{display:grid;gap:5px}
+[id="02-lab-3"] .c2c-opc label{display:flex;gap:8px;align-items:flex-start;font:500 .86rem/1.3 var(--f-display);color:var(--ink)}
+</style>
+<div class="c2c-cols">
+  <div class="c2c-caja">
+    <h4>Cómo comparas</h4>
+    <div class="c2c-opc">
+      <label><input type="checkbox" id="c2c-norm"> Normalizar antes de comparar (sin tildes, en minúsculas, celular solo con dígitos)</label>
+      <label><input type="checkbox" id="c2c-exacto" checked> Contar como duplicado a quien tenga el mismo correo o el mismo celular</label>
+    </div>
+    <div class="ctl">
+      <label for="c2c-u">Umbral de parecido del nombre</label><output id="c2c-u-o">85</output>
+      <input type="range" id="c2c-u" min="50" max="100" step="1" value="85">
+    </div>
+  </div>
+  <div class="c2c-caja">
+    <h4>Resultado sobre 200 contactos</h4>
+    <div class="c2c-barras" id="c2c-barras"></div>
+  </div>
+</div>
+<div class="c2c-cols">
+  <div class="c2c-caja"><h4>Fusiones equivocadas (personas distintas que unirías)</h4><ul class="c2c-lista" id="c2c-falsos"></ul></div>
+  <div class="c2c-caja"><h4>Duplicados que se te escapan</h4><ul class="c2c-lista" id="c2c-escapan"></ul></div>
+</div>
+<div class="readout texto" id="c2c-out" aria-live="polite"></div>
+<p class="hint">Los 200 contactos son del proyecto del curso: 43 pertenecen a los 22 pares de duplicados sembrados y 157 se eligieron al azar. Hay 23 pares verdaderos: los 22 sembrados y el par de las dos fichas sueltas de Carmen entre sí, que son la misma persona.</p></div><div class="prose"><p><i>Esta sección tiene código; si no programas, lee los resultados de la práctica y sigue.</i></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Agrupa posibles duplicados con rapidfuzz, con y sin normalizar</h3></div><p>Vas a buscar duplicados entre los 1.199 contactos del proyecto y a medir el resultado contra los 22 pares que el generador sembró a propósito. Con el CRM cargado (<code>python -m crm.cargar</code>) y el entorno virtual activado:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap02.duplicados</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap02.duplicados --sin-normalizar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap02.duplicados --umbral 70</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El programa compara todos los pares de contactos: correo normalizado igual, celular normalizado igual o nombre normalizado parecido (<code>rapidfuzz.fuzz.token_sort_ratio</code>) por encima del umbral. El corazón es esta comparación:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">if ca and ca == cb:</span>
+<span class="ln">    pares[(a, b)] = "correo"</span>
+<span class="ln">elif ta and ta == tb:</span>
+<span class="ln">    pares[(a, b)] = "celular"</span>
+<span class="ln">elif fuzz.token_sort_ratio(na, nb) &gt;= umbral:</span>
+<span class="ln">    pares[(a, b)] = "nombre"</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Con normalización y umbral 85, los 22 pares plantados se encuentran: 9 por correo, 9 por celular y 4 solo por el nombre (los que no comparten ni correo ni celular).</span></li><li><span>Con <code>--sin-normalizar</code> se encuentran solo 14 y se escapan 8.</span></li><li><span>Con <code>--umbral 70</code> se encuentran los 22, pero el programa propone más de cuatro mil pares: casi todos, personas distintas con un nombre de pila en común.</span></li><li><span>Mira al final de cada salida los dos pares de Carmen: sin normalizar, el par con el correo escrito distinto solo lo encuentra por el parecido del nombre.</span></li></ol><p>La salida con normalización es:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Contactos comparados: 1199  (normalizando antes de comparar, umbral de nombre 85)</span>
+<span class="ln">Pares plantados: 22   pares que el programa propone: 113</span>
+<span class="ln">  acertados: 22   escapados: 0   propuestos de más: 91</span>
+<span class="ln">  por qué los propone: celular 9, correo 9, nombre 95</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> cuánto cambia la deduplicación al normalizar antes de comparar: de 14 a 22 aciertos, sin cambiar nada más. También que «propuestos de más» no son todos errores: el par <code>C-000001</code> y <code>C-000002</code>, las dos fichas sueltas de Carmen, aparece entre ellos porque no estaba en la lista de pares plantados, aunque es la misma persona. Y que los demás son homónimos parciales («Norma Ramos» y «Norma Ríos»): por eso lo difuso se revisa a mano.</p></div></section>
+<section><h2>MDM de clientes: el registro maestro (<i>golden record</i>) cuando varios sistemas tienen al mismo cliente</h2><div class="prose"><p>Hasta aquí los duplicados estaban dentro de un mismo sistema. Pero el cliente existe también en el ERP, en la facturación, en el centro de contacto y en la bodega de datos, cada uno con su propia ficha. La disciplina que se ocupa de eso es el <b>MDM</b> (<i>Master Data Management</i>, gestión de datos maestros): mantener, para cada entidad importante (el cliente, el producto, la dirección), <b>un registro maestro</b> (<i>golden record</i>) que sea la versión de referencia.</p><p>Un MDM de clientes hace cuatro cosas:</p><ol class="steps"><li><span><b>Identifica</b>: decide que la ficha del CRM, la del ERP y la del centro de contacto son la misma persona, y las enlaza con un identificador maestro (para Fibra Ejemplo, el número de cuenta).</span></li><li><span><b>Reconcilia</b>: cuando los sistemas dicen cosas distintas, aplica <b>reglas de supervivencia</b> (<i>survivorship rules</i>), las mismas que vimos para fusionar: de cada dato gana el sistema que es su dueño.</span></li><li><span><b>Distribuye</b>: devuelve el registro maestro a los sistemas que lo necesitan.</span></li><li><span><b>Gobierna</b>: alguien responde por la calidad, con indicadores como el porcentaje de fichas duplicadas, de correos inválidos o de direcciones sin normalizar.</span></li></ol><p>Hay tres estilos, de menor a mayor esfuerzo: un <b>registro</b> (el MDM solo lleva la tabla de equivalencias entre identificadores), una <b>coexistencia</b> (el maestro y cada sistema se actualizan entre sí) y un <b>sistema central</b> (el maestro es el único lugar donde se edita el dato). Un CRM suele ser el maestro de la persona comercial; un ERP, del cliente fiscal. En muchas empresas pequeñas, «el MDM» es simplemente la regla del dueño y una tabla de equivalencias bien llevada.</p></div></section>
+<section><h2>Plataformas de integración del mercado (iPaaS) como ejemplos, y cuándo escribir el conector</h2><div class="prose"><p>Conectar dos sistemas a mano da mucho trabajo repetido: llamar a la API, autenticarse, reintentar, convertir los campos, guardar un registro de lo que pasó. Las <b>iPaaS</b> (<i>Integration Platform as a Service</i>, plataforma de integración como servicio) traen esas piezas hechas y se configuran con pantallas. Como <b>ejemplos públicos del mercado</b>: MuleSoft, Workato, Boomi, Zapier, Make, Microsoft Power Automate y, de código abierto, n8n. Los CRM comerciales traen además conectores propios hacia las aplicaciones más populares.</p><p>¿Cuándo usar una y cuándo escribir el conector en código?</p><div class="tbl"><table><thead><tr><th>Conviene una iPaaS cuando…</th><th>Conviene escribir el conector cuando…</th></tr></thead><tbody><tr><td>El flujo es sencillo (un campo, un aviso) y cambia seguido</td><td>El flujo tiene reglas propias del negocio (reservas, reintentos con claves)</td></tr><tr><td>Quien lo mantiene no programa</td><td>Hay mucho volumen o requisitos de velocidad</td></tr><tr><td>Hay un conector ya hecho para los dos sistemas</td><td>Los datos son sensibles y no deben pasar por un tercero</td></tr><tr><td>Se prueba una idea antes de comprometerse</td><td>El conector es parte del producto y necesita pruebas automáticas</td></tr></tbody></table></div><p>Aun con una iPaaS, los principios del capítulo valen igual: un dueño por dato, identificadores externos, reintentos que no duplican y normalizar antes de comparar. Una plataforma no arregla un modelo de datos sin dueños.</p></div><div class="caso"><b>Un caso real</b><p>Un operador de fibra hasta la casa (<b>FTTH</b>, <i>Fiber To The Home</i>) de la región tenía su CRM, su facturación y su centro de contacto conectados por un proceso nocturno que copiaba los clientes de uno a otro. Cuando un cliente se mudaba, el agente corregía la dirección en el CRM y a la mañana siguiente el proceso la pisaba con la antigua, que seguía en la facturación. Pasaron meses hasta que alguien notó el patrón: el proceso copiaba en ambos sentidos y no había un dueño de la dirección. La solución fue declarar un dueño por dato, hacer que las copias fueran de un solo sentido y mandar el aviso del cambio por un evento con identificador, en lugar de recopiar todo cada noche.</p></div><div class="prose"><p>Lo que te llevas: <b>cada dato tiene un solo dueño; los demás sistemas guardan copias con el identificador del dueño, y la calidad se defiende en la entrada.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué significa que la ficha 360 sea «una vista y no un depósito»?</summary><p>Que muestra datos de varios sistemas en una pantalla, pero cada pedazo sigue teniendo un solo dueño; el CRM guarda copias de los demás con el identificador del dueño.</p></details><details><summary>¿Qué diferencia hay entre consultar una API y recibir un <i>webhook</i>?</summary><p>En la API el CRM pregunta y obtiene la respuesta del momento; en el <i>webhook</i> el otro sistema avisa cuando algo cambia, y quien recibe debe verificar la firma y tolerar avisos repetidos.</p></details><details><summary>¿Por qué reintentar un pedido sin clave de idempotencia puede crear dos pedidos?</summary><p>Porque si la respuesta se perdió, el CRM no sabe que el ERP ya lo creó; sin una clave que el ERP recuerde, el segundo intento se trata como un pedido nuevo.</p></details><details><summary>¿Para qué sirven el identificador y la secuencia de un evento?</summary><p>El identificador evita aplicarlo dos veces; la secuencia permite descartar uno viejo que llega tarde.</p></details><details><summary>¿Por qué normalizar antes de comparar, y por qué se guarda aparte del dato original?</summary><p>Porque «Carmen.Diaz@Ejemplo.com» y «carmen.diaz@ejemplo.com» son iguales para una persona pero no para una máquina; el original se muestra y el normalizado se compara.</p></details><details><summary>¿Por qué una fusión equivocada cuesta más que un duplicado que se escapa?</summary><p>Porque mezcla dos historias, dos consentimientos y dos saldos de personas distintas, y es difícil de deshacer; un duplicado solo duplica trabajo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una función <i>hash</i> y por qué cambiar una sola letra del texto cambia por completo el resultado?<small>Pista: busca «función hash SHA-256 explicada».</small></li><li>¿Qué es un reintento con espera creciente (<i>exponential backoff</i>) y por qué no se reintenta un aviso cada segundo?<small>Pista: busca «exponential backoff y jitter».</small></li><li>¿Qué es una cola de mensajes muertos (<i>dead-letter queue</i>) y qué se hace con los avisos que caen ahí?<small>Pista: busca «dead letter queue explicada».</small></li><li>¿Qué es CDC (<i>Change Data Capture</i>, captura de cambios) y en qué se diferencia de copiar todo cada noche?<small>Pista: busca «change data capture explicado».</small></li><li>¿Qué es la normalización Unicode NFD y por qué permite quitar las tildes de una palabra?<small>Pista: busca «Unicode NFD y marcas diacríticas».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/02-fuente-de-verdad.html" target="_blank" rel="noopener">Fuente de verdad, capítulo 2 de Arquitectura de los sistemas de un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/bss/03-crm.html" target="_blank" rel="noopener">El CRM dentro del BSS (<i>Business Support Systems</i>, sistemas de soporte al negocio), capítulo 3 del curso BSS <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/backend/" target="_blank" rel="noopener">Backend y APIs: REST, webhooks e idempotencia <small>curso</small></a><a class="vid" href="https://rapidfuzz.github.io/RapidFuzz/" target="_blank" rel="noopener">Documentación de rapidfuzz (inglés) <small>documentación</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Master_data_management" target="_blank" rel="noopener">Master data management (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-1"]');
+  const $=s=>raiz.querySelector(s);
+  /* ===== Los datos de la ficha. Para reutilizar la plantilla en otro laboratorio, cambia solo este bloque ===== */
+  const SIS={crm:'CRM',erp:'ERP y facturación',oss:'OSS (red y activación)',campo:'Fuerza de campo',cc:'Contacto Uno',web:'Web y pedidos'};
+  const FICHA={
+    nombre:'Carmen Díaz',cuenta:'48214',plan:'Hogar 500 + Voz',estado:'Activo',
+    grupos:[
+      {titulo:'Contacto',datos:[
+        ['Nombre','Carmen Díaz · C-000003','crm','Es el original: se edita en el CRM.','Ninguna: es el original. Los demás sistemas guardan una copia con el identificador C-000003.'],
+        ['Correo','carmen.diaz@ejemplo.com','crm','El CRM es el dueño del dato de contacto.','La facturación guarda una copia para enviar la factura. Se actualiza por un aviso (<i>webhook</i>) en cuanto el contacto cambia.'],
+        ['Celular','(09) 555-0199','crm','Dueño: el CRM.','Contacto Uno guarda una copia para reconocer a Carmen cuando llama; se actualiza con el mismo aviso.'],
+        ['Canal preferido','WhatsApp','crm','Dueño: el CRM. Lo usan las campañas.','Ninguna: ningún otro sistema lo necesita.'],
+        ['Permisos','4 vigentes (correo, SMS, WhatsApp, audiencias)','crm','El consentimiento es del CRM (capítulo 14).','Las plataformas de anuncios reciben solo la lista de quienes permiten las audiencias.']]},
+      {titulo:'Servicio',datos:[
+        ['Dirección','DIR-ACA-14-214 · Los Sauces, manzana 14, casa 214','oss','La dirección y su cobertura son del inventario de red.','El CRM guarda el identificador y lo consulta cuando hace falta; no copia la cobertura (cambia cuando se construye).'],
+        ['Plan y precio','Hogar 500 + Voz · US$52,00 al mes','erp','El catálogo y el precio son del ERP y la facturación.','El CRM guarda una copia de solo lectura, que se actualiza por evento cada vez que el pedido cambia el plan.'],
+        ['Estado del servicio','Activo desde el 5 de diciembre de 2025','oss','La activación la hace el OSS.','Llega al CRM como evento «servicio activo». El CRM no puede activar ni suspender.'],
+        ['ONT y puerto','EJMP0002D214 · 0/5/3/5','oss','El equipo y su puerto son del inventario y del gestor de OLT.','El CRM no la copia: si el agente la necesita, la consulta en el momento.'],
+        ['Saldo y factura','Al día · noviembre US$52,00, pagada el 11','erp','Dinero: siempre de la facturación.','El CRM guarda solo un resumen («al día», «en mora») que se actualiza cuando se registra un pago; el detalle se consulta en vivo.']]},
+      {titulo:'Puntajes',datos:[
+        ['Segmento y RFM','sin calcular','crm','El CRM calcula los puntajes (capítulos 11 y 18).','Se calculan en el CRM o en la bodega de datos y se escriben en la ficha.'],
+        ['Riesgo de abandono','sin calcular','crm','Lo calcula el CRM con casos, reincidencias y pagos (capítulo 19).','Usa datos de otros sistemas, pero el puntaje es del CRM.'],
+        ['Reincidente','no','crm','Un indicador calculado sobre los casos y las órdenes (capítulo 10).','Se recalcula cuando se cierra un caso.']]}
+    ],
+    eventos:[
+      ['2025-12-03 20:04','Entra por Google: Hogar 500 + Voz','crm','El prospecto OP-10413 nace en el CRM.','Es del CRM: lo creó la web llamando a su API.'],
+      ['2025-12-03 20:05','Oportunidad ganada','crm','El cambio de etapa es del CRM.','Ninguna.'],
+      ['2025-12-03 20:05','Pedido PC-48213 aceptado','web','El pedido es del sistema de pedidos y el ERP.','Al CRM le llega el aviso de que existe; el CRM guarda el número, no el pedido.'],
+      ['2025-12-04 09:40','Llama para confirmar la visita','cc','La llamada ocurre en Contacto Uno; su grabación se queda allá.','El CRM guarda el resumen y la referencia, no el audio.'],
+      ['2025-12-05 11:05','Servicio activo','oss','La activación es del OSS.','Evento «servicio activo» que llega al CRM.'],
+      ['2025-12-05 11:05','Instalación cerrada (OT-61006)','campo','La visita es de la fuerza de campo.','Evento de cierre; el CRM solo la sigue.'],
+      ['2025-12-09 10:15','Caso CS-20001: consulta de saldo','crm','El caso es del CRM.','Ninguna.'],
+      ['2026-08-31 09:37','Caso CS-20311: sin internet (corte de energía de la zona)','crm','El caso es del CRM; la falla masiva es del NMS.','Marca «masivo»: no cuenta como reincidencia.'],
+      ['2026-10-21 07:31','Caso CS-20465: luz roja, por WhatsApp','crm','El caso es del CRM; la conversación vive en el canal.','El CRM guarda un enlace a la conversación.'],
+      ['2026-10-21 07:50','Orden de reparación OT-61384','campo','La orden y su técnico son de la fuerza de campo.','El estado vuelve al CRM como evento.'],
+      ['2026-10-21 11:55','Reparación cerrada: un latiguillo pisado','campo','El cierre lo hace el técnico en su app.','Evento de cierre con la causa.'],
+      ['2026-10-21 12:20','Caso CS-20465 resuelto','crm','El CRM cierra el caso.','Ninguna.']
+    ]
+  };
+  /* ===== Fin de los datos ===== */
+  let sel=null,filtro=null,color=false;const vistos=new Set();
+  const total=FICHA.grupos.reduce((n,g)=>n+g.datos.length,0)+FICHA.eventos.length;
+  function pintarLey(){
+    $('#c2a-ley').innerHTML=Object.keys(SIS).map(k=>'<button type="button" data-s="'+k+'" style="--sc:var(--s-'+k+')" aria-pressed="'+(filtro===k)+'"><span class="chip"></span>'+SIS[k]+'</button>').join('');
+  }
+  function pintar(){
+    $('#c2a-av').textContent=FICHA.nombre.split(' ').map(p=>p[0]).join('');
+    $('#c2a-nom').textContent=FICHA.nombre;
+    $('#c2a-sub').textContent='Cuenta '+FICHA.cuenta+' · '+FICHA.plan;
+    $('#c2a-estado').textContent=FICHA.estado;
+    $('#c2a-izq').innerHTML=FICHA.grupos.map((g,gi)=>'<div><h4>'+g.titulo+'</h4>'+g.datos.map((d,di)=>
+      '<button type="button" class="dato'+(sel==='d'+gi+'-'+di?' sel':'')+(filtro&&filtro!==d[2]?' opaco':'')+'" data-id="d'+gi+'-'+di+'" style="--sc:var(--s-'+d[2]+')"><span class="k"><span class="chip"></span>'+d[0]+'</span><span class="v">'+d[1]+'</span></button>').join('')+'</div>').join('');
+    $('#c2a-lt').innerHTML=FICHA.eventos.slice().reverse().map((e,ei)=>{const i=FICHA.eventos.length-1-ei;
+      return '<button type="button" class="evento'+(sel==='e'+i?' sel':'')+(filtro&&filtro!==e[2]?' opaco':'')+'" data-id="e'+i+'" style="--sc:var(--s-'+e[2]+')"><span class="m"><span class="chip"></span>'+e[0].slice(0,10)+'</span><span class="r">'+e[1]+'</span></button>';}).join('');
+    raiz.querySelector('#c2a-ficha').classList.toggle('colorear',color);
+    $('#c2a-color').setAttribute('aria-pressed',color);
+    $('#c2a-color').textContent=color?'Ocultar el dueño de cada dato':'Mostrar el dueño de cada dato';
+  }
+  function item(id){const t=id[0],p=id.slice(1);if(t==='d'){const [g,d]=p.split('-').map(Number);return FICHA.grupos[g].datos[d];}return FICHA.eventos[+p];}
+  function detalle(){
+    if(!sel){$('#c2a-det').innerHTML='<span>Haz clic en cualquier dato o en cualquier renglón de la línea de tiempo para ver quién es su dueño.</span>';return;}
+    const it=item(sel),esD=sel[0]==='d';
+    const dueno=it[2],nota=it[3],copia=it[4];
+    $('#c2a-det').innerHTML='<span><b>'+(esD?it[0]:it[1])+'</b></span><span><b>Dueño:</b> <span style="color:var(--s-'+dueno+')">●</span> '+SIS[dueno]+'. '+nota+'</span><span><b>Copias y cada cuánto:</b> '+copia+'</span>';
+  }
+  function resumen(){
+    const por={};Object.keys(SIS).forEach(k=>por[k]=0);
+    FICHA.grupos.forEach(g=>g.datos.forEach(d=>por[d[2]]++));FICHA.eventos.forEach(e=>por[e[2]]++);
+    let h='<span class="big">Has mirado '+vistos.size+' de '+total+' pedazos</span>';
+    if(vistos.size===total){
+      h+='<span>De los '+total+' pedazos, el CRM es dueño de '+por.crm+'. Los otros '+(total-por.crm)+' son de otros sistemas: '+Object.keys(SIS).filter(k=>k!=='crm'&&por[k]).map(k=>SIS[k]+' '+por[k]).join(', ')+'. La ficha 360 junta, pero no es dueña de todo lo que junta.</span>';
+    }else h+='<span>La ficha es una vista: cada pedazo tiene un solo dueño y el CRM guarda copias de los demás con el identificador del dueño.</span>';
+    $('#c2a-out').innerHTML=h;
+  }
+  raiz.addEventListener('click',e=>{
+    const b=e.target.closest('[data-id]');
+    if(b){sel=b.dataset.id;vistos.add(sel);pintar();detalle();resumen();return;}
+    const l=e.target.closest('#c2a-ley button');
+    if(l){filtro=filtro===l.dataset.s?null:l.dataset.s;pintarLey();pintar();return;}
+  });
+  $('#c2a-color').addEventListener('click',()=>{color=!color;pintar();});
+  $('#c2a-reset').addEventListener('click',()=>{sel=null;filtro=null;color=false;vistos.clear();pintarLey();pintar();detalle();resumen();});
+  pintarLey();pintar();detalle();resumen();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-2"]');
+  const $=s=>raiz.querySelector(s);
+  const fallas=()=>new Set([...raiz.querySelectorAll('[data-f]')].filter(c=>c.checked).map(c=>c.dataset.f));
+  const defensas=()=>new Set([...raiz.querySelectorAll('[data-d]')].filter(c=>c.checked).map(c=>c.dataset.d));
+  function correr(){
+    const F=fallas(),D=defensas();
+    const log=[],pr=[];                // log: [texto, clase]; pr: problemas
+    let pedidos=0,estado='ganada',estadoCRM='sin pedido',avisos=0,correoCRM='carmen.diaz@ejemplo.com',correoERP='carmen.diaz@ejemplo.com';
+    log.push(['El CRM marca la oportunidad OP-10413 como ganada y le manda el pedido al ERP.','']);
+    // 1. El pedido
+    if(F.has('apagado')){
+      log.push(['El ERP no responde: el primer intento falla.','mal']);
+      if(D.has('reintento')){log.push(['El CRM espera y reintenta: el ERP crea el pedido PC-48213.','bien']);pedidos=1;estadoCRM='pedido_creado';}
+      else{log.push(['El CRM no reintenta: la venta quedó ganada y el pedido nunca nació.','mal']);pr.push('Venta ganada sin pedido: nadie va a instalar.');estadoCRM='sin pedido';}
+    }else if(F.has('tarde')){
+      pedidos=1;
+      log.push(['El ERP crea el pedido PC-48213, pero la respuesta no llega al CRM.','mal']);
+      if(D.has('reintento')){
+        if(D.has('id')){log.push(['El CRM reintenta con la misma clave de idempotencia: el ERP reconoce la clave y devuelve el pedido que ya había creado.','bien']);estadoCRM='pedido_creado';}
+        else{log.push(['El CRM reintenta sin clave: el ERP crea otro pedido, PC-48214.','mal']);pedidos=2;pr.push('Dos pedidos para una sola venta: dos instalaciones y dos facturas.');estadoCRM='pedido_creado';}
+      }else{log.push(['El CRM no sabe si funcionó y deja la oportunidad en error.','mal']);pr.push('El CRM cree que falló y el ERP sí creó el pedido: los dos sistemas ya no coinciden.');estadoCRM='error';}
+    }else{pedidos=1;estadoCRM='pedido_creado';log.push(['El ERP crea el pedido PC-48213 y responde.','bien']);}
+    // 2. Los avisos de estado
+    if(pedidos>0){
+      const secu=['orden_en_curso','instalacion_hecha','servicio_activo'];
+      let recibidos=secu.slice();
+      if(F.has('desorden'))recibidos=['servicio_activo','instalacion_hecha','orden_en_curso'];
+      if(F.has('duplicado'))recibidos.splice(recibidos.indexOf('instalacion_hecha')+1,0,'instalacion_hecha');
+      let maxSec=0,ultimo=estadoCRM,visto=new Set(),aplicados=0;
+      recibidos.forEach(ev=>{
+        const n=secu.indexOf(ev)+2;
+        if(D.has('id')){
+          if(visto.has(ev)){log.push(['Llega otra vez «'+ev+'»: el CRM reconoce el id del evento y lo ignora.','bien']);return;}
+          visto.add(ev);
+          if(n<maxSec){log.push(['Llega «'+ev+'» con secuencia '+n+' cuando ya aplicó la '+maxSec+': lo descarta por viejo.','bien']);return;}
+          maxSec=n;ultimo=ev;aplicados++;
+          log.push(['El CRM aplica «'+ev+'».','']);
+          if(ev==='instalacion_hecha')avisos++;
+        }else{
+          ultimo=ev;aplicados++;
+          log.push(['El CRM aplica «'+ev+'».','']);
+          if(ev==='instalacion_hecha')avisos++;
+        }
+      });
+      if(estadoCRM!=='error')estadoCRM=ultimo;
+      if(F.has('duplicado')&&!D.has('id'))pr.push('El aviso «instalación hecha» se procesó dos veces: Carmen recibió dos mensajes de WhatsApp.');
+      if(F.has('desorden')&&!D.has('id'))pr.push('El último aviso que llegó fue el más viejo: la ficha dice «orden en curso» cuando el servicio ya está activo.');
+    }
+    // 3. La edición en los dos lados
+    if(F.has('edicion')){
+      correoCRM='carmen.diaz@ejemplo.com';correoERP='carmen.diaz@ejemplo.com';
+      log.push(['En el CRM, Mariana corrige el correo a «carmen.diaz.r@ejemplo.com». En el ERP, un agente de facturación lo cambia a «cdiaz@ejemplo.com».','']);
+      if(D.has('dueno')){
+        correoCRM='carmen.diaz.r@ejemplo.com';correoERP='carmen.diaz.r@ejemplo.com';
+        log.push(['El correo es del CRM: el ERP rechaza su propio cambio y copia el del CRM. Los dos quedan igual.','bien']);
+      }else{
+        correoCRM='carmen.diaz.r@ejemplo.com';correoERP='cdiaz@ejemplo.com';
+        log.push(['Sin dueño, cada sistema le manda su cambio al otro y los dos se pisan: gana el último en llegar a cada lado.','mal']);
+        pr.push('El correo de Carmen es distinto en el CRM y en el ERP: marketing y facturación le escriben a direcciones diferentes.');
+      }
+    }
+    $('#c2b-log').innerHTML=log.map(l=>'<li class="'+l[1]+'">'+l[0]+'</li>').join('');
+    const mal=c=>c?'mal':'bien';
+    $('#c2b-est').innerHTML=
+      '<span class="k">Pedidos en el ERP</span><span class="v '+mal(pedidos!==1)+'">'+pedidos+'</span>'+
+      '<span class="k">Estado en el CRM</span><span class="v '+mal(estadoCRM!=='servicio_activo')+'">'+estadoCRM+'</span>'+
+      '<span class="k">Avisos al cliente</span><span class="v '+mal(avisos>1)+'">'+avisos+' por WhatsApp</span>'+
+      '<span class="k">Correo en el CRM</span><span class="v">'+correoCRM+'</span>'+
+      '<span class="k">Correo en el ERP</span><span class="v '+mal(correoCRM!==correoERP)+'">'+correoERP+'</span>';
+    let h;
+    if(!pr.length&&F.size){h='<span class="ok">Sin daños.</span><span>Con estas defensas, las '+F.size+' falla'+(F.size>1?'s no dejan':' no deja')+' rastro: un solo pedido, un solo aviso y los dos sistemas de acuerdo.</span>';}
+    else if(!pr.length){h='<span>Elige una o más fallas y mira qué pasa.</span>';}
+    else{h='<span class="warn">'+pr.length+' problema'+(pr.length>1?'s':'')+'</span>'+pr.map(p=>'<span>• '+p+'</span>').join('')+'<span>Activa la defensa que corresponde y vuelve a correr.</span>';}
+    $('#c2b-out').innerHTML=h;
+  }
+  $('#c2b-run').addEventListener('click',correr);
+  $('#c2b-todo').addEventListener('click',()=>{raiz.querySelectorAll('[data-d]').forEach(c=>c.checked=true);correr();});
+  $('#c2b-nada').addEventListener('click',()=>{raiz.querySelectorAll('[data-d]').forEach(c=>c.checked=false);correr();});
+  raiz.addEventListener('change',e=>{if(e.target.matches('input'))correr();});
+  correr();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-3"]');
+  const $=s=>raiz.querySelector(s);
+  const DATOS={"contactos":[["C-000001","Carmen Diaz","Carmen.Diaz@ejemplo.com",""],["C-000002","Carmen Díaz R.","","(09) 555-0199"],["C-000003","Carmen Díaz","carmen.diaz@ejemplo.com","(09) 555-0199"],["C-000004","Elena Paredes","elena.paredes@ejemplo.com","(09) 555-0114"],["C-000009","Walter Heredia","walter.heredia@ejemplo.com","(09) 555-1171"],["C-000014","Jimena Quiroga","jimena.quiroga@ejemplo.com","(09) 555-1120"],["C-000022","Cristina Galarza","cristina.galarza@ejemplo.com","(09) 555-1126"],["C-000027","Tania Estrada","tania.estrada@ejemplo.com","(09) 555-0340"],["C-000032","Bernardo Espinoza","bernardo.espinoza@ejemplo.com","(09) 555-0650"],["C-000041","Lorenzo Orellana","lorenzo.orellana@ejemplo.com","(09) 555-0885"],["C-000055","Blanca Pacheco","blanca.pacheco@ejemplo.com","(09) 555-0913"],["C-000056","Orlando Duarte","orlando.duarte@ejemplo.com","(09) 555-0869"],["C-000057","Ignacio Quiroga","ignacio.quiroga@ejemplo.com","(09) 555-0890"],["C-000072","Magdalena Orellana","","(09) 555-0672"],["C-000073","Dayana Yáñez","dayana.yanez@ejemplo.com","(09) 555-1154"],["C-000086","Mauricio Duarte","mauricio.duarte@ejemplo.com","(09) 555-0760"],["C-000097","Gabriela Lara","gabriela.lara@ejemplo.com","(09) 555-0409"],["C-000106","Gustavo Barrios","gustavo.barrios@ejemplo.com",""],["C-000111","Iván Uribe","ivan.uribe@ejemplo.com","(09) 555-0756"],["C-000137","Leandro Iglesias","leandro.iglesias@ejemplo.com","(09) 555-1130"],["C-000156","Héctor Salinas","hector.salinas@ejemplo.com","(09) 555-0332"],["C-000160","Esperanza Estrada","esperanza.estrada@ejemplo.com","(09) 555-0383"],["C-000163","Norma Godoy","norma.godoy@ejemplo.com","(09) 555-0444"],["C-000166","Eduardo Toledo","eduardo.toledo@ejemplo.com","(09) 555-0645"],["C-000173","Gustavo Quintero","gustavo.quintero@ejemplo.com","(09) 555-0712"],["C-000178","Fátima Arce","fatima.arce@ejemplo.com","(09) 555-1093"],["C-000180","Federico Cordero","federico.cordero@ejemplo.com","(09) 555-0536"],["C-000181","Fátima Zapata","fatima.zapata@ejemplo.com","(09) 555-1295"],["C-000192","Emilia Quiroga","emilia.quiroga@ejemplo.com","(09) 555-0323"],["C-000194","Silvia Fierro","silvia.fierro@ejemplo.com","(09) 555-0392"],["C-000197","Lourdes Navarro","lourdes.navarro@ejemplo.com","(09) 555-0346"],["C-000206","Lorenzo Zambrano","lorenzo.zambrano@ejemplo.com",""],["C-000209","Helena Sandoval","helena.sandoval@ejemplo.com","(09) 555-0935"],["C-000210","Silvia Segura","silvia.segura@ejemplo.com",""],["C-000215","Gustavo Escobar","gustavo.escobar@ejemplo.com","(09) 555-0929"],["C-000220","Norma Segura","norma.segura@ejemplo.com","(09) 555-1286"],["C-000221","Esperanza Etsrada","","(09) 555-1365"],["C-000228","Camilo Sandoval","camilo.sandoval@ejemplo.com","(09) 555-0731"],["C-000237","Tania Cedeño","tania.cedeno@ejemplo.com","(09) 555-1343"],["C-000249","Cristina Uribe","cristina.uribe@ejemplo.com",""],["C-000254","Zoila Naranjo","zoila.naranjo@ejemplo.com","(09) 555-0316"],["C-000258","Ricardo Estrada","ricardo.estrada@ejemplo.com","(09) 555-0758"],["C-000260","Blanca Zambrano","blanca.zambrano@ejemplo.com","(09) 555-1334"],["C-000275","Adrián Medina","adrian.medina@ejemplo.com",""],["C-000279","Zoila Ríos","zoila.rios@ejemplo.com","(09) 555-0600"],["C-000287","Cristina Valdez","cristina.valdez@ejemplo.com","(09) 555-0697"],["C-000288","Hernán Valdez","hernan.valdez@ejemplo.com","(09) 555-0633"],["C-000299","Yadira Estrada","yadira.estrada@ejemplo.com","(09) 555-0628"],["C-000302","Colegio Los Álamos","colegio.los.alamos@ejemplo.com","(09) 555-0465"],["C-000310","Alicia Godoy","alicia.godoy@ejemplo.com","(09) 555-1099"],["C-000315","Orlando Maldonado","orlando.maldonado@ejemplo.com","(09) 555-0632"],["C-000317","Bruno Estrada","bruno.estrada@ejemplo.com","(09) 555-0668"],["C-000319","FÁTIMA ZAPATA"," FATIMA.ZAPATA@EJEMPLO.COM ","095551295"],["C-000328","Karina Ortiz","karina.ortiz@ejemplo.com","(09) 555-0788"],["C-000329","Gustavo Naranjo","gustavo.naranjo@ejemplo.com","(09) 555-0740"],["C-000340","Maribel Estrada","maribel.estrada@ejemplo.com","(09) 555-1013"],["C-000352","Mauricoi Duarte","","(09) 555-1363"],["C-000354","Dayana Heredia","dayana.heredia@ejemplo.com","(09) 555-0588"],["C-000363","Helena Jiménez","helena.jimenez@ejemplo.com","(09) 555-0493"],["C-000390","Joaquín Maldonado","joaquin.maldonado@ejemplo.com",""],["C-000401","Gustavo Escobar","","09 555 0929"],["C-000415","Adrián Heredia","adrian.heredia@ejemplo.com","(09) 555-0492"],["C-000419","LORENZO ORELLANA"," LORENZO.ORELLANA@EJEMPLO.COM ","09 555 0885"],["C-000420","Álvaro Cordero","alvaro.cordero@ejemplo.com","(09) 555-0487"],["C-000425","Joaquín Pacheco","joaquin.pacheco@ejemplo.com","(09) 555-0737"],["C-000427","Verónica Acosta","veronica.acosta@ejemplo.com","(09) 555-0610"],["C-000432","Brenda Llanos","brenda.llanos@ejemplo.com",""],["C-000448","Joaquín Cabrera","joaquin.cabrera@ejemplo.com","(09) 555-0896"],["C-000474","Guadalupe Gallegos","guadalupe.gallegos@ejemplo.com","(09) 555-0918"],["C-000475","Teresa Yépez","","(09) 555-0904"],["C-000477","Bernardo Villacís","bernardo.villacis@ejemplo.com","(09) 555-0618"],["C-000486","Fátima Ríos","fatima.rios@ejemplo.com","(09) 555-0730"],["C-000509","Jazmín Velasco","jazmin.velasco@ejemplo.com","(09) 555-0438"],["C-000525","Álvaro Reyes","alvaro.reyes@ejemplo.com","(09) 555-0654"],["C-000532","Sara Quintero","sara.quintero@ejemplo.com","(09) 555-0746"],["C-000533","Fátima Maldonado","fatima.maldonado@ejemplo.com","(09) 555-1285"],["C-000547","Walter Velasco","walter.velasco@ejemplo.com","(09) 555-1310"],["C-000548","Fabián Iglesias","fabian.iglesias@ejemplo.com","(09) 555-0539"],["C-000550","Alicia Maldonado","alicia.maldonado@ejemplo.com","(09) 555-0917"],["C-000559","EDUARDO TOLEDO"," EDUARDO.TOLEDO@EJEMPLO.COM ","09-555-0645"],["C-000564","Gustavo N.","","095550740"],["C-000565","Teresa Ochoa","teresa.ochoa@ejemplo.com","(09) 555-0710"],["C-000569","Alicia Guerrero","alicia.guerrero@ejemplo.com","(09) 555-0497"],["C-000570","Ignacio Mejía","ignacio.mejia@ejemplo.com",""],["C-000600","Helena Ochoa","helena.ochoa@ejemplo.com","(09) 555-0597"],["C-000608","Omar Reyes","omar.reyes@ejemplo.com","(09) 555-0790"],["C-000610","Eduardo Palacios","eduardo.palacios@ejemplo.com","(09) 555-0559"],["C-000611","César Jaramillo","cesar.jaramillo@ejemplo.com","(09) 555-0866"],["C-000616","Magdalena Delgado","magdalena.delgado@ejemplo.com","(09) 555-0854"],["C-000617","Bernardo Cedeño","bernardo.cedeno@ejemplo.com",""],["C-000620","Bernardo Ibarra","bernardo.ibarra@ejemplo.com","(09) 555-1039"],["C-000624","Iván Echeverría","ivan.echeverria@ejemplo.com","(09) 555-0460"],["C-000640","Hernán Maldonado","hernan.maldonado@ejemplo.com","(09) 555-0776"],["C-000649","Alberto Acosta","alberto.acosta@ejemplo.com","(09) 555-0441"],["C-000653","Rebeca Ortiz","rebeca.ortiz@ejemplo.com","(09) 555-0734"],["C-000655","Manuel Falcón","manuel.falcon@ejemplo.com","(09) 555-0922"],["C-000661","DAYANA HEREDIA"," DAYANA.HEREDIA@EJEMPLO.COM ","095550588"],["C-000665","Olga Gallegos","olga.gallegos@ejemplo.com","(09) 555-0729"],["C-000667","Magdalena Gallegos","magdalena.gallegos@ejemplo.com","(09) 555-0759"],["C-000672","Amelia Landívar","amelia.landivar@ejemplo.com","(09) 555-0331"],["C-000678","Eduardo Arce","","(09) 555-1275"],["C-000690","Tania Palacios","tania.palacios@ejemplo.com","(09) 555-1284"],["C-000696","Hernan Maldonado","","095550776"],["C-000723","Omar Tapia","omar.tapia@ejemplo.com","(09) 555-0625"],["C-000729","Helena Jimenez","","09 555 0493"],["C-000730","Brenda Jaramillo","brenda.jaramillo@ejemplo.com","(09) 555-0601"],["C-000738","Maribel Pacheco","maribel.pacheco@ejemplo.com","(09) 555-0450"],["C-000740","Pablo Mejía","pablo.mejia@ejemplo.com","(09) 555-1297"],["C-000751","Ricardo Zapata","ricardo.zapata@ejemplo.com","(09) 555-0550"],["C-000755","Alicia Ortiz","alicia.ortiz@ejemplo.com","(09) 555-0476"],["C-000759","Dayana Escobar","dayana.escobar@ejemplo.com",""],["C-000760","Priscila Segura","priscila.segura@ejemplo.com","(09) 555-0328"],["C-000766","Rebeca Sandoval","rebeca.sandoval@ejemplo.com","(09) 555-0711"],["C-000769","Helena Ochoa"," Helena.ochoa@ejemplo.com  ",""],["C-000774","Helena Pacheco","helena.pacheco@ejemplo.com","(09) 555-0385"],["C-000785","Adrián Benítez","adrian.benitez@ejemplo.com","(09) 555-0356"],["C-000788","Joaquín Cedeño","joaquin.cedeno@ejemplo.com","(09) 555-0755"],["C-000792","Brenda J.","","09 555 0601"],["C-000801","Bernardo Cabrera","bernardo.cabrera@ejemplo.com","(09) 555-0882"],["C-000809","Hernán Cordero","hernan.cordero@ejemplo.com","(09) 555-0384"],["C-000827","Omar Reyes","","09 555 0790"],["C-000830","Jimena Pacheco","","(09) 555-0736"],["C-000832","Hernán Cordero"," Hernan.cordero@ejemplo.com  ",""],["C-000833","Amelia Fierro","amelia.fierro@ejemplo.com","(09) 555-1267"],["C-000847","Josefina Yáñez","josefina.yanez@ejemplo.com",""],["C-000849","Blanca Toledo","blanca.toledo@ejemplo.com","(09) 555-0303"],["C-000850","Guadalupe Valdez","guadalupe.valdez@ejemplo.com","(09) 555-0302"],["C-000857","Amelia Mejía","amelia.mejia@ejemplo.com","(09) 555-1183"],["C-000863","Sara Escobar","sara.escobar@ejemplo.com","(09) 555-0426"],["C-000874","Tania Palacios"," Tania.palacios@ejemplo.com  ",""],["C-000878","Nelson Cabrera","nelson.cabrera@ejemplo.com",""],["C-000879","Jazmín Benítez","jazmin.benitez@ejemplo.com","(09) 555-0863"],["C-000891","Karina Yépez","karina.yepez@ejemplo.com","(09) 555-1303"],["C-000896","Constructora de Torre Acacias","constructora.de.torre.acacias@ejemplo.com","(09) 555-1352"],["C-000897","Federico Ortiz","federico.ortiz@ejemplo.com","(09) 555-1279"],["C-000900","Dolores Heredia","dolores.heredia@ejemplo.com","(09) 555-0680"],["C-000907","Gustavo Jiménez","gustavo.jimenez@ejemplo.com","(09) 555-0529"],["C-000915","Fátima Delgado","fatima.delgado@ejemplo.com",""],["C-000922","Ingrid Benítez","ingrid.benitez@ejemplo.com","(09) 555-1264"],["C-000925","Silvia Pineda","silvia.pineda@ejemplo.com","(09) 555-0521"],["C-000933","Camilo Benítez","camilo.benitez@ejemplo.com","(09) 555-0842"],["C-000939","Silvia Galarza","silvia.galarza@ejemplo.com","(09) 555-0599"],["C-000956","Flor Camacho","flor.camacho@ejemplo.com","(09) 555-1261"],["C-000960","Bernardo Palacios","bernardo.palacios@ejemplo.com","(09) 555-1294"],["C-000963","Alberto Vera","alberto.vera@ejemplo.com",""],["C-000971","Elías Zapata","elias.zapata@ejemplo.com","(09) 555-1272"],["C-000972","Silvia Cedeño","silvia.cedeno@ejemplo.com","(09) 555-0553"],["C-000973","Karina Zapata","karina.zapata@ejemplo.com","(09) 555-1208"],["C-000974","Orlando Acosta","orlando.acosta@ejemplo.com","(09) 555-1227"],["C-000980","Blanca Ortiz","","(09) 555-1276"],["C-000982","Alicai Ortiz","","(09) 555-1366"],["C-000990","Sara E.","","09-555-0426"],["C-000993","Cafetería Brasa","cafeteria.brasa2@ejemplo.com","(09) 555-1361"],["C-000999","César Benítez","","(09) 555-1205"],["C-001000","Pablo Ortiz","pablo.ortiz@ejemplo.com","(09) 555-1206"],["C-001005","Ricardo Acosta","ricardo.acosta@ejemplo.com","(09) 555-1085"],["C-001007","Federico Lara","federico.lara@ejemplo.com","(09) 555-1292"],["C-001011","Federico Espinoza","federico.espinoza@ejemplo.com","(09) 555-1201"],["C-001014","Leandro Jiménez","leandro.jimenez@ejemplo.com","(09) 555-0532"],["C-001020","Clemencia Echeverría","clemencia.echeverria@ejemplo.com","(09) 555-1068"],["C-001021","Fátima Camacho","fatima.camacho@ejemplo.com","(09) 555-1193"],["C-001027","Camilo Velasco","camilo.velasco@ejemplo.com","(09) 555-1234"],["C-001034","Roberto Acosta","roberto.acosta@ejemplo.com","(09) 555-1209"],["C-001042","Eduardo Pacheco","eduardo.pacheco@ejemplo.com",""],["C-001044","Leticia Jaramillo","leticia.jaramillo@ejemplo.com","(09) 555-1069"],["C-001045","Gustavo Duarte","gustavo.duarte@ejemplo.com","(09) 555-0993"],["C-001047","Clemencia Toledo","clemencia.toledo@ejemplo.com","(09) 555-1060"],["C-001058","Natalia Toledo","natalia.toledo@ejemplo.com","(09) 555-0953"],["C-001060","Bruno Heredia","","(09) 555-1235"],["C-001067","Manuel Zapata","manuel.zapata@ejemplo.com","(09) 555-1071"],["C-001069","Gustavo Camacho","gustavo.camacho@ejemplo.com","(09) 555-1063"],["C-001073","Lourdes Valdez","lourdes.valdez@ejemplo.com","(09) 555-0956"],["C-001077","Isabel Sandoval","isabel.sandoval@ejemplo.com",""],["C-001078","Gabriela Guerrero","gabriela.guerrero@ejemplo.com","(09) 555-1064"],["C-001080","Clemencia Montalvo","clemencia.montalvo@ejemplo.com","(09) 555-0975"],["C-001086","Humberto Reyes","humberto.reyes@ejemplo.com","(09) 555-1058"],["C-001088","Mauricio Ortiz","mauricio.ortiz@ejemplo.com","(09) 555-0963"],["C-001089","Leandro Zambrano","leandro.zambrano@ejemplo.com","(09) 555-0977"],["C-001091","Elías Llanos","","(09) 555-1306"],["C-001092","Zoila Montalvo","zoila.montalvo@ejemplo.com","(09) 555-1248"],["C-001096","Taller Andino","taller.andino2@ejemplo.com","(09) 555-1354"],["C-001101","Manuel Escobar","manuel.escobar@ejemplo.com","(09) 555-0987"],["C-001106","Humberto Urbina","humberto.urbina@ejemplo.com","(09) 555-1061"],["C-001111","Federico Urbina","federico.urbina@ejemplo.com","(09) 555-0964"],["C-001112","Estudio Contable Arce","estudio.contable.arce2@ejemplo.com","(09) 555-1358"],["C-001115","Leticia Lara","leticia.lara@ejemplo.com","(09) 555-0958"],["C-001142","Nelson Nieto","nelson.nieto@ejemplo.com","(09) 555-1243"],["C-001158","Verónica Cedeño","veronica.cedeno@ejemplo.com","(09) 555-0970"],["C-001160","Amelia Valdez","amelia.valdez@ejemplo.com","(09) 555-0954"],["C-001162","Tania Zambrano","tania.zambrano@ejemplo.com","(09) 555-0827"],["C-001163","César Yáñez","cesar.yanez@ejemplo.com","(09) 555-0799"],["C-001176","Leticia Llanos","leticia.llanos@ejemplo.com","(09) 555-0981"],["C-001180","Yadira Camacho","yadira.camacho@ejemplo.com","(09) 555-0823"],["C-001182","Jazmín Montalvo","jazmin.montalvo@ejemplo.com","(09) 555-0962"],["C-001183","Manuel Zambrano","manuel.zambrano@ejemplo.com","(09) 555-0833"],["C-001187","Clemencia Ríos","clemencia.rios@ejemplo.com","(09) 555-0804"],["C-001193","Ricrado Acosta","","(09) 555-1364"],["C-001194","Gabriela G.","","09 555 1064"],["C-001195","Federico Espinoza"," Federico.espinoza@ejemplo.com  ",""],["C-001199","Ignacio Iglesias","","(09) 555-0802"]],"pares":[[0,1,80,92,0,0,1],[0,2,91,100,0,1,1],[0,25,45,55,0,0,0],[0,43,42,58,0,0,0],[0,61,40,56,0,0,0],[0,190,45,55,0,0,0],[0,192,48,56,0,0,0],[1,2,88,92,1,1,1],[1,99,34,57,0,0,0],[1,100,31,56,0,0,0],[1,117,52,57,0,0,0],[1,195,50,59,0,0,0],[2,25,36,55,0,0,0],[2,43,33,58,0,0,0],[2,61,32,56,0,0,0],[2,190,45,55,0,0,0],[2,192,40,56,0,0,0],[3,32,50,57,0,0,0],[3,58,44,59,0,0,0],[3,73,32,56,0,0,0],[3,84,48,56,0,0,0],[3,104,52,59,0,0,0],[3,113,48,56,0,0,0],[3,114,59,67,0,0,0],[4,46,52,59,0,0,0],[4,76,64,64,0,0,0],[5,12,69,76,0,0,0],[5,28,71,71,0,0,0],[5,121,57,57,0,0,0],[5,158,48,55,0,0,0],[6,16,48,55,0,0,0],[6,39,67,67,0,0,0],[6,45,77,77,0,0,0],[6,111,52,58,0,0,0],[6,147,55,55,0,0,0],[7,21,53,60,0,0,0],[7,36,53,60,0,0,0],[7,38,56,64,0,0,0],[7,41,71,71,0,0,0],[7,47,81,81,0,0,0],[7,55,71,71,0,0,0],[7,101,59,59,0,0,0],[7,129,59,59,0,0,0],[8,70,65,65,0,0,0],[8,86,42,55,0,0,0],[8,89,62,75,0,0,0],[8,90,62,69,0,0,0],[8,118,61,67,0,0,0],[8,143,65,71,0,0,0],[9,13,65,71,0,0,0],[9,31,69,69,0,0,0],[9,50,55,61,0,0,0],[9,62,19,100,0,1,1],[9,66,48,55,0,0,0],[10,42,62,62,0,0,0],[10,64,69,69,0,0,0],[10,106,62,69,0,0,0],[10,114,79,79,0,0,0],[10,121,71,71,0,0,0],[10,125,67,67,0,0,0],[10,149,54,62,0,0,0],[10,163,62,62,0,0,0],[11,13,50,56,0,0,0],[11,15,62,62,0,0,0],[11,23,50,64,0,0,0],[11,50,58,65,0,0,0],[11,56,62,62,0,0,0],[11,79,21,64,0,0,0],[11,148,64,71,0,0,0],[11,165,64,64,0,0,0],[12,24,52,58,0,0,0],[12,28,62,69,0,0,0],[12,83,64,71,0,0,0],[13,50,63,63,0,0,0],[13,62,12,71,0,0,0],[14,57,62,62,0,0,0],[14,96,15,62,0,0,0],[14,110,54,62,0,0,0],[14,124,62,62,0,0,0],[14,132,58,58,0,0,0],[14,190,61,61,0,0,0],[15,56,93,93,0,0,1],[15,86,52,58,0,0,0],[15,165,62,62,0,0,0],[15,176,55,55,0,0,0],[16,99,50,57,0,0,0],[16,105,48,55,0,0,0],[16,173,67,67,0,0,0],[16,197,67,70,0,0,0],[17,34,67,73,0,0,0],[17,60,67,73,0,0,0],[17,80,56,58,0,0,0],[17,165,69,69,0,0,0],[17,170,67,67,0,0,0],[18,39,58,67,0,0,0],[19,99,58,58,0,0,0],[19,157,48,55,0,0,0],[19,158,58,65,0,0,0],[19,166,50,56,0,0,0],[19,178,57,64,0,0,0],[19,191,53,60,0,0,0],[19,198,48,55,0,0,0],[19,199,69,69,0,0,0],[20,128,54,62,0,0,0],[20,182,48,55,0,0,0],[21,32,44,56,0,0,0],[21,36,94,94,0,0,1],[21,41,50,56,0,0,0],[21,47,58,58,0,0,0],[21,51,67,67,0,0,0],[23,50,52,58,0,0,0],[23,79,21,100,0,1,1],[23,86,67,67,0,0,0],[23,89,55,62,0,0,0],[23,125,59,59,0,0,0],[23,163,69,69,0,0,0],[23,166,53,60,0,0,0],[23,167,57,57,0,0,0],[24,54,65,71,0,0,0],[24,74,55,55,0,0,0],[24,80,62,72,0,0,0],[24,136,71,71,0,0,0],[25,71,55,55,0,0,0],[25,103,38,57,0,0,0],[25,137,64,64,0,0,0],[25,160,64,72,0,0,0],[26,63,67,47,0,0,0],[26,119,67,67,0,0,0],[26,122,67,67,0,0,0],[26,156,55,55,0,0,0],[26,157,61,67,0,0,0],[26,187,58,58,0,0,0],[26,198,61,67,0,0,0],[27,52,23,100,0,1,1],[27,71,58,58,0,0,0],[27,75,62,62,0,0,0],[27,108,67,67,0,0,0],[27,145,64,72,0,0,0],[27,147,69,77,0,0,0],[27,169,62,69,0,0,0],[28,123,59,59,0,0,0],[29,33,69,69,0,0,0],[29,139,69,69,0,0,0],[29,141,59,59,0,0,0],[29,146,69,69,0,0,0],[30,63,62,48,0,0,0],[30,171,62,69,0,0,0],[31,42,65,71,0,0,0],[31,50,48,55,0,0,0],[31,62,12,69,0,0,0],[31,177,81,81,0,0,0],[31,189,67,67,0,0,0],[31,194,65,65,0,0,0],[32,36,44,56,0,0,0],[32,37,67,67,0,0,0],[32,46,43,57,0,0,0],[32,58,55,55,0,0,0],[32,84,67,67,0,0,0],[32,92,52,58,0,0,0],[32,99,60,60,0,0,0],[32,102,58,58,0,0,0],[32,104,55,55,0,0,0],[32,112,80,80,0,0,0],[32,113,67,67,0,0,0],[32,114,62,62,0,0,0],[32,172,73,73,0,0,0],[33,139,69,69,0,0,0],[33,141,67,74,0,0,0],[33,146,62,62,0,0,0],[34,60,100,100,0,1,1],[34,80,56,58,0,0,0],[34,128,67,74,0,0,0],[34,165,69,69,0,0,0],[34,170,67,67,0,0,0],[34,181,62,62,0,0,0],[35,111,67,67,0,0,0],[36,41,50,56,0,0,0],[36,47,58,58,0,0,0],[36,51,60,60,0,0,0],[37,99,53,60,0,0,0],[37,112,67,73,0,0,0],[37,161,62,62,0,0,0],[37,172,73,73,0,0,0],[37,192,55,55,0,0,0],[38,101,54,62,0,0,0],[38,103,45,55,0,0,0],[38,116,69,69,0,0,0],[38,129,54,62,0,0,0],[38,146,72,72,0,0,0],[38,156,56,56,0,0,0],[38,187,74,74,0,0,0],[39,45,69,69,0,0,0],[39,55,55,55,0,0,0],[39,111,48,55,0,0,0],[39,162,43,57,0,0,0],[40,44,61,70,0,0,0],[40,179,59,67,0,0,0],[41,47,69,69,0,0,0],[41,55,67,67,0,0,0],[41,148,48,55,0,0,0],[41,155,76,76,0,0,0],[41,196,69,69,0,0,0],[42,93,41,55,0,0,0],[42,125,57,57,0,0,0],[42,148,48,55,0,0,0],[42,149,59,59,0,0,0],[42,177,71,77,0,0,0],[42,189,83,83,0,0,0],[42,194,73,73,0,0,0],[43,57,44,59,0,0,0],[43,61,81,81,0,0,0],[43,75,41,55,0,0,0],[43,77,50,57,0,0,0],[43,78,48,55,0,0,0],[43,92,55,55,0,0,0],[43,96,15,59,0,0,0],[43,102,48,55,0,0,0],[43,115,67,67,0,0,0],[43,127,48,64,0,0,0],[43,185,40,56,0,0,0],[44,179,58,58,0,0,0],[45,46,64,71,0,0,0],[45,93,41,55,0,0,0],[45,124,48,55,0,0,0],[45,171,62,62,0,0,0],[45,188,64,64,0,0,0],[46,92,69,69,0,0,0],[46,102,62,69,0,0,0],[46,126,55,55,0,0,0],[46,171,59,59,0,0,0],[46,188,62,69,0,0,0],[47,55,69,69,0,0,0],[47,90,48,55,0,0,0],[47,192,64,64,0,0,0],[48,63,56,56,0,0,0],[49,78,71,71,0,0,0],[49,82,67,67,0,0,0],[49,109,58,67,0,0,0],[49,125,56,56,0,0,0],[49,150,50,58,0,0,0],[49,166,57,57,0,0,0],[49,167,54,62,0,0,0],[50,62,12,61,0,0,0],[50,63,45,58,0,0,0],[50,75,55,55,0,0,0],[50,78,55,55,0,0,0],[50,79,13,58,0,0,0],[50,92,55,55,0,0,0],[50,102,55,55,0,0,0],[50,148,65,71,0,0,0],[50,177,55,55,0,0,0],[50,179,52,58,0,0,0],[51,118,48,55,0,0,0],[51,144,40,56,0,0,0],[51,168,69,77,0,0,0],[52,71,17,58,0,0,0],[52,75,14,62,0,0,0],[52,108,15,67,0,0,0],[52,145,16,72,0,0,0],[52,147,15,77,0,0,0],[52,169,23,69,0,0,0],[53,109,67,75,0,0,0],[53,132,67,67,0,0,0],[53,134,62,62,0,0,0],[53,147,64,64,0,0,0],[53,149,75,75,0,0,0],[53,150,67,75,0,0,0],[53,176,69,69,0,0,0],[54,80,72,75,0,1,1],[54,136,60,60,0,0,0],[54,148,55,55,0,0,0],[54,189,48,55,0,0,0],[55,181,55,55,0,0,0],[56,165,62,62,0,0,0],[56,176,55,55,0,0,0],[57,61,64,79,0,0,0],[57,96,21,100,0,1,1],[57,110,57,64,0,0,0],[57,135,62,62,0,0,0],[57,168,67,67,0,0,0],[58,104,93,100,0,1,1],[58,114,57,57,0,0,0],[58,136,62,62,0,0,0],[59,64,62,62,0,0,0],[59,75,67,73,0,0,0],[59,78,67,73,0,0,0],[59,92,67,73,0,0,0],[59,102,73,73,0,0,0],[59,193,62,62,0,0,0],[60,80,56,58,0,0,0],[60,128,67,74,0,0,0],[60,165,69,69,0,0,0],[60,170,67,67,0,0,0],[60,181,62,62,0,0,0],[61,77,48,55,0,0,0],[61,96,21,79,0,0,0],[61,115,64,64,0,0,0],[61,135,62,69,0,0,0],[61,168,74,74,0,0,0],[62,66,14,55,0,0,0],[63,73,62,69,0,0,0],[63,82,28,55,0,0,0],[63,89,34,55,0,0,0],[63,119,64,50,0,0,0],[63,122,64,50,0,0,0],[63,146,59,30,0,0,0],[64,72,55,55,0,0,0],[64,106,60,67,0,0,0],[64,114,62,62,0,0,0],[64,121,69,76,0,0,0],[64,163,60,60,0,0,0],[65,93,62,69,0,0,0],[65,101,48,62,0,0,0],[65,129,48,62,0,0,0],[65,148,62,62,0,0,0],[65,155,69,76,0,0,0],[65,162,62,69,0,0,0],[65,187,67,73,0,0,0],[65,196,69,76,0,0,0],[66,70,53,60,0,0,0],[66,86,48,55,0,0,0],[66,105,62,69,0,0,0],[66,117,64,67,0,0,0],[66,143,60,60,0,0,0],[66,178,64,72,0,0,0],[66,191,67,67,0,0,0],[67,116,69,69,0,0,0],[67,130,69,69,0,0,0],[68,97,65,71,0,0,0],[68,98,78,78,0,0,0],[69,132,67,67,0,0,0],[69,190,52,61,0,0,0],[70,86,55,67,0,0,0],[70,89,56,62,0,0,0],[70,90,62,69,0,0,0],[70,118,61,61,0,0,0],[70,143,76,82,0,0,0],[71,75,59,59,0,0,0],[71,155,40,56,0,0,0],[71,195,56,56,0,0,0],[71,196,40,56,0,0,0],[72,161,71,79,0,0,0],[72,193,62,62,0,0,0],[73,85,45,73,0,0,0],[73,120,45,73,0,0,0],[73,175,38,62,0,0,0],[74,128,48,56,0,0,0],[74,151,50,63,0,0,0],[75,78,75,81,0,0,0],[75,92,69,69,0,0,0],[75,102,69,69,0,0,0],[76,93,43,57,0,0,0],[78,92,62,69,0,0,0],[78,102,69,69,0,0,0],[78,109,50,57,0,0,0],[78,174,59,59,0,0,0],[78,188,55,55,0,0,0],[78,191,53,60,0,0,0],[79,86,13,67,0,0,0],[79,89,7,62,0,0,0],[79,125,15,59,0,0,0],[79,163,14,69,0,0,0],[79,166,13,60,0,0,0],[79,167,14,57,0,0,0],[80,136,64,75,0,0,0],[80,165,58,61,0,0,0],[80,170,56,58,0,0,0],[81,85,55,55,0,0,0],[81,120,55,55,0,0,0],[82,109,59,59,0,0,0],[82,123,64,64,0,0,0],[82,162,48,55,0,0,0],[82,173,69,75,0,0,0],[83,127,56,64,0,0,0],[84,113,100,100,0,1,1],[84,114,77,77,0,0,0],[85,94,55,55,0,0,0],[85,120,100,100,0,1,1],[85,175,67,67,0,0,0],[86,143,79,85,0,0,0],[86,163,77,77,0,0,0],[87,105,71,77,0,0,0],[87,128,52,59,0,0,0],[87,164,56,56,0,0,0],[88,98,74,74,0,0,0],[88,137,58,65,0,0,0],[89,90,60,60,0,0,0],[89,118,71,71,0,0,0],[89,143,62,69,0,0,0],[89,163,47,60,0,0,0],[90,108,48,55,0,0,0],[90,118,84,84,0,0,0],[90,143,69,69,0,0,0],[91,159,57,57,0,0,0],[92,102,94,100,0,1,1],[92,143,48,55,0,0,0],[93,148,64,64,0,0,0],[93,155,64,71,0,0,0],[93,162,86,86,0,0,0],[93,196,64,64,0,0,0],[94,120,55,55,0,0,0],[94,154,61,61,0,0,0],[95,181,59,67,0,0,0],[96,110,21,64,0,0,0],[96,135,21,62,0,0,0],[96,168,15,67,0,0,0],[97,98,71,71,0,0,0],[99,101,41,55,0,0,0],[99,123,57,64,0,0,0],[99,127,67,67,0,0,0],[99,129,41,55,0,0,0],[99,172,53,60,0,0,0],[99,178,44,59,0,0,0],[99,188,64,64,0,0,0],[99,192,41,55,0,0,0],[100,184,55,55,0,0,0],[101,129,100,100,0,1,1],[101,155,43,57,0,0,0],[101,160,50,57,0,0,0],[101,192,57,57,0,0,0],[101,196,43,57,0,0,0],[102,143,55,55,0,0,0],[103,128,45,55,0,0,0],[103,185,45,55,0,0,0],[104,114,57,57,0,0,0],[104,136,55,62,0,0,0],[105,117,64,67,0,1,1],[105,140,60,60,0,0,0],[105,143,55,55,0,0,0],[105,164,55,55,0,0,0],[106,114,69,69,0,0,0],[106,121,69,69,0,0,0],[106,163,67,67,0,0,0],[107,121,48,56,0,0,0],[107,154,55,64,0,0,0],[107,174,41,55,0,0,0],[107,188,42,58,0,0,0],[108,143,45,58,0,0,0],[108,145,62,69,0,0,0],[108,147,67,74,0,0,0],[108,169,59,59,0,0,0],[109,134,62,62,0,0,0],[109,149,75,75,0,0,0],[109,150,92,92,0,0,1],[109,176,69,77,0,0,0],[112,172,73,73,0,0,0],[113,114,77,77,0,0,0],[114,121,79,79,0,0,0],[114,163,62,69,0,0,0],[115,132,46,62,0,0,0],[116,146,59,59,0,0,0],[116,183,41,55,0,0,0],[116,187,55,62,0,0,0],[118,143,67,67,0,0,0],[118,144,50,57,0,0,0],[118,152,58,58,0,0,0],[118,168,55,55,0,0,0],[118,177,56,56,0,0,0],[119,122,100,100,0,1,1],[119,135,48,55,0,0,0],[119,183,48,55,0,0,0],[119,187,55,62,0,0,0],[120,175,67,67,0,0,0],[121,158,48,55,0,0,0],[121,163,62,69,0,0,0],[122,135,48,55,0,0,0],[122,183,48,55,0,0,0],[122,187,55,62,0,0,0],[123,127,64,64,0,0,0],[123,173,53,60,0,0,0],[123,188,62,62,0,0,0],[124,190,64,64,0,0,0],[125,148,44,59,0,0,0],[125,149,56,64,0,0,0],[125,166,76,76,0,0,0],[125,167,67,67,0,0,0],[126,171,67,67,0,0,0],[126,188,55,62,0,0,0],[127,188,64,64,0,0,0],[128,151,63,67,0,1,1],[128,156,48,56,0,0,0],[128,181,69,69,0,0,0],[129,155,43,57,0,0,0],[129,160,50,57,0,0,0],[129,192,57,57,0,0,0],[129,196,43,57,0,0,0],[131,138,64,71,0,0,0],[131,140,71,79,0,0,0],[131,153,67,67,0,0,0],[132,147,64,64,0,0,0],[134,150,62,62,0,0,0],[134,156,74,74,0,0,0],[134,176,71,71,0,0,0],[134,183,76,76,0,0,0],[135,168,64,64,0,0,0],[137,160,64,64,0,0,0],[138,140,64,64,0,0,0],[138,153,67,67,0,0,0],[139,141,59,59,0,0,0],[139,146,69,69,0,0,0],[140,153,74,74,0,0,0],[141,185,54,62,0,0,0],[142,160,69,69,0,0,0],[142,170,67,67,0,0,0],[142,192,69,69,0,0,0],[143,163,56,62,0,0,0],[144,168,48,56,0,0,0],[144,182,59,59,0,0,0],[145,147,64,72,0,0,0],[145,169,64,72,0,0,0],[145,178,58,58,0,0,0],[146,187,64,71,0,0,0],[147,169,69,69,0,0,0],[148,155,71,79,0,0,0],[148,162,64,71,0,0,0],[148,167,43,57,0,0,0],[148,196,79,79,0,0,0],[149,150,75,75,0,0,0],[149,176,62,62,0,0,0],[150,176,69,77,0,0,0],[151,190,22,59,0,0,0],[151,197,56,50,0,0,0],[153,158,43,57,0,0,0],[155,162,71,71,0,0,0],[155,196,93,93,0,0,1],[156,177,55,55,0,0,0],[156,183,79,79,0,0,0],[157,198,100,100,0,1,1],[159,166,61,61,0,0,0],[159,174,58,58,0,0,0],[159,187,40,57,0,0,0],[159,195,65,71,0,0,0],[160,170,69,69,0,0,0],[160,192,71,79,0,0,0],[162,196,71,71,0,0,0],[164,185,76,76,0,0,0],[165,170,62,62,0,0,0],[166,167,67,67,0,0,0],[166,174,76,76,0,0,0],[166,195,73,73,0,0,0],[169,194,71,71,0,0,0],[170,192,62,62,0,0,0],[171,188,59,59,0,0,0],[173,197,57,59,0,1,1],[174,193,67,67,0,0,0],[174,195,69,69,0,0,0],[175,182,62,69,0,0,0],[177,189,73,73,0,0,0],[177,194,71,71,0,0,0],[178,191,62,77,0,0,0],[179,193,55,55,0,0,0],[181,190,40,64,0,0,0],[182,183,67,67,0,0,0],[189,194,76,76,0,0,0],[191,195,50,57,0,0,0]],"verdaderos":23};
+  const C=DATOS.contactos,P=DATOS.pares,V=DATOS.verdaderos;
+  const nom=i=>C[i][1]+' ('+C[i][0]+')';
+  function calcular(){
+    const u=+$('#c2c-u').value,norm=$('#c2c-norm').checked,ex=$('#c2c-exacto').checked;
+    let ok=0,falsos=[],escapan=[];
+    P.forEach(p=>{
+      const sc=norm?p[3]:p[2],exacto=norm?p[5]:p[4];
+      const marcado=(ex&&exacto)||sc>=u;
+      if(marcado&&p[6])ok++;
+      else if(marcado)falsos.push([p,sc,exacto]);
+      else if(p[6])escapan.push([p,sc]);
+    });
+    // los verdaderos que ni siquiera están en la lista de candidatos (no hay)
+    return {u,norm,ex,ok,falsos,escapan};
+  }
+  function pintar(){
+    const r=calcular();$('#c2c-u-o').textContent=r.u;
+    const fmt=(n)=>n;
+    const barra=(txt,v,tot,cls)=>'<span>'+txt+'</span><span class="c2c-b"><i class="'+cls+'" style="width:'+Math.min(100,v/tot*100)+'%"></i></span><span>'+v+'</span>';
+    const maxFalsos=Math.max(r.falsos.length,V);
+    $('#c2c-barras').innerHTML=barra('Aciertos',r.ok,V,'ok')+barra('Se escapan',r.escapan.length,V,'no')+barra('Fusiones equivocadas',r.falsos.length,Math.max(V,r.falsos.length),'es');
+    $('#c2c-falsos').innerHTML=r.falsos.length?r.falsos.sort((a,b)=>b[1]-a[1]).slice(0,10).map(f=>'<li>'+nom(f[0][0])+' ~ '+nom(f[0][1])+' <small>'+(f[2]&&r.ex&&f[1]<r.u?'mismo correo o celular':f[1]+' %')+'</small></li>').join('')+(r.falsos.length>10?'<li><small>… y '+(r.falsos.length-10)+' más</small></li>':''):'<li>Ninguna.</li>';
+    $('#c2c-escapan').innerHTML=r.escapan.length?r.escapan.sort((a,b)=>b[1]-a[1]).slice(0,10).map(f=>'<li>'+nom(f[0][0])+' ~ '+nom(f[0][1])+' <small>'+f[1]+' %</small></li>').join('')+(r.escapan.length>10?'<li><small>… y '+(r.escapan.length-10)+' más</small></li>':''):'<li>Ninguno.</li>';
+    let m='<span class="big">'+r.ok+' de '+V+' duplicados encontrados</span><span>'+r.falsos.length+(r.falsos.length===1?' par de personas distintas quedaría unido':' pares de personas distintas quedarían unidos')+' por error y '+r.escapan.length+(r.escapan.length===1?' duplicado seguiría separado':' duplicados seguirían separados')+'.</span>';
+    if(!r.norm)m+='<span>Sin normalizar, «Carmen Diaz» y «Carmen Díaz» o «CARMEN DIAZ» ya no son iguales para la máquina. Activa la normalización y mira cuántos se escapan.</span>';
+    else if(r.u<75)m+='<span>Un umbral bajo une a personas con el mismo nombre de pila y apellidos distintos. Una fusión equivocada mezcla dos historias: es más cara que un duplicado que se escapa.</span>';
+    else if(r.escapan.length===0&&r.falsos.length===0)m+='<span class="ok">Ni uno equivocado ni uno escapado.</span>';
+    else m+='<span>Lo habitual: normalizar, comparar exacto por correo y celular, y dejar lo difuso (el nombre) para que lo revise una persona.</span>';
+    $('#c2c-out').innerHTML=m;
+  }
+  ['#c2c-u','#c2c-norm','#c2c-exacto'].forEach(s=>$(s).addEventListener('input',pintar));
+  $('#c2c-norm').addEventListener('change',pintar);$('#c2c-exacto').addEventListener('change',pintar);
+  pintar();
+})();
+</script>
+</body>
+</html>

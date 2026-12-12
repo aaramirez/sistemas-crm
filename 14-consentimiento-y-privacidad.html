@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Consentimiento y privacidad · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="consentimiento-y-privacidad">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 14 DE 21</span><h1>Consentimiento y privacidad: escribirle solo a quien quiere</h1><p class="lede">Un CRM que sabe todo de cada cliente es útil y es peligroso al mismo tiempo. Este capítulo enseña a guardar el permiso como un dato con historia, a usarlo antes de cada envío y a cumplir un pedido de olvido sin dejar copias escondidas.</p></header>
+<section><div class="prose"><p><b>El problema que resuelve en el CRM de Fibra Ejemplo:</b> el capítulo anterior armó recorridos que eligen canal y supresiones; todos dependen de una pregunta que el CRM tiene que contestar en milisegundos y sin dudar: «¿a esta persona se le puede escribir por este canal, para esto, hoy?». Este capítulo es esa respuesta: cómo se guarda, cómo se usa y cómo se retira. <i>En otra empresa es lo mismo con otros nombres: un banco que le pide permiso a su cliente para ofrecerle tarjetas, una clínica que le pide permiso para recordarle sus citas, una tienda en línea que le pide permiso para mandarle ofertas: el dato y el permiso son dos cosas distintas, y las dos se guardan.</i></p><p>El lunes 7 de diciembre de 2026, a las 9:40, llega a atención al cliente un correo de Julio Rivero. Es un ex cliente: se dio de baja el 9 de junio, por el precio. Escribe: «Quiero que borren mis datos». Lucía lo lee, no sabe qué sistema toca primero y reenvía el correo a Mariana Lozano, la jefa de marketing. Mariana abre la ficha de Julio y se da cuenta de dos cosas. Una: el CRM tiene su nombre, correo y celular, 5 facturas, 3 casos, 20 actividades, una visita desde TikTok y el envío de una campaña de recuperación. Dos: no sabe, sin buscar, en cuántos lugares más está. El resto del capítulo es cómo se llega a ese lunes con las cosas bien guardadas, para que el pedido de Julio sea un procedimiento y no un susto.</p></div><div class="analogia"><b>Imagínalo así</b><p>Tu casa tiene puerta. Un vecino puede tocar el timbre: si le abres, entra a la sala; si le dices «hoy no», se va y no vuelve mañana a insistir. El repartidor de agua tiene permiso para entrar al patio porque contrataste el servicio, pero eso no le da permiso de pasar a la cocina. Y si alguien entra por la ventana, el problema no es si traía algo bueno: entró sin permiso. El consentimiento es el timbre: lo toca la empresa, lo abre la persona, y vale para esa puerta, ese motivo y ese día. Si la persona cambia de idea, la puerta se cierra y se queda cerrada hasta que ella diga otra cosa.</p></div></section>
+<section><h2>Para qué se usa cada dato, y con qué base</h2><div class="prose"><p>Cada vez que el CRM usa un dato personal, hay una razón. Las leyes de protección de datos la llaman <b>base legal</b> (<i>lawful basis</i>, <i>legal ground</i>) y piden que sea una de un número corto. El Reglamento General de Protección de Datos de la Unión Europea (RGPD, <i>GDPR</i>) lista seis en su artículo 6. Tres son las que importan en un CRM:</p><ul><li><b>Consentimiento</b> (<i>consent</i>): la persona dijo que sí, de forma libre, específica, informada e inequívoca. Es la base de las ofertas por WhatsApp, correo y SMS (mensaje de texto corto), de las audiencias publicitarias y de las <i>cookies</i> (los archivitos con que una página recuerda al visitante) de analítica y publicidad. Se puede retirar cuando se quiera.</li><li><b>Contrato</b> (<i>contract</i>): el dato es necesario para cumplir lo que la persona contrató. La factura, la cita de instalación, el aviso de corte y el soporte de un caso se apoyan en el contrato, y no necesitan un permiso de marketing.</li><li><b>Interés legítimo</b> (<i>legitimate interest</i>): la empresa tiene una razón seria y la persona no pierde más de lo que la empresa gana, como la seguridad de la red o la prevención del fraude. Se sopesa caso por caso, y la persona puede oponerse.</li></ul></div><figure class="fig fig-esquema" id="14-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:720px" role="img" aria-label="Tres bases legales para usar un dato personal y qué hace Fibra Ejemplo con cada una. Consentimiento: ofertas por WhatsApp, correo o SMS, audiencias publicitarias y cookies de analítica y publicidad; la persona lo puede retirar cuando quiera y el uso termina. Contrato: la factura, la cita de instalación, el aviso de corte y el soporte; dura mientras dure el servicio y después se conserva solo lo que la ley obliga. Interés legítimo: seguridad de la red y prevención del fraude; se pondera y la persona puede oponerse. Debajo, una advertencia: ser cliente no autoriza el marketing, que casi siempre pide su propio consentimiento por canal.">
+  <text x="20" y="26" class="t t-xs t-b t-m">BASE LEGAL</text>
+  <rect x="20" y="40" width="270" height="48" rx="10" class="c-enl"/>
+  <text x="155" y="70" text-anchor="middle" class="t t-b">Consentimiento</text>
+  <rect x="315" y="40" width="270" height="48" rx="10" class="c-apl"/>
+  <text x="450" y="70" text-anchor="middle" class="t t-b">Contrato</text>
+  <rect x="610" y="40" width="270" height="48" rx="10" class="c-tra"/>
+  <text x="745" y="70" text-anchor="middle" class="t t-b">Interés legítimo</text>
+
+  <text x="20" y="118" class="t t-xs t-b t-m">¿PARA QUÉ SE USA EL DATO EN FIBRA EJEMPLO?</text>
+  <rect x="20" y="128" width="270" height="140" rx="8" class="caja"/>
+  <text x="34" y="154" class="t t-s">Ofertas por WhatsApp,</text>
+  <text x="34" y="171" class="t t-s">correo y SMS</text>
+  <text x="34" y="194" class="t t-s">Audiencias publicitarias</text>
+  <text x="34" y="217" class="t t-s">Cookies de analítica</text>
+  <text x="34" y="234" class="t t-s">y de publicidad</text>
+  <text x="34" y="257" class="t t-s t-m">«Sube a 500», recuperación</text>
+  <rect x="315" y="128" width="270" height="140" rx="8" class="caja"/>
+  <text x="329" y="154" class="t t-s">La factura y el cobro</text>
+  <text x="329" y="177" class="t t-s">La cita de instalación</text>
+  <text x="329" y="200" class="t t-s">El aviso de un corte</text>
+  <text x="329" y="223" class="t t-s">El soporte de un caso</text>
+  <text x="329" y="257" class="t t-s t-m">sin contrato no hay servicio</text>
+  <rect x="610" y="128" width="270" height="140" rx="8" class="caja"/>
+  <text x="624" y="154" class="t t-s">Seguridad de la red</text>
+  <text x="624" y="177" class="t t-s">Prevenir el fraude en</text>
+  <text x="624" y="194" class="t t-s">altas y pagos</text>
+  <text x="624" y="223" class="t t-s">Registros técnicos mínimos</text>
+  <text x="624" y="257" class="t t-s t-m">se justifica caso por caso</text>
+
+  <text x="20" y="298" class="t t-xs t-b t-m">¿CÓMO TERMINA?</text>
+  <rect x="20" y="308" width="270" height="58" rx="8" class="caja"/>
+  <text x="34" y="332" class="t t-s">La persona lo retira cuando</text>
+  <text x="34" y="349" class="t t-s">quiere y el uso se acaba</text>
+  <rect x="315" y="308" width="270" height="58" rx="8" class="caja"/>
+  <text x="329" y="332" class="t t-s">Se acaba el servicio; se guarda</text>
+  <text x="329" y="349" class="t t-s">solo lo que la ley exige</text>
+  <rect x="610" y="308" width="270" height="58" rx="8" class="caja"/>
+  <text x="624" y="332" class="t t-s">La empresa lo sopesa y la</text>
+  <text x="624" y="349" class="t t-s">persona puede oponerse</text>
+
+  <rect x="20" y="384" width="860" height="42" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+  <text x="450" y="410" text-anchor="middle" class="t t-s t-b k-warm">Ser cliente no autoriza el marketing: ofrecer por correo, WhatsApp o SMS casi siempre pide su propio permiso, por canal.</text>
+</svg></div><figcaption><b>Tres bases legales, tres usos.</b> De izquierda a derecha: el consentimiento (ofertas por WhatsApp, correo y SMS, audiencias y cookies), el contrato (factura, cita, aviso de corte, soporte) y el interés legítimo (seguridad y fraude), con lo que cada uno pide y cómo termina. Abajo, la advertencia que más se olvida: ser cliente no autoriza el marketing, que casi siempre pide su propio permiso por canal. Los detalles legales cambian de país en país; las leyes están en el curso de <a href="https://aaramirez.github.io/proteccion-de-datos/11-leyes-en-el-mundo-y-la-region.html" target="_blank" rel="noopener">Protección de datos</a>.</figcaption></figure><div class="prose"><p>La confusión típica es creer que, como Julio fue cliente, se le puede escribir. No. Su factura de febrero se apoyó en el contrato; la oferta de recuperación de octubre necesitaba su permiso, y por eso importa que el CRM guarde cuál tenía. Los principios que están detrás (para qué se recoge, cuánto se recoge, cuánto se guarda) los explica el capítulo <a href="https://aaramirez.github.io/proteccion-de-datos/09-principios-de-la-proteccion-de-datos.html" target="_blank" rel="noopener">Los principios de la protección de datos</a> de ese curso; este capítulo los aplica a las tablas de un CRM.</p></div></section>
+<section><h2>Permiso por canal y por propósito</h2><div class="prose"><p>Un permiso no es «sí» o «no» para toda la persona. Tiene dos ejes: el <b>canal</b> (WhatsApp, correo, SMS, llamada) y el <b>propósito</b> (marketing, servicio, publicidad en plataformas). Que Julio haya aceptado SMS no dice nada sobre el correo. Y que Bruno Maldonado tenga un correo en el CRM no lo anota para ofertas: en su ficha no hay ni una fila de marketing.</p><p>Para los canales hay una razón extra: cada uno tiene sus propias reglas. El correo masivo exige, para quien envía en volumen, enlace de baja con un clic y cuidar que casi nadie lo marque como <i>spam</i> (correo no deseado); Google lo pide a los remitentes grandes (guías del remitente de Gmail) y las plataformas de envío lo revisan. WhatsApp Business exige que la persona haya aceptado recibir mensajes de la empresa antes de que ésta le escriba, y bloquea o limita las cuentas que no lo cumplen. Las llamadas de ventas, en muchos países, tienen listas de números a los que no se puede llamar. Y las <b>audiencias publicitarias</b> (<i>custom audiences</i>, las listas de clientes que se suben a Meta, Google o TikTok para mostrar anuncios o excluir a quien ya compró) son un canal más, con su propio permiso: el capítulo <a href="16-el-pixel.html">El píxel</a> cuenta cómo se usan.</p><p>En el proyecto, el permiso es la tabla <code>consentimientos</code>, con siete columnas: el contacto, el canal, el propósito, el estado (<code>otorgado</code>, <code>pendiente</code> o <code>retirado</code>), la fecha, el origen (formulario web, tienda, llamada, doble confirmación, respuesta a un mensaje) y la versión del texto que la persona aceptó. Cada fila es un hecho, y la tabla solo agrega.</p></div><div class="lab" id="14-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Se le puede escribir?</h3></div><p class="hint">Quince contactos reales del proyecto, con historiales distintos de permisos, tal como están el lunes 7 de diciembre de 2026. Elige un contacto, un canal y un propósito, y mira si se le puede escribir y cuál es la fila del historial que lo decide. Prueba con Julio Rivero (WhatsApp retirado), con Héctor Salinas (correo confirmado a las 13:33), con Álvaro Zapata (un correo «pendiente» que nunca se confirmó) y con Bruno Maldonado, que no tiene ni una fila. Después enciende el cuadro de los quince y cuenta cuántos tienen WhatsApp, cuántos correo.</p><style>
+[id="14-lab-1"] .c14l1-fila{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:500 .9rem var(--f-display)}
+[id="14-lab-1"] .c14l1-fila>b{font:700 .74rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:80px}
+[id="14-lab-1"] .c14l1-fila select{max-width:100%}
+[id="14-lab-1"] .c14l1-veredicto{border:2px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card);display:grid;gap:4px}
+[id="14-lab-1"] .c14l1-veredicto.si{border-color:var(--good)}
+[id="14-lab-1"] .c14l1-veredicto.no{border-color:var(--warm)}
+[id="14-lab-1"] .c14l1-veredicto b{font:700 1.05rem var(--f-display)}
+[id="14-lab-1"] .c14l1-veredicto.si b{color:var(--good)}
+[id="14-lab-1"] .c14l1-veredicto.no b{color:var(--warm)}
+[id="14-lab-1"] .c14l1-veredicto span{font:500 .88rem var(--f-display);color:var(--muted)}
+[id="14-lab-1"] .c14l1-hist{overflow-x:auto}
+[id="14-lab-1"] .c14l1-hist table{border-collapse:collapse;width:100%;min-width:420px;font:500 .8rem var(--f-mono)}
+[id="14-lab-1"] .c14l1-hist th,[id="14-lab-1"] .c14l1-hist td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+[id="14-lab-1"] .c14l1-hist th{color:var(--muted);font:700 .72rem var(--f-display);text-transform:uppercase;letter-spacing:.06em}
+[id="14-lab-1"] .c14l1-hist tr.act td{background:var(--accent-soft)}
+[id="14-lab-1"] .c14l1-hist tr.dec td{background:var(--accent-soft);font-weight:700}
+[id="14-lab-1"] .c14l1-mat{overflow-x:auto}
+[id="14-lab-1"] .c14l1-mat table{border-collapse:collapse;width:100%;min-width:480px;font:500 .8rem var(--f-display)}
+[id="14-lab-1"] .c14l1-mat th,[id="14-lab-1"] .c14l1-mat td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+[id="14-lab-1"] .c14l1-mat td:first-child,[id="14-lab-1"] .c14l1-mat th:first-child{text-align:left}
+[id="14-lab-1"] .c14l1-mat .ok{background:var(--good-soft);color:var(--good);font-weight:700}
+[id="14-lab-1"] .c14l1-mat .nok{background:var(--warm-soft);color:var(--warm)}
+</style>
+<div class="c14l1-fila"><b>Contacto</b><select id="c14l1-c" aria-label="Contacto"></select></div>
+<div class="c14l1-fila" role="group" aria-label="Canal"><b>Canal</b><span class="btns" id="c14l1-canales"></span></div>
+<div class="c14l1-fila" role="group" aria-label="Propósito"><b>Propósito</b><span class="btns" id="c14l1-props"></span></div>
+<div class="c14l1-veredicto" id="c14l1-v" aria-live="polite"></div>
+<div class="c14l1-hist" id="c14l1-h"></div>
+<div class="readout texto" id="c14l1-out" aria-live="polite"></div>
+<div class="c14l1-fila"><span class="btns"><button type="button" id="c14l1-m" aria-pressed="false">Mostrar a los quince, en marketing, de un vistazo</button></span></div>
+<div class="c14l1-mat" id="c14l1-mat" hidden></div>
+<p class="hint">Quince contactos reales del proyecto, tal como están el lunes 7 de diciembre de 2026, con su historial de permisos (cada fila es un hecho con fecha, canal, propósito, origen). El estado vigente es la última fila de cada canal y propósito. La regla del laboratorio: marketing necesita un «otorgado» vigente en ese canal (un «pendiente» de correo es una promesa sin confirmar y no cuenta); la publicidad en audiencias necesita su propio permiso; los avisos de servicio (una cita, un corte) se apoyan en el contrato y exigen una cuenta activa o suspendida, no un permiso de marketing.</p></div><div class="prose"><p>Dos hallazgos del laboratorio que se repiten en todo el CRM. <b>Un «pendiente» no es un permiso</b>: es una promesa sin confirmar. En el proyecto, 123 de los 866 contactos con alguna fila de correo siguen pendientes. <b>Sin registro tampoco es permiso</b>: 74 de los 1.199 contactos no tienen ni una fila, y para el marketing no existen. No se supone nada: o hay una fila <code>otorgado</code> vigente, o no se escribe.</p><p>Mientras tanto, lo que no es marketing (la cita de instalación, el aviso de corte, el cobro de una factura) se apoya en el contrato y no necesita el permiso de marketing. La línea entre las dos cosas es angosta: un mensaje de «tu factura vence» es de servicio; uno de «tu factura vence, y por cierto, sube a 500» ya es marketing y lleva el permiso. Cuando se mezclan, la parte de marketing manda.</p></div></section>
+<section><h2>Registrar el consentimiento, y la doble confirmación</h2><div class="prose"><p>Un consentimiento que no se puede probar es un consentimiento que no existe: el RGPD pide que el responsable pueda demostrar que la persona consintió (artículo 7.1), y que retirarlo sea tan fácil como darlo (artículo 7.3). Para eso, cada fila guarda cuatro cosas, además del estado:</p><ol class="steps"><li><span><b>Cuándo</b>: la fecha y la hora exactas.</span></li><li><span><b>Por dónde</b>: el origen (el formulario web, la tienda, la llamada, el enlace de confirmación, la respuesta «BAJA»).</span></li><li><span><b>Qué leyó</b>: la versión del texto (<code>v1.0</code>, <code>v1.1</code>, <code>v2.0</code>). Si el texto legal cambia, los permisos anteriores siguen siendo los del texto anterior.</span></li><li><span><b>Con qué clic</b>: una casilla <b>no marcada de antemano</b>. Una casilla ya marcada no es una decisión de la persona.</span></li></ol><p>La <b>doble confirmación</b> (<i>double opt-in</i>) agrega un paso: después del formulario, el CRM manda un correo con un enlace, y el permiso de correo no pasa a <code>otorgado</code> hasta que la persona hace clic. Evita registros con correos mal escritos, de otra persona o puestos por un robot, y deja una segunda prueba con fecha. Héctor Salinas lo vivió el 16 de enero de 2026, y la figura sigue lo que dejó en la base.</p></div><figure class="fig fig-flujo" id="14-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 480" style="min-width:720px" role="img" aria-label="Secuencia de la doble confirmación de Héctor Salinas, contacto C-000156, el 16 de enero de 2026. A la 1:12 Héctor llena el formulario web y marca la casilla del correo y la del SMS. El CRM escribe dos filas: correo pendiente y SMS otorgado, ambos con origen formulario web y versión de texto v1.0. El CRM manda un correo con un enlace de confirmación. Mientras no confirme, el correo es pendiente y no se le puede escribir. A las 13:33 Héctor abre el correo y hace clic en el enlace. El CRM agrega una tercera fila: correo otorgado, con origen doble confirmación. Solo desde ese momento se le puede escribir por correo.">
+  <defs>
+    <marker id="c14b-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="c14b-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker>
+  </defs>
+  <rect x="30" y="14" width="150" height="40" rx="8" class="c-enl"/><text x="105" y="39" text-anchor="middle" class="t t-b">Héctor</text>
+  <rect x="260" y="14" width="150" height="40" rx="8" class="c-apl"/><text x="335" y="39" text-anchor="middle" class="t t-b">Formulario web</text>
+  <rect x="490" y="14" width="150" height="40" rx="8" class="c-tra"/><text x="565" y="39" text-anchor="middle" class="t t-b">CRM</text>
+  <rect x="720" y="14" width="150" height="40" rx="8" class="c-red"/><text x="795" y="39" text-anchor="middle" class="t t-b">Su correo</text>
+  <line x1="105" y1="54" x2="105" y2="470" class="ln ln-d"/>
+  <line x1="335" y1="54" x2="335" y2="470" class="ln ln-d"/>
+  <line x1="565" y1="54" x2="565" y2="470" class="ln ln-d"/>
+  <line x1="795" y1="54" x2="795" y2="470" class="ln ln-d"/>
+
+  <text x="20" y="92" class="t t-xs t-b t-m">1:12</text>
+  <line x1="105" y1="90" x2="335" y2="90" class="ln" marker-end="url(#c14b-f)"/>
+  <text x="220" y="82" text-anchor="middle" class="t t-s">llena y marca ☐ correo ☐ SMS</text>
+  <line x1="335" y1="116" x2="565" y2="116" class="ln" marker-end="url(#c14b-f)"/>
+  <text x="450" y="108" text-anchor="middle" class="t t-s">envía los datos y las casillas</text>
+  <rect x="520" y="132" width="360" height="62" rx="8" class="caja"/>
+  <text x="532" y="152" class="t t-s t-mono">correo   marketing  pendiente</text>
+  <text x="532" y="170" class="t t-s t-mono">sms      marketing  otorgado</text>
+  <text x="532" y="186" class="t t-s t-m">origen formulario_web · texto v1.0</text>
+  <line x1="565" y1="214" x2="795" y2="214" class="ln" marker-end="url(#c14b-f)"/>
+  <text x="680" y="206" text-anchor="middle" class="t t-s">«confirma tu correo» + enlace</text>
+
+  <rect x="30" y="238" width="840" height="46" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+  <text x="450" y="258" text-anchor="middle" class="t t-s t-b k-warm">Doce horas sin confirmar: el correo sigue «pendiente»</text>
+  <text x="450" y="275" text-anchor="middle" class="t t-s">No se le puede mandar marketing por correo; por SMS sí, porque ese permiso ya está otorgado.</text>
+
+  <text x="20" y="324" class="t t-xs t-b t-m">13:33</text>
+  <line x1="105" y1="322" x2="795" y2="322" class="ln" style="stroke:var(--good)" marker-end="url(#c14b-g)"/>
+  <text x="450" y="314" text-anchor="middle" class="t t-s">abre el correo y hace clic en el enlace</text>
+  <line x1="795" y1="352" x2="565" y2="352" class="ln" marker-end="url(#c14b-f)"/>
+  <text x="680" y="344" text-anchor="middle" class="t t-s">el enlace llega al CRM</text>
+  <rect x="520" y="368" width="360" height="62" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+  <text x="532" y="388" class="t t-s t-mono">correo   marketing  otorgado</text>
+  <text x="532" y="406" class="t t-s t-m">origen doble_confirmacion · texto v1.0</text>
+  <text x="532" y="422" class="t t-s t-m">(una fila nueva: la pendiente no se borra)</text>
+  <text x="20" y="456" class="t t-s t-b" style="fill:var(--good)">Desde las 13:33 hay permiso vigente de correo.</text>
+</svg></div><figcaption><b>La doble confirmación de Héctor Salinas.</b> A la 1:12 llena el formulario y marca la casilla del correo y la del SMS: el CRM escribe dos filas, correo <code>pendiente</code> y SMS <code>otorgado</code>, y le manda un correo con un enlace. Durante doce horas el correo sigue pendiente y no se le puede escribir por ahí. A las 13:33 hace clic en el enlace y el CRM agrega una tercera fila, correo <code>otorgado</code>, con origen <code>doble_confirmacion</code>. La fila pendiente no se borra.</figcaption></figure><div class="prose"><p>El historial <b>solo se agrega</b>: nunca se edita una fila para «corregirla». Cuando Julio respondió «BAJA» a un mensaje de WhatsApp el 9 de junio, el CRM no borró su permiso de enero; agregó una fila nueva, <code>retirado</code>. El estado <b>vigente</b> es la última fila de cada canal y propósito, y el historial completo es la prueba de lo que pasó. Con ese diseño se pueden responder dos preguntas distintas: «¿se le puede escribir hoy?» (la última fila) y «¿se le podía escribir el 20 de octubre?» (la última fila hasta ese día), que es la que pide un auditor.</p></div><figure class="fig fig-esquema" id="14-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:760px" role="img" aria-label="Línea de tiempo de los permisos de Julio Rivero, contacto C-000108, de enero a diciembre de 2026. SMS: otorgado el 1 de enero y nunca retirado. WhatsApp: otorgado en tienda el 17 de enero y retirado por respuesta de baja el 9 de junio. Correo: pendiente el 17 de enero a las 12:05 y otorgado por doble confirmación a las 12:30. El 9 de junio también se da de baja el servicio. El lunes 7 de diciembre pide el olvido y correo y SMS pasan a retirado (WhatsApp ya lo estaba). Abajo, el estado vigente al 6 de diciembre: correo otorgado, SMS otorgado, WhatsApp retirado y llamada sin registro, y después del olvido, todos retirados.">
+  <text x="20" y="26" class="t t-xs t-b t-m">2026</text>
+  <line x1="150" y1="40" x2="150" y2="232" class="ln ln-d"/>
+  <text x="150" y="30" text-anchor="middle" class="t t-xs t-m">1 ene</text>
+  <line x1="457" y1="40" x2="457" y2="232" class="ln ln-d"/>
+  <text x="457" y="30" text-anchor="middle" class="t t-xs t-m">9 jun</text>
+  <line x1="804" y1="40" x2="804" y2="232" class="ln" style="stroke:var(--warm)"/>
+  <text x="804" y="30" text-anchor="middle" class="t t-xs t-b k-warm">7 dic</text>
+
+  <text x="20" y="72" class="t t-b">SMS</text>
+  <rect x="150" y="56" width="654" height="24" rx="4" style="fill:var(--good-soft);stroke:var(--good)"/>
+  <text x="160" y="73" class="t t-s">otorgado el 1 de enero (formulario web)</text>
+  <text x="20" y="122" class="t t-b">WhatsApp</text>
+  <rect x="181" y="106" width="276" height="24" rx="4" style="fill:var(--good-soft);stroke:var(--good)"/>
+  <text x="191" y="123" class="t t-s">otorgado 17 ene (tienda)</text>
+  <rect x="457" y="106" width="347" height="24" rx="4" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+  <text x="467" y="123" class="t t-s">retirado 9 jun (respuesta a un mensaje)</text>
+  <text x="20" y="172" class="t t-b">Correo</text>
+  <rect x="181" y="156" width="8" height="24" rx="2" style="fill:var(--warm);stroke:var(--warm)"/>
+  <rect x="189" y="156" width="615" height="24" rx="4" style="fill:var(--good-soft);stroke:var(--good)"/>
+  <text x="199" y="173" class="t t-s">otorgado 17 ene 12:30 (doble confirmación)</text>
+  <text x="181" y="196" class="t t-xs t-m">pendiente 12:05: 25 minutos</text>
+  <text x="20" y="222" class="t t-b">Baja</text>
+  <rect x="457" y="206" width="347" height="22" rx="4" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="467" y="222" class="t t-s t-m">cuenta dada de baja el 9 de junio (motivo: precio)</text>
+
+  <text x="20" y="268" class="t t-xs t-b t-m">ESTADO VIGENTE: LA ÚLTIMA FILA DE CADA CANAL</text>
+  <rect x="20" y="280" width="210" height="64" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+  <text x="125" y="306" text-anchor="middle" class="t t-b">correo</text>
+  <text x="125" y="326" text-anchor="middle" class="t t-s">otorgado</text>
+  <rect x="250" y="280" width="210" height="64" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+  <text x="355" y="306" text-anchor="middle" class="t t-b">SMS</text>
+  <text x="355" y="326" text-anchor="middle" class="t t-s">otorgado</text>
+  <rect x="480" y="280" width="210" height="64" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+  <text x="585" y="306" text-anchor="middle" class="t t-b k-warm">WhatsApp</text>
+  <text x="585" y="326" text-anchor="middle" class="t t-s">retirado</text>
+  <rect x="710" y="280" width="210" height="64" rx="8" class="caja" style="stroke-dasharray:5 4"/>
+  <text x="815" y="306" text-anchor="middle" class="t t-b">llamada</text>
+  <text x="815" y="326" text-anchor="middle" class="t t-s t-m">sin registro</text>
+
+  <rect x="20" y="364" width="900" height="50" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+  <text x="470" y="386" text-anchor="middle" class="t t-s t-b k-warm">Lunes 7 de diciembre: pide el olvido</text>
+  <text x="470" y="404" text-anchor="middle" class="t t-s">Se agrega «retirado» (origen «derecho_al_olvido») a lo que seguía vigente: correo y SMS. Nada se borra del historial.</text>
+</svg></div><figcaption><b>Cinco filas, un estado vigente.</b> La línea de tiempo de Julio Rivero durante 2026: SMS otorgado el 1 de enero y nunca retirado; WhatsApp otorgado en tienda el 17 de enero y retirado el 9 de junio; correo pendiente a las 12:05 y otorgado a las 12:30 del 17 de enero. Abajo, el estado vigente al 6 de diciembre: correo y SMS otorgados, WhatsApp retirado y la llamada sin registro. El lunes 7, el pedido de olvido agrega dos filas <code>retirado</code> (correo y SMS; la de WhatsApp ya estaba retirada).</figcaption></figure><div class="prose"><p><i>Esta sección tiene código; si no programas, lee los resultados de las prácticas y sigue.</i></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Audita los envíos contra el historial de permisos</h3></div><p>Con el proyecto <code>crm-ejemplo</code> vas a hacer lo que haría un auditor: para cada envío de las campañas del proyecto, ver si en el momento de enviarse había un permiso vigente para ese canal. Se instala como explica el <a href="01-que-es-un-crm.html">capítulo 1</a> y el <code>README.md</code>; los comandos van desde la carpeta <code>crm-ejemplo</code>, con el entorno virtual activado y la base cargada con:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.cargar</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Esta práctica solo lee. Los tres comandos son:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap14.auditar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap14.auditar --campana robles-preventa-2026-10 --detalle</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap14.auditar --contacto C-000108</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La función que decide es una consulta: la última fila del historial hasta el momento del envío.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">SELECT * FROM consentimientos</span>
+<span class="ln">WHERE contacto_id = ? AND canal = ? AND proposito = 'marketing' AND fecha &lt;= ?</span>
+<span class="ln">ORDER BY fecha DESC, rowid DESC LIMIT 1</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>En la primera salida, compara las cuatro campañas: cuántos envíos tienen permiso y cuántos no.</span></li><li><span>En la de <code>robles-preventa-2026-10</code>, con <code>--detalle</code>, cuenta los envíos sin permiso y mira de qué tipo son: <code>retirado</code>, <code>pendiente</code> o <code>sin_registro</code>.</span></li><li><span>En la tercera, mira el historial de Julio: el <code>pendiente</code> del 17 de enero a las 12:05 sigue ahí aunque el correo hoy esté <code>otorgado</code>.</span></li></ol><p><b>Qué observar:</b> las tres campañas con grupo de control (televisión, recuperación y «Sube a 500») tienen todos sus envíos con permiso. La preventa de Los Robles tiene 25 de 124 envíos sin un permiso válido: 3 a quien ya había retirado WhatsApp, 16 a contactos sin registro (14 por WhatsApp y 2 por correo) y 6 por correo a quien nunca confirmó. La causa es la misma en los 25: la campaña tomó el celular o el correo de la lista y no preguntó por el estado vigente. Es el tipo de error que no se ve en ningún reporte de ventas y sí en una queja, un bloqueo de WhatsApp o una multa. Lo que hay que llevarse es la consulta, no el número: un envío se autoriza mirando la última fila del canal en ese momento, y no la existencia de un celular.</p></div><div class="prose"><p>La otra mitad de la lección es la baja. Cuando alguien responde «BAJA», pulsa el enlace de «darse de baja» de un correo o se lo dice a un agente por teléfono, el CRM debe escribir <code>retirado</code> en el mismo minuto, y todo recorrido en marcha debe verificar el estado antes del siguiente paso, como lo hacen los del capítulo anterior. Una baja que llega a la plataforma de correo pero no al CRM significa que, a la semana, el WhatsApp sigue saliendo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Confirma, y luego da de baja, a Clara Vargas</h3></div><p>Esta práctica <b>escribe</b> en tu base: usa tu copia, y córrela una sola vez por carga (el script no es idempotente: una segunda corrida parte de las cinco filas de la primera y agrega otras dos; para volver al principio, recarga la base con el comando de abajo). Abre la <b>API</b> (<i>application programming interface</i>: la puerta por la que otros programas le piden cosas al CRM) en una segunda terminal, con el puerto 8100 por omisión:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.api</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Y corre desde la primera:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap14.doble_confirmacion</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Para volver a los datos originales:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.cargar</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El script toma a Clara Vargas, que llenó el formulario el 14 de octubre y nunca confirmó el correo, y hace tres cosas por la API con el usuario <code>mariana</code>: lee su historial, registra la confirmación (<code>otorgado</code>, origen <code>doble_confirmacion</code>) y después una baja por el enlace del correo (<code>retirado</code>, origen <code>enlace_de_baja</code>).</p><ol class="steps"><li><span>Mira la primera salida: tres filas y el correo <code>pendiente</code>.</span></li><li><span>Mira la segunda: cuatro filas y el correo <code>otorgado</code>.</span></li><li><span>Mira la tercera: cinco filas y el correo <code>retirado</code>.</span></li><li><span>Corre la auditoría de Clara y compara con la salida del script:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap14.auditar --contacto C-000944</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> el número de filas solo sube. La fila <code>pendiente</code> del 14 de octubre sigue en las tres salidas y es la que prueba que el formulario fue anterior a la confirmación. Un consentimiento en el CRM es un registro con historia, no una casilla que se enciende y se apaga. Las fechas del registro son las del momento en que corres la práctica, porque la API pone la hora real.</p></div></section>
+<section><h2>El centro de preferencias</h2><div class="prose"><p>Un «sí» o un «no» es una decisión muy gruesa. El <b>centro de preferencias</b> (<i>preference center</i>) es la página a la que lleva el enlace del correo y donde la persona decide en detalle: <b>qué temas</b> (ofertas, novedades de la red, avisos del barrio), <b>por qué canal</b> y <b>con qué frecuencia</b> (cada semana, cada mes, solo lo importante). Tiene tres ventajas. Baja las bajas totales, porque muchos prefieren menos mensajes antes que ninguno. Mejora los datos: el canal que la persona escoge es más fiable que el que supuso un vendedor. Y cada cambio se guarda como una fila más en el historial, con su origen.</p><p>El proyecto no trae un centro de preferencias; lo que sigue es un diseño posible. En el CRM serían dos tablas más: los <b>temas</b> (un código y un texto) y las <b>preferencias</b> de cada contacto (tema, canal, frecuencia máxima). El centro de preferencias escribe ahí y escribe en <code>consentimientos</code> cuando cambia un canal. El recorrido del capítulo anterior, antes de cada paso, mira los dos: el permiso del canal y la preferencia del tema. Y la frecuencia máxima de la persona gana sobre el tope de 30 días de la empresa, porque es más estricta.</p></div></section>
+<section><h2>Derechos del titular</h2><div class="prose"><p>El <b>titular</b> (<i>data subject</i>) es la persona a la que pertenecen los datos. Sus derechos básicos son cuatro y aparecen, con otros nombres, en casi todas las leyes: <b>acceso</b> (saber qué datos se tienen), <b>corrección</b> (arreglar los que están mal), <b>portabilidad</b> (recibirlos en un formato que otro sistema pueda leer) y <b>supresión u olvido</b> (que se borren). Se suma el derecho a <b>oponerse al marketing directo</b>, que en el RGPD es absoluto: si la persona dice no, se acaba (artículo 21). El capítulo <a href="https://aaramirez.github.io/proteccion-de-datos/10-tus-derechos.html" target="_blank" rel="noopener">Tus derechos sobre tus datos</a> los recorre desde el lado de la persona; aquí se miran desde el CRM.</p><p>Para la empresa, tres reglas prácticas. <b>Hay un plazo</b>: el RGPD pide responder en un mes, ampliable en casos complejos (artículo 12.3); las leyes de la región fijan otros. <b>Hay que verificar quién pide</b>: nadie debería recibir ni borrar los datos de otra persona por un correo. Y <b>el olvido no es absoluto</b>: la ley (artículo 17.3 del RGPD) permite conservar lo que se necesita para cumplir una obligación legal o defender un reclamo. Las facturas son el ejemplo.</p><p>Eso es justo lo que le pasa a Julio. Mariana verifica que quien escribió es el titular (responde desde el correo que figura en su ficha, y confirma el número de su última factura) y lanza el pedido. El proyecto tiene un <i>endpoint</i> (una dirección de la API a la que se le pide una acción) para eso, <code>POST /contactos/{id}/olvido</code>, y hay que saber qué hace y qué no:</p></div><figure class="fig fig-esquema" id="14-diagrama-4"><div class="lienzo"><svg viewBox="0 0 920 470" style="min-width:760px" role="img" aria-label="El pedido de olvido de Julio Rivero recorre diez lugares y termina en cuatro destinos. Se seudonimiza (se borran el nombre, el correo y el celular, pero el código y la dirección siguen ligados): el contacto en el CRM, la cuenta, las actividades, casos y órdenes, las visitas y la bodega de datos. Se borra: las plataformas de envío y el historial de WhatsApp, y las audiencias publicitarias. Se conserva por una razón: el historial de permisos, que prueba que se respetó el pedido, y las facturas, por obligación tributaria. Vence con la copia: las copias de seguridad. El endpoint del proyecto hace solo dos cosas: seudonimiza el contacto y agrega las filas de permiso retirado.">
+  <rect x="20" y="20" width="880" height="44" rx="10" class="c-enl"/>
+  <text x="460" y="48" text-anchor="middle" class="t t-b">Lunes 7 de diciembre de 2026: Julio Rivero pide que se olviden sus datos</text>
+  <line x1="460" y1="64" x2="460" y2="92" class="ln"/>
+  <line x1="120" y1="92" x2="800" y2="92" class="ln"/>
+  <line x1="120" y1="92" x2="120" y2="106" class="ln"/><line x1="347" y1="92" x2="347" y2="106" class="ln"/><line x1="573" y1="92" x2="573" y2="106" class="ln"/><line x1="800" y1="92" x2="800" y2="106" class="ln"/>
+
+  <rect x="20" y="108" width="200" height="34" rx="8" class="c-apl"/><text x="120" y="130" text-anchor="middle" class="t t-b">Se seudonimiza</text>
+  <rect x="247" y="108" width="200" height="34" rx="8" class="c-red"/><text x="347" y="130" text-anchor="middle" class="t t-b">Se borra</text>
+  <rect x="473" y="108" width="200" height="34" rx="8" class="c-tra"/><text x="573" y="130" text-anchor="middle" class="t t-b">Se conserva</text>
+  <rect x="700" y="108" width="200" height="34" rx="8" class="caja"/><text x="800" y="130" text-anchor="middle" class="t t-b">Vence solo</text>
+
+  <rect x="20" y="152" width="200" height="50" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2.2"/>
+  <text x="32" y="172" class="t t-s t-b">★ El contacto</text><text x="32" y="190" class="t t-s t-m">nombre, correo, celular</text>
+  <rect x="20" y="210" width="200" height="50" rx="8" class="caja"/>
+  <text x="32" y="230" class="t t-s t-b">La cuenta</text><text x="32" y="248" class="t t-s t-m">el nombre; el endpoint no</text>
+  <rect x="20" y="268" width="200" height="50" rx="8" class="caja"/>
+  <text x="32" y="288" class="t t-s t-b">Actividades y casos</text><text x="32" y="306" class="t t-s t-m">se limpian las notas</text>
+  <rect x="20" y="326" width="200" height="50" rx="8" class="caja"/>
+  <text x="32" y="346" class="t t-s t-b">Visitas y analítica</text><text x="32" y="364" class="t t-s t-m">se suelta el identificador</text>
+  <rect x="20" y="384" width="200" height="50" rx="8" class="caja"/>
+  <text x="32" y="404" class="t t-s t-b">Bodega de datos</text><text x="32" y="422" class="t t-s t-m">y lista de supresión</text>
+
+  <rect x="247" y="152" width="200" height="50" rx="8" class="caja"/>
+  <text x="259" y="172" class="t t-s t-b">Plataformas de envío</text><text x="259" y="190" class="t t-s t-m">y el chat de WhatsApp</text>
+  <rect x="247" y="210" width="200" height="50" rx="8" class="caja"/>
+  <text x="259" y="230" class="t t-s t-b">Audiencias publicitarias</text><text x="259" y="248" class="t t-s t-m">fuera de las listas</text>
+
+  <rect x="473" y="152" width="200" height="62" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2.2"/>
+  <text x="485" y="172" class="t t-s t-b">★ Historial de permisos</text><text x="485" y="190" class="t t-s t-m">se agrega «retirado»;</text><text x="485" y="206" class="t t-s t-m">prueba lo que se hizo</text>
+  <rect x="473" y="222" width="200" height="62" rx="8" class="caja"/>
+  <text x="485" y="242" class="t t-s t-b">Facturas (ERP)</text><text x="485" y="260" class="t t-s t-m">obligación tributaria;</text><text x="485" y="276" class="t t-s t-m">sin otro uso</text>
+
+  <rect x="700" y="152" width="200" height="62" rx="8" class="caja"/>
+  <text x="712" y="172" class="t t-s t-b">Copias de seguridad</text><text x="712" y="190" class="t t-s t-m">no se editan; vencen</text><text x="712" y="206" class="t t-s t-m">y se aplica la lista</text>
+
+  <rect x="473" y="320" width="427" height="114" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2.2"/>
+  <text x="487" y="344" class="t t-s t-b">★ Lo que hace el endpoint del proyecto</text>
+  <text x="487" y="366" class="t t-s">POST /contactos/{id}/olvido seudonimiza el</text>
+  <text x="487" y="384" class="t t-s">contacto y retira todos los permisos.</text>
+  <text x="487" y="408" class="t t-s t-b k-warm">Los otros ocho lugares siguen intactos.</text>
+  <text x="487" y="425" class="t t-s t-m">Hay que hacerlos aparte, y dejar constancia.</text>
+</svg></div><figcaption><b>Adónde llega el pedido de olvido.</b> Diez lugares donde puede estar Julio Rivero y cuatro destinos: se seudonimiza, es decir, se borran el nombre, el correo y el celular, pero el código y la dirección siguen ligados (el contacto, la cuenta, las actividades, las visitas y la bodega de datos, <i>data warehouse</i>: donde la empresa junta copias de sus sistemas para analizarlas), se borra (las plataformas de envío y las audiencias publicitarias), se conserva por una razón (el historial de permisos y las facturas, que viven en el ERP, <i>enterprise resource planning</i>: el sistema que factura y cobra) y vence solo (las copias de seguridad). Marcadas con una estrella, las dos cosas que hace el endpoint del proyecto: seudonimizar el contacto y agregar los permisos <code>retirado</code>.</figcaption></figure><div class="prose"><p>El endpoint borra el nombre (queda <code>(olvidado)</code>), el correo y el celular, junto con los campos normalizados, y agrega una fila <code>retirado</code>, con origen <code>derecho_al_olvido</code>, a cada canal y propósito de Julio que no estuviera ya retirado. Responde <code>{"anonimizado": "C-000108", "permisos_retirados": 2}</code>: a Julio le quedaban vigentes el correo y el SMS, porque el WhatsApp lo había retirado él en junio. La respuesta dice «anonimizado», pero en rigor es una <b>seudonimización parcial</b> (<i>pseudonymisation</i>): quitar el nombre no anonimiza, porque el código <code>C-000108</code>, la cuenta 48190 y la dirección <code>DIR-ACA-12-190</code> siguen ligados entre sí y permiten volver a la persona. La diferencia está en el capítulo <a href="https://aaramirez.github.io/proteccion-de-datos/13-anonimizar-de-verdad.html" target="_blank" rel="noopener">Anonimizar de verdad</a> del curso de Protección de datos. El endpoint no hace nada más: no toca el nombre en la cuenta, ni las notas de las actividades, ni las visitas que apuntan al contacto, ni las facturas, ni lo que ya salió hacia la bodega de datos, las plataformas de envío o las audiencias. Contestarle a Julio «ya lo borramos» después de llamar solo al endpoint sería falso. El endpoint del proyecto es parcial a propósito: un CRM comercial haría más (la cuenta, las notas y las visitas están en el propio CRM), pero otros lugares (el ERP, la bodega, las plataformas, las copias de seguridad) quedan fuera de cualquier API de CRM, y eso le toca a la organización.</p></div><figure class="fig fig-flujo" id="14-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 540" style="min-width:760px" role="img" aria-label="Secuencia del pedido de olvido de Julio Rivero. Participantes: Julio, Mariana, el CRM y los otros sistemas (ERP, bodega, plataformas de envío, copias). Uno: el lunes 7 de diciembre Julio pide por correo que borren sus datos. Dos: Mariana verifica que es él. Tres: Mariana llama al endpoint de olvido del CRM; se borran el nombre, el correo y el celular y se retiran dos permisos. Cuatro: Mariana ordena los otros ocho lugares: cuenta, notas, visitas, bodega, envíos y audiencias; las facturas se conservan y las copias vencen solas. Cinco: antes del 7 de enero de 2027 responde a Julio qué se hizo y qué se conserva. Seis: guarda la constancia del pedido, sin los datos de Julio. A la derecha, las cuatro fases: verificar, ejecutar, responder y dejar constancia.">
+  <defs>
+    <marker id="c14e-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <rect x="15" y="14" width="150" height="40" rx="8" class="c-enl"/><text x="90" y="39" text-anchor="middle" class="t t-b">Julio</text>
+  <rect x="205" y="14" width="150" height="40" rx="8" class="c-apl"/><text x="280" y="39" text-anchor="middle" class="t t-b">Mariana</text>
+  <rect x="395" y="14" width="150" height="40" rx="8" class="c-tra"/><text x="470" y="39" text-anchor="middle" class="t t-b">CRM</text>
+  <rect x="585" y="14" width="150" height="40" rx="8" class="c-red"/><text x="660" y="39" text-anchor="middle" class="t t-b">Otros sistemas</text>
+  <line x1="90" y1="54" x2="90" y2="530" class="ln ln-d"/>
+  <line x1="280" y1="54" x2="280" y2="530" class="ln ln-d"/>
+  <line x1="470" y1="54" x2="470" y2="530" class="ln ln-d"/>
+  <line x1="660" y1="54" x2="660" y2="530" class="ln ln-d"/>
+
+  <line x1="90" y1="100" x2="280" y2="100" class="ln" marker-end="url(#c14e-f)"/>
+  <text x="185" y="90" text-anchor="middle" class="t t-s">① «borren mis datos»</text>
+  <line x1="280" y1="146" x2="90" y2="146" class="ln" marker-end="url(#c14e-f)"/>
+  <text x="185" y="136" text-anchor="middle" class="t t-s">② verifica quién es</text>
+
+  <line x1="280" y1="206" x2="470" y2="206" class="ln" marker-end="url(#c14e-f)"/>
+  <text x="375" y="196" text-anchor="middle" class="t t-s">③ POST …/olvido</text>
+  <rect x="420" y="220" width="330" height="62" rx="8" class="caja"/>
+  <text x="432" y="240" class="t t-s">se borran nombre, correo y celular</text>
+  <text x="432" y="258" class="t t-s">se retiran 2 permisos (correo y SMS)</text>
+  <text x="432" y="274" class="t t-s t-m">responde permisos_retirados: 2</text>
+
+  <line x1="280" y1="332" x2="660" y2="332" class="ln" marker-end="url(#c14e-f)"/>
+  <text x="470" y="322" text-anchor="middle" class="t t-s">④ los otros ocho lugares</text>
+  <rect x="420" y="346" width="330" height="62" rx="8" class="caja"/>
+  <text x="432" y="366" class="t t-s">cuenta, notas, visitas, bodega,</text>
+  <text x="432" y="384" class="t t-s">envíos y audiencias: se tratan</text>
+  <text x="432" y="400" class="t t-s t-m">facturas: se conservan · copias: vencen</text>
+
+  <line x1="280" y1="446" x2="90" y2="446" class="ln" marker-end="url(#c14e-f)"/>
+  <text x="185" y="436" text-anchor="middle" class="t t-s">⑤ responde en un mes</text>
+
+  <rect x="15" y="478" width="720" height="40" rx="8" class="caja"/>
+  <text x="29" y="496" class="t t-s t-b">⑥ constancia del pedido</text>
+  <text x="29" y="511" class="t t-s t-m">quién lo hizo, cuándo y qué se ejecutó, sin los datos de Julio</text>
+
+  <rect x="765" y="76" width="180" height="88" rx="8" class="caja"/>
+  <text x="855" y="100" text-anchor="middle" class="t t-xs t-b t-m">FASE 1</text>
+  <text x="855" y="122" text-anchor="middle" class="t t-b">Verificar</text>
+  <text x="855" y="144" text-anchor="middle" class="t t-s t-m">¿quién pide?</text>
+  <rect x="765" y="186" width="180" height="236" rx="8" class="caja"/>
+  <text x="855" y="226" text-anchor="middle" class="t t-xs t-b t-m">FASE 2</text>
+  <text x="855" y="248" text-anchor="middle" class="t t-b">Ejecutar</text>
+  <text x="855" y="270" text-anchor="middle" class="t t-s t-m">en los diez lugares:</text>
+  <text x="855" y="288" text-anchor="middle" class="t t-s t-m">dos con el endpoint,</text>
+  <text x="855" y="306" text-anchor="middle" class="t t-s t-m">ocho aparte</text>
+  <rect x="765" y="430" width="180" height="42" rx="8" class="caja"/>
+  <text x="855" y="456" text-anchor="middle" class="t t-b">Fase 3: Responder</text>
+  <rect x="765" y="478" width="180" height="40" rx="8" class="caja"/>
+  <text x="855" y="503" text-anchor="middle" class="t t-b">Fase 4: Constancia</text>
+</svg></div><figcaption><b>El pedido de olvido, paso a paso.</b> Se lee de arriba hacia abajo, con las flechas numeradas en orden. Cuatro participantes: Julio, Mariana, el CRM y los otros sistemas. ① Julio pide por correo que borren sus datos. ② Mariana verifica que es él. ③ Mariana llama al endpoint: el CRM borra nombre, correo y celular y retira dos permisos. ④ Mariana ordena los otros ocho lugares: cuenta, notas, visitas, bodega, envíos y audiencias se tratan; las facturas se conservan y las copias vencen solas. ⑤ Responde a Julio dentro del mes. ⑥ Guarda la constancia, sin los datos de Julio. A la derecha, las cuatro fases: verificar, ejecutar, responder y dejar constancia.</figcaption></figure><div class="prose"><p><i>Esta sección tiene código; si no programas, lee el primer párrafo y salta al laboratorio.</i></p></div><div class="lab" id="14-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Pide el olvido</h3></div><p class="hint">Julio Rivero pide el olvido el lunes 7 de diciembre de 2026. Recorre los diez lugares donde puede estar, primero ejecutando solo lo que hace el endpoint del proyecto y después el procedimiento completo, y mira qué se borra, qué se seudonimiza, qué se conserva por ley y qué sigue identificándolo en cada paso. Termina leyendo qué respuesta honesta se le puede dar a Julio.</p><style>
+[id="14-lab-2"] .c14l2-fila{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:500 .9rem var(--f-display)}
+[id="14-lab-2"] .c14l2-plazo{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);font:500 .9rem var(--f-display)}
+[id="14-lab-2"] .c14l2-lista{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+[id="14-lab-2"] .c14l2-s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card)}
+[id="14-lab-2"] .c14l2-s.hecho{border-left-color:var(--good)}
+[id="14-lab-2"] .c14l2-s.cons.hecho{border-left-color:var(--accent)}
+[id="14-lab-2"] .c14l2-s.queda{border-left-color:var(--warm)}
+[id="14-lab-2"] .c14l2-s b{font:700 .92rem var(--f-display)}
+[id="14-lab-2"] .c14l2-s small{display:block;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="14-lab-2"] .c14l2-s .c14l2-r{grid-column:1/-1;font:500 .84rem var(--f-display);color:var(--ink)}
+[id="14-lab-2"] .c14l2-s .c14l2-e{font:700 .72rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;align-self:start;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:normal;max-width:120px;text-align:center}
+[id="14-lab-2"] .c14l2-s.hecho .c14l2-e{color:var(--good);border-color:var(--good)}
+[id="14-lab-2"] .c14l2-s.queda .c14l2-e{color:var(--warm);border-color:var(--warm)}
+[id="14-lab-2"] .c14l2-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px}
+[id="14-lab-2"] .c14l2-kpi div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}
+[id="14-lab-2"] .c14l2-kpi b{display:block;font:700 1.25rem var(--f-mono)}
+[id="14-lab-2"] .c14l2-kpi span{font:500 .76rem var(--f-display);color:var(--muted)}
+</style>
+<div class="c14l2-plazo"><b>Pedido recibido:</b> lunes 7 de diciembre de 2026, por Julio Rivero (contacto <code>C-000108</code>, cuenta 48190, dada de baja el 9 de junio). <b>Plazo de respuesta:</b> un mes, hasta el jueves 7 de enero de 2027 (el RGPD lo permite ampliar en casos complejos; las leyes de la región lo fijan distinto).</div>
+<div class="c14l2-fila" role="group" aria-label="Quién ejecuta el pedido"><span class="btns"><button type="button" id="c14l2-a" aria-pressed="true">Solo lo que hace el endpoint del proyecto</button><button type="button" id="c14l2-b" aria-pressed="false">El procedimiento completo</button><button type="button" id="c14l2-x">Empezar de nuevo</button></span></div>
+<ul class="c14l2-lista" id="c14l2-l"></ul>
+<div class="c14l2-kpi" id="c14l2-k"></div>
+<div class="readout texto" id="c14l2-out" aria-live="polite"></div>
+<p class="hint">Los diez lugares donde puede estar Julio en una empresa como Fibra Ejemplo. Los dos primeros son los que toca el endpoint <code>POST /contactos/C-000108/olvido</code> del proyecto; el resto se hace con procedimientos de la empresa, y los plazos de conservación de facturas y registros dependen de la ley de cada país: en el laboratorio son un ejemplo, no una asesoría legal. Mira qué sigue identificando a Julio cuando solo corre el endpoint.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Pide el olvido de Julio, y mira qué quedó</h3></div><p>Esta práctica <b>cambia</b> tu base y no se puede deshacer desde la API: el contacto queda como <code>(olvidado)</code> y no hay llamada para devolverle el nombre. Haz una copia antes (<code>crm.db</code> es un archivo) o usa una base cargada solo para esto; para volver al principio, recarga con <code>python -m crm.cargar</code>. Hay un orden: si quieres ver el historial de Julio con su nombre, corre primero la auditoría, porque después del olvido la salida cambia (el nombre sale como <code>(olvidado)</code> y el historial trae dos filas más):</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap14.auditar --contacto C-000108</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Abre la API en otra terminal, con el puerto 8100:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.api</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Desde la primera terminal, corre el primero, que solo mira, y luego el segundo, que llama al endpoint:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap14.olvido</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap14.olvido --ejecutar</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El script muestra el contacto, la cuenta, las cuatro filas de permisos más recientes y cuántas filas hay de cada tipo, antes y después de llamar a <code>POST /contactos/C-000108/olvido</code>. Después de la primera corrida de <code>--ejecutar</code>, corre <code>--ejecutar</code> una segunda vez.</p><ol class="steps"><li><span>Compara «antes» y «después» del contacto: el nombre, el correo y el celular.</span></li><li><span>Compara las filas de permisos: ¿qué origen tienen las nuevas?</span></li><li><span>Mira la línea de la cuenta: ¿cambió el nombre?</span></li><li><span>Mira los contadores: facturas, casos, órdenes, actividades, visitas.</span></li><li><span>Mira la respuesta de la API en las dos corridas de <code>--ejecutar</code>.</span></li></ol><p><b>Qué observar:</b> la primera corrida de <code>--ejecutar</code> responde <code>permisos_retirados: 2</code> y el contacto queda como <code>(olvidado)</code>, sin correo ni celular; los permisos pasan de 5 a 7 filas, con dos <code>retirado</code> nuevos (correo y SMS) de origen <code>derecho_al_olvido</code>: el de WhatsApp no se repite porque Julio ya lo había retirado. La segunda corrida responde <code>permisos_retirados: 0</code> y no agrega filas: repetir el pedido no cambia nada. Con un contacto que no existe, la API contesta 404. Pero la cuenta sigue llamándose Julio Rivero, y los contadores de facturas (5), casos (3), órdenes (3), actividades (20), visitas, toques y envíos no cambian. Dos cosas se aprenden. Una: un olvido completo es un procedimiento con varios dueños, y el CRM cubre una parte: la cuenta, las notas y las visitas están en el propio CRM y el proyecto no las toca a propósito, y el ERP, la bodega, las plataformas y las copias quedan fuera de él. Otra: parte de lo que queda es correcto (las facturas), y parte es una brecha que hay que cerrar (el nombre en la cuenta).</p></div><div class="prose"><p>Cuando los diez lugares están atendidos, Mariana le responde a Julio antes del 7 de enero de 2027, y la respuesta honesta dice qué se hizo y qué no: «Borramos tu nombre, tu correo y tu celular de nuestros sistemas, retiramos todos tus permisos y te sacamos de nuestras listas de publicidad. Conservamos tus cinco facturas porque la ley nos obliga a guardarlas, sin ningún otro uso. Las copias de seguridad vencen solas, y si hubiera que restaurar una, aplicamos de nuevo tu pedido». Además guarda el registro del pedido: quién lo hizo, cuándo, qué se ejecutó, y sin los datos de Julio. Esa constancia es lo que se le muestra al regulador si Julio reclama.</p></div></section>
+<section><h2>Retención y minimización</h2><div class="prose"><p>Los datos viejos son un riesgo sin beneficio. La <b>minimización</b> (<i>data minimization</i>) es pedir y guardar solo lo que se necesita; la <b>retención</b> (<i>retention</i>) es decidir cuánto tiempo se guarda cada cosa y qué pasa cuando se acaba. Cada dato en el CRM debería tener un plazo escrito. Un ejemplo de política para un operador como Fibra Ejemplo (con plazos que dependen de la ley de cada país):</p><ul><li><b>Prospectos que no compraron</b>: se pueden guardar mientras haya interés vivo; pasado un año sin actividad, se borran sus datos personales o se anonimizan de verdad (quitar solo el nombre es seudonimizar, y no basta). En el proyecto, al 7 de diciembre de 2026, 19 oportunidades perdidas llevan más de 12 meses cerradas: esas serían las primeras.</li><li><b>Clientes dados de baja</b>: los datos de contacto se borran cuando acaba el tiempo para cobrar o reclamar; de la relación (qué plan tuvo, cuánto duró, por qué se fue) se conservan cifras agregadas para las estadísticas, no una fila por persona: una fila sin nombre, pero con barrio, plan y fechas, sigue siendo seudonimizada.</li><li><b>Facturas y registros contables</b>: el tiempo que exija la ley, y sin otros usos.</li><li><b>Permisos y bajas</b>: mientras exista el riesgo de reclamo. Son la prueba de que se respetó una baja, y se guardan aunque lo demás se anonimice.</li><li><b>Visitas y eventos de la web</b>: periodos cortos (meses), y después, solo agregados.</li></ul><p>Una política de retención se cumple con un trabajo programado que corre cada noche, cuenta lo que borró y deja el registro; un documento en un cajón no cumple nada. Y la primera regla de minimización se aplica en el formulario: si no se va a usar el dato, no se pide.</p><p>El caso es que las leyes cambian y se parecen sin ser iguales. Este capítulo se queda en el CRM; las leyes del mundo y de la región (el RGPD, las leyes de la región, cuándo aplican y con qué multas) están en el capítulo <a href="https://aaramirez.github.io/proteccion-de-datos/11-leyes-en-el-mundo-y-la-region.html" target="_blank" rel="noopener">Las leyes en el mundo y en la región</a>, el diseño de sistemas que respetan la privacidad desde el principio en <a href="https://aaramirez.github.io/proteccion-de-datos/12-privacidad-desde-el-diseno.html" target="_blank" rel="noopener">Privacidad desde el diseño</a>, el tema de anonimizar de verdad (porque quitar el nombre no siempre basta) en <a href="https://aaramirez.github.io/proteccion-de-datos/13-anonimizar-de-verdad.html" target="_blank" rel="noopener">Anonimizar de verdad</a> y qué hacer cuando los datos se escapan en <a href="https://aaramirez.github.io/proteccion-de-datos/14-brechas-de-datos.html" target="_blank" rel="noopener">Cuando los datos se escapan</a>. El permiso de las cookies y del píxel, que también es un consentimiento, vuelve en el capítulo <a href="16-el-pixel.html">El píxel</a>, y quién puede ver el dato dentro del CRM, en <a href="20-permisos-implantacion-y-migracion.html">Permisos, implantación y migración</a>.</p></div><div class="caso"><b>Un caso real</b><p>Un operador de fibra hasta la casa (FTTH, <i>fiber to the home</i>) de la región armó una campaña de preventa con la lista de interesados de un evento en el barrio. Marketing tomó los celulares de la lista y mandó el mensaje por WhatsApp. Pocas horas después, varios destinatarios respondieron que nunca habían pedido nada y la plataforma de mensajería limitó el número de la empresa. El problema no era la oferta sino la lista: venían de un evento, donde una persona deja su celular para un sorteo, no para recibir marketing. Después de eso, el operador puso un paso obligatorio antes de cada envío: preguntar al CRM por el estado vigente del canal, con una sola respuesta posible, sí o no.</p></div><div class="ml"><b>En la práctica</b><p>Antes de cada campaña, Mariana revisa cuatro líneas: de dónde salió cada contacto y con qué origen está su permiso; si cada canal usado tiene una fila <code>otorgado</code> vigente (no <code>pendiente</code>, no vacío); si el enlace de baja y el «BAJA» de WhatsApp escriben en el CRM, y no solo en la plataforma de envíos; y quién ejecuta, con qué plazo y con qué constancia, un pedido de olvido. Si alguna respuesta es «no sé», la campaña espera.</p></div><div class="prose"><p>Lo que te llevas: <b>el consentimiento es un dato con fecha, canal y propósito; sin él, el contacto no existe para el marketing.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el correo de Héctor Salinas quedó «pendiente» doce horas, y qué se podía hacer con él en ese tiempo?</summary><p>Porque el permiso de correo solo pasa a otorgado cuando la persona hace clic en el enlace de confirmación (doble confirmación). Mientras tanto no se le puede mandar marketing por correo, aunque sí por SMS si ese permiso ya estaba otorgado.</p></details><details><summary>Julio aceptó SMS en enero y retiró WhatsApp en junio. ¿Se le puede escribir por SMS en diciembre?</summary><p>Sí, si no pidió olvido: el estado vigente de cada canal es la última fila de ese canal. Pero el 7 de diciembre pide el olvido, el CRM agrega una fila retirado a cada canal que seguía vigente, y desde entonces no.</p></details><details><summary>¿Por qué el historial de consentimientos solo se agrega y nunca se corrige una fila?</summary><p>Porque es la prueba de lo que pasó y cuándo; si se editara, se perdería. El estado vigente se calcula con la última fila, y «hace dos meses» con la última fila hasta esa fecha.</p></details><details><summary>¿Qué base legal se usa para avisar a un cliente activo que técnicos visitarán su casa mañana, y por qué no necesita permiso de marketing?</summary><p>El contrato: el aviso es necesario para prestar el servicio contratado, y no es una oferta.</p></details><details><summary>Después de llamar a <code>POST /contactos/{id}/olvido</code>, ¿qué sigue identificando a la persona?</summary><p>El nombre en la cuenta, las notas de actividades, las visitas ligadas al contacto, lo que ya salió a la bodega de datos, las plataformas de envío y las audiencias; y las facturas, que se conservan por ley. El endpoint solo seudonimiza el contacto (borra nombre, correo y celular) y retira los permisos.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué fue el caso Planet49 y qué cambió en la manera de pedir el consentimiento en la Unión Europea?<small>Pista: busca «Planet49 Tribunal de Justicia casilla premarcada cookies».</small></li><li>¿Cómo se mantiene una lista de supresión (<i>suppression list</i>) para que restaurar una copia de seguridad o recargar la bodega no reviva a quien pidió el olvido, y qué guarda esa lista?<small>Pista: busca «GDPR erasure backups restore suppression list».</small></li><li>¿Cómo se pide el consentimiento para las cookies de analítica y publicidad, y qué es un banner de consentimiento válido?<small>Pista: busca «cookie consent banner requirements ePrivacy».</small></li><li>¿Qué leyes de protección de datos tiene tu país y qué dicen sobre el marketing directo y las bajas?<small>Pista: busca el nombre de tu país junto con «ley de protección de datos personales» y «marketing directo».</small></li><li>¿Qué es el <i>soft opt-in</i> y en qué países se permite escribir a un cliente existente sin un permiso nuevo?<small>Pista: busca «soft opt-in existing customers ePrivacy».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://gdpr-info.eu/art-6-gdpr/" target="_blank" rel="noopener">RGPD, artículo 6: licitud del tratamiento (inglés) <small>referencia</small></a><a class="vid" href="https://gdpr-info.eu/art-7-gdpr/" target="_blank" rel="noopener">RGPD, artículo 7: condiciones para el consentimiento (inglés) <small>referencia</small></a><a class="vid" href="https://gdpr-info.eu/art-17-gdpr/" target="_blank" rel="noopener">RGPD, artículo 17: derecho de supresión (inglés) <small>referencia</small></a><a class="vid" href="https://gdpr-info.eu/art-21-gdpr/" target="_blank" rel="noopener">RGPD, artículo 21: derecho de oposición (inglés) <small>referencia</small></a><a class="vid" href="https://business.whatsapp.com/policy" target="_blank" rel="noopener">Política de WhatsApp Business (inglés) <small>referencia</small></a><a class="vid" href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener">Guías para remitentes de Gmail (inglés) <small>referencia</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc8058" target="_blank" rel="noopener">RFC 8058: baja con un clic en los correos (inglés) <small>referencia</small></a><a class="vid" href="https://aaramirez.github.io/proteccion-de-datos/" target="_blank" rel="noopener">Protección de datos: el curso completo <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="14-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const D=[{"id":"C-000108","n":"Julio Rivero","pref":"llamada","ciclo":"baja","h":[["2026-01-01","sms","marketing","otorgado","formulario_web"],["2026-01-17","whatsapp","marketing","otorgado","tienda"],["2026-01-17","correo","marketing","pendiente","formulario_web"],["2026-01-17","correo","marketing","otorgado","doble_confirmacion"],["2026-06-09","whatsapp","marketing","retirado","respuesta_baja"]]},{"id":"C-000226","n":"Rosa Aguirre","pref":"llamada","ciclo":"baja","h":[["2026-01-30","correo","marketing","pendiente","formulario_web"],["2026-01-30","sms","marketing","otorgado","formulario_web"],["2026-01-30","correo","marketing","otorgado","doble_confirmacion"],["2026-02-12","whatsapp","marketing","otorgado","tienda"]]},{"id":"C-000003","n":"Carmen Díaz","pref":"whatsapp","ciclo":"activo","h":[["2025-12-03","sms","marketing","otorgado","formulario_web"],["2025-12-03","whatsapp","marketing","otorgado","formulario_web"],["2025-12-03","audiencias","publicidad","otorgado","formulario_web"],["2025-12-03","correo","marketing","otorgado","doble_confirmacion"]]},{"id":"C-000004","n":"Elena Paredes","pref":"whatsapp","ciclo":"activo","h":[["2025-11-01","llamada","marketing","otorgado","llamada"],["2025-11-01","audiencias","publicidad","otorgado","formulario_web"],["2025-11-20","whatsapp","marketing","otorgado","tienda"]]},{"id":"C-000856","n":"Marcos Ibáñez","pref":"whatsapp","ciclo":"suspendido","h":[["2026-09-10","whatsapp","marketing","otorgado","tienda"]]},{"id":"C-000944","n":"Clara Vargas","pref":"llamada","ciclo":null,"h":[["2026-10-14","correo","marketing","pendiente","formulario_web"],["2026-10-14","audiencias","publicidad","otorgado","formulario_web"],["2026-10-14","whatsapp","marketing","otorgado","formulario_web"]]},{"id":"C-000156","n":"Héctor Salinas","pref":"whatsapp","ciclo":"activo","h":[["2026-01-16","correo","marketing","pendiente","formulario_web"],["2026-01-16","sms","marketing","otorgado","formulario_web"],["2026-01-16","correo","marketing","otorgado","doble_confirmacion"]]},{"id":"C-000357","n":"Humberto Ochoa","pref":"whatsapp","ciclo":"activo","h":[["2026-03-02","correo","marketing","pendiente","formulario_web"],["2026-03-02","audiencias","publicidad","otorgado","formulario_web"],["2026-03-02","whatsapp","marketing","otorgado","llamada"]]},{"id":"C-000132","n":"Bernardo Benítez","pref":"correo","ciclo":null,"h":[["2026-01-11","audiencias","publicidad","otorgado","formulario_web"],["2026-01-11","whatsapp","marketing","otorgado","tienda"],["2026-04-30","whatsapp","marketing","retirado","respuesta_baja"]]},{"id":"C-000322","n":"Priscila Barrios","pref":"whatsapp","ciclo":null,"h":[["2026-02-24","correo","marketing","pendiente","formulario_web"]]},{"id":"C-000776","n":"Álvaro Zapata","pref":"whatsapp","ciclo":null,"h":[["2026-07-11","correo","marketing","pendiente","formulario_web"]]},{"id":"C-000019","n":"Bruno Maldonado","pref":"whatsapp","ciclo":null,"h":[]},{"id":"C-000010","n":"Gustavo Acosta","pref":"correo","ciclo":"baja","h":[["2025-11-10","correo","marketing","pendiente","formulario_web"],["2025-11-10","sms","marketing","otorgado","formulario_web"],["2025-11-11","whatsapp","marketing","otorgado","llamada"],["2025-11-11","correo","marketing","otorgado","doble_confirmacion"],["2026-05-29","whatsapp","marketing","retirado","respuesta_baja"]]},{"id":"C-000001","n":"Carmen Diaz","pref":"correo","ciclo":null,"h":[["2025-11-15","audiencias","publicidad","otorgado","formulario_web"],["2025-11-15","correo","marketing","otorgado","doble_confirmacion"]]},{"id":"C-000002","n":"Carmen Díaz R.","pref":"whatsapp","ciclo":null,"h":[["2025-11-20","sms","marketing","otorgado","formulario_web"],["2025-11-20","llamada","marketing","otorgado","llamada"],["2025-11-20","correo","marketing","otorgado","doble_confirmacion"]]}];
+  const CAN=[['whatsapp','WhatsApp'],['correo','correo'],['sms','SMS'],['llamada','llamada'],['audiencias','audiencias']];
+  const PRO=[['marketing','marketing'],['servicio','servicio'],['publicidad','publicidad']];
+  const NOM={whatsapp:'WhatsApp',correo:'correo',sms:'SMS',llamada:'llamada',audiencias:'audiencias publicitarias'};
+  const st={c:0,can:'whatsapp',pro:'marketing'};
+  const sel=q('#c14l1-c');
+  D.forEach((d,i)=>{const o=document.createElement('option');o.value=i;o.textContent=d.n+' ('+d.id+')';sel.appendChild(o);});
+  function botones(el,lista,clave){
+    el.innerHTML='';
+    lista.forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.v=v;b.setAttribute('aria-pressed',st[clave]===v?'true':'false');
+      b.addEventListener('click',()=>{st[clave]=v;marca();pinta();});el.appendChild(b);});
+  }
+  function marca(){R.querySelectorAll('#c14l1-canales button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.can?'true':'false'));R.querySelectorAll('#c14l1-props button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.pro?'true':'false'));}
+  function vigente(d,can,pro){let r=null,k=-1;d.h.forEach((f,i)=>{if(f[1]===can&&f[2]===pro){r=f;k=i;}});return [r,k];}
+  function veredicto(d,can,pro){
+    if(pro==='servicio'){
+      if(can==='audiencias')return {ok:false,t:'Las audiencias publicitarias no son un canal de aviso.',why:'Un aviso de servicio le llega al cliente, no a una plataforma de anuncios.',k:-1};
+      if(d.ciclo==='activo'||d.ciclo==='suspendido')return {ok:true,t:'Sí, es un aviso de servicio.',why:'Se apoya en el contrato (cuenta '+d.ciclo+'), no en un permiso de marketing. Debe ser solo lo que el servicio necesita: una cita, un corte, una factura.',k:-1};
+      return {ok:false,t:'No hay contrato en que apoyarse.',why:d.ciclo==='baja'?'La cuenta está dada de baja: el contrato terminó.':'Todavía no es cliente: no hay servicio que avisar.',k:-1};
+    }
+    if(pro==='publicidad'&&can!=='audiencias')return {ok:false,t:'La publicidad en plataformas va por el canal «audiencias».',why:'Elige audiencias para este propósito.',k:-1};
+    if(pro==='marketing'&&can==='audiencias')return {ok:false,t:'Las audiencias son para publicidad, no para marketing directo.',why:'Cambia el propósito a «publicidad».',k:-1};
+    const [f,k]=vigente(d,can,pro);
+    if(!f)return {ok:false,t:'No: no hay ningún registro.',why:'Sin registro, el canal no existe para el '+(pro==='publicidad'?'uso publicitario':'marketing')+'. No se supone ningún permiso.',k:-1};
+    if(f[3]==='otorgado')return {ok:true,t:'Sí: permiso otorgado.',why:'La última fila de '+NOM[can]+' es del '+f[0]+', origen «'+f[4]+'».',k};
+    if(f[3]==='pendiente')return {ok:false,t:'No: el permiso está pendiente.',why:'El '+f[0]+' pidió suscribirse, pero nunca confirmó. Un pendiente no es un permiso.',k};
+    return {ok:false,t:'No: lo retiró.',why:'El '+f[0]+' retiró el permiso (origen «'+f[4]+'»). Vale más la última fila que las anteriores.',k};
+  }
+  function pinta(){
+    const d=D[st.c],v=veredicto(d,st.can,st.pro);
+    const e=q('#c14l1-v');e.className='c14l1-veredicto '+(v.ok?'si':'no');e.innerHTML='<b></b><span></span>';e.querySelector('b').textContent=v.t;e.querySelector('span').textContent=v.why;
+    let h='<table><thead><tr><th>fecha</th><th>canal</th><th>propósito</th><th>estado</th><th>origen</th></tr></thead><tbody>';
+    if(!d.h.length)h+='<tr><td colspan="5">(sin ninguna fila: este contacto nunca dio ni retiró un permiso)</td></tr>';
+    d.h.forEach((f,i)=>{const act=f[1]===st.can&&f[2]===st.pro;h+='<tr'+(i===v.k?' class="dec"':act?' class="act"':'')+'><td>'+f[0]+'</td><td>'+f[1]+'</td><td>'+f[2]+'</td><td>'+f[3]+'</td><td>'+f[4]+'</td></tr>';});
+    q('#c14l1-h').innerHTML=h+'</tbody></table>';
+    const o=q('#c14l1-out');o.textContent='';const sp=document.createElement('span');
+    sp.textContent=d.n+', '+st.pro+' por '+NOM[st.can]+': '+(v.ok?'permitido':'no permitido')+'. Canal preferido que declaró: '+(d.pref||'ninguno')+'; eso no es un permiso.'+(v.k>=0?' La fila que decide está resaltada.':'');
+    o.appendChild(sp);
+  }
+  function matriz(){
+    let h='<table><thead><tr><th>contacto</th>';['whatsapp','correo','sms','llamada'].forEach(c=>h+='<th>'+NOM[c]+'</th>');h+='</tr></thead><tbody>';
+    D.forEach(d=>{h+='<tr><td>'+d.n+'</td>';['whatsapp','correo','sms','llamada'].forEach(c=>{const v=veredicto(d,c,'marketing');h+='<td class="'+(v.ok?'ok':'nok')+'">'+(v.ok?'sí':'no')+'</td>';});h+='</tr>';});
+    q('#c14l1-mat').innerHTML=h+'</tbody></table>';
+  }
+  botones(q('#c14l1-canales'),CAN,'can');botones(q('#c14l1-props'),PRO,'pro');
+  sel.addEventListener('change',()=>{st.c=+sel.value;pinta();});
+  q('#c14l1-m').addEventListener('click',()=>{const b=q('#c14l1-m'),m=q('#c14l1-mat');const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);m.hidden=!on;if(on)matriz();});
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="14-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const S=[
+    {n:'CRM: el contacto',d:'nombre, correo y celular',t:'anon',real:true,r:'Se seudonimiza: se borran el nombre, el correo y el celular («(olvidado)»). La fila y su código C-000108 quedan, para que casos, órdenes y facturas no pierdan su enlace.'},
+    {n:'CRM: historial de permisos',d:'5 filas de consentimiento',t:'cons',real:true,r:'No se borra: se agrega una fila «retirado» (origen «derecho_al_olvido») a cada canal que seguía vigente; aquí son 2, correo y SMS, porque WhatsApp ya estaba retirado. Es la prueba de que se respetó el pedido, y ya no tiene nombre.'},
+    {n:'CRM: la cuenta',d:'nombre y dirección DIR-ACA-12-190',t:'anon',real:false,r:'El endpoint no toca la tabla de cuentas: el nombre sigue ahí. Hay que borrarlo; la dirección DIR-ACA-12-190 queda ligada a la cuenta y a la red, y una dirección sigue señalando a quien vive allí.'},
+    {n:'Actividades, casos y órdenes',d:'20 actividades, 3 casos, 3 órdenes',t:'anon',real:false,r:'Los hechos se conservan (hubo una reparación, hubo un retiro de equipo). El texto libre de notas puede traer nombre y teléfono: se revisa y se limpia.'},
+    {n:'Facturas (ERP)',d:'5 facturas de US$45,00',t:'cons',real:false,r:'Se conservan por obligación tributaria y contable, el tiempo que fije la ley de tu país. Se bloquea cualquier otro uso: ni campañas ni cobros nuevos.'},
+    {n:'Visitas y analítica web',d:'visita V-000313 (TikTok) con su identificador',t:'anon',real:false,r:'Se desvincula el identificador del contacto; la visita queda como una visita anónima para las estadísticas de la campaña.'},
+    {n:'Plataformas de envío y WhatsApp',d:'1 envío de la campaña de recuperación y el historial del chat',t:'borrar',real:false,r:'Se borra del proveedor de correo y del historial de mensajes; en el CRM queda solo el hecho anónimo de que se envió.'},
+    {n:'Audiencias publicitarias',d:'listas de clientes subidas a Meta, Google o TikTok',t:'borrar',real:false,r:'Se saca de las listas y se sube una exclusión. Un correo con hash sigue siendo un dato personal: la plataforma lo identifica igual.'},
+    {n:'Bodega de datos',d:'copias del contacto y de sus eventos',t:'anon',real:false,r:'Se borran el nombre y los identificadores en la siguiente carga y se guarda una lista de supresión, para que una recarga desde el origen no lo reviva.'},
+    {n:'Copias de seguridad',d:'archivos completos de la base',t:'exp',real:false,r:'No se editan: se mantienen hasta que cada copia vence y se aplica la lista de supresión si hubiera que restaurar una. Se le explica a Julio.'}
+  ];
+  const TIPO={anon:'seudonimizado',cons:'se conserva por una razón',borrar:'borrado',exp:'vence con la copia'};
+  const ident=new Set([0,2,3,5,6,7,8,9]);
+  const hecho=new Set();
+  let modo='a';
+  const ul=q('#c14l2-l');
+  function lista(){
+    ul.innerHTML='';
+    S.forEach((s,i)=>{
+      const li=document.createElement('li');
+      const ok=hecho.has(i),queda=!ok&&ident.has(i)&&hecho.size>0&&(modo==='a'||false);
+      li.className='c14l2-s'+(ok?' hecho':'')+(s.t==='cons'?' cons':'')+(!ok&&ident.has(i)&&modo==='a'&&hecho.size===2?' queda':'');
+      li.innerHTML='<div><b></b><small></small></div><span class="c14l2-e"></span><div class="c14l2-r"></div>';
+      li.querySelector('b').textContent=(i+1)+'. '+s.n;li.querySelector('small').textContent=s.d;
+      const sq=li.classList.contains('queda'),leg=!ok&&!sq&&s.t==='cons'&&hecho.size>0;
+      li.querySelector('.c14l2-e').textContent=ok?TIPO[s.t]:(sq?'sigue con su nombre':(leg?'se conserva por ley':'pendiente'));
+      li.querySelector('.c14l2-r').textContent=ok||sq||leg?s.r:'';
+      ul.appendChild(li);
+    });
+  }
+  function ejecuta(){
+    hecho.clear();
+    S.forEach((s,i)=>{if(modo==='b'||s.real)hecho.add(i);});
+    pinta();
+  }
+  function pinta(){
+    lista();
+    let borr=0,anon=0,cons=0,exp=0,quedan=0;
+    S.forEach((s,i)=>{if(hecho.has(i)){if(s.t==='borrar')borr++;else if(s.t==='anon')anon++;else if(s.t==='cons')cons++;else exp++;}else if(ident.has(i))quedan++;});
+    q('#c14l2-k').innerHTML='<div><b>'+hecho.size+' de 10</b><span>lugares atendidos</span></div><div><b>'+anon+'</b><span>seudonimizados</span></div><div><b>'+borr+'</b><span>borrados</span></div><div><b>'+cons+'</b><span>conservados con razón</span></div><div><b>'+quedan+'</b><span>aún lo identifican</span></div>';
+    const o=q('#c14l2-out');o.textContent='';const sp=document.createElement('span');
+    if(!hecho.size)sp.textContent='Elige qué se ejecuta. Julio todavía está identificado en los diez lugares.';
+    else if(quedan>0)sp.textContent='Con solo el endpoint, el contacto queda seudonimizado (sin nombre, correo ni celular) y sus permisos retirados, pero en '+quedan+' lugares sigue habiendo datos que lo identifican: el nombre en la cuenta, las notas, la visita, la bodega, las audiencias. Responderle «ya lo borramos» sería falso.';
+    else sp.textContent='Con el procedimiento completo, ya no queda su nombre, su correo ni su celular, salvo lo que la ley obliga a guardar (las 5 facturas) y las copias de seguridad, que vencen solas. Pero el código del contacto y la dirección DIR-ACA-12-190 siguen ligados a su cuenta: eso es seudonimizar, y anonimizar de verdad pide más (agrupar los datos o quitar la dirección). Se le responde antes del 7 de enero de 2027 diciendo exactamente qué se hizo, y se guarda el registro del pedido, sin sus datos.';
+    o.appendChild(sp);
+  }
+  function modoSet(m){modo=m;q('#c14l2-a').setAttribute('aria-pressed',m==='a');q('#c14l2-b').setAttribute('aria-pressed',m==='b');ejecuta();}
+  q('#c14l2-a').addEventListener('click',()=>modoSet('a'));
+  q('#c14l2-b').addEventListener('click',()=>modoSet('b'));
+  q('#c14l2-x').addEventListener('click',()=>{hecho.clear();pinta();});
+  modoSet('a');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De la venta a la activación · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="de-la-venta-a-la-activacion">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 21</span><h1>De la venta a la activación: seguir el pedido desde el CRM</h1><p class="lede">En el CRM de Fibra Ejemplo la venta se ganó el miércoles a las 20:05 y Carmen llama el jueves para saber cuándo viene el técnico. Este capítulo muestra cómo el CRM entrega el pedido y se entera, hito por hito, de lo que hacen el ERP, el OSS y la cuadrilla, sin repartir nada él mismo, y cómo se lo cuenta a la clienta antes de que pregunte.</p></header>
+<section><div class="prose"><p>Andrés, el vendedor de la tienda, cierra una venta, la marca como ganada y celebra. Dos días después, la clienta llama a Contacto Uno y pregunta cuándo viene el técnico. Lucía abre el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente) y no sabe qué contestar: la ficha dice «Ganada» y nada más. El pedido existe, pero vive en otros sistemas, y nadie le contó al CRM cómo va. Este capítulo resuelve ese hueco del CRM de Fibra Ejemplo: después de ganar la venta, <b>el CRM tiene que saber en qué paso está cada pedido</b> y contárselo al cliente, aunque no sea él quien lo ejecuta.</p><p>Lo seguimos con el alta de Carmen Díaz. Carmen contrata <i>Hogar 500 + Voz</i> por la web el miércoles 3 de diciembre a las 20:04 y el pedido se acepta a las 20:05 (<code>PC-48213</code>). El jueves 4 llama para confirmar la visita. El viernes 5 Jorge instala de 9 a 12 y el servicio queda activo a las 11:05. En esas 39 horas casi no intervino ninguna persona de ventas: el CRM solo escuchó y avisó.</p><p>En esa historia, además del CRM, hay tres sistemas que conviene nombrar desde ya: el <b>ERP</b> (<i>Enterprise Resource Planning</i>, planificación de recursos de la empresa), que lleva el pedido, la factura y el dinero; el <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte de la operación), que maneja la red; y la <b>fuerza de campo</b> (<i>field service</i>), que manda a la cuadrilla a la casa.</p></div><div class="analogia"><b>Imagínalo así</b><p>Compras un libro por internet. La tienda que te lo vendió no lo empaca ni lo reparte: eso hace el almacén y el mensajero. Pero te manda un número de seguimiento y, cada vez que el paquete cambia de manos (preparado, en camino, entregado), te llega un aviso. Si llamas a la tienda, quien te atiende abre una pantalla y te dice «está en reparto, llega entre 9 y 12». La tienda no sabe repartir; sabe <b>dónde está tu paquete</b>, y por eso puede atenderte. El CRM es esa tienda.</p></div><div class="prose"><p><i>En otra empresa pasa lo mismo:</i> en una empresa de paneles solares, entre la venta y la conexión hay un permiso de la red eléctrica, una inspección y una visita; en una de seguros, la póliza emitida, una inspección y la fecha de vigencia; en una de cursos, el pago y el acceso a la plataforma. El CRM que vendió sigue sin ejecutar nada de eso, pero sabe en qué paso va cada cliente.</p></div><figure class="fig fig-esquema" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 372" style="min-width:760px" role="img" aria-label="Cinco pasos de una venta ganada, de izquierda a derecha, con quién es dueño de cada uno y qué evento vuelve al CRM. Uno: la venta ganada, del CRM, el miércoles 3 de diciembre a las 20:05. Dos: el pedido PC-48213 en el ERP, que vuelve como pedido_creado. Tres: la orden de servicio y la reserva del puerto en el OSS, que vuelve como orden_en_curso. Cuatro: la visita de Jorge el viernes 5 de 9 a 12, en la fuerza de campo, que vuelve como instalacion_hecha. Cinco: la activación a las 11:05 en el OSS, que vuelve como servicio_activo. Debajo, una franja dice que el CRM no ejecuta ninguno de los pasos pero guarda en qué paso va cada venta.">
+  <defs><marker id="g71-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g71-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="28" y="26" class="t t-xs t-b t-m">UNA VENTA GANADA, COMO UN PAQUETE CON NÚMERO DE SEGUIMIENTO</text>
+  <rect x="28" y="44" width="164" height="74" rx="10" class="c-apl"/>
+  <text x="110.0" y="77.0" text-anchor="middle" class="t t-b">Venta ganada</text>
+  <text x="110.0" y="93.0" text-anchor="middle" class="t t-s">(el CRM entrega)</text>
+  <text x="110.0" y="142" text-anchor="middle" class="t t-xs t-m">dueño</text>
+  <text x="110.0" y="160" text-anchor="middle" class="t t-b">CRM</text>
+  <text x="110.0" y="190" text-anchor="middle" class="t t-xs t-m">cuándo</text>
+  <text x="110.0" y="208" text-anchor="middle" class="t t-s">mié 3 · 20:05</text>
+  <text x="110.0" y="238" text-anchor="middle" class="t t-xs t-m">evento que vuelve al CRM</text>
+  <text x="110.0" y="265" text-anchor="middle" class="t t-s t-m">(aquí sale la venta)</text>
+  <rect x="213" y="44" width="164" height="74" rx="10" class="c-fis"/>
+  <text x="295.0" y="77.0" text-anchor="middle" class="t t-b">Pedido</text>
+  <text x="295.0" y="93.0" text-anchor="middle" class="t t-s">PC-48213</text>
+  <line x1="194" y1="81" x2="211" y2="81" class="ln" style="stroke-width:2.2" marker-end="url(#g71-muted)"/>
+  <text x="295.0" y="142" text-anchor="middle" class="t t-xs t-m">dueño</text>
+  <text x="295.0" y="160" text-anchor="middle" class="t t-b">ERP</text>
+  <text x="295.0" y="190" text-anchor="middle" class="t t-xs t-m">cuándo</text>
+  <text x="295.0" y="208" text-anchor="middle" class="t t-s">mié 3 · 20:05</text>
+  <text x="295.0" y="238" text-anchor="middle" class="t t-xs t-m">evento que vuelve al CRM</text>
+  <rect x="217" y="246" width="156" height="28" rx="6" class="caja"/>
+  <text x="295.0" y="265" text-anchor="middle" class="t t-s t-mono t-b">pedido_creado</text>
+  <line x1="295.0" y1="276" x2="295.0" y2="306" class="ln ln-d" style="stroke-width:1.6;stroke:var(--c-apl)" marker-end="url(#g71-apl)"/>
+  <rect x="398" y="44" width="164" height="74" rx="10" class="c-red"/>
+  <text x="480.0" y="77.0" text-anchor="middle" class="t t-b">Orden de servicio</text>
+  <text x="480.0" y="93.0" text-anchor="middle" class="t t-s">y reserva del puerto</text>
+  <line x1="379" y1="81" x2="396" y2="81" class="ln" style="stroke-width:2.2" marker-end="url(#g71-muted)"/>
+  <text x="480.0" y="142" text-anchor="middle" class="t t-xs t-m">dueño</text>
+  <text x="480.0" y="160" text-anchor="middle" class="t t-b">OSS</text>
+  <text x="480.0" y="190" text-anchor="middle" class="t t-xs t-m">cuándo</text>
+  <text x="480.0" y="208" text-anchor="middle" class="t t-s">jue 4 · cita fijada</text>
+  <text x="480.0" y="238" text-anchor="middle" class="t t-xs t-m">evento que vuelve al CRM</text>
+  <rect x="402" y="246" width="156" height="28" rx="6" class="caja"/>
+  <text x="480.0" y="265" text-anchor="middle" class="t t-s t-mono t-b">orden_en_curso</text>
+  <line x1="480.0" y1="276" x2="480.0" y2="306" class="ln ln-d" style="stroke-width:1.6;stroke:var(--c-apl)" marker-end="url(#g71-apl)"/>
+  <rect x="583" y="44" width="164" height="74" rx="10" class="c-enl"/>
+  <text x="665.0" y="77.0" text-anchor="middle" class="t t-b">Visita e instalación</text>
+  <text x="665.0" y="93.0" text-anchor="middle" class="t t-s">(Jorge)</text>
+  <line x1="564" y1="81" x2="581" y2="81" class="ln" style="stroke-width:2.2" marker-end="url(#g71-muted)"/>
+  <text x="665.0" y="142" text-anchor="middle" class="t t-xs t-m">dueño</text>
+  <text x="665.0" y="160" text-anchor="middle" class="t t-b">Fuerza de campo</text>
+  <text x="665.0" y="190" text-anchor="middle" class="t t-xs t-m">cuándo</text>
+  <text x="665.0" y="208" text-anchor="middle" class="t t-s">vie 5 · de 9 a 12</text>
+  <text x="665.0" y="238" text-anchor="middle" class="t t-xs t-m">evento que vuelve al CRM</text>
+  <rect x="587" y="246" width="156" height="28" rx="6" class="caja"/>
+  <text x="665.0" y="265" text-anchor="middle" class="t t-s t-mono t-b">instalacion_hecha</text>
+  <line x1="665.0" y1="276" x2="665.0" y2="306" class="ln ln-d" style="stroke-width:1.6;stroke:var(--c-apl)" marker-end="url(#g71-apl)"/>
+  <rect x="768" y="44" width="164" height="74" rx="10" class="c-red"/>
+  <text x="850.0" y="77.0" text-anchor="middle" class="t t-b">Activación</text>
+  <text x="850.0" y="93.0" text-anchor="middle" class="t t-s">del servicio</text>
+  <line x1="749" y1="81" x2="766" y2="81" class="ln" style="stroke-width:2.2" marker-end="url(#g71-muted)"/>
+  <text x="850.0" y="142" text-anchor="middle" class="t t-xs t-m">dueño</text>
+  <text x="850.0" y="160" text-anchor="middle" class="t t-b">OSS</text>
+  <text x="850.0" y="190" text-anchor="middle" class="t t-xs t-m">cuándo</text>
+  <text x="850.0" y="208" text-anchor="middle" class="t t-s">vie 5 · 11:05</text>
+  <text x="850.0" y="238" text-anchor="middle" class="t t-xs t-m">evento que vuelve al CRM</text>
+  <rect x="772" y="246" width="156" height="28" rx="6" class="caja"/>
+  <text x="850.0" y="265" text-anchor="middle" class="t t-s t-mono t-b">servicio_activo</text>
+  <line x1="850.0" y1="276" x2="850.0" y2="306" class="ln ln-d" style="stroke-width:1.6;stroke:var(--c-apl)" marker-end="url(#g71-apl)"/>
+  <rect x="28" y="308" width="904" height="46" rx="10" class="c-apl"/>
+  <text x="480" y="328" text-anchor="middle" class="t t-b">El CRM no hace ninguno de estos pasos, pero guarda en cuál va cada venta</text>
+  <text x="480" y="345" text-anchor="middle" class="t t-s">y se lo cuenta al cliente y al vendedor antes de que lo pregunten</text>
+</svg></div><figcaption><b>El paquete con número de seguimiento.</b> Cinco pasos de una venta ganada, de izquierda a derecha, cada uno con su color de sistema: la venta ganada (CRM), el pedido <code>PC-48213</code> (ERP), la orden de servicio y la reserva del puerto (OSS), la visita de Jorge (fuerza de campo) y la activación (OSS). Debajo de cada paso están su dueño, su momento en el calendario de Carmen y el evento que vuelve al CRM (<code>pedido_creado</code>, <code>orden_en_curso</code>, <code>instalacion_hecha</code>, <code>servicio_activo</code>). La franja de abajo resume el capítulo: el CRM no hace ningún paso, pero guarda en cuál va cada venta.</figcaption></figure></section>
+<section><h2>La entrega: el pedido ganado sale del CRM y ahí termina su trabajo</h2><div class="prose"><p>El CRM es dueño del cliente, de la oportunidad y de la historia; el <b>pedido</b> (<i>order</i>), con su precio, su factura y su saldo, es del ERP, el sistema que lleva el dinero y las cosas. «ERP: el sistema que lleva la empresa» (<a href="https://aaramirez.github.io/sistemas-erp/temario.html" target="_blank" rel="noopener">temario</a>, en preparación) explica el pedido y la factura a fondo, y el curso del <b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte del negocio) muestra <a href="https://aaramirez.github.io/bss/05-el-pedido.html" target="_blank" rel="noopener">el pedido comercial de un operador</a>. Aquí solo importa la frontera: cuando la oportunidad pasa a <b>Ganada</b>, el CRM le entrega al ERP lo mínimo para crear el pedido (la oportunidad, la dirección, el producto, el monto mensual y el contacto) y ahí termina su trabajo.</p><p>Esa frontera tiene una consecuencia que conviene tener clara desde ahora: <b>una oportunidad ganada no se reabre</b>. En el CRM de ejemplo, si intentas mover una oportunidad cerrada, la <b>API</b> (<i>Application Programming Interface</i>, interfaz por la que un programa le pide cosas a otro) responde 422 (el código que significa «entendí tu petición, pero no la puedo cumplir») con el motivo. Si el cliente cancela después, la venta sigue contada como ganada (el embudo y el pronóstico del <a href="https://aaramirez.github.io/sistemas-crm/06-oportunidades-embudo-y-pronostico.html" target="_blank" rel="noopener">capítulo 6</a> no se corrigen a escondidas) y la cancelación se anota aparte, como veremos al final.</p><p><i>Esta sección tiene código; si no programas, lee este párrafo y salta al laboratorio.</i> El aviso al ERP sale <b>en segundo plano</b>, después de responderle al vendedor, y el CRM no espera su respuesta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">if cambio.etapa == "Ganada":</span>
+<span class="ln">    fondo.add_task(avisar_erp, nueva)      # sale después de responder; si el ERP no contesta, el vendedor no espera</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Si el ERP está caído en ese instante, el aviso se pierde. Por eso el CRM no puede ser el único que sabe que el pedido nació: más adelante veremos cómo se detecta un pedido que nunca creció.</p></div></section>
+<section><h2>El recorrido: pedido, orden de servicio, reserva, activación y visita</h2><div class="prose"><p>Una vez en el ERP, el pedido recorre varios sistemas. No hace falta saber cómo funciona cada uno, solo quién es dueño de qué paso:</p><ul><li><b>ERP:</b> crea el pedido y, cuando hay equipos (el decodificador de la televisión, los puntos de acceso del Wi-Fi en malla), los aparta de la bodega.</li><li><b>OSS:</b> crea la <b>orden de servicio</b> (<i>service order</i>, <code>OS-77120</code> en el alta de Carmen), reserva el puerto libre de la caja de la manzana y, al final, activa el servicio en la red. Los dos capítulos del curso «OSS» que lo cuentan son <a href="https://aaramirez.github.io/oss/06-orden-de-servicio.html" target="_blank" rel="noopener">«Orden de servicio»</a> y <a href="https://aaramirez.github.io/oss/08-activacion.html" target="_blank" rel="noopener">«Activación»</a>, y la reserva viene de <a href="https://aaramirez.github.io/oss/05-factibilidad-y-asignacion.html" target="_blank" rel="noopener">«Factibilidad y asignación»</a>.</li><li><b>Fuerza de campo:</b> el <b>FSM</b> (<i>Field Service Management</i>, gestión de servicio en campo) y la app del técnico. Agenda la cita, manda a la cuadrilla y recibe el cierre de la visita (<a href="https://aaramirez.github.io/oss/09-fuerza-de-campo.html" target="_blank" rel="noopener">«Fuerza de campo»</a> y, del lado del FSM, <a href="https://aaramirez.github.io/gestion-de-servicio-en-campo/02-tipos-de-orden.html" target="_blank" rel="noopener">«Tipos de orden»</a>).</li></ul><p>El recorrido completo de punta a punta, con todos los sistemas del operador, está en <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/13-de-prospecto-a-cobro.html" target="_blank" rel="noopener">«De prospecto a cobro»</a> del curso de Arquitectura. Lo que cambia aquí es el punto de vista: nos sentamos <b>en el CRM</b> y miramos qué nos llega.</p></div></section>
+<section><h2>La vuelta del estado al CRM: hitos, eventos y quién los publica</h2><div class="prose"><p>Cada vez que el pedido cruza un <b>hito</b> (<i>milestone</i>), alguien tiene que decírselo al CRM. Ese aviso es un <b>evento</b> (<i>event</i>): un mensaje corto que dice «esto pasó» y no pide nada a cambio. En Fibra Ejemplo quien lo publica es el ERP, que es el que junta lo que le cuenta el OSS y la cuadrilla, y el CRM lo recibe en su ruta <code>POST /eventos-pedido</code>. Los hitos del curso son cuatro, y uno más que significa que el pedido se detuvo:</p><div class="tbl"><table><thead><tr><th>Secuencia</th><th>Estado</th><th>Qué significa</th></tr></thead><tbody><tr><td>1</td><td><code>pedido_creado</code></td><td>el ERP recibió la venta</td></tr><tr><td>2</td><td><code>orden_en_curso</code></td><td>hay orden de servicio, puerto reservado y cita</td></tr><tr><td>3</td><td><code>instalacion_hecha</code></td><td>la cuadrilla terminó la visita</td></tr><tr><td>4</td><td><code>servicio_activo</code></td><td>el servicio funciona</td></tr><tr><td>2</td><td><code>reserva_fallida</code></td><td>no hay puerto libre: el pedido se detiene</td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 654" style="min-width:760px" role="img" aria-label="Secuencia de la vuelta del estado al CRM con cinco participantes: el CRM, el ERP, el OSS, la fuerza de campo y WhatsApp. Uno: el miércoles 3 de diciembre a las 20:05 el CRM entrega la venta ganada al ERP. Dos: el ERP crea el pedido y avisa pedido_creado, secuencia 1. Tres: el ERP pide la orden de servicio al OSS. Cuatro: el OSS reserva el puerto y fija la cita del viernes de 9 a 12. Cinco: el ERP avisa orden_en_curso, secuencia 2. Seis: el CRM manda por WhatsApp el aviso de la cita. Siete: el viernes a las 9 el OSS envía la visita a la cuadrilla. Ocho: la cuadrilla instala y avisa al OSS. Nueve: el OSS activa el servicio a las 11:05. Diez: el ERP avisa instalacion_hecha, secuencia 3. Once: el ERP avisa servicio_activo, secuencia 4. Doce: el CRM manda por WhatsApp el aviso de servicio activo.">
+  <defs><marker id="g72-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g72-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g72-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g72-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+  <rect x="80" y="14" width="140" height="48" rx="10" class="c-apl"/>
+  <text x="150.0" y="34.0" text-anchor="middle" class="t t-b">CRM</text>
+  <text x="150.0" y="50.0" text-anchor="middle" class="t t-s">dueño del cliente</text>
+  <line x1="150" y1="62" x2="150" y2="636" class="vida"/>
+  <rect x="235" y="14" width="140" height="48" rx="10" class="c-fis"/>
+  <text x="305.0" y="34.0" text-anchor="middle" class="t t-b">ERP</text>
+  <text x="305.0" y="50.0" text-anchor="middle" class="t t-s">pedido y factura</text>
+  <line x1="305" y1="62" x2="305" y2="636" class="vida"/>
+  <rect x="390" y="14" width="140" height="48" rx="10" class="c-red"/>
+  <text x="460.0" y="34.0" text-anchor="middle" class="t t-b">OSS</text>
+  <text x="460.0" y="50.0" text-anchor="middle" class="t t-s">orden y red</text>
+  <line x1="460" y1="62" x2="460" y2="636" class="vida"/>
+  <rect x="545" y="14" width="140" height="48" rx="10" class="c-enl"/>
+  <text x="615.0" y="34.0" text-anchor="middle" class="t t-b">Fuerza de campo</text>
+  <text x="615.0" y="50.0" text-anchor="middle" class="t t-s">la cuadrilla</text>
+  <line x1="615" y1="62" x2="615" y2="636" class="vida"/>
+  <rect x="720" y="14" width="140" height="48" rx="10" class="c-tra"/>
+  <text x="790.0" y="34.0" text-anchor="middle" class="t t-b">WhatsApp</text>
+  <text x="790.0" y="50.0" text-anchor="middle" class="t t-s">el cliente</text>
+  <line x1="790" y1="62" x2="790" y2="636" class="vida"/>
+  <line x1="153" y1="100" x2="302" y2="100" class="ln" style="stroke-width:2.2;stroke:var(--c-apl)" marker-end="url(#g72-apl)"/>
+  <text x="227.5" y="92" text-anchor="middle" class="t t-s">venta ganada</text>
+  <circle cx="166" cy="116" r="10" class="caja"/>
+  <text x="166" y="120" text-anchor="middle" class="t t-s t-b">1</text>
+  <text x="8" y="104" class="t t-s t-mono t-b">mié 3 · 20:05</text>
+  <line x1="302" y1="144" x2="153" y2="144" class="ln" style="stroke-width:2.2;stroke:var(--c-fis)" marker-end="url(#g72-fis)"/>
+  <text x="227.5" y="136" text-anchor="middle" class="t t-s">pedido_creado (1)</text>
+  <circle cx="166" cy="160" r="10" class="caja"/>
+  <text x="166" y="164" text-anchor="middle" class="t t-s t-b">2</text>
+  <line x1="308" y1="188" x2="457" y2="188" class="ln" style="stroke-width:2.2;stroke:var(--c-fis)" marker-end="url(#g72-fis)"/>
+  <text x="382.5" y="180" text-anchor="middle" class="t t-s">pide la orden</text>
+  <circle cx="321" cy="204" r="10" class="caja"/>
+  <text x="321" y="208" text-anchor="middle" class="t t-s t-b">3</text>
+  <line x1="457" y1="232" x2="308" y2="232" class="ln" style="stroke-width:2.2;stroke:var(--c-red)" marker-end="url(#g72-red)"/>
+  <text x="382.5" y="224" text-anchor="middle" class="t t-s">puerto y cita</text>
+  <circle cx="321" cy="248" r="10" class="caja"/>
+  <text x="321" y="252" text-anchor="middle" class="t t-s t-b">4</text>
+  <text x="8" y="236" class="t t-s t-mono t-b">jue 4</text>
+  <line x1="302" y1="276" x2="153" y2="276" class="ln" style="stroke-width:2.2;stroke:var(--c-fis)" marker-end="url(#g72-fis)"/>
+  <text x="227.5" y="268" text-anchor="middle" class="t t-s">orden_en_curso (2)</text>
+  <circle cx="166" cy="292" r="10" class="caja"/>
+  <text x="166" y="296" text-anchor="middle" class="t t-s t-b">5</text>
+  <line x1="153" y1="320" x2="787" y2="320" class="ln" style="stroke-width:2.2;stroke:var(--c-apl)" marker-end="url(#g72-apl)"/>
+  <text x="470.0" y="312" text-anchor="middle" class="t t-s">aviso: tu cita del viernes</text>
+  <circle cx="166" cy="336" r="10" class="caja"/>
+  <text x="166" y="340" text-anchor="middle" class="t t-s t-b">6</text>
+  <line x1="463" y1="376" x2="612" y2="376" class="ln" style="stroke-width:2.2;stroke:var(--c-red)" marker-end="url(#g72-red)"/>
+  <text x="537.5" y="368" text-anchor="middle" class="t t-s">visita de instalación</text>
+  <circle cx="476" cy="392" r="10" class="caja"/>
+  <text x="476" y="396" text-anchor="middle" class="t t-s t-b">7</text>
+  <text x="8" y="380" class="t t-s t-mono t-b">vie 5 · 9:00</text>
+  <line x1="612" y1="420" x2="463" y2="420" class="ln" style="stroke-width:2.2;stroke:var(--c-enl)" marker-end="url(#g72-enl)"/>
+  <text x="537.5" y="412" text-anchor="middle" class="t t-s">instalación hecha</text>
+  <circle cx="476" cy="436" r="10" class="caja"/>
+  <text x="476" y="440" text-anchor="middle" class="t t-s t-b">8</text>
+  <line x1="457" y1="464" x2="308" y2="464" class="ln" style="stroke-width:2.2;stroke:var(--c-red)" marker-end="url(#g72-red)"/>
+  <text x="382.5" y="456" text-anchor="middle" class="t t-s">servicio activo</text>
+  <circle cx="321" cy="480" r="10" class="caja"/>
+  <text x="321" y="484" text-anchor="middle" class="t t-s t-b">9</text>
+  <text x="8" y="468" class="t t-s t-mono t-b">vie 5 · 11:05</text>
+  <line x1="302" y1="508" x2="153" y2="508" class="ln" style="stroke-width:2.2;stroke:var(--c-fis)" marker-end="url(#g72-fis)"/>
+  <text x="227.5" y="500" text-anchor="middle" class="t t-s">instalacion_hecha (3)</text>
+  <circle cx="166" cy="524" r="10" class="caja"/>
+  <text x="166" y="528" text-anchor="middle" class="t t-s t-b">10</text>
+  <line x1="302" y1="552" x2="153" y2="552" class="ln" style="stroke-width:2.2;stroke:var(--c-fis)" marker-end="url(#g72-fis)"/>
+  <text x="227.5" y="544" text-anchor="middle" class="t t-s">servicio_activo (4)</text>
+  <circle cx="166" cy="568" r="10" class="caja"/>
+  <text x="166" y="572" text-anchor="middle" class="t t-s t-b">11</text>
+  <line x1="153" y1="596" x2="787" y2="596" class="ln" style="stroke-width:2.2;stroke:var(--c-apl)" marker-end="url(#g72-apl)"/>
+  <text x="470.0" y="588" text-anchor="middle" class="t t-s">aviso: servicio activo</text>
+  <circle cx="166" cy="612" r="10" class="caja"/>
+  <text x="166" y="616" text-anchor="middle" class="t t-s t-b">12</text>
+</svg></div><figcaption><b>El alta de Carmen vista desde el CRM.</b> Cinco participantes: el CRM, el ERP, el OSS, la fuerza de campo y WhatsApp (el celular de Carmen). Del 1 al 12, en orden de tiempo: ① el miércoles 3 a las 20:05 el CRM entrega la venta ganada; ② el ERP avisa <code>pedido_creado</code>; ③ el ERP pide la orden de servicio al OSS; ④ el OSS devuelve puerto reservado y cita; ⑤ el ERP avisa <code>orden_en_curso</code>; ⑥ el CRM manda a Carmen el aviso de su cita; ⑦ el viernes a las 9 el OSS manda la visita a la cuadrilla; ⑧ la cuadrilla avisa instalación hecha; ⑨ a las 11:05 el OSS activa el servicio; ⑩ y ⑪ el ERP avisa <code>instalacion_hecha</code> y <code>servicio_activo</code> al CRM; ⑫ el CRM manda a Carmen el aviso de servicio activo. El CRM solo recibe y avisa: nunca manda órdenes a la red.</figcaption></figure><div class="prose"><p>Cada evento lleva cinco campos, y cada uno resuelve un problema distinto. Los dos que más importan son el identificador del evento, que sirve para reconocer un aviso repetido, y la secuencia, que sirve para ordenar:</p></div><figure class="fig fig-esquema" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:760px" role="img" aria-label="Los estados de un pedido y la anatomía de un evento. Arriba, cuatro estados en cadena: pedido_creado con secuencia 1, orden_en_curso con 2, instalacion_hecha con 3 y servicio_activo con 4. Desde pedido_creado sale una rama punteada a reserva_fallida, también con secuencia 2, donde el pedido se detiene porque no hubo puerto libre y nunca llega a orden_en_curso. Abajo, un evento de ejemplo con sus cinco campos: evento_id, que sirve para no aplicarlo dos veces; pedido_id y op_id, que dicen a qué venta pertenece; tipo, que dice qué pasó, y secuencia, que sirve para ordenarlo.">
+  <defs><marker id="g73-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g73-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+  <text x="28" y="26" class="t t-xs t-b t-m">LOS ESTADOS DEL PEDIDO (EL ERP LOS PUBLICA, EL CRM LOS GUARDA)</text>
+  <rect x="40" y="44" width="190" height="58" rx="10" class="c-fis"/>
+  <text x="135.0" y="69.0" text-anchor="middle" class="t t-b t-mono">pedido_creado</text>
+  <text x="135.0" y="85.0" text-anchor="middle" class="t t-s">secuencia 1</text>
+  <rect x="264" y="44" width="190" height="58" rx="10" class="c-red"/>
+  <text x="359.0" y="69.0" text-anchor="middle" class="t t-b t-mono">orden_en_curso</text>
+  <text x="359.0" y="85.0" text-anchor="middle" class="t t-s">secuencia 2</text>
+  <line x1="230" y1="73" x2="262" y2="73" class="ln" style="stroke-width:2.2" marker-end="url(#g73-muted)"/>
+  <rect x="488" y="44" width="190" height="58" rx="10" class="c-enl"/>
+  <text x="583.0" y="69.0" text-anchor="middle" class="t t-b t-mono">instalacion_hecha</text>
+  <text x="583.0" y="85.0" text-anchor="middle" class="t t-s">secuencia 3</text>
+  <line x1="454" y1="73" x2="486" y2="73" class="ln" style="stroke-width:2.2" marker-end="url(#g73-muted)"/>
+  <rect x="712" y="44" width="190" height="58" rx="10" class="c-apl"/>
+  <text x="807.0" y="69.0" text-anchor="middle" class="t t-b t-mono">servicio_activo</text>
+  <text x="807.0" y="85.0" text-anchor="middle" class="t t-s">secuencia 4</text>
+  <line x1="678" y1="73" x2="710" y2="73" class="ln" style="stroke-width:2.2" marker-end="url(#g73-muted)"/>
+  <rect x="40" y="150" width="190" height="58" rx="10" class="caja"/>
+  <text x="135.0" y="175.0" text-anchor="middle" class="t t-b t-mono k-warm">reserva_fallida</text>
+  <text x="135.0" y="191.0" text-anchor="middle" class="t t-s">secuencia 2</text>
+  <rect x="40" y="150" width="190" height="58" rx="10" class="caja" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:5 4;fill:none"/>
+  <path d="M135 102 L135 148" class="ln" style="stroke-width:2;stroke:var(--warm);stroke-dasharray:4 4" marker-end="url(#g73-warm)"/>
+  <text x="148" y="130" class="t t-s k-warm">no hay puerto libre en la caja</text>
+  <text x="246" y="186" class="t t-s t-b">el pedido se detiene aquí: no llega a orden_en_curso</text>
+  <text x="246" y="202" class="t t-s t-m">y alguien lo rescata (tablero)</text>
+  <text x="28" y="258" class="t t-xs t-b t-m">UN EVENTO, CAMPO POR CAMPO</text>
+  <rect x="28" y="270" width="804" height="150" rx="10" class="caja"/>
+  <text x="44" y="292" class="t t-mono t-s">{</text>
+  <text x="44" y="310" class="t t-mono t-s">  "evento_id": "EV-OP-10927-2",</text>
+  <text x="44" y="328" class="t t-mono t-s">  "pedido_id": "PC-70001",</text>
+  <text x="44" y="346" class="t t-mono t-s">  "op_id": "OP-10927",</text>
+  <text x="44" y="364" class="t t-mono t-s">  "tipo": "orden_en_curso",</text>
+  <text x="44" y="382" class="t t-mono t-s">  "secuencia": 2</text>
+  <text x="44" y="400" class="t t-mono t-s">}</text>
+  <line x1="330" y1="306" x2="372" y2="306" class="ln ln-d" style="stroke-width:1.2"/>
+  <text x="380" y="310" class="t t-s">para no aplicarlo dos veces: el mismo evento_id es el mismo hecho</text>
+  <line x1="330" y1="324" x2="372" y2="324" class="ln ln-d" style="stroke-width:1.2"/>
+  <text x="380" y="328" class="t t-s">el pedido del ERP (el simulador numera desde PC-70001)</text>
+  <line x1="330" y1="342" x2="372" y2="342" class="ln ln-d" style="stroke-width:1.2"/>
+  <text x="380" y="346" class="t t-s">la venta del CRM a la que pertenece</text>
+  <line x1="330" y1="360" x2="372" y2="360" class="ln ln-d" style="stroke-width:1.2"/>
+  <text x="380" y="364" class="t t-s">qué pasó: uno de los cinco estados</text>
+  <line x1="330" y1="378" x2="372" y2="378" class="ln ln-d" style="stroke-width:1.2"/>
+  <text x="380" y="382" class="t t-s">para ordenarlo: el 3 no puede aplicarse antes que el 2</text>
+</svg></div><figcaption><b>Los estados del pedido y un evento por dentro.</b> Arriba, la cadena de cuatro estados con su número de secuencia, y una rama punteada desde <code>pedido_creado</code> hacia <code>reserva_fallida</code> (secuencia 2: es lo que llega en lugar de <code>orden_en_curso</code> cuando no hay puerto), donde el pedido se detiene. Abajo, un evento de ejemplo en <b>JSON</b> (<i>JavaScript Object Notation</i>, un formato de texto para intercambiar datos entre programas) con sus cinco campos (<code>evento_id</code>, <code>pedido_id</code>, <code>op_id</code>, <code>tipo</code> y <code>secuencia</code>) y, a la derecha de cada uno, para qué sirve.</figcaption></figure><div class="prose"><p><i>Esta sección tiene código; si no programas, lee la tabla y las tres reglas de abajo, y salta al laboratorio.</i> El CRM del curso aplica tres reglas al recibir un evento (están en <code>crm/api.py</code>):</p><ol class="steps"><li><span><b>Idempotente:</b> si el <code>evento_id</code> ya llegó, no hace nada y responde <code>duplicado</code>. Una <b>operación idempotente</b> (<i>idempotent</i>) es la que da el mismo resultado si se repite; en una red donde los avisos se reintentan, es la única forma de que el mismo aviso no se cuente dos veces (más sobre idempotencia y sobre los <i>webhooks</i>, los avisos que un sistema manda por la web a otro cuando algo pasa, en el curso <a href="https://aaramirez.github.io/backend/" target="_blank" rel="noopener">«Backend y APIs»</a>).</span></li><li><span><b>Tolerante al desorden:</b> un evento con secuencia menor que la que ya se aplicó se guarda pero no retrocede el estado: si llegó el 3 antes que el 2, el pedido no vuelve a «orden en curso».</span></li><li><span><b>Cada hito aplicado deja una actividad</b> en la línea de tiempo del cliente («El pedido PC-… está en <code>servicio_activo</code>»), que es la que verá Lucía el jueves.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">aplicar = e.secuencia &gt; mayor      # un evento viejo que llega tarde se guarda, pero no retrocede el estado</span>
+<span class="ln">con.execute("UPDATE oportunidades SET estado_pedido = ? WHERE op_id = ?", (e.tipo, e.op_id))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sigue el pedido</h3></div><p class="hint">Gana la venta de un Hogar 500 + TV en Las Acacias y avanza paso a paso, con el botón o en automático. En cada paso mira qué sistema actúa, qué evento vuelve al CRM, cómo cambia la ficha del cliente (estado del pedido y línea de tiempo) y qué aviso llega al celular de la clienta.</p><style>
+[id="07-lab-1"] .c7a-sw{overflow-x:auto}
+[id="07-lab-1"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display);min-width:560px}
+[id="07-lab-1"] svg .tx{fill:var(--muted);font-size:11px}
+[id="07-lab-1"] svg .tn{fill:var(--ink);font-size:12px;font-weight:700}
+[id="07-lab-1"] svg .tm{fill:var(--ink);font:600 11px var(--f-mono)}
+[id="07-lab-1"] svg .cab{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+[id="07-lab-1"] svg .vida{stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 5}
+[id="07-lab-1"] svg .fl{stroke:var(--muted);stroke-width:1.6;fill:none}
+[id="07-lab-1"] svg .fl.ahora{stroke:var(--accent);stroke-width:2.6}
+[id="07-lab-1"] svg .fut{opacity:.32}
+[id="07-lab-1"] svg .fut .fl{stroke-dasharray:4 4}
+[id="07-lab-1"] svg .pta{fill:var(--muted)}
+[id="07-lab-1"] svg .pta.ahora{fill:var(--accent)}
+[id="07-lab-1"] svg .ins{fill:var(--card);stroke:var(--muted);stroke-width:1.2}
+[id="07-lab-1"] svg .ins.ahora{fill:var(--accent);stroke:var(--accent)}
+[id="07-lab-1"] svg .insn{fill:var(--ink);font:700 10px var(--f-display)}
+[id="07-lab-1"] svg .insn.ahora{fill:var(--card)}
+[id="07-lab-1"] .c7a-par{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+@media (max-width:640px){[id="07-lab-1"] .c7a-par{grid-template-columns:minmax(0,1fr)}}
+[id="07-lab-1"] .c7a-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:6px;align-content:start;min-width:0}
+[id="07-lab-1"] .c7a-caja h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="07-lab-1"] .c7a-cab{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px}
+[id="07-lab-1"] .c7a-cab b{font:700 1rem var(--f-display);color:var(--ink)}
+[id="07-lab-1"] .c7a-cab span{font:500 .8rem var(--f-mono);color:var(--muted)}
+[id="07-lab-1"] .c7a-fila{display:flex;justify-content:space-between;gap:10px;font:500 .85rem var(--f-display)}
+[id="07-lab-1"] .c7a-fila span:first-child{color:var(--muted)}
+[id="07-lab-1"] .c7a-fila span:last-child{font-family:var(--f-mono);font-size:.82rem;text-align:right}
+[id="07-lab-1"] .c7a-chip{display:inline-block;border-radius:999px;padding:1px 8px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+[id="07-lab-1"] .c7a-chip.ok{background:var(--good-soft);color:var(--good)}
+[id="07-lab-1"] .c7a-tl{list-style:none;margin:0;padding:0;display:grid;gap:4px;font:500 .82rem var(--f-display)}
+[id="07-lab-1"] .c7a-tl li{display:grid;grid-template-columns:auto 1fr;gap:8px;border-left:3px solid var(--accent);padding-left:8px}
+[id="07-lab-1"] .c7a-tl li.nuevo{background:var(--accent-soft)}
+[id="07-lab-1"] .c7a-tl time{font:600 .74rem var(--f-mono);color:var(--muted);white-space:nowrap}
+[id="07-lab-1"] .c7a-cel{background:var(--paper);border-radius:10px;padding:8px;display:grid;gap:6px;min-height:84px;align-content:start}
+[id="07-lab-1"] .c7a-bur{background:var(--good-soft);color:var(--ink);border-radius:10px 10px 10px 2px;padding:6px 9px;font:500 .84rem var(--f-display);max-width:96%}
+[id="07-lab-1"] .c7a-bur small{display:block;color:var(--muted);font:500 .7rem var(--f-mono)}
+[id="07-lab-1"] .c7a-vacio{color:var(--muted);font:italic .82rem var(--f-display)}
+</style>
+<div class="btns">
+  <button class="primary" id="c7a-paso" type="button">Paso siguiente</button>
+  <button id="c7a-auto" type="button" aria-pressed="false">Iniciar</button>
+  <button id="c7a-reset" type="button">Reiniciar</button>
+</div>
+<div class="c7a-sw"><svg id="c7a-svg" viewBox="0 0 640 480" role="img" aria-label="Secuencia de la venta de un Hogar 500 más TV entre el CRM, el ERP, el OSS, la fuerza de campo y WhatsApp, con doce pasos"></svg></div>
+<div class="c7a-par">
+  <div class="c7a-caja" id="c7a-ficha" aria-live="polite"></div>
+  <div class="c7a-caja"><h4>Celular de la clienta (WhatsApp)</h4><div class="c7a-cel" id="c7a-cel"></div></div>
+</div>
+<div class="readout texto" aria-live="polite" id="c7a-out"></div>
+<p class="hint">Leandro Pineda (<b>C-000935</b>) es el comprador de la oportunidad <b>OP-10927</b>, Hogar 500 + TV en la casa 94 de la manzana 6: US$57,00 al mes (US$45,00 del plan y US$12,00 de la televisión). Los días son relativos a la venta. Es la misma venta que gana el programa de la práctica de este capítulo; los números de pedido del simulador empiezan en <b>PC-70001</b>.</p></div></section>
+<section><h2>Avisar al cliente: confirmación, cita, técnico en camino y servicio activo</h2><div class="prose"><p>El cliente no tiene por qué preguntar. Cada hito importante dispara un aviso, y el CRM es quien sabe a quién avisar, por qué canal y con qué texto, porque es quien guarda el canal preferido y el permiso (el <a href="https://aaramirez.github.io/sistemas-crm/14-consentimiento-y-privacidad.html" target="_blank" rel="noopener">capítulo 14</a> trata el permiso). Los avisos típicos son cuatro:</p><div class="tbl"><table><thead><tr><th>Hito</th><th>Aviso</th><th>Categoría de WhatsApp</th></tr></thead><tbody><tr><td>El pedido se aceptó</td><td>«Recibimos tu pedido»</td><td>utilidad</td></tr><tr><td>Hay cita</td><td>«Tu instalación es el viernes de 9 a 12»</td><td>utilidad</td></tr><tr><td>La cuadrilla sale</td><td>«Jorge va en camino»</td><td>utilidad</td></tr><tr><td>El servicio funciona</td><td>«Tu servicio ya está activo»</td><td>utilidad</td></tr></tbody></table></div><p>Los tres canales de siempre tienen sus reglas, y las del servicio ya vendido son más livianas que las del marketing:</p><ul><li><b>WhatsApp:</b> un mensaje que la empresa inicia fuera de la ventana de 24 horas <b>tiene que ser una plantilla aprobada</b> (<i>message template</i>), y se clasifica en una categoría: marketing, utilidad (<i>utility</i>) o autenticación (<i>authentication</i>). Los avisos de un pedido son de <b>utilidad</b>. (Lo que la empresa escribe sin plantilla, mientras la persona conversa dentro de la ventana de 24 horas, es un mensaje de <b>servicio</b> y no es una categoría de plantilla; se explica en el <a href="https://aaramirez.github.io/sistemas-crm/12-los-canales.html" target="_blank" rel="noopener">capítulo 12</a>.) A la fecha de este curso, Meta cobra por mensaje entregado según su categoría y el país del destinatario, y no cobra los mensajes que escribe el cliente; las reglas y las tarifas cambian con el calendario de precios de Meta, así que se miran siempre en su <a href="https://developers.facebook.com/docs/whatsapp/pricing/" target="_blank" rel="noopener">página de precios</a>, consultada en diciembre de 2026, y en la guía de <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-message-templates" target="_blank" rel="noopener">plantillas</a>. El simulador del proyecto usa precios de ejemplo, no los de Meta.</li><li><b>SMS</b> (<i>Short Message Service</i>, mensajes de texto cortos): corto, y en la norma del país del ejemplo el aviso de un servicio ya contratado no pide el permiso de marketing, pero sin enlaces largos ni ofertas. Es una norma local: en otro país puede cambiar, y se confirma con la norma vigente y con el <a href="https://aaramirez.github.io/sistemas-crm/14-consentimiento-y-privacidad.html" target="_blank" rel="noopener">capítulo 14</a>.</li><li><b>Correo:</b> sirve para lo que lleva detalle (la cita con la dirección, el contrato).</li></ul><p>Un cuidado importante: <b>el aviso de servicio no es marketing.</b> Si en el mensaje de «tu servicio ya está activo» agregas «y llévate la televisión con 20 % de descuento», dejó de ser un aviso y pasó a ser una oferta, con otro permiso y otro costo. Las ofertas van en su propia campaña (<a href="https://aaramirez.github.io/sistemas-crm/13-campanas-y-recorridos.html" target="_blank" rel="noopener">capítulo 13</a>).</p></div></section>
+<section><h2>Orquestación desde el lado del CRM: esperar, reintentar y no avisar dos veces</h2><div class="prose"><p>Con las reglas de arriba, el CRM ya sobrevive a un aviso repetido y a uno desordenado. Pero el aviso al cliente hace falta cuidarlo más: un evento repetido que dispara un WhatsApp dos veces es un cliente molesto, y un evento adelantado que dispara el aviso de «servicio activo» antes que el de la cita le llega a la clienta al revés. La <b>orquestación</b> (<i>orchestration</i>) es la lógica que ordena esos pasos y decide qué hacer cuando algo no llega. Del lado del CRM son tres cosas:</p><ul><li><b>Esperar:</b> si llega el evento 3 pero falta el 2, se retiene hasta que llegue el que falta, en lugar de saltar el hito.</li><li><b>Reintentar:</b> si un mensaje falla (el WhatsApp no sale, el ERP no responde), se repite con esperas cada vez más largas y <b>con el mismo identificador</b>, para que reintentar no cree otro. Así también se rescata el aviso al ERP que se perdió en la primera sección.</li><li><b>No avisar dos veces:</b> cada aviso tiene una clave (la venta y el hito, por ejemplo <code>OP-10927</code> + <code>cita_instalacion</code>) y, antes de mandarlo, se mira si esa clave ya se usó.</li></ul></div><figure class="fig fig-flujo" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 590" style="min-width:760px" role="img" aria-label="Diagrama de flujo de lo que hace el consumidor de eventos con cada evento que llega del ERP. Primero pregunta si ya vio ese evento_id: si sí, lo descarta como duplicado. Si no, pregunta si su secuencia es la siguiente a la última aplicada: si es menor la descarta por vieja, si es mayor la retiene hasta que llegue la que falta, y si es la siguiente la entrega al CRM y suelta los retenidos que ahora sí siguen. Después pregunta si ese hito avisa al cliente y si el aviso ya se mandó: si no se mandó, envía la plantilla de WhatsApp, y si ya se mandó, no lo repite.">
+  <defs><marker id="g74-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g74-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g74-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g74-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+  <rect x="300" y="14" width="220" height="40" rx="10" class="c-fis"/>
+  <text x="410.0" y="38.0" text-anchor="middle" class="t t-b">llega un evento del ERP</text>
+  <line x1="410" y1="54" x2="410" y2="84" class="ln" style="stroke-width:2" marker-end="url(#g74-muted)"/>
+  <polygon points="410,84.0 535.0,128 410,172.0 285.0,128" class="c-tra"/>
+  <text x="410" y="125" text-anchor="middle" class="t t-s t-b">¿ya vi este</text>
+  <text x="410" y="139" text-anchor="middle" class="t t-s t-b">evento_id?</text>
+  <line x1="535" y1="128" x2="640" y2="128" class="ln" style="stroke-width:2" marker-end="url(#g74-warm)"/>
+  <text x="585" y="120" text-anchor="middle" class="t t-s t-b k-warm">sí</text>
+  <rect x="640" y="106" width="200" height="44" rx="10" class="caja"/>
+  <text x="740.0" y="124.0" text-anchor="middle" class="t t-b">descartar: duplicado</text>
+  <text x="740.0" y="140.0" text-anchor="middle" class="t t-s t-m">(mismo hecho, otra vez)</text>
+  <line x1="410" y1="172" x2="410" y2="204" class="ln" style="stroke-width:2" marker-end="url(#g74-muted)"/>
+  <text x="422" y="192" class="t t-s t-b">no</text>
+  <polygon points="410,204.0 550.0,250 410,296.0 270.0,250" class="c-tra"/>
+  <text x="410" y="247" text-anchor="middle" class="t t-s t-b">¿su secuencia es la</text>
+  <text x="410" y="261" text-anchor="middle" class="t t-s t-b">siguiente a la última?</text>
+  <line x1="550" y1="250" x2="640" y2="250" class="ln" style="stroke-width:2" marker-end="url(#g74-warm)"/>
+  <text x="594" y="242" text-anchor="middle" class="t t-s t-b k-warm">menor</text>
+  <rect x="640" y="228" width="200" height="44" rx="10" class="caja"/>
+  <text x="740.0" y="246.0" text-anchor="middle" class="t t-b">descartar: viejo</text>
+  <text x="740.0" y="262.0" text-anchor="middle" class="t t-s t-m">(ya pasamos de ahí)</text>
+  <path d="M270 250 L120 250 L120 322" class="ln" style="stroke-width:2;stroke:var(--warm)" marker-end="url(#g74-warm)"/>
+  <text x="196" y="242" text-anchor="middle" class="t t-s t-b k-warm">mayor</text>
+  <rect x="30" y="322" width="200" height="52" rx="10" class="c-fis"/>
+  <text x="130.0" y="344.0" text-anchor="middle" class="t t-b">retener el evento</text>
+  <text x="130.0" y="360.0" text-anchor="middle" class="t t-s">hasta que llegue el que falta</text>
+  <line x1="410" y1="296" x2="410" y2="342" class="ln" style="stroke-width:2" marker-end="url(#g74-muted)"/>
+  <text x="422" y="322" class="t t-s t-b">es la siguiente</text>
+  <rect x="265" y="342" width="290" height="52" rx="10" class="c-apl"/>
+  <text x="410.0" y="364.0" text-anchor="middle" class="t t-b">entregar al CRM</text>
+  <text x="410.0" y="380.0" text-anchor="middle" class="t t-s">y soltar los retenidos que ahora sí siguen</text>
+  <path d="M230 360 L263 366" class="ln ln-d" style="stroke-width:1.6;stroke:var(--c-fis);stroke-dasharray:4 4" marker-end="url(#g74-fis)"/>
+  <line x1="410" y1="394" x2="410" y2="426" class="ln" style="stroke-width:2" marker-end="url(#g74-muted)"/>
+  <polygon points="410,426.0 555.0,470 410,514.0 265.0,470" class="c-tra"/>
+  <text x="410" y="467" text-anchor="middle" class="t t-s t-b">¿este hito avisa al cliente</text>
+  <text x="410" y="481" text-anchor="middle" class="t t-s t-b">y no se avisó ya?</text>
+  <line x1="555" y1="470" x2="640" y2="470" class="ln" style="stroke-width:2" marker-end="url(#g74-apl)"/>
+  <text x="597" y="462" text-anchor="middle" class="t t-s t-b k-apl">sí</text>
+  <rect x="640" y="448" width="200" height="44" rx="10" class="c-tra"/>
+  <text x="740.0" y="466.0" text-anchor="middle" class="t t-b">mandar la plantilla</text>
+  <text x="740.0" y="482.0" text-anchor="middle" class="t t-s">de WhatsApp, una vez</text>
+  <line x1="410" y1="514" x2="410" y2="548" class="ln" style="stroke-width:2" marker-end="url(#g74-muted)"/>
+  <text x="422" y="536" class="t t-s t-b">no</text>
+  <rect x="320" y="548" width="180" height="30" rx="10" class="caja"/>
+  <text x="410.0" y="567.0" text-anchor="middle" class="t t-s t-b">fin: sin aviso</text>
+</svg></div><figcaption><b>Lo que hace el consumidor con cada evento.</b> Un diagrama de flujo con decisiones. Llega un evento del ERP. Primera decisión: ¿ya vi este <code>evento_id</code>? Si sí, se descarta como duplicado. Si no, segunda decisión: ¿su secuencia es la siguiente a la última aplicada? Si es menor, se descarta por vieja; si es mayor, se retiene hasta que llegue la que falta; si es la siguiente, se entrega al CRM y se sueltan los retenidos que ahora sí siguen. Tercera decisión: ¿este hito avisa al cliente y no se avisó ya? Si sí, se manda la plantilla de WhatsApp, una sola vez; si no, termina sin aviso.</figcaption></figure><div class="prose"><p><i>Esta sección tiene código; si no programas, lee el primer párrafo de la práctica y salta al laboratorio.</i> El núcleo de esa lógica cabe en una clase sin red, <code>Ordenador</code>, que decide qué hacer con cada evento. Está en <code>cap07/consumidor.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def recibir(self, evento: dict) -&gt; tuple[str, list[dict]]:</span>
+<span class="ln">    if evento["evento_id"] in self.vistos:</span>
+<span class="ln">        return "duplicado", []</span>
+<span class="ln">    self.vistos.add(evento["evento_id"])</span>
+<span class="ln">    op, seq = evento["op_id"], evento["secuencia"]</span>
+<span class="ln">    ultima = self.ultima.get(op, 0)</span>
+<span class="ln">    if seq &lt;= ultima:</span>
+<span class="ln">        return "viejo", []</span>
+<span class="ln">    if seq &gt; ultima + 1:                      # llegó adelantado: espera al que falta</span>
+<span class="ln">        self.retenidos.setdefault(op, {})[seq] = evento</span>
+<span class="ln">        return "retenido", []</span>
+<span class="ln">    listos = [evento]</span>
+<span class="ln">    self.ultima[op] = seq</span>
+<span class="ln">    ...                                       # suelta los retenidos que ahora sí siguen</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Alrededor de esa clase hay un pequeño servicio con FastAPI que se pone <b>entre el ERP y el CRM</b>: recibe los eventos con el mismo contrato que el CRM, los ordena, los entrega al CRM y manda el WhatsApp de cada hito, una sola vez. El CRM no cambia.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El consumidor de estados y los avisos por WhatsApp</h3></div><p>Vas a ganar tres ventas con el ERP sano, con el ERP repetido y desordenado, y con el ERP sin puerto libre, y a mirar qué hace el consumidor con cada evento y qué avisos le llegan al cliente. Necesitas el proyecto <code>crm-ejemplo</code> con su entorno virtual (el <a href="https://aaramirez.github.io/sistemas-crm/01-que-es-un-crm.html" target="_blank" rel="noopener">capítulo 1</a> y el <code>README.md</code> explican la instalación) y la base cargada con <code>python -m crm.cargar</code>. Abre <b>cinco terminales</b> en la carpeta <code>crm-ejemplo</code>, con el entorno virtual activado: cuatro para los servicios y una para el programa que los usa. Primero el CRM, el simulador de WhatsApp y el consumidor:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m crm.api</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m servicios.whatsapp</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap07.consumidor</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En la cuarta terminal levanta el ERP, apuntándolo al consumidor y no al CRM, que es lo que hace que los eventos pasen por él:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>$env:CRM_URL = "http://127.0.0.1:8104"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m servicios.erp</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>CRM_URL=http://127.0.0.1:8104 python -m servicios.erp</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En la quinta terminal, con los cuatro servicios arriba, corre el programa que gana la venta y cuenta lo que pasó. Cada corrida usa una oportunidad distinta de «Propuesta»; el programa espera a que el ERP termine de mandar sus eventos (unos segundos):</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap07.seguir_pedido</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap07.seguir_pedido --duplicar --desordenar --op OP-10930</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap07.seguir_pedido --fallar-reserva --op OP-10933</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira la primera corrida: cuatro eventos en orden, cuatro entregas al CRM y <b>solo dos</b> avisos de WhatsApp (la cita y el servicio activo), porque «pedido creado» y «instalación hecha» no avisan nada.</span></li><li><span>En la segunda, el ERP manda cada evento dos veces y en el orden 1, 3, 2, 4. Busca las líneas <code>duplicado</code> y la línea <code>retenido</code> del evento 3: el consumidor lo guardó hasta que llegó el 2 y lo entregó justo después.</span></li><li><span>En la tercera no hay puerto libre: el pedido termina en <code>reserva_fallida</code> y <b>el cliente no recibe ningún aviso</b>. Lo que falta, cómo se vuelve visible, es la sección siguiente.</span></li></ol><p><b>Qué observar:</b> en la segunda corrida el CRM terminó en <code>servicio_activo</code> con exactamente dos WhatsApp, a pesar de ocho eventos, la mitad repetidos y uno adelantado. El orden de entrega fue 1, 2, 3, 4. Si apuntas el ERP directo al CRM (sin el consumidor) y repites <code>--desordenar</code>, el CRM guarda el evento 2 pero no lo aplica, porque ya aplicó el 3 (lo comprueba <code>tests/test_api.py</code>): el estado no se rompe, pero se pierde el hito intermedio y con él el aviso de la cita. Eso es lo que agrega la orquestación. Todo es en memoria: si reinicias el consumidor, olvida lo que vio; en producción esa memoria vive en una base de datos. Detén los servicios con Ctrl+C cuando termines.</p></div></section>
+<section><h2>Errores y órdenes atascadas: el tablero de pedidos detenidos</h2><div class="prose"><p>Un pedido que falla casi nunca hace ruido. La reserva del puerto no se pudo hacer, la cita se canceló, el decodificador no está en bodega: el sistema que falla guarda el error en su propio registro, y el CRM solo ve que <b>no pasa nada</b>. La clienta espera una visita que nadie agendó, y el vendedor sigue viendo «Ganada».</p><p>La defensa se llama <b>pedido detenido</b> (<i>stuck order</i>): el que lleva más tiempo sin cambiar de estado del que le corresponde, o el que terminó en un estado de falla (<code>reserva_fallida</code>). El CRM lo detecta mirando <b>la edad del último evento</b>, y lo muestra en un tablero para que alguien lo rescate:</p><div class="tbl"><table><thead><tr><th>Causa</th><th>Quién la rescata</th><th>Qué hace</th></tr></thead><tbody><tr><td>No hay puerto libre en la caja</td><td>Planificación de red (OSS)</td><td>busca otra caja o programa la ampliación</td></tr><tr><td>La cita se canceló</td><td>Despacho (fuerza de campo)</td><td>reagenda con el cliente</td></tr><tr><td>El equipo no está en bodega</td><td>Logística (ERP)</td><td>repone o cambia el modelo</td></tr><tr><td>El pedido nunca llegó al ERP</td><td>Sistemas (integración)</td><td>reenvía el aviso (el ERP estaba caído cuando se ganó la venta)</td></tr><tr><td>El cliente no contesta</td><td>Ventas (el vendedor)</td><td>lo llama por otro canal</td></tr></tbody></table></div><p>Un umbral demasiado corto llena el tablero de pedidos sanos (una instalación en dos días no está atascada); uno demasiado largo deja a un cliente esperando una semana. El umbral correcto depende del hito: horas para «pedido creado» sin orden, días para «orden en curso» sin visita.</p></div><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El pedido atascado</h3></div><p class="hint">Elige qué falla (la reserva del puerto, la cita o el equipo en bodega) y si el CRM orquesta o solo escucha. Mira dónde se detiene el pedido, qué ve el vendedor, qué recibe el cliente y, moviendo el tiempo sin cambios y el umbral, cuándo aparece en el tablero de detenidos y a quién le toca rescatarlo.</p><style>
+[id="07-lab-2"] .c7b-pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:640px){[id="07-lab-2"] .c7b-pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+[id="07-lab-2"] .c7b-et{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);display:grid;gap:2px;min-width:0}
+[id="07-lab-2"] .c7b-et b{font:700 .86rem var(--f-display);color:var(--ink)}
+[id="07-lab-2"] .c7b-et code{font:600 .74rem var(--f-mono);color:var(--muted);overflow-wrap:anywhere}
+[id="07-lab-2"] .c7b-et small{font:500 .76rem var(--f-display);color:var(--muted)}
+[id="07-lab-2"] .c7b-et.hecho{background:var(--good-soft);border-color:var(--good)}
+[id="07-lab-2"] .c7b-et.hecho small{color:var(--good)}
+[id="07-lab-2"] .c7b-et.falla{background:var(--warm-soft);border-color:var(--warm);border-style:dashed}
+[id="07-lab-2"] .c7b-et.falla small{color:var(--warm);font-weight:700}
+[id="07-lab-2"] .c7b-par{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){[id="07-lab-2"] .c7b-par{grid-template-columns:minmax(0,1fr)}}
+[id="07-lab-2"] .c7b-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:6px;align-content:start;min-width:0}
+[id="07-lab-2"] .c7b-caja h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="07-lab-2"] .c7b-fila{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font:500 .84rem var(--f-display)}
+[id="07-lab-2"] .c7b-fila span:first-child{color:var(--muted)}
+[id="07-lab-2"] .c7b-fila span:last-child{font-family:var(--f-mono);font-size:.8rem;text-align:right;overflow-wrap:anywhere}
+[id="07-lab-2"] .c7b-ban{border-radius:8px;padding:6px 9px;font:600 .82rem var(--f-display)}
+[id="07-lab-2"] .c7b-ban.mal{background:var(--warm-soft);color:var(--warm)}
+[id="07-lab-2"] .c7b-ban.bien{background:var(--good-soft);color:var(--good)}
+[id="07-lab-2"] .c7b-ban.neutro{background:var(--paper);color:var(--muted)}
+[id="07-lab-2"] .c7b-bur{background:var(--good-soft);border-radius:10px 10px 10px 2px;padding:6px 9px;font:500 .82rem var(--f-display)}
+[id="07-lab-2"] .c7b-bur small{display:block;color:var(--muted);font:500 .7rem var(--f-mono)}
+[id="07-lab-2"] .c7b-vacio{color:var(--muted);font:italic .82rem var(--f-display)}
+[id="07-lab-2"] .c7b-bar{height:12px;border-radius:6px;background:var(--grid);position:relative;overflow:hidden}
+[id="07-lab-2"] .c7b-bar i{display:block;height:100%;background:var(--accent)}
+[id="07-lab-2"] .c7b-bar i.pasa{background:var(--warm)}
+</style>
+<div class="opciones">
+  <label>Qué falla<select id="c7b-f" aria-label="Qué falla en el pedido"><option value="r">No hay puerto libre en la caja (reserva fallida)</option><option value="c">La clienta cancela la cita</option><option value="e">El decodificador no está en bodega</option></select></label>
+  <label>El CRM<select id="c7b-o" aria-label="Qué hace el CRM"><option value="s">Solo guarda el estado</option><option value="o">Orquesta: tablero, alerta y aviso</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Horas sin cambios <output id="c7b-hv">30 h</output><input type="range" id="c7b-h" min="0" max="72" step="1" value="30" aria-label="Horas desde el último evento del pedido"></label>
+  <label class="ctl">Umbral del tablero <output id="c7b-uv">24 h</output><input type="range" id="c7b-u" min="4" max="72" step="2" value="24" aria-label="Horas sin cambios a partir de las cuales el pedido entra al tablero"></label>
+</div>
+<div class="c7b-pipe" id="c7b-pipe"></div>
+<div class="c7b-par">
+  <div class="c7b-caja" aria-live="polite"><h4>Lo que ve el vendedor</h4><div id="c7b-vend"></div></div>
+  <div class="c7b-caja" aria-live="polite"><h4>Lo que recibe la clienta</h4><div id="c7b-cli"></div></div>
+  <div class="c7b-caja" aria-live="polite"><h4>Tablero de pedidos detenidos</h4><div id="c7b-tab"></div></div>
+</div>
+<div class="readout texto" aria-live="polite" id="c7b-out"></div>
+<p class="hint">El pedido es el de la oportunidad OP-10927 (Hogar 500 + TV, Leandro Pineda). «Horas sin cambios» es el tiempo desde el último evento que el CRM recibió. Cuando falla la reserva, el ERP sí publica un evento (<code>reserva_fallida</code>); en los otros dos casos el fallo es silencioso: no llega ningún evento. El aviso de demora es una plantilla de utilidad que Fibra Ejemplo tendría que registrar; no existe en el simulador del proyecto.</p></div><div class="caso"><b>Un caso real</b><p>Un operador de <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta el hogar) de la región tenía un reclamo recurrente: clientes que llamaban a la semana de contratar para preguntar por su instalación, sin que el vendedor ni el agente supieran decirles nada. Al abrir un tablero con los pedidos sin cambios de estado, descubrió que casi todos se detenían en el mismo paso, el de la reserva de la caja, y que el aviso del error llegaba solo a un buzón de correo que nadie leía. No cambió ningún sistema: puso una alerta con dueño y un aviso al cliente cuando el pedido quedaba parado. Los clientes dejaron de llamar para preguntar y empezaron a recibir una disculpa con una nueva fecha antes de que lo notaran.</p></div></section>
+<section><h2>Cancelaciones y cambios a mitad de camino, y qué ve el vendedor</h2><div class="prose"><p>Antes de la instalación el cliente puede cambiar de idea: cancelar, cambiar de plan, pedir otra fecha. Cuánto se puede deshacer depende de cuánto avanzó el pedido, y por eso cada momento tiene su consecuencia:</p></div><figure class="fig fig-esquema" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:760px" role="img" aria-label="Cuatro momentos en que un cliente puede cancelar o cambiar el pedido y lo que ocurre en cada uno. Con el pedido recién creado no hay nada que deshacer fuera del ERP. Con la orden en curso y el puerto reservado, el OSS libera el puerto y cancela la cita. Con la visita en camino, la cuadrilla no sale y la visita se cancela o se reagenda. Con la instalación hecha ya no se cancela: se retira el equipo con una orden de retiro. Para cada momento, una fila dice quién lo ejecuta, qué anota el CRM en la línea de tiempo y qué se le dice al cliente. Una franja final recuerda que la venta sigue contada como ganada y la cancelación se anota aparte.">
+  <defs></defs>
+  <text x="28" y="26" class="t t-xs t-b t-m">CANCELAR O CAMBIAR A MITAD DE CAMINO: CUÁNTO SE DESHACE EN CADA MOMENTO</text>
+  <rect x="150" y="44" width="190" height="54" rx="10" class="c-fis"/>
+  <text x="245.0" y="67.0" text-anchor="middle" class="t t-b">Pedido creado</text>
+  <text x="245.0" y="83.0" text-anchor="middle" class="t t-s">(solo existe en el ERP)</text>
+  <rect x="352" y="44" width="190" height="54" rx="10" class="c-red"/>
+  <text x="447.0" y="67.0" text-anchor="middle" class="t t-b">Puerto reservado</text>
+  <text x="447.0" y="83.0" text-anchor="middle" class="t t-s">(cita fijada)</text>
+  <rect x="554" y="44" width="190" height="54" rx="10" class="c-enl"/>
+  <text x="649.0" y="67.0" text-anchor="middle" class="t t-b">Visita en camino</text>
+  <text x="649.0" y="83.0" text-anchor="middle" class="t t-s">(la cuadrilla ya salió)</text>
+  <rect x="756" y="44" width="190" height="54" rx="10" class="c-apl"/>
+  <text x="851.0" y="67.0" text-anchor="middle" class="t t-b">Instalación hecha</text>
+  <text x="851.0" y="83.0" text-anchor="middle" class="t t-s">(el equipo está en casa)</text>
+  <text x="20" y="150" class="t t-s t-b t-m">qué se deshace</text>
+  <rect x="150" y="112" width="190" height="76" rx="8" class="caja"/>
+  <text x="245.0" y="144" text-anchor="middle" class="t t-s">se anula el pedido</text>
+  <text x="245.0" y="162" text-anchor="middle" class="t t-s t-m">nada más</text>
+  <rect x="352" y="112" width="190" height="76" rx="8" class="caja"/>
+  <text x="447.0" y="144" text-anchor="middle" class="t t-s">se libera el puerto</text>
+  <text x="447.0" y="162" text-anchor="middle" class="t t-s t-m">y se cancela la cita</text>
+  <rect x="554" y="112" width="190" height="76" rx="8" class="caja"/>
+  <text x="649.0" y="144" text-anchor="middle" class="t t-s">se reagenda o se cancela</text>
+  <text x="649.0" y="162" text-anchor="middle" class="t t-s t-m">la visita (viaje perdido)</text>
+  <rect x="756" y="112" width="190" height="76" rx="8" class="caja"/>
+  <text x="851.0" y="144" text-anchor="middle" class="t t-s">no se cancela:</text>
+  <text x="851.0" y="162" text-anchor="middle" class="t t-s t-m">se retira el equipo</text>
+  <text x="20" y="238" class="t t-s t-b t-m">quién lo ejecuta</text>
+  <rect x="150" y="200" width="190" height="76" rx="8" class="caja"/>
+  <text x="245.0" y="232" text-anchor="middle" class="t t-s">el ERP</text>
+  <text x="245.0" y="250" text-anchor="middle" class="t t-s t-m"></text>
+  <rect x="352" y="200" width="190" height="76" rx="8" class="caja"/>
+  <text x="447.0" y="232" text-anchor="middle" class="t t-s">el OSS, con el ERP</text>
+  <text x="447.0" y="250" text-anchor="middle" class="t t-s t-m"></text>
+  <rect x="554" y="200" width="190" height="76" rx="8" class="caja"/>
+  <text x="649.0" y="232" text-anchor="middle" class="t t-s">la fuerza de campo</text>
+  <text x="649.0" y="250" text-anchor="middle" class="t t-s t-m">(despacho)</text>
+  <rect x="756" y="200" width="190" height="76" rx="8" class="caja"/>
+  <text x="851.0" y="232" text-anchor="middle" class="t t-s">una orden de retiro</text>
+  <text x="851.0" y="250" text-anchor="middle" class="t t-s t-m">(campo)</text>
+  <text x="20" y="326" class="t t-s t-b t-m">qué anota el CRM</text>
+  <rect x="150" y="288" width="190" height="76" rx="8" class="caja"/>
+  <text x="245.0" y="320" text-anchor="middle" class="t t-s">cancelación</text>
+  <text x="245.0" y="338" text-anchor="middle" class="t t-s t-m">en la línea de tiempo</text>
+  <rect x="352" y="288" width="190" height="76" rx="8" class="caja"/>
+  <text x="447.0" y="320" text-anchor="middle" class="t t-s">cancelación</text>
+  <text x="447.0" y="338" text-anchor="middle" class="t t-s t-m">y puerto liberado</text>
+  <rect x="554" y="288" width="190" height="76" rx="8" class="caja"/>
+  <text x="649.0" y="320" text-anchor="middle" class="t t-s">cancelación + visita</text>
+  <text x="649.0" y="338" text-anchor="middle" class="t t-s t-m">perdida</text>
+  <rect x="756" y="288" width="190" height="76" rx="8" class="caja"/>
+  <text x="851.0" y="320" text-anchor="middle" class="t t-s">retiro agendado</text>
+  <text x="851.0" y="338" text-anchor="middle" class="t t-s t-m">y caso comercial</text>
+  <rect x="28" y="380" width="904" height="38" rx="10" class="c-apl"/>
+  <text x="480" y="404" text-anchor="middle" class="t t-s t-b">La venta sigue contada como ganada; la cancelación se anota aparte, y el embudo no se corrige a escondidas</text>
+</svg></div><figcaption><b>Cancelar o cambiar a mitad de camino.</b> Cuatro columnas, una por momento: pedido creado, puerto reservado, visita en camino e instalación hecha. Tres filas dicen, para cada momento, qué se deshace, quién lo ejecuta y qué anota el CRM. Con el pedido recién creado solo se anula en el ERP. Con el puerto reservado, el OSS libera el puerto y cancela la cita. Con la visita en camino, el despacho cancela o reagenda la visita, y se pierde el viaje. Con la instalación hecha ya no se cancela: se retira el equipo con una orden de retiro. Una franja final recuerda que la venta sigue contada como ganada.</figcaption></figure><div class="prose"><p>Tres reglas ordenan esas decisiones:</p><ul><li><b>El dueño del pedido cambia el pedido.</b> Si la clienta pasa de 500 a 200 Mbps antes de la visita, el cambio de precio y de producto se hace en el ERP, que es el dueño del precio; el CRM recibe el hecho y actualiza el monto de la oportunidad. Cambiarlo solo en el CRM crea dos verdades.</li><li><b>Lo ganado no se borra.</b> Como se vio en la primera sección, la oportunidad queda en «Ganada» y la cancelación entra como un hecho en la línea de tiempo (con su motivo) y, si el cliente se queja, como un caso. Así la tasa de cierre no se infla ni se esconde.</li><li><b>El vendedor ve el hecho, no la red.</b> El vendedor necesita saber «el pedido de Carmen está en orden en curso, cita el viernes de 9 a 12» y no «el puerto 6 de la caja de acceso de la manzana (la <b>NAP</b>, <i>Network Access Point</i>, <code>NAP-ACA-14</code>) está reservado»: el CRM le muestra el hito y la cita, y los detalles de red se quedan en el OSS.</li></ul></div><div class="ml"><b>En la práctica</b><p>Los CRM del mercado resuelven el seguimiento con el mismo patrón: un campo de estado en el pedido o el trato y un disparador que reacciona cuando cambia. En Odoo, el pedido tiene estados y el chatter registra cada cambio; en Salesforce, HubSpot o Dynamics 365 se usan flujos automáticos que mandan un mensaje cuando un campo cambia. Plataformas de integración como Zapier, Make o n8n hacen de intermediarias cuando el ERP no publica eventos. <b>En otra empresa:</b> un fabricante de muebles sigue el pedido de la fábrica a la entrega, y una aseguradora, la póliza desde la emisión hasta la inspección; el CRM guarda el estado y avisa al cliente, como aquí.</p></div><div class="prose"><p>Lo que te llevas: <b>el CRM no ejecuta la entrega, pero sabe en qué paso está cada pedido y se lo cuenta al cliente antes de que pregunte.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué una oportunidad ganada no se reabre cuando el cliente cancela?</summary><p>Porque la venta se ganó y eso es un hecho para el embudo y la tasa de cierre; reabrirla las alteraría sin dejar rastro. La cancelación se anota aparte, en la línea de tiempo, con su motivo.</p></details><details><summary>¿Para qué sirve el <code>evento_id</code> y para qué la <code>secuencia</code>?</summary><p>El <code>evento_id</code> reconoce un aviso repetido y evita aplicarlo dos veces (idempotencia); la <code>secuencia</code> ordena los avisos para que uno viejo que llega tarde no retroceda el estado.</p></details><details><summary>Llegan los eventos 1, 3 y 2 en ese orden. ¿Qué hace el consumidor con el 3 y por qué no manda el aviso de «servicio activo» antes que el de la cita?</summary><p>Retiene el 3 porque falta el 2 y lo entrega justo después de que llega el 2; así los hitos y sus avisos salen en el orden correcto.</p></details><details><summary>¿Por qué el aviso de «tu servicio ya está activo» no puede llevar una oferta de televisión?</summary><p>Porque es un aviso de un servicio contratado (categoría de utilidad) y una oferta es marketing: tiene otra categoría, otro costo y otro permiso.</p></details><details><summary>¿Cómo se detecta un pedido atascado si el sistema que falla no avisa?</summary><p>Mirando la edad del último evento del pedido: el que lleva más tiempo sin cambiar del que le corresponde a su hito, o el que terminó en <code>reserva_fallida</code>, entra al tablero de detenidos con su causa y a quién le toca.</p></details><details><summary>¿Quién cambia el plan de un pedido que aún no se instaló: el CRM o el ERP?</summary><p>El ERP, que es el dueño del precio y del producto; el CRM recibe el hecho y actualiza el monto de la oportunidad.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué una cola de mensajes casi nunca garantiza entregar «exactamente una vez» (<i>exactly-once</i>) y se conforma con «al menos una vez»?<small>Pista: busca «exactly-once delivery is impossible».</small></li><li>¿Qué es el patrón <i>transactional outbox</i> y qué problema evita al publicar un evento y guardar un dato a la vez?<small>Pista: busca «outbox pattern microservices».</small></li><li>¿Qué es una cola de mensajes muertos (<i>dead-letter queue</i>) y qué se hace con lo que cae ahí?<small>Pista: busca «dead letter queue».</small></li><li>¿Qué es el patrón <i>saga</i> y cómo deshace una operación larga que falló a la mitad?<small>Pista: busca «saga pattern compensating transaction».</small></li><li>¿Qué es el <i>jitter</i> que se agrega a las esperas de un reintento y qué problema evita cuando muchos clientes fallan a la vez?<small>Pista: busca «thundering herd exponential backoff jitter».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/13-de-prospecto-a-cobro.html" target="_blank" rel="noopener">«De prospecto a cobro», curso Arquitectura de los sistemas de un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/oss/06-orden-de-servicio.html" target="_blank" rel="noopener">«La orden de servicio», curso OSS <small>lectura</small></a><a class="vid" href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html" target="_blank" rel="noopener">Receptor idempotente, patrón de integración (inglés: Idempotent Receiver) <small>referencia</small></a><a class="vid" href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html" target="_blank" rel="noopener">Reordenador, patrón de integración (inglés: Resequencer) <small>referencia</small></a><a class="vid" href="https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-message-templates" target="_blank" rel="noopener">Plantillas de mensajes de la WhatsApp Business Cloud API (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="07-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const X={CRM:70,ERP:195,OSS:320,Campo:445,WA:570};
+  const NOM={CRM:['CRM','dueño del cliente'],ERP:['ERP','pedido y bodega'],OSS:['OSS','orden y red'],Campo:['Campo','la cuadrilla'],WA:['WhatsApp','la clienta']};
+  const P=[
+    {a:'CRM',b:'ERP',l:'venta ganada',t:'Día 0 · 20:05',est:null,etapa:'Ganada',tl:'La oportunidad pasa de «Propuesta» a «Ganada»',txt:'El vendedor marca la venta como ganada. El CRM entrega la oportunidad al ERP en segundo plano y no espera su respuesta: su trabajo de venta termina aquí.'},
+    {a:'ERP',b:'CRM',l:'pedido_creado (1)',t:'Día 0 · 20:05',est:'pedido_creado',tl:'El pedido PC-70001 está en «pedido_creado»',txt:'El ERP crea el pedido PC-70001, aparta el decodificador de la bodega y le avisa al CRM con el evento 1. En la ficha ya hay un estado del pedido.'},
+    {a:'ERP',b:'OSS',l:'pide la orden',t:'Día 0 · 20:06',est:null,tl:null,txt:'El ERP le pide al OSS la orden de servicio. El CRM no participa y no se entera de este paso: solo se enterará cuando el ERP publique el siguiente hito.'},
+    {a:'OSS',b:'ERP',l:'puerto y cita',t:'Día 1 · 10:30',est:null,tl:null,txt:'El OSS reserva el puerto libre de la caja de la manzana 6 y fija la cita de instalación. Todavía nadie le ha contado nada al CRM.'},
+    {a:'ERP',b:'CRM',l:'orden_en_curso (2)',t:'Día 1 · 10:31',est:'orden_en_curso',tl:'El pedido PC-70001 está en «orden_en_curso»',txt:'El ERP publica el evento 2. El CRM guarda el hito y su línea de tiempo suma una actividad: ahora cualquier agente puede decir «tu instalación está agendada».'},
+    {a:'CRM',b:'WA',l:'aviso: tu cita',t:'Día 1 · 10:32',est:null,tl:'WhatsApp: aviso de la cita enviado',wa:['Hola Leandro, tu instalación es el sábado de 9 a 12. Te avisamos cuando el técnico salga.','Día 1 · 10:32 · plantilla de utilidad'],txt:'El CRM manda la plantilla «cita_instalacion» al celular de la clienta. Es un mensaje de utilidad: no necesita que ella haya escrito antes.'},
+    {a:'OSS',b:'Campo',l:'visita',t:'Día 2 · 9:00',est:null,tl:null,txt:'El día de la cita, el OSS manda la visita a la cuadrilla. Es trabajo de la fuerza de campo; el CRM sigue esperando el siguiente hito.'},
+    {a:'Campo',b:'OSS',l:'instalación hecha',t:'Día 2 · 10:50',est:null,tl:null,txt:'La cuadrilla instala la ONT y el decodificador y cierra la orden en la app. El OSS recibe el cierre.'},
+    {a:'OSS',b:'ERP',l:'servicio activo',t:'Día 2 · 11:05',est:null,tl:null,txt:'El OSS activa el servicio en la red y se lo cuenta al ERP, que es quien publica los hitos del pedido.'},
+    {a:'ERP',b:'CRM',l:'instalacion_hecha (3)',t:'Día 2 · 11:05',est:'instalacion_hecha',tl:'El pedido PC-70001 está en «instalacion_hecha»',txt:'El ERP publica el evento 3. El CRM lo guarda; este hito no avisa nada al cliente porque falta un instante para el servicio activo.'},
+    {a:'ERP',b:'CRM',l:'servicio_activo (4)',t:'Día 2 · 11:05',est:'servicio_activo',tl:'El pedido PC-70001 está en «servicio_activo»',activo:true,txt:'El ERP publica el evento 4. El cliente pasa a «Activo» en la ficha: la venta terminó de entregarse.'},
+    {a:'CRM',b:'WA',l:'aviso: activo',t:'Día 2 · 11:05',est:null,tl:'WhatsApp: aviso de servicio activo enviado',wa:['Hola Leandro, tu servicio ya está activo. Bienvenido a Fibra Ejemplo.','Día 2 · 11:05 · plantilla de utilidad'],txt:'El CRM manda la plantilla «servicio_activo». La clienta se enteró sin llamar a nadie.'}
+  ];
+  let k=0,timer=null;
+  function el(n,at,tx){const e=document.createElementNS(NS,n);for(const a in at)e.setAttribute(a,at[a]);if(tx!=null)e.textContent=tx;return e;}
+  function dibujar(){
+    const s=q('#c7a-svg');s.textContent='';
+    const keys=Object.keys(X),alto=70+P.length*32+14;
+    s.setAttribute('viewBox','0 0 640 '+alto);
+    keys.forEach(c=>{
+      s.appendChild(el('rect',{x:X[c]-52,y:6,width:104,height:36,rx:8,class:'cab'}));
+      s.appendChild(el('text',{x:X[c],y:22,'text-anchor':'middle',class:'tn'},NOM[c][0]));
+      s.appendChild(el('text',{x:X[c],y:36,'text-anchor':'middle',class:'tx'},NOM[c][1]));
+      s.appendChild(el('line',{x1:X[c],y1:42,x2:X[c],y2:alto-4,class:'vida'}));
+    });
+    P.forEach((p,i)=>{
+      const fut=i>=k,ahora=i===k-1,y=70+i*32,d=X[p.b]>X[p.a]?1:-1,x1=X[p.a]+4*d,x2=X[p.b]-4*d;
+      if(fut){const g=el('g',{class:'fut'});g.appendChild(el('line',{x1:x1,y1:y,x2:x2,y2:y,class:'fl'}));g.appendChild(el('text',{x:(x1+x2)/2,y:y-6,'text-anchor':'middle',class:'tm'},p.l));s.appendChild(g);return;}
+      s.appendChild(el('line',{x1:x1,y1:y,x2:x2-6*d,y2:y,class:'fl'+(ahora?' ahora':'')}));
+      s.appendChild(el('path',{d:'M'+x2+' '+y+' l'+(-8*d)+' -4 l0 8z',class:'pta'+(ahora?' ahora':'')}));
+      s.appendChild(el('text',{x:(x1+x2)/2,y:y-6,'text-anchor':'middle',class:'tm'},p.l));
+      s.appendChild(el('circle',{cx:Math.min(x1,x2)+10,cy:y+10,r:8,class:'ins'+(ahora?' ahora':'')}));
+      s.appendChild(el('text',{x:Math.min(x1,x2)+10,y:y+13.5,'text-anchor':'middle',class:'insn'+(ahora?' ahora':'')},String(i+1)));
+    });
+  }
+  function ficha(){
+    let etapa='Propuesta',est='—',activo=false;
+    const tl=[];
+    for(let i=0;i<k;i++){const p=P[i];if(p.etapa)etapa=p.etapa;if(p.est)est=p.est;if(p.activo)activo=true;if(p.tl)tl.push({t:p.t,x:p.tl,nuevo:i===k-1});}
+    q('#c7a-ficha').innerHTML='<div class="c7a-cab"><b>Leandro Pineda</b><span>OP-10927 · C-000935</span></div>'+
+      '<div class="c7a-fila"><span>Producto</span><span>Hogar 500 + TV · US$57,00</span></div>'+
+      '<div class="c7a-fila"><span>Etapa de la oportunidad</span><span><span class="c7a-chip'+(etapa==='Ganada'?' ok':'')+'">'+etapa+'</span></span></div>'+
+      '<div class="c7a-fila"><span>Estado del pedido</span><span>'+est+'</span></div>'+
+      '<div class="c7a-fila"><span>Cliente</span><span>'+(activo?'<span class="c7a-chip ok">Activo</span>':'todavía no')+'</span></div>'+
+      '<h4>Línea de tiempo</h4>'+(tl.length?'<ul class="c7a-tl">'+tl.slice().reverse().map(e=>'<li class="'+(e.nuevo?'nuevo':'')+'"><time>'+e.t+'</time><span>'+e.x+'</span></li>').join('')+'</ul>':'<div class="c7a-vacio">Sin actividades todavía.</div>');
+  }
+  function celular(){
+    const w=P.slice(0,k).filter(p=>p.wa);
+    q('#c7a-cel').innerHTML=w.length?w.map(p=>'<div class="c7a-bur">'+p.wa[0]+'<small>'+p.wa[1]+'</small></div>').join(''):'<div class="c7a-vacio">Sin mensajes todavía.</div>';
+  }
+  function leer(){
+    const o=q('#c7a-out');
+    if(!k){o.innerHTML='<span><b>Propuesta aceptada, todavía sin ganar.</b> Pulsa «Paso siguiente»: son doce pasos, de la venta ganada al aviso de servicio activo.</span>';return;}
+    const p=P[k-1];
+    o.innerHTML='<span><b>Paso '+k+' de '+P.length+' · '+p.t+'.</b> '+p.txt+(k===P.length?' Fin: cuatro hitos, doce pasos y dos avisos, sin que el CRM ejecute nada.':'')+'</span>';
+  }
+  function pintar(){dibujar();ficha();celular();leer();q('#c7a-paso').disabled=k>=P.length;}
+  function parar(){if(timer){clearInterval(timer);timer=null;}const b=q('#c7a-auto');b.textContent='Iniciar';b.setAttribute('aria-pressed','false');}
+  q('#c7a-paso').addEventListener('click',()=>{if(k<P.length){k++;pintar();}if(k>=P.length)parar();});
+  q('#c7a-auto').addEventListener('click',()=>{
+    if(timer){parar();return;}
+    if(k>=P.length)k=0;
+    const b=q('#c7a-auto');b.textContent='Pausa';b.setAttribute('aria-pressed','true');
+    k++;pintar();
+    timer=setInterval(()=>{if(k<P.length){k++;pintar();}if(k>=P.length)parar();},1500);
+  });
+  q('#c7a-reset').addEventListener('click',()=>{parar();k=0;pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="07-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const F={
+    r:{nom:'No hay puerto libre en la caja',estado:'reserva_fallida',hecho:1,falla:1,ruidoso:true,quien:'Planificación de red (OSS)',que:'busca otra caja o programa la ampliación',
+       antes:null,txt:'El ERP publica el evento 2, <code>reserva_fallida</code>: el pedido se detiene y el CRM lo sabe de inmediato.',
+       cli:'Hola Leandro, estamos coordinando tu instalación y necesitamos unos días más. Te escribimos con una nueva fecha.'},
+    c:{nom:'La cita se cancela',estado:'orden_en_curso',hecho:2,falla:2,ruidoso:false,quien:'Despacho (fuerza de campo)',que:'reagenda la visita con la clienta',
+       antes:'Hola Leandro, tu instalación es el sábado de 9 a 12. Te avisamos cuando el técnico salga.',txt:'No llega ningún evento nuevo: el estado queda en <code>orden_en_curso</code> con una cita que ya no existe.',
+       cli:'Hola Leandro, tu cita del sábado se canceló. Elige una nueva fecha respondiendo a este mensaje.'},
+    e:{nom:'Sin decodificador en bodega',estado:'pedido_creado',hecho:1,falla:1,ruidoso:false,quien:'Logística (ERP)',que:'repone el equipo o cambia el modelo',
+       antes:null,txt:'El ERP no puede apartar el equipo y no publica nada: el estado queda en <code>pedido_creado</code>.',
+       cli:'Hola Leandro, estamos preparando tu equipo y la instalación tardará un poco más. Te escribimos con la fecha.'}
+  };
+  const ETAPAS=[['Pedido creado','pedido_creado'],['Orden en curso','orden_en_curso'],['Instalación hecha','instalacion_hecha'],['Servicio activo','servicio_activo']];
+  function calc(){
+    const f=F[q('#c7b-f').value],org=q('#c7b-o').value==='o',h=+q('#c7b-h').value,u=+q('#c7b-u').value;
+    q('#c7b-hv').textContent=h+' h';q('#c7b-uv').textContent=u+' h';
+    // etapas
+    q('#c7b-pipe').innerHTML=ETAPAS.map((e,i)=>{
+      const hecho=i<f.hecho,falla=i===f.falla;
+      let nota=hecho?'hecho':falla?(f.ruidoso?'falla: reserva_fallida':'falla (sin aviso)'):'no llega';
+      return '<div class="c7b-et '+(hecho?'hecho':falla?'falla':'')+'"><b>'+e[0]+'</b><code>'+e[1]+'</code><small>'+nota+'</small></div>';
+    }).join('');
+    const enTablero=org&&(f.ruidoso||h>=u);
+    const horas=f.ruidoso&&org?0:h;
+    // vendedor
+    let v='<div class="c7b-fila"><span>Etapa</span><span>Ganada</span></div><div class="c7b-fila"><span>Estado del pedido</span><span>'+f.estado+'</span></div><div class="c7b-fila"><span>Último cambio</span><span>hace '+h+' h</span></div>';
+    if(org)v+='<div class="c7b-ban '+(enTablero?'mal':'neutro')+'">'+(enTablero?'Alerta en la ficha: pedido detenido ('+f.nom.toLowerCase()+').':'Sin alerta todavía: dentro del plazo.')+'</div>';
+    else v+='<div class="c7b-ban neutro">'+(f.ruidoso?'El campo dice «reserva_fallida», pero no hay alerta: nadie lo mira hasta que la clienta llama.':'Dice «Ganada» y un estado al día. Nada indica que algo salió mal.')+'</div>';
+    q('#c7b-vend').innerHTML=v;
+    // clienta
+    let c=f.antes?'<div class="c7b-bur">'+f.antes+'<small>enviado antes · ya no es cierto</small></div>':'';
+    if(enTablero)c+='<div class="c7b-bur">'+f.cli+'<small>aviso de demora · '+(f.ruidoso?'al detenerse el pedido':'a las '+u+' h sin cambios')+'</small></div>';
+    else if(!f.antes)c+='<div class="c7b-vacio">Sin mensajes. Nadie le ha dicho nada.</div>';
+    if(!enTablero)c+='<div class="c7b-ban mal">'+(h>=(org?u:24)?'Lleva '+h+' h esperando sin saber nada: llamará a Contacto Uno.':'Todavía espera con normalidad.')+'</div>';
+    else c+='<div class="c7b-ban bien">Sabe que hay una demora y que le van a escribir.</div>';
+    q('#c7b-cli').innerHTML=c;
+    // tablero
+    let t;
+    if(!org)t='<div class="c7b-vacio">No hay tablero: el pedido se descubre cuando la clienta llama.</div>';
+    else if(!enTablero)t='<div class="c7b-vacio">Vacío: el pedido tiene '+h+' h sin cambios y el umbral es de '+u+' h.</div>';
+    else t='<div class="c7b-fila"><span>Pedido</span><span>OP-10927</span></div><div class="c7b-fila"><span>Causa</span><span>'+f.nom+'</span></div><div class="c7b-fila"><span>Edad</span><span>'+h+' h</span></div><div class="c7b-fila"><span>Lo rescata</span><span>'+f.quien+'</span></div><div class="c7b-fila"><span>Qué hace</span><span>'+f.que+'</span></div>';
+    if(org&&!f.ruidoso)t+='<div class="c7b-bar" aria-hidden="true"><i class="'+(h>=u?'pasa':'')+'" style="width:'+Math.min(100,h/u*100)+'%"></i></div>';
+    q('#c7b-tab').innerHTML=t;
+    // lectura
+    let m='<b>'+f.nom+'.</b> '+f.txt+' ';
+    if(!org)m+='El CRM solo guarda el estado: el vendedor sigue viendo «Ganada», no hay tablero ni aviso, y la clienta se entera de que algo falló cuando llama. Con '+h+' h sin cambios ya van '+h+' h de espera a ciegas.';
+    else if(f.ruidoso)m+='Como el fallo publica un evento, entra al tablero de inmediato, le toca a '+f.quien+' y la clienta recibe el aviso de demora al detenerse el pedido.';
+    else if(enTablero)m+='Con '+h+' h sin cambios supera el umbral de '+u+' h: entra al tablero, le toca a '+f.quien+' y la clienta recibe el aviso de demora. Para un fallo silencioso, el umbral decide cuánto espera la clienta antes de que alguien se entere.';
+    else m+='Con '+h+' h sin cambios todavía no supera el umbral de '+u+' h: el tablero está vacío. Un umbral largo deja esperar al cliente; uno corto llena el tablero de pedidos sanos.';
+    q('#c7b-out').innerHTML='<span>'+m+'</span>';
+  }
+  R.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc);});
+  calc();
+})();
+</script>
+</body>
+</html>

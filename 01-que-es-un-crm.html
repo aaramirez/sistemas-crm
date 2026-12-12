@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qué es un CRM · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="que-es-un-crm">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 21</span><h1>Qué es un CRM y de qué está hecho</h1><p class="lede">Cuando una empresa tenía diez clientes, los conocía de memoria. Con diez mil necesita un sistema que se acuerde por ella. Este capítulo presenta el CRM, sus seis objetos y el proyecto de código que usará el resto del curso.</p></header>
+<section><div class="prose"><p>Este capítulo resuelve el problema de fondo de Fibra Ejemplo: la empresa vende internet por fibra en el barrio Las Acacias y, hoy, lo que sabe de cada cliente está repartido en la cabeza de sus vendedores, en una hoja de cálculo de marketing y en los correos de atención. Antes de arreglarlo hay que entender qué es un CRM y de qué está hecho.</p></div></section>
+<section><h2>La libreta del tendero: conocer a cada cliente cuando son diez y cuando son diez mil</h2><div class="analogia"><b>Imagínalo así</b><p>En la tienda de la esquina, el tendero sabe que doña Marta lleva dos litros de leche los lunes, que el hijo de Pedro paga siempre «el viernes» y que a la señora del quinto piso no se le puede fiar. No necesita ningún sistema: tiene la libreta de fiados y la memoria. Cuando el negocio crece y entran tres empleados, la libreta ya no alcanza, porque lo que sabe uno no lo sabe el otro. Un CRM es esa libreta, hecha para que la usen cien personas a la vez y para que no se pierda cuando alguien renuncia.</p></div><div class="prose"><p><b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente) es el sistema donde una empresa guarda <b>quién es</b> cada cliente o interesado, <b>qué se habló</b> con él, <b>qué se le ofreció</b> y <b>qué falta resolver</b>. Lo importante no es el programa sino la idea: que la memoria de la relación pertenezca a la empresa y no a una persona.</p><p>El problema aparece por tamaño. Con diez clientes, la memoria alcanza. Con cien, una hoja de cálculo todavía sirve si una sola persona la llena. Con mil, y varias personas hablando con el mismo cliente por canales distintos, empiezan las preguntas que nadie sabe contestar: ¿ya le escribió alguien?, ¿qué se le prometió?, ¿es la misma Carmen que llamó la semana pasada?</p></div><figure class="fig fig-comparacion" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:720px" role="img" aria-label="Cuándo alcanza la memoria y cuándo no. Cuatro escalones según el número de clientes. Con diez clientes, la empresa recuerda con la cabeza del tendero y la pregunta es cómo se llama el hijo. Con cien, usa una libreta y la pregunta es qué le debe el cliente. Con mil, una hoja de cálculo compartida y la pregunta es quién le escribió ayer. Con diez mil, un CRM, y la pregunta es cuántos clientes se van cada mes y por qué. A partir del tercer escalón varias personas atienden al mismo cliente y nadie ve la historia completa.">
+  <defs><marker id="c01a-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c01a-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c01a-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c01a-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c01a-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="20" y="20" width="200" height="48" rx="10" class="c-enl"/>
+  <text x="120.0" y="48.5" text-anchor="middle" class="t t-b k-enl">10 clientes</text>
+  <text x="120" y="96" text-anchor="middle" class="t t-s t-m">Para recordar usa</text>
+  <rect x="20" y="106" width="200" height="46" rx="10" class="caja"/>
+  <text x="120.0" y="133.5" text-anchor="middle" class="t t-b">La cabeza del tendero</text>
+  <text x="120" y="182" text-anchor="middle" class="t t-s t-m">Pregunta que se queda</text>
+  <text x="120" y="196" text-anchor="middle" class="t t-s t-m">sin respuesta</text>
+  <rect x="20" y="208" width="200" height="46" rx="10" class="caja"/>
+  <text x="120.0" y="235.5" text-anchor="middle" class="t">«¿Cómo se llama el hijo?»</text>
+  <line x1="224" y1="44" x2="236" y2="44" class="ln" style="stroke-width:2" marker-end="url(#c01a-fl)"/>
+  <rect x="240" y="20" width="200" height="48" rx="10" class="c-enl"/>
+  <text x="340.0" y="48.5" text-anchor="middle" class="t t-b k-enl">100 clientes</text>
+  <text x="340" y="96" text-anchor="middle" class="t t-s t-m">Para recordar usa</text>
+  <rect x="240" y="106" width="200" height="46" rx="10" class="caja"/>
+  <text x="340.0" y="133.5" text-anchor="middle" class="t t-b">Una libreta</text>
+  <text x="340" y="182" text-anchor="middle" class="t t-s t-m">Pregunta que se queda</text>
+  <text x="340" y="196" text-anchor="middle" class="t t-s t-m">sin respuesta</text>
+  <rect x="240" y="208" width="200" height="46" rx="10" class="caja"/>
+  <text x="340.0" y="235.5" text-anchor="middle" class="t">«¿Qué me debe?»</text>
+  <line x1="444" y1="44" x2="456" y2="44" class="ln" style="stroke-width:2" marker-end="url(#c01a-fl)"/>
+  <rect x="460" y="20" width="200" height="48" rx="10" class="c-fis"/>
+  <text x="560.0" y="48.5" text-anchor="middle" class="t t-b k-fis">1.000 clientes</text>
+  <text x="560" y="96" text-anchor="middle" class="t t-s t-m">Para recordar usa</text>
+  <rect x="460" y="106" width="200" height="46" rx="10" class="caja"/>
+  <text x="560.0" y="133.5" text-anchor="middle" class="t t-b">Una hoja de cálculo</text>
+  <text x="560" y="182" text-anchor="middle" class="t t-s t-m">Pregunta que se queda</text>
+  <text x="560" y="196" text-anchor="middle" class="t t-s t-m">sin respuesta</text>
+  <rect x="460" y="208" width="200" height="46" rx="10" class="caja"/>
+  <text x="560.0" y="235.5" text-anchor="middle" class="t">«¿Quién le escribió ayer?»</text>
+  <line x1="664" y1="44" x2="676" y2="44" class="ln" style="stroke-width:2" marker-end="url(#c01a-fl)"/>
+  <rect x="680" y="20" width="200" height="48" rx="10" class="c-apl"/>
+  <text x="780.0" y="48.5" text-anchor="middle" class="t t-b k-apl">10.000 clientes</text>
+  <text x="780" y="96" text-anchor="middle" class="t t-s t-m">Para recordar usa</text>
+  <rect x="680" y="106" width="200" height="46" rx="10" class="caja"/>
+  <text x="780.0" y="133.5" text-anchor="middle" class="t t-b">Un CRM</text>
+  <text x="780" y="182" text-anchor="middle" class="t t-s t-m">Pregunta que se queda</text>
+  <text x="780" y="196" text-anchor="middle" class="t t-s t-m">sin respuesta</text>
+  <rect x="680" y="208" width="200" height="56" rx="10" class="caja"/>
+  <text x="780.0" y="232.5" text-anchor="middle" class="t">«¿Cuántos se van cada mes,</text>
+  <text x="780.0" y="248.5" text-anchor="middle" class="t">y por qué?»</text>
+  <line x1="500" y1="300" x2="880" y2="300" class="ln s-apl" style="stroke-width:3" marker-end="url(#c01a-fa)"/>
+  <text x="20" y="304" class="t t-s t-b k-apl">Desde aquí, varias personas atienden al mismo cliente</text>
+</svg></div><figcaption><b>Cuándo alcanza la memoria y cuándo no.</b> Cuatro columnas según el número de clientes: diez, cien, mil y diez mil. Debajo de cada una, qué usa la empresa para recordar (la cabeza del tendero, una libreta, una hoja de cálculo compartida, un CRM) y qué pregunta empieza a quedar sin respuesta: «¿cómo se llama el hijo?», «¿qué le debo?», «¿quién le escribió ayer?», «¿cuántos clientes se van cada mes y por qué?». La flecha de abajo marca que el salto no es de comodidad: a partir del tercer escalón, varias personas atienden al mismo cliente y nadie ve la historia completa.</figcaption></figure></section>
+<section><h2>Las tres caras del CRM: vender, hacer marketing y atender</h2><div class="prose"><p>Un CRM sirve a tres áreas que antes trabajaban cada una con su propia lista:</p><ul><li><b>Ventas:</b> a quién llamar hoy, en qué paso va cada negocio y cuánto se espera vender este mes.</li><li><b>Marketing:</b> quiénes son los interesados, de qué anuncio vinieron y a quién enviarle qué mensaje.</li><li><b>Atención al cliente:</b> quién es la persona que llama, qué problemas tuvo antes y cuánto lleva esperando.</li></ul><p>Los analistas suelen clasificar lo que hace un CRM en tres tipos, que conviene reconocer porque los proveedores los usan para describir sus productos:</p><ul><li><b>CRM operativo</b> (<i>operational CRM</i>): el que se usa todos los días para trabajar. Registra la llamada, mueve el negocio de etapa, abre el caso. Es el corazón.</li><li><b>CRM analítico</b> (<i>analytical CRM</i>): el que mira lo guardado para sacar conclusiones. ¿Qué canal trae los clientes que más duran?, ¿quiénes están por irse? Los capítulos de medición y de puntajes del curso son de esta cara.</li><li><b>CRM colaborativo</b> (<i>collaborative CRM</i>): el que hace que las áreas compartan lo que saben del cliente: que ventas vea el reclamo abierto antes de ofrecerle una mejora, y que atención vea qué se le prometió al vender.</li></ul></div><figure class="fig fig-esquema" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:720px" role="img" aria-label="Matriz de tres por tres: las columnas son las áreas, ventas, marketing y atención; las filas, los tres tipos de CRM. Operativo: Andrés mueve una oportunidad a Propuesta (ventas), la lista de interesados a la que marketing manda un correo (marketing) y Lucía abre un caso (atención). Analítico: la tasa de cierre por vendedor (ventas), Mariana compara el costo por prospecto de cada campaña (marketing) y el porcentaje de casos que vencen su plazo de respuesta (atención). Colaborativo: ventas ve el reclamo abierto antes de ofrecer una mejora (ventas), marketing no escribe a quien tiene un caso grave abierto (marketing) y Lucía ve la oferta pendiente antes de contestar (atención).">
+  <defs><marker id="c01b-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c01b-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c01b-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c01b-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c01b-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="200" y="16" width="216" height="40" rx="10" class="d-sis"/>
+  <text x="308.0" y="40.5" text-anchor="middle" class="t t-b k-sis">Ventas</text>
+  <rect x="430" y="16" width="216" height="40" rx="10" class="d-sis"/>
+  <text x="538.0" y="40.5" text-anchor="middle" class="t t-b k-sis">Marketing</text>
+  <rect x="660" y="16" width="216" height="40" rx="10" class="d-sis"/>
+  <text x="768.0" y="40.5" text-anchor="middle" class="t t-b k-sis">Atención</text>
+  <rect x="16" y="70" width="170" height="84" rx="10" class="c-red"/>
+  <text x="101.0" y="107.5" text-anchor="middle" class="t t-b k-red">Operativo</text>
+  <text x="101.0" y="125.5" text-anchor="middle" class="t t-s t-m">para trabajar cada día</text>
+  <rect x="200" y="70" width="216" height="84" rx="10" class="caja"/>
+  <text x="308.0" y="108.0" text-anchor="middle" class="t t-s">Andrés mueve una</text>
+  <text x="308.0" y="125.0" text-anchor="middle" class="t t-s">oportunidad a «Propuesta»</text>
+  <rect x="430" y="70" width="216" height="84" rx="10" class="caja"/>
+  <text x="538.0" y="108.0" text-anchor="middle" class="t t-s">Mariana manda un correo</text>
+  <text x="538.0" y="125.0" text-anchor="middle" class="t t-s">a la lista de interesados</text>
+  <rect x="660" y="70" width="216" height="84" rx="10" class="caja"/>
+  <text x="768.0" y="108.0" text-anchor="middle" class="t t-s">Lucía abre un caso</text>
+  <text x="768.0" y="125.0" text-anchor="middle" class="t t-s">por «sin internet»</text>
+  <rect x="16" y="166" width="170" height="84" rx="10" class="c-tra"/>
+  <text x="101.0" y="203.5" text-anchor="middle" class="t t-b k-tra">Analítico</text>
+  <text x="101.0" y="221.5" text-anchor="middle" class="t t-s t-m">para sacar conclusiones</text>
+  <rect x="200" y="166" width="216" height="84" rx="10" class="caja"/>
+  <text x="308.0" y="204.0" text-anchor="middle" class="t t-s">Tasa de cierre</text>
+  <text x="308.0" y="221.0" text-anchor="middle" class="t t-s">de cada vendedor</text>
+  <rect x="430" y="166" width="216" height="84" rx="10" class="caja"/>
+  <text x="538.0" y="204.0" text-anchor="middle" class="t t-s">Costo por prospecto</text>
+  <text x="538.0" y="221.0" text-anchor="middle" class="t t-s">de cada campaña</text>
+  <rect x="660" y="166" width="216" height="84" rx="10" class="caja"/>
+  <text x="768.0" y="204.0" text-anchor="middle" class="t t-s">Casos que vencen</text>
+  <text x="768.0" y="221.0" text-anchor="middle" class="t t-s">su plazo para llamar</text>
+  <rect x="16" y="262" width="170" height="84" rx="10" class="c-enl"/>
+  <text x="101.0" y="299.5" text-anchor="middle" class="t t-b k-enl">Colaborativo</text>
+  <text x="101.0" y="317.5" text-anchor="middle" class="t t-s t-m">para compartir lo que se sabe</text>
+  <rect x="200" y="262" width="216" height="84" rx="10" class="caja"/>
+  <text x="308.0" y="300.0" text-anchor="middle" class="t t-s">Ventas ve el reclamo abierto</text>
+  <text x="308.0" y="317.0" text-anchor="middle" class="t t-s">antes de ofrecer una mejora</text>
+  <rect x="430" y="262" width="216" height="84" rx="10" class="caja"/>
+  <text x="538.0" y="300.0" text-anchor="middle" class="t t-s">Marketing no escribe a quien</text>
+  <text x="538.0" y="317.0" text-anchor="middle" class="t t-s">tiene un caso grave</text>
+  <rect x="660" y="262" width="216" height="84" rx="10" class="caja"/>
+  <text x="768.0" y="300.0" text-anchor="middle" class="t t-s">Lucía ve la oferta pendiente</text>
+  <text x="768.0" y="317.0" text-anchor="middle" class="t t-s">antes de contestar</text>
+</svg></div><figcaption><b>Una matriz de tres por tres.</b> Las columnas son las áreas (ventas, marketing, atención) y las filas, los tres tipos de CRM (operativo, analítico, colaborativo). En cada casilla, un ejemplo de Fibra Ejemplo: Andrés mueve una oportunidad a «Propuesta» (ventas, operativo); Mariana compara el costo por prospecto de cada campaña (marketing, analítico); Lucía ve en la ficha que el cliente tiene una oferta pendiente antes de contestarle (atención, colaborativo). La casilla del centro, marketing operativo, es la lista de interesados a la que se le manda un correo.</figcaption></figure></section>
+<section><h2>Historia y mercado: del Rolodex a Siebel y a la nube</h2><div class="prose"><p>La idea es vieja y la tecnología fue cambiando de lugar:</p><ul><li><b>1956: el Rolodex.</b> Un fichero giratorio de tarjetas, inventado en Nueva York, que se volvió el símbolo del vendedor que «tiene sus contactos». Su virtud era que cada tarjeta se podía sacar y consultar; su límite, que solo la leía quien tenía el fichero.</li><li><b>1987: ACT!.</b> Pat Sullivan y Mike Muhney lanzan una agenda de contactos para computadora personal: el Rolodex hecho programa.</li><li><b>1993: Siebel Systems.</b> Tom Siebel funda una empresa que vende el primer producto de CRM completo para grandes compañías: seguimiento de ventas, marketing y servicio en un mismo sistema, instalado en servidores propios.</li><li><b>1999: Salesforce.</b> Marc Benioff y sus socios fundan Salesforce con una idea que entonces sonaba rara: el CRM como servicio en Internet, que se alquila por usuario y por mes y se usa desde el navegador, sin instalar nada. Su eslogan, «el fin del software», se volvió famoso.</li><li><b>2004 a 2006: la competencia crece.</b> SugarCRM publica el primer CRM de código abierto (2004); Oracle anuncia en 2005 la compra de Siebel por unos US$5.800 millones y la cierra en 2006; HubSpot nace en 2006 con software de marketing por Internet, al que años después le suma un CRM gratuito.</li><li><b>Después: la nube lo gana todo.</b> Microsoft había lanzado su CRM en 2003 y, en 2016, lo reunió con su programa de gestión de la empresa (el ERP, que se explica más abajo) bajo el nombre Dynamics 365. En 2013 aparece SuiteCRM, una bifurcación libre del código abierto de SugarCRM cuando esta dejó de publicarlo; Odoo (llamado TinyERP en 2005 y OpenERP en 2008) toma su nombre actual en 2014; y en 2023 nace Twenty, un CRM de código abierto moderno.</li></ul></div><figure class="fig fig-esquema" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 340" style="min-width:760px" role="img" aria-label="Setenta años de libreta a nube. Línea del tiempo: 1956 el Rolodex, 1987 ACT!, 1993 Siebel Systems, 1999 Salesforce, 2004 SugarCRM, 2006 Oracle cierra la compra de Siebel y nace HubSpot, 2013 SuiteCRM, 2014 Odoo adopta su nombre, 2016 Dynamics 365 y 2023 Twenty. Arriba de la línea los productos comerciales y abajo los de código abierto. Los colores marcan dónde vive el programa: una tarjeta en un escritorio, una computadora personal, un servidor propio o la nube.">
+  <defs><marker id="c01c-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c01c-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c01c-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c01c-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c01c-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <line x1="30" y1="170" x2="880" y2="170" class="ln" style="stroke-width:3" marker-end="url(#c01c-fl)"/>
+  <circle cx="60" cy="170" r="5" class="c-apl"/>
+  <line x1="60" y1="165" x2="60" y2="120" class="ln" style="stroke-width:1.5"/>
+  <rect x="20" y="70" width="80" height="40" rx="8" class="c-fis"/>
+  <text x="60.0" y="94.5" text-anchor="middle" class="t t-s t-b">Rolodex</text>
+  <text x="60" y="192" text-anchor="middle" class="t t-s t-m">1956</text>
+  <circle cx="146" cy="170" r="5" class="c-apl"/>
+  <line x1="146" y1="165" x2="146" y2="120" class="ln" style="stroke-width:1.5"/>
+  <rect x="106" y="70" width="80" height="40" rx="8" class="c-enl"/>
+  <text x="146.0" y="94.5" text-anchor="middle" class="t t-s t-b">ACT!</text>
+  <text x="146" y="192" text-anchor="middle" class="t t-s t-m">1987</text>
+  <circle cx="232" cy="170" r="5" class="c-apl"/>
+  <line x1="232" y1="165" x2="232" y2="120" class="ln" style="stroke-width:1.5"/>
+  <rect x="192" y="70" width="80" height="40" rx="8" class="c-red"/>
+  <text x="232.0" y="94.5" text-anchor="middle" class="t t-s t-b">Siebel</text>
+  <text x="232" y="192" text-anchor="middle" class="t t-s t-m">1993</text>
+  <circle cx="318" cy="170" r="5" class="c-apl"/>
+  <line x1="318" y1="165" x2="318" y2="120" class="ln" style="stroke-width:1.5"/>
+  <rect x="278" y="70" width="80" height="40" rx="8" class="c-apl"/>
+  <text x="318.0" y="94.5" text-anchor="middle" class="t t-s t-b">Salesforce</text>
+  <text x="318" y="192" text-anchor="middle" class="t t-s t-m">1999</text>
+  <circle cx="404" cy="170" r="5" class="c-apl"/>
+  <line x1="404" y1="175" x2="404" y2="220" class="ln" style="stroke-width:1.5"/>
+  <rect x="364" y="220" width="80" height="40" rx="8" class="c-red"/>
+  <text x="404.0" y="244.5" text-anchor="middle" class="t t-s t-b">SugarCRM</text>
+  <text x="404" y="158" text-anchor="middle" class="t t-s t-m">2004</text>
+  <circle cx="490" cy="170" r="5" class="c-apl"/>
+  <line x1="490" y1="165" x2="490" y2="120" class="ln" style="stroke-width:1.5"/>
+  <rect x="440" y="70" width="100" height="50" rx="8" class="c-red"/>
+  <text x="490.0" y="92.5" text-anchor="middle" class="t t-s t-b">Oracle compra</text>
+  <text x="490.0" y="106.5" text-anchor="middle" class="t t-s t-b">Siebel; HubSpot</text>
+  <text x="490" y="192" text-anchor="middle" class="t t-s t-m">2006</text>
+  <circle cx="576" cy="170" r="5" class="c-apl"/>
+  <line x1="576" y1="175" x2="576" y2="220" class="ln" style="stroke-width:1.5"/>
+  <rect x="536" y="220" width="80" height="40" rx="8" class="c-red"/>
+  <text x="576.0" y="244.5" text-anchor="middle" class="t t-s t-b">SuiteCRM</text>
+  <text x="576" y="158" text-anchor="middle" class="t t-s t-m">2013</text>
+  <circle cx="662" cy="170" r="5" class="c-apl"/>
+  <line x1="662" y1="175" x2="662" y2="220" class="ln" style="stroke-width:1.5"/>
+  <rect x="622" y="220" width="80" height="40" rx="8" class="c-red"/>
+  <text x="662.0" y="244.5" text-anchor="middle" class="t t-s t-b">Odoo</text>
+  <text x="662" y="158" text-anchor="middle" class="t t-s t-m">2014</text>
+  <circle cx="748" cy="170" r="5" class="c-apl"/>
+  <line x1="748" y1="165" x2="748" y2="120" class="ln" style="stroke-width:1.5"/>
+  <rect x="708" y="70" width="80" height="40" rx="8" class="c-apl"/>
+  <text x="748.0" y="94.5" text-anchor="middle" class="t t-s t-b">Dynamics 365</text>
+  <text x="748" y="192" text-anchor="middle" class="t t-s t-m">2016</text>
+  <circle cx="834" cy="170" r="5" class="c-apl"/>
+  <line x1="834" y1="175" x2="834" y2="220" class="ln" style="stroke-width:1.5"/>
+  <rect x="794" y="220" width="80" height="40" rx="8" class="c-apl"/>
+  <text x="834.0" y="244.5" text-anchor="middle" class="t t-s t-b">Twenty</text>
+  <text x="834" y="158" text-anchor="middle" class="t t-s t-m">2023</text>
+  <text x="30" y="36" class="t t-b">Productos comerciales</text>
+  <text x="30" y="300" class="t t-b">Código abierto</text>
+  <rect x="20" y="316" width="14" height="14" rx="3" class="c-fis"/>
+  <text x="40" y="328" class="t t-s t-m">una tarjeta en el escritorio</text>
+  <rect x="237" y="316" width="14" height="14" rx="3" class="c-enl"/>
+  <text x="257" y="328" class="t t-s t-m">una computadora personal</text>
+  <rect x="430" y="316" width="14" height="14" rx="3" class="c-red"/>
+  <text x="450" y="328" class="t t-s t-m">un servidor propio</text>
+  <rect x="588" y="316" width="14" height="14" rx="3" class="c-apl"/>
+  <text x="608" y="328" class="t t-s t-m">la nube</text>
+</svg></div><figcaption><b>Setenta años de libreta a nube.</b> Una línea del tiempo con las fechas del texto: 1956 Rolodex, 1987 ACT!, 1993 Siebel, 1999 Salesforce, 2004 SugarCRM, 2005 y 2006 la compra de Siebel por Oracle y el nacimiento de HubSpot, 2013 SuiteCRM, 2016 Dynamics 365 y 2023 Twenty. Arriba de la línea, los productos comerciales; abajo, los de código abierto. Los colores marcan dónde vive el programa: una tarjeta en un escritorio, una computadora personal, un servidor propio, la nube.</figcaption></figure><div class="prose"><p>Hoy el mercado tiene tres grupos, y aquí se nombran solo como <b>ejemplos públicos</b>, sin recomendar ninguno:</p><div class="tbl"><table><thead><tr><th>Grupo</th><th>Ejemplos</th><th>Cómo se paga</th></tr></thead><tbody><tr><td>Comerciales en la nube</td><td>Salesforce, HubSpot, Microsoft Dynamics 365, Zoho CRM</td><td>Por usuario y por mes</td></tr><tr><td>Código abierto</td><td>Odoo Community, SuiteCRM, Twenty</td><td>El código es libre; se paga el alojamiento y quien lo configure</td></tr><tr><td>A la medida</td><td>Un servicio propio, como el del capítulo 21</td><td>Se paga a quien lo construye y a quien lo mantiene</td></tr></tbody></table></div><p>Los precios, los planes y los límites de cada producto cambian cada año. Para decidir, mira siempre la página oficial de cada uno; el capítulo 20 vuelve sobre la decisión de comprar, alquilar o construir.</p></div></section>
+<section><h2>Lo que no es un CRM</h2><div class="prose"><p>Un CRM no lo hace todo, y la confusión más cara es esperar que lo haga. El CRM es dueño del <b>cliente comercial</b>: quién es, de dónde vino, qué se habló y qué se le ofreció. Otras cosas viven en otros sistemas:</p><ul><li><b>El pedido, la factura, el inventario y la contabilidad</b> viven en el <b>ERP</b> (<i>Enterprise Resource Planning</i>, planificación de recursos de la empresa). El curso <a href="https://aaramirez.github.io/sistemas-erp/temario.html" target="_blank" rel="noopener">«ERP: el sistema que lleva la empresa»</a> los explica. Cuando se gana una venta, el CRM se la entrega al ERP y ahí termina su trabajo; los estados vuelven después.</li><li><b>La red y la orden de servicio</b> viven en el <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte a la operación). El CRM le pregunta si la fibra llega a una dirección, pero no sabe cuántos puertos tiene una caja. Está en el curso <a href="https://aaramirez.github.io/oss/temario.html" target="_blank" rel="noopener">OSS</a>.</li><li><b>La facturación y los cobros de un operador</b> viven en el <b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte al negocio), y el curso <a href="https://aaramirez.github.io/bss/03-crm.html" target="_blank" rel="noopener">BSS</a> muestra el CRM desde adentro del operador, con la persona, el cliente, la cuenta de facturación y el servicio.</li></ul></div><figure class="fig fig-arquitectura" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:760px" role="img" aria-label="El CRM y sus vecinos. En el centro, el CRM de Fibra Ejemplo con sus seis objetos: cuentas, contactos, prospectos, oportunidades, actividades y casos. A la izquierda llegan los interesados desde la web y los anuncios, WhatsApp, el centro de contacto y las tiendas. A la derecha, el ERP recibe la venta ganada y devuelve el estado del pedido, el saldo y los pagos; el OSS responde si la fibra llega a una dirección; la fuerza de campo hace la visita de instalación y reparación. El CRM no guarda facturas, saldos, inventario ni la red.">
+  <defs><marker id="c01d-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c01d-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c01d-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c01d-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c01d-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="250" y="40" width="280" height="330" rx="14" class="c-apl"/>
+  <text x="390" y="70" text-anchor="middle" class="t t-b k-apl">CRM de Fibra Ejemplo</text>
+  <text x="390" y="88" text-anchor="middle" class="t t-s t-m">dueño del cliente comercial</text>
+  <rect x="266" y="108" width="118" height="48" rx="10" class="caja"/>
+  <text x="325.0" y="136.5" text-anchor="middle" class="t t-b">Cuentas</text>
+  <rect x="391" y="108" width="118" height="48" rx="10" class="caja"/>
+  <text x="450.0" y="136.5" text-anchor="middle" class="t t-b">Contactos</text>
+  <rect x="266" y="170" width="118" height="48" rx="10" class="caja"/>
+  <text x="325.0" y="198.5" text-anchor="middle" class="t t-b">Prospectos</text>
+  <rect x="391" y="170" width="118" height="48" rx="10" class="caja"/>
+  <text x="450.0" y="198.5" text-anchor="middle" class="t t-b">Oportunidades</text>
+  <rect x="266" y="232" width="118" height="48" rx="10" class="caja"/>
+  <text x="325.0" y="260.5" text-anchor="middle" class="t t-b">Actividades</text>
+  <rect x="391" y="232" width="118" height="48" rx="10" class="caja"/>
+  <text x="450.0" y="260.5" text-anchor="middle" class="t t-b">Casos</text>
+  <text x="390" y="322" text-anchor="middle" class="t t-s t-b t-m">Lo que NO guarda:</text>
+  <text x="390" y="340" text-anchor="middle" class="t t-s t-m">facturas, saldos, inventario, red</text>
+  <rect x="20" y="52" width="190" height="56" rx="10" class="d-casa"/>
+  <text x="115.0" y="76.0" text-anchor="middle" class="t t-b">Web y anuncios</text>
+  <text x="115.0" y="93.0" text-anchor="middle" class="t t-s t-m">formulario, campaña</text>
+  <line x1="212" y1="80" x2="246" y2="80" class="ln s-apl" style="stroke-width:2" marker-end="url(#c01d-fa)"/>
+  <rect x="20" y="136" width="190" height="56" rx="10" class="d-casa"/>
+  <text x="115.0" y="160.0" text-anchor="middle" class="t t-b">WhatsApp</text>
+  <text x="115.0" y="177.0" text-anchor="middle" class="t t-s t-m">mensajes, plantillas</text>
+  <line x1="212" y1="164" x2="246" y2="164" class="ln s-apl" style="stroke-width:2" marker-end="url(#c01d-fa)"/>
+  <rect x="20" y="220" width="190" height="56" rx="10" class="d-casa"/>
+  <text x="115.0" y="244.0" text-anchor="middle" class="t t-b">Contacto Uno</text>
+  <text x="115.0" y="261.0" text-anchor="middle" class="t t-s t-m">llamadas y chats</text>
+  <line x1="212" y1="248" x2="246" y2="248" class="ln s-apl" style="stroke-width:2" marker-end="url(#c01d-fa)"/>
+  <rect x="20" y="304" width="190" height="56" rx="10" class="d-casa"/>
+  <text x="115.0" y="328.0" text-anchor="middle" class="t t-b">Tiendas</text>
+  <text x="115.0" y="345.0" text-anchor="middle" class="t t-s t-m">Andrés y su equipo</text>
+  <line x1="212" y1="332" x2="246" y2="332" class="ln s-apl" style="stroke-width:2" marker-end="url(#c01d-fa)"/>
+  <rect x="716" y="82" width="170" height="60" rx="10" class="d-sis"/>
+  <text x="801.0" y="108.0" text-anchor="middle" class="t t-b">ERP</text>
+  <text x="801.0" y="125.0" text-anchor="middle" class="t t-s t-m">pedido, factura, saldo</text>
+  <line x1="534" y1="104" x2="712" y2="104" class="ln s-apl" style="stroke-width:2" marker-end="url(#c01d-fa)"/>
+  <line x1="712" y1="122" x2="534" y2="122" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#c01d-fl)"/>
+  <text x="623" y="96" text-anchor="middle" class="t t-s k-apl">venta ganada</text>
+  <text x="623" y="140" text-anchor="middle" class="t t-s t-m">estado del pedido</text>
+  <rect x="716" y="192" width="170" height="60" rx="10" class="d-oper"/>
+  <text x="801.0" y="218.0" text-anchor="middle" class="t t-b">OSS</text>
+  <text x="801.0" y="235.0" text-anchor="middle" class="t t-s t-m">red y factibilidad</text>
+  <line x1="534" y1="214" x2="712" y2="214" class="ln s-apl" style="stroke-width:2" marker-end="url(#c01d-fa)"/>
+  <line x1="712" y1="232" x2="534" y2="232" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#c01d-fl)"/>
+  <text x="623" y="206" text-anchor="middle" class="t t-s k-apl">¿llega la fibra?</text>
+  <text x="623" y="250" text-anchor="middle" class="t t-s t-m">sí, no, todavía no</text>
+  <rect x="716" y="302" width="170" height="60" rx="10" class="d-casa"/>
+  <text x="801.0" y="328.0" text-anchor="middle" class="t t-b">Fuerza de campo</text>
+  <text x="801.0" y="345.0" text-anchor="middle" class="t t-s t-m">la visita al cliente</text>
+  <line x1="534" y1="324" x2="712" y2="324" class="ln s-apl" style="stroke-width:2" marker-end="url(#c01d-fa)"/>
+  <line x1="712" y1="342" x2="534" y2="342" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#c01d-fl)"/>
+  <text x="623" y="316" text-anchor="middle" class="t t-s k-apl">pide la visita</text>
+  <text x="623" y="360" text-anchor="middle" class="t t-s t-m">resultado de la visita</text>
+  <text x="20" y="420" class="t t-s t-m">Línea continua: lo que el CRM entrega o pide. Línea punteada: lo que vuelve.</text>
+</svg></div><figcaption><b>El CRM y sus vecinos.</b> En el centro, el CRM de Fibra Ejemplo con lo que es suyo: cuentas, contactos, prospectos, oportunidades, actividades y casos. A la izquierda, de donde vienen los interesados: la web, los anuncios, WhatsApp y las tiendas. A la derecha, los sistemas a los que les entrega o les pregunta: el ERP (pedido, factura, saldo, inventario), el OSS (factibilidad, orden de servicio) y la fuerza de campo (la visita). Cada flecha lleva una etiqueta con el dato que viaja. La frontera entre el CRM, resaltado, y los tres sistemas de la derecha es la de este capítulo.</figcaption></figure><div class="prose"><p>Una regla práctica: <b>si el dato dice cuánto se debe, cuánto cuesta o dónde está la fibra, no es del CRM; si dice quién es, qué se habló y qué se le ofreció, sí.</b> El mapa completo de sistemas de un operador está en <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/03-canales-y-crm.html" target="_blank" rel="noopener">Arquitectura de los sistemas de un telco</a>, donde el CRM es dueño del cliente, los prospectos, la demanda sin cobertura, los casos y las interacciones.</p><p>Fuera de un operador pasa igual. En una empresa de paneles solares el CRM sabe quién pidió la cotización; el ERP, qué paneles hay en bodega y cuánto se facturó. En una aseguradora, el CRM sabe quién preguntó por un seguro de auto; la póliza vive en el sistema de pólizas.</p></div></section>
+<section><h2>Cuenta y contacto: la organización y las personas que hablan por ella</h2><div class="prose"><p>Los dos objetos más básicos de cualquier CRM son:</p><ul><li>La <b>cuenta</b> (<i>account</i>): la organización o el hogar al que se le vende. Es la que tiene un plan, una dirección y una historia de pagos. En Fibra Ejemplo, la cuenta 48214 es la casa 214 de Las Acacias.</li><li>El <b>contacto</b> (<i>contact</i>): una persona que habla por una cuenta. Carmen Díaz es la contacto de la cuenta 48214; en una empresa, una misma cuenta tiene muchos: el dueño, la contadora, el encargado de sistemas.</li></ul><p>La relación entre ambos es de <b>uno a muchos</b>: una cuenta tiene varios contactos, y cada contacto pertenece, a lo sumo, a una cuenta. Esto importa más de lo que parece:</p><ul><li>En un <b>hogar</b> casi siempre hay un solo contacto, y cuenta y persona parecen lo mismo. Pero ya aparece el caso de la hija que llama para pedir un cambio de plan o del esposo que contesta cuando se instala: son dos personas de la misma cuenta.</li><li>En una <b>empresa</b>, la distinción es obligatoria. La Farmacia Las Acacias es una cuenta; quien contrata, quien paga y quien llama cuando falla Internet pueden ser tres personas distintas. La Torre Acacias, un edificio con cuarenta departamentos, tiene todavía más: la junta de condominio, la constructora y el administrador.</li></ul><p>Un contacto puede existir <b>sin cuenta todavía</b>: es la persona que preguntó, pero no compró. En los datos del curso, 964 de los 1.199 contactos son así.</p></div></section>
+<section><h2>Prospecto, oportunidad, actividad y caso: el interés, el negocio, lo que se hizo y lo que hay que resolver</h2><div class="prose"><p>Los otros cuatro objetos cuentan la historia que ocurre alrededor de la cuenta y el contacto:</p><ul><li>El <b>prospecto</b> (<i>lead</i>): una persona que mostró interés, pero todavía nadie sabe si se le puede vender ni si quiere comprar. Dejó su correo en la web o preguntó por WhatsApp.</li><li>La <b>oportunidad</b> (<i>opportunity</i>): un negocio concreto, con un producto, un monto y una etapa. Cuando se confirma que el prospecto tiene interés real y que se le puede vender, se vuelve oportunidad. Termina en <b>ganada</b> o <b>perdida</b>.</li><li>La <b>actividad</b> (<i>activity</i>): algo que se hizo: una llamada, un mensaje, una visita, un cambio de etapa. Las actividades ordenadas por fecha forman la historia del cliente.</li><li>El <b>caso</b> (<i>case</i>, a veces <i>ticket</i>): algo que hay que resolver. El cliente dice que no tiene internet y, mientras no se resuelva, el caso está abierto.</li></ul><p><b>Seis objetos, cinco tablas.</b> Prospecto y oportunidad se cuentan como dos objetos porque son dos momentos distintos del mismo interés, pero casi todos los CRM los guardan como <b>un solo registro con un tipo</b>. Odoo lo hace con la tabla <code>crm.lead</code>, que tiene un campo que dice si el registro es <code>lead</code> u <code>opportunity</code>; en el proyecto de este curso la tabla <code>oportunidades</code> tiene una columna <code>tipo</code> con <code>prospecto</code> u <code>oportunidad</code>. Cuando el prospecto se califica, el registro no se copia: solo cambia su tipo, y conserva toda su historia, el origen del anuncio incluido.</p></div><figure class="fig fig-esquema" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 460" style="min-width:760px" role="img" aria-label="Los seis objetos del CRM y cómo se unen. La cuenta tiene muchos contactos. Un contacto tiene muchos prospectos u oportunidades, que son el mismo registro con otro tipo. Una oportunidad ganada crea la cuenta o se cuelga de la que ya existe. La cuenta tiene muchos casos. Las actividades cuelgan del contacto, de la cuenta o de la oportunidad. Ejemplo de Carmen: la cuenta 48214, su contacto C-000003, su oportunidad ganada OP-10413 de Hogar 500 más Voz y su caso CS-20465 de la luz roja.">
+  <defs><marker id="c01e-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="c01e-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="c01e-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="c01e-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="c01e-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+  <rect x="30" y="70" width="190" height="80" rx="10" class="d-sis"/>
+  <text x="125.0" y="105.5" text-anchor="middle" class="t t-b k-sis">Cuenta</text>
+  <text x="125.0" y="123.5" text-anchor="middle" class="t t-s t-m">hogar o empresa</text>
+  <rect x="355" y="70" width="190" height="80" rx="10" class="d-casa"/>
+  <text x="450.0" y="105.5" text-anchor="middle" class="t t-b k-casa">Contacto</text>
+  <text x="450.0" y="123.5" text-anchor="middle" class="t t-s t-m">una persona</text>
+  <rect x="680" y="56" width="200" height="108" rx="10" class="caja"/>
+  <rect x="690" y="66" width="180" height="40" rx="10" class="c-red"/>
+  <text x="780.0" y="90.5" text-anchor="middle" class="t t-b k-red">Prospecto</text>
+  <rect x="690" y="114" width="180" height="40" rx="10" class="c-apl"/>
+  <text x="780.0" y="138.5" text-anchor="middle" class="t t-b k-apl">Oportunidad</text>
+  <text x="780" y="180" text-anchor="middle" class="t t-s t-m">mismo registro, otro tipo</text>
+  <rect x="30" y="270" width="190" height="80" rx="10" class="c-fis"/>
+  <text x="125.0" y="305.5" text-anchor="middle" class="t t-b k-fis">Caso</text>
+  <text x="125.0" y="323.5" text-anchor="middle" class="t t-s t-m">algo que resolver</text>
+  <rect x="355" y="270" width="190" height="80" rx="10" class="c-enl"/>
+  <text x="450.0" y="305.5" text-anchor="middle" class="t t-b k-enl">Actividad</text>
+  <text x="450.0" y="323.5" text-anchor="middle" class="t t-s t-m">algo que se hizo</text>
+  <line x1="222" y1="100" x2="353" y2="100" class="ln" style="stroke-width:2" marker-end="url(#c01e-fl)"/>
+  <text x="288" y="92" text-anchor="middle" class="t t-s t-b">1 a N</text>
+  <text x="288" y="120" text-anchor="middle" class="t t-s t-m">personas</text>
+  <line x1="547" y1="110" x2="678" y2="110" class="ln" style="stroke-width:2" marker-end="url(#c01e-fl)"/>
+  <text x="612" y="100" text-anchor="middle" class="t t-s t-b">1 a N</text>
+  <path d="M125 68 C125 12 780 12 780 54" class="ln s-apl ln-d" style="stroke-width:2;fill:none" marker-end="url(#c01e-fa)"/>
+  <text x="450" y="12" text-anchor="middle" class="t t-s k-apl">la oportunidad ganada crea la cuenta (o se cuelga de la que ya existe)</text>
+  <line x1="125" y1="152" x2="125" y2="268" class="ln" style="stroke-width:2" marker-end="url(#c01e-fl)"/>
+  <text x="135" y="214" class="t t-s t-b">1 a N</text>
+  <text x="135" y="230" class="t t-s t-m">casos de la cuenta</text>
+  <line x1="450" y1="152" x2="450" y2="268" class="ln" style="stroke-width:2" marker-end="url(#c01e-fl)"/>
+  <text x="460" y="214" class="t t-s t-b">1 a N</text>
+  <text x="460" y="230" class="t t-s t-m">historia del contacto</text>
+  <line x1="680" y1="166" x2="547" y2="285" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#c01e-fl)"/>
+  <text x="640" y="242" text-anchor="middle" class="t t-s t-m">actividades del negocio</text>
+  <line x1="222" y1="310" x2="353" y2="310" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#c01e-fl)"/>
+  <text x="288" y="302" text-anchor="middle" class="t t-s t-m">actividades</text>
+  <text x="288" y="326" text-anchor="middle" class="t t-s t-m">del caso</text>
+  <rect x="30" y="380" width="850" height="62" rx="10" class="caja" style="stroke-dasharray:4 4"/>
+  <text x="46" y="402" class="t t-s t-b">Ejemplo, Carmen Díaz:</text>
+  <text x="46" y="424" class="t t-s t-mono">cuenta 48214 · contacto C-000003 · OP-10413 (ganada, Hogar 500 + Voz) · caso CS-20465 (la luz roja) · 18 actividades</text>
+</svg></div><figcaption><b>Los seis objetos y cómo se unen.</b> Cinco cajas: cuenta, contacto, prospecto y oportunidad (una caja partida en dos con la etiqueta «mismo registro, otro tipo»), actividad y caso. Las líneas llevan su cardinalidad: una cuenta tiene muchos contactos (1 a N); un contacto tiene muchos prospectos u oportunidades; una oportunidad ganada crea una cuenta (si es nueva) o se cuelga de la que ya existe; una cuenta tiene muchos casos; y una actividad cuelga de un contacto, de una cuenta o de una oportunidad. A la derecha, con tipografía chica, el ejemplo de Carmen: la cuenta 48214, su contacto, su oportunidad ganada de Hogar 500 + Voz y su caso de la luz roja.</figcaption></figure><div class="prose"><p>Un ejemplo con los datos del curso. Carmen deja su correo en la web: nace un <b>contacto</b> (<code>C-000001</code>) y un <b>prospecto</b> (<code>OP-10412</code>). En un CRM que la reconoce, un vendedor la califica y el prospecto se vuelve <b>oportunidad</b>; cuando ella contrata, la oportunidad queda <b>ganada</b> y nace una <b>cuenta</b>, la 48214. En nuestros datos pasó otra cosa: la web no la reconoció al comprar, nació una oportunidad nueva, <code>OP-10413</code> (ganada, con el contacto <code>C-000003</code>), y <code>OP-10412</code> se quedó en «Nuevo» sin fusionarse; el <a href="02-vista-360-e-integracion.html">capítulo 2</a> explica por qué. Cada llamada o mensaje queda como <b>actividad</b>. Meses después, la luz de su equipo se pone roja y escribe por WhatsApp: se abre el <b>caso</b> <code>CS-20465</code>. Cinco objetos, una sola persona.</p><p>Ahora arma tú el modelo y mira qué preguntas del negocio se vuelven posibles.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arma el modelo</h3></div><p class="hint">Cinco objetos y ocho relaciones posibles entre ellos. Activa las relaciones una por una con las casillas y mira en el diagrama cómo se dibujan las líneas. A la derecha hay diez preguntas de negocio de Fibra Ejemplo: se encienden cuando el modelo tiene el camino que hace falta para contestarlas. Prueba a dejar el modelo sin la relación entre oportunidad y contacto y mira cuáles de las diez dejan de poder contestarse.</p><style>
+[id="01-lab-2"] .c1b-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:700px){[id="01-lab-2"] .c1b-grid{grid-template-columns:minmax(0,1fr)}}
+[id="01-lab-2"] svg{width:100%;max-width:640px;height:auto;display:block;background:var(--card);border-radius:8px;border:1px solid var(--line)}
+[id="01-lab-2"] .c1b-nodo rect{fill:var(--card);stroke:var(--accent);stroke-width:2}
+[id="01-lab-2"] .c1b-nodo text{fill:var(--ink);font:600 13px var(--f-display);text-anchor:middle}
+[id="01-lab-2"] .c1b-rel{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4;fill:none}
+[id="01-lab-2"] .c1b-rel.on{stroke:var(--accent);stroke-width:3;stroke-dasharray:none}
+[id="01-lab-2"] .c1b-opc{display:grid;gap:4px;margin-top:8px}
+[id="01-lab-2"] .c1b-opc label{display:flex;gap:8px;align-items:center;font:500 .86rem var(--f-display);color:var(--ink)}
+[id="01-lab-2"] .c1b-q{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+[id="01-lab-2"] .c1b-q li{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.88rem;background:var(--card);color:var(--muted)}
+[id="01-lab-2"] .c1b-q li.si{border-color:var(--good);background:var(--good-soft);color:var(--ink)}
+[id="01-lab-2"] .c1b-q li b{font-family:var(--f-display);margin-right:6px}
+</style>
+<div class="c1b-grid">
+  <div>
+    <svg id="c1b-svg" viewBox="0 0 640 300" role="img" aria-label="Cinco objetos del CRM: cuenta, contacto, oportunidad, caso y actividad, unidos por las relaciones que actives"></svg>
+    <div class="c1b-opc" id="c1b-opc" role="group" aria-label="Relaciones entre objetos"></div>
+  </div>
+  <ol class="c1b-q" id="c1b-q" aria-label="Preguntas del negocio"></ol>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="c1b-proy">Poner el modelo del proyecto</button>
+  <button type="button" id="c1b-todas">Activar todas</button>
+  <button type="button" id="c1b-ninguna">Quitar todas</button>
+</div>
+<div class="readout texto" id="c1b-out" aria-live="polite"></div>
+<p class="hint">Las líneas punteadas son relaciones posibles; las gruesas, las que tu modelo tiene. Una pregunta se contesta cuando existe algún camino de relaciones entre los objetos que nombra.</p></div></section>
+<section><h2>Campos personalizados, objetos propios y el costo de crear demasiados</h2><div class="prose"><p>Ningún CRM viene con los campos justos para una empresa. Fibra Ejemplo necesita saber la <b>manzana</b>, la <b>caja NAP</b> (<i>Network Access Point</i>, la caja pequeña de la calle donde la fibra se reparte a unas pocas casas), si el cliente tiene <b>televisión</b> y desde qué <b>campaña</b> llegó. Por eso todos permiten agregar:</p><ul><li><b>Campos personalizados</b> (<i>custom fields</i>): una columna más en un objeto. En Odoo, los que crea un usuario llevan el prefijo <code>x_</code>; en Salesforce, el sufijo <code>__c</code>.</li><li><b>Objetos propios</b> (<i>custom objects</i>): una tabla más. Un proveedor de fibra puede agregar el objeto «Dirección» o «Instalación»; una empresa de seguros, «Póliza».</li></ul><p>Es una buena idea con un costo que se subestima. Cada campo nuevo es:</p><ul><li><b>Algo que alguien tiene que llenar.</b> Si el vendedor ve cuarenta campos obligatorios, llena basura para poder guardar, y los reportes se llenan de «N/A».</li><li><b>Algo que alguien tiene que mantener.</b> Cuando se cambia el catálogo de planes, hay que revisar todos los campos que lo mencionan.</li><li><b>Algo que complica los cambios de versión</b> y la migración a otro sistema.</li></ul><p>Una regla práctica que usan los administradores: <b>un campo se crea cuando hay una decisión que depende de él.</b> Si nadie va a filtrar, puntuar, enrutar o medir con ese dato, no vale la pena pedirlo. Cómo se diseñan las tablas y sus relaciones a fondo está en el curso <a href="https://aaramirez.github.io/bases-de-datos/" target="_blank" rel="noopener">Bases de datos</a>; el capítulo 20 vuelve sobre el gobierno de los campos.</p><p>Y aplica en cualquier empresa: una tienda de muebles agregará «material» y «medida del espacio»; una escuela, «nivel» y «horario»; una empresa de paneles solares, «consumo mensual en kWh» y «tipo de techo». El modelo base es el mismo y lo propio se agrega encima.</p></div></section>
+<section><h2>Fibra Ejemplo: un proveedor que vende con hojas de cálculo y pierde clientes entre correos y mensajes</h2><div class="prose"><p>Para el resto del curso, Fibra Ejemplo es un proveedor de internet por fibra con unos cien mil clientes en tres ciudades, que acaba de encender Las Acacias: un barrio de 512 casas. Hoy vende así:</p><ul><li><b>Marketing</b> (Mariana Lozano) tiene una hoja con los correos que dejó la gente en la web y los anuncios.</li><li><b>Las tiendas</b> (Andrés) anotan en un cuaderno a quien pregunta por los planes.</li><li><b>Contacto Uno</b>, el centro de contacto que atiende las llamadas, tiene su propio sistema de llamadas, y sus agentes (Lucía, entre ellos) anotan cada contacto sin ver lo que marketing o ventas ya hablaron.</li><li><b>Ventas</b> lleva sus negocios en la cabeza y en un chat de WhatsApp.</li></ul><p>Nada de esto es raro: es como empieza casi cualquier empresa. El costo se ve en un caso que repetiremos todo el curso.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un día en Fibra Ejemplo sin CRM</h3></div><p class="hint">Carmen, una vecina de Las Acacias, pregunta tres veces por tres canales: un formulario de la web (llegó de un anuncio), una llamada y la compra en la web. Avanza paso a paso con «Siguiente». En cada paso verás quién la atiende, qué sabe y qué anota. Con el interruptor «Sin CRM / Con CRM» repite el recorrido y compara cuántas fichas quedan y qué se pierde en cada una. En «Con CRM» decides tú, canal por canal, si se busca antes de crear la ficha, y ves cómo el CRM solo no evita los duplicados.</p><style>
+[id="01-lab-1"] .c1a-modo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+[id="01-lab-1"] .c1a-modo button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+[id="01-lab-1"] .c1a-paso{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;background:var(--card);display:grid;gap:2px}
+[id="01-lab-1"] .c1a-fecha{font:600 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+[id="01-lab-1"] .c1a-quien{font:600 .98rem var(--f-display);color:var(--ink)}
+[id="01-lab-1"] .c1a-sis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+[id="01-lab-1"] .c1a-col{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:8px;display:grid;gap:6px;align-content:start;min-height:120px}
+[id="01-lab-1"] .c1a-col h4{margin:0;font:700 .8rem var(--f-display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+[id="01-lab-1"] .c1a-ficha{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 8px;font-size:.84rem;line-height:1.35;color:var(--ink)}
+[id="01-lab-1"] .c1a-ficha b{font-family:var(--f-display)}
+[id="01-lab-1"] .c1a-ficha.nueva{border-color:var(--accent);background:var(--accent-soft)}
+[id="01-lab-1"] .c1a-ficha.mala{border-color:var(--warm);background:var(--warm-soft)}
+[id="01-lab-1"] .c1a-ficha.buena{border-color:var(--good);background:var(--good-soft)}
+[id="01-lab-1"] .c1a-vacia{font-size:.84rem;color:var(--muted);font-style:italic}
+[id="01-lab-1"] .c1a-medidas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+[id="01-lab-1"] .c1a-m{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);text-align:center}
+[id="01-lab-1"] .c1a-m b{display:block;font:700 1.3rem var(--f-display);color:var(--accent)}
+[id="01-lab-1"] .c1a-m b.mal{color:var(--warm)}
+[id="01-lab-1"] .c1a-m b.bien{color:var(--good)}
+[id="01-lab-1"] .c1a-m span{font-size:.78rem;color:var(--muted)}
+[id="01-lab-1"] .c1a-dec{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);display:grid;gap:4px;margin:0}
+[id="01-lab-1"] .c1a-dec[hidden]{display:none}
+[id="01-lab-1"] .c1a-dec legend{font:700 .8rem var(--f-display);color:var(--muted);padding:0 4px}
+[id="01-lab-1"] .c1a-dec label{display:flex;gap:8px;font-size:.86rem;align-items:flex-start}
+</style>
+<div class="c1a-modo" role="group" aria-label="Con o sin CRM">
+  <button type="button" id="c1a-sin" aria-pressed="true">Sin CRM</button>
+  <button type="button" id="c1a-con" aria-pressed="false">Con CRM</button>
+</div>
+<div class="c1a-paso" id="c1a-paso" aria-live="polite"></div>
+<fieldset class="c1a-dec" id="c1a-dec" hidden><legend>Tu decisión: ¿se busca antes de crear la ficha?</legend>
+  <label><input type="checkbox" id="c1a-b1" checked> Contacto Uno busca a Carmen por su celular o su correo antes de anotar la llamada (paso 2)</label>
+  <label><input type="checkbox" id="c1a-b2" checked> La web busca a Carmen por su correo antes de crear la cuenta (paso 3)</label>
+</fieldset>
+<div class="c1a-sis" id="c1a-sis"></div>
+<div class="c1a-medidas" id="c1a-med"></div>
+<div class="btns">
+  <button type="button" class="primary" id="c1a-sig">Siguiente</button>
+  <button type="button" id="c1a-ant">Anterior</button>
+  <button type="button" id="c1a-reset">Reiniciar</button>
+</div>
+<div class="readout texto" id="c1a-out" aria-live="polite"></div>
+<p class="hint">Los datos del recorrido de Carmen son los del proyecto del curso. Cambia de modo en cualquier paso: el recorrido se mantiene. En «Con CRM» decides tú si cada canal busca antes de crear.</p></div><div class="prose"><p>La primera vez que Carmen deja su correo, nace una ficha. Cuando llama, quien contesta no la ve (el correo estaba en otro sistema y esta vez solo tiene el celular), y nace otra. Cuando compra, el sistema no la reconoce y nace una tercera. Para la empresa son tres personas distintas; para ella, una sola que está esperando. Cuando un cliente descubre que le preguntan por tercera vez lo mismo, no se queja del sistema: se va con quien lo conozca. Por qué ocurre aun con un CRM, y cómo se evita, es el tema del <a href="02-vista-360-e-integracion.html">capítulo 2</a>.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en ventas, pregúntate dónde vive hoy tu lista de negocios y qué pasa con ella el día que te vas de vacaciones. Si trabajas en marketing, mira cuántos de los interesados que consiguió una campaña llegaron a una persona que supiera de dónde venían. En atención, cuántas veces al día preguntas «¿ya había hablado con nosotros?». En finanzas, cuánto de lo que se factura vuelve a las personas que lo vendieron. Las respuestas dicen si tu empresa ya necesita un CRM y qué parte del curso te toca más de cerca.</p></div><div class="prose"><h3>El proyecto del curso: crm-ejemplo</h3><p>Para que los conceptos se puedan tocar, el curso trae un CRM pequeño de verdad, <code>crm-ejemplo</code>, escrito en Python con <b>FastAPI</b> (un marco para escribir <b>APIs</b>, <i>Application Programming Interface</i>: las puertas por las que un programa le pide cosas a otro) y <b>SQLite</b> (una base de datos de un solo archivo). Sirve para entender qué hay dentro de los CRM comerciales: su modelo imita al de Odoo, con prospecto y oportunidad como un solo registro. Tiene cuatro partes:</p><ul><li><code>datos/</code>: un año inventado de Fibra Ejemplo, de noviembre de 2025 a la fecha de corte, el 30 de noviembre de 2026, con 233 cuentas, 1.199 contactos, 1.198 oportunidades, 6.480 actividades y 607 casos.</li><li><code>crm/</code>: el CRM pequeño (el capítulo 21 lo explica entero).</li><li><code>servicios/</code>: simuladores del inventario de red, del ERP y de WhatsApp.</li><li><code>capNN/</code>: la solución de la práctica de cada capítulo.</li></ul><p>No necesita Docker ni cuentas; todo corre en tu computadora. <b>Este es el único capítulo que explica cómo instalarlo</b>: los demás se apoyan en estos pasos y en el <code>README.md</code> del proyecto. Las secciones con código llevan al inicio una nota para quien no programa; esta práctica la puedes leer y mirar su salida sin escribir nada.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Instala crm-ejemplo y lee su modelo</h3></div><p>Vas a descargar el proyecto, cargar sus datos en una base y mirar los seis objetos tal como están guardados. Necesitas Python 3.11 o más nuevo. Descarga <code>https://aaramirez.github.io/sistemas-crm/crm-ejemplo.zip</code>, descomprímelo y abre una terminal en la carpeta <code>crm-ejemplo</code>. <i>Esta sección tiene código; si no programas, lee los pasos y la salida y salta al laboratorio.</i></p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Con el entorno activado, instala las dependencias, carga los datos en la base (<code>crm.db</code>) y mira el resumen:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m pip install -r requirements.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m crm.cargar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m crm.resumen</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap01.modelo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap01.modelo 48214</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span><code>crm.cargar</code> crea <code>crm.db</code> con los <b>CSV</b> (<i>Comma-Separated Values</i>, archivos de texto con una fila por registro y los valores separados por comas) de <code>datos/</code>; <code>crm.resumen</code> imprime los conteos y las cifras principales.</span></li><li><span><code>cap01.modelo</code> cuenta los objetos y separa los registros por su tipo.</span></li><li><span><code>cap01.modelo 48214</code> muestra todo lo que el CRM sabe de la cuenta de Carmen: contactos, oportunidades, casos y actividades.</span></li><li><span>Abre <code>crm/esquema.sql</code> en un editor y busca la tabla <code>oportunidades</code>: la columna <code>tipo</code> y la columna <code>etapa</code>.</span></li></ol><p>La salida de <code>cap01.modelo</code> es esta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Los objetos del CRM y cuántos registros tiene cada uno</span>
+<span class="ln">  cuenta                      233  la organización a la que se le vende: un hogar o una empresa</span>
+<span class="ln">  contacto                   1199  una persona que habla por una cuenta (o aún por ninguna)</span>
+<span class="ln">  prospecto u oportunidad    1198  el interés y el negocio: un solo registro con un tipo</span>
+<span class="ln">  actividad                  6480  lo que se hizo: una llamada, un mensaje, un cambio de etapa</span>
+<span class="ln">  caso                        607  lo que hay que resolver: un reclamo o una solicitud</span>
+<span class="ln"></span>
+<span class="ln">Prospecto y oportunidad son la misma tabla, con un tipo distinto:</span>
+<span class="ln">  tipo = oportunidad    704 registros</span>
+<span class="ln">  tipo = prospecto      494 registros</span>
+<span class="ln"></span>
+<span class="ln">Contactos sin cuenta: 964 (prospectos y fichas sueltas que todavía no compraron)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> que prospecto y oportunidad son el mismo registro con un tipo distinto, como <code>crm.lead</code> en Odoo (puedes comprobarlo con su API externa (la interfaz que ofrece para que otros programas lo lean y lo modifiquen; está documentada en <code>https://www.odoo.com/documentation/18.0/developer/reference/external_api.html</code>), en un Odoo propio; este curso no lo instala). Que hay 964 contactos sin cuenta: gente que preguntó y no compró. Y que de Carmen el CRM solo muestra <b>una</b> ficha con cuenta y un solo contacto (<code>C-000003</code>): las otras dos, <code>C-000001</code> y <code>C-000002</code>, existen sueltas. El capítulo siguiente trata de ellas.</p></div><div class="prose"><p>Para levantar el CRM como servicio (lo piden los capítulos siguientes) abre otra terminal con el entorno activado y escribe <code>python -m crm.api</code>: queda escuchando en el puerto 8100, y su documentación interactiva está en <code>http://127.0.0.1:8100/docs</code>. El <code>README.md</code> del proyecto explica los demás servicios y la cabecera <code>X-Usuario</code> que identifica quién llama.</p></div><div class="caso"><b>Un caso real</b><p>Un operador de fibra hasta la casa (<b>FTTH</b>, <i>Fiber To The Home</i>) de la región tenía los prospectos en la hoja de marketing, las ventas en la cabeza de cuatro vendedores y los reclamos en el sistema del centro de contacto. Un vendedor renunció a mitad de año y se llevó la lista de su zona en su teléfono. Cuando la empresa quiso llamar a los clientes que había dejado pendientes, descubrió que no sabía cuántos eran. Al implantar un CRM, lo primero que hicieron no fue automatizar nada: fue pasar las listas a un solo lugar, con un dueño para cada registro y con la fuente de cada interesado anotada. Recién después de seis meses pudieron decir cuántos prospectos entraban por cada canal.</p></div><div class="prose"><p>Lo que te llevas: <b>un CRM es la memoria de la relación con cada cliente, hecha de seis objetos y sus relaciones; el dinero, las cosas y la red viven en otros sistemas.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son los seis objetos de un CRM?</summary><p>Cuenta, contacto, prospecto, oportunidad, actividad y caso. Prospecto y oportunidad suelen guardarse en un solo registro con un tipo.</p></details><details><summary>¿Qué diferencia hay entre una cuenta y un contacto?</summary><p>La cuenta es la organización u hogar al que se le vende; el contacto, la persona que habla por ella. Una cuenta tiene muchos contactos.</p></details><details><summary>¿Cuándo un prospecto se vuelve oportunidad?</summary><p>Cuando se confirma que tiene interés real y que se le puede vender; el registro es el mismo y conserva su historia.</p></details><details><summary>¿Por qué la factura de un cliente no es un dato del CRM?</summary><p>Porque el dinero (el pedido, la factura, el saldo) es del ERP y de la facturación; el CRM es dueño de quién es el cliente y de lo que se habló con él.</p></details><details><summary>¿Qué distingue a un CRM operativo de uno analítico?</summary><p>El operativo se usa para trabajar cada día (registrar, mover de etapa, abrir casos); el analítico mira lo guardado para sacar conclusiones, como qué canal trae mejores clientes.</p></details><details><summary>¿Cuándo conviene crear un campo personalizado?</summary><p>Cuando hay una decisión que depende de él; un campo que nadie usa para filtrar, puntuar o medir solo cuesta trabajo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una API y por qué un CRM la expone para que otros sistemas lo consulten?<small>Pista: busca «qué es una API REST».</small></li><li>¿Qué significa que un software sea «de código abierto» y qué diferencia hay entre las licencias LGPL y AGPL?<small>Pista: busca «LGPL frente a AGPL».</small></li><li>¿Qué son una llave primaria y una llave foránea, y cómo permiten que cada contacto apunte a su cuenta?<small>Pista: busca «llave primaria y llave foránea explicadas».</small></li><li>¿Qué es un <i>tenant</i> (inquilino) en un CRM en la nube y por qué dos empresas clientes del mismo proveedor no ven los datos de la otra?<small>Pista: busca «multitenancy explicado».</small></li><li>¿Qué es una colisión de nombres entre dos personas distintas y por qué es peligroso unir fichas solo por el nombre?<small>Pista: busca «homónimos en bases de datos de clientes».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Customer_relationship_management" target="_blank" rel="noopener">Customer relationship management (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/bss/03-crm.html" target="_blank" rel="noopener">El CRM dentro del BSS de un operador, capítulo 3 del curso BSS <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/03-canales-y-crm.html" target="_blank" rel="noopener">Canales y CRM, capítulo 3 de Arquitectura de los sistemas de un telco <small>lectura</small></a><a class="vid" href="https://www.odoo.com/documentation/18.0/developer/reference/external_api.html" target="_blank" rel="noopener">API externa de Odoo 18 (documentación oficial, inglés) <small>documentación</small></a><a class="vid" href="https://docs.twenty.com" target="_blank" rel="noopener">Twenty, el CRM de código abierto (documentación) <small>documentación</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-2"]');
+  const $=s=>raiz.querySelector(s);
+  const NODOS={cuenta:[30,30,'Cuenta'],contacto:[250,30,'Contacto'],oportunidad:[460,30,'Oportunidad'],caso:[30,200,'Caso'],actividad:[250,200,'Actividad']};
+  const W=150,H=56;
+  const centro=k=>[NODOS[k][0]+W/2,NODOS[k][1]+H/2];
+  // id, desde, hasta, rótulo
+  const REL=[
+    ['cc','cuenta','contacto','una cuenta tiene muchos contactos'],
+    ['co','contacto','oportunidad','un contacto tiene muchas oportunidades'],
+    ['ca','cuenta','oportunidad','la oportunidad cuelga de una cuenta'],
+    ['cs','cuenta','caso','una cuenta tiene muchos casos'],
+    ['ct','contacto','caso','el contacto que abrió el caso'],
+    ['ac','actividad','contacto','la actividad es de un contacto'],
+    ['ao','actividad','oportunidad','la actividad es de un negocio'],
+    ['as','actividad','caso','la actividad es de un caso']
+  ];
+  // Cada pregunta: lista de caminos alternativos; cada camino, las relaciones que hacen falta juntas
+  const Q=[
+    ['¿Quién habla por la cuenta 48214?',[['cc']]],
+    ['¿Qué oportunidades abiertas tiene cada persona?',[['co']]],
+    ['¿Cuánto vale la oportunidad ganada de la cuenta 48214?',[['ca'],['cc','co']]],
+    ['¿Qué casos tiene abiertos la cuenta 48214?',[['cs'],['cc','ct']]],
+    ['¿Qué se habló con Carmen antes de que contratara?',[['ac'],['ao']]],
+    ['¿Qué actividades tuvo el caso CS-20465?',[['as']]],
+    ['¿Cuántos casos abrió quien llegó por un anuncio de Facebook?',[['ca','cs'],['co','ct'],['co','cc','cs']]],
+    ['¿Quién atendió a la persona que hoy es clienta, desde su primer clic?',[['co','ac'],['ca','cc','ac'],['ao']]],
+    ['¿Cuántas oportunidades distintas ha abierto Carmen a lo largo de su historia?',[['co']]],
+    ['¿Qué persona está detrás de la oportunidad OP-10413?',[['co']]]
+  ];
+  const PROYECTO=['cc','co','ca','cs','ac','ao'];
+  let on=new Set(['cc']);
+  function pintarSvg(){
+    const s=$('#c1b-svg');let h='';
+    REL.forEach(r=>{
+      const a=centro(r[1]),b=centro(r[2]);let d;
+      if(r[0]==='ca'){d='M'+a[0]+' '+(a[1]-H/2)+' C'+a[0]+' -10 '+b[0]+' -10 '+b[0]+' '+(b[1]-H/2);}
+      else{d='M'+a[0]+' '+a[1]+' L'+b[0]+' '+b[1];}
+      h+='<path d="'+d+'" class="c1b-rel'+(on.has(r[0])?' on':'')+'"/>';
+    });
+    Object.keys(NODOS).forEach(k=>{const n=NODOS[k];
+      h+='<g class="c1b-nodo"><rect x="'+n[0]+'" y="'+n[1]+'" width="'+W+'" height="'+H+'" rx="10"/><text x="'+(n[0]+W/2)+'" y="'+(n[1]+H/2+5)+'">'+n[2]+'</text></g>';});
+    s.innerHTML=h;
+  }
+  function contesta(q){return q[1].some(cam=>cam.every(x=>on.has(x)));}
+  function pintarPreguntas(){
+    let n=0;
+    $('#c1b-q').innerHTML=Q.map((q,i)=>{const ok=contesta(q);if(ok)n++;
+      return '<li class="'+(ok?'si':'')+'"><b>'+(ok?'✓':'✗')+'</b>'+q[0]+'</li>';}).join('');
+    const rels=on.size;
+    let msg='Con '+rels+(rels===1?' relación':' relaciones')+' contestas '+n+' de '+Q.length+' preguntas.';
+    if(n===Q.length&&rels>=7)msg+=' Contestas todas, pero hay datos que viajan por dos caminos: ¿cuál es la fuente de verdad? Más relaciones también cuestan: cada una hay que mantenerla.';
+    else if(n===Q.length)msg+=' Las contestas todas con un modelo simple.';
+    else if(rels===0)msg+=' Sin relaciones, cada objeto es una lista aparte, como las hojas de cálculo de Fibra Ejemplo.';
+    else if(!on.has('co')&&!on.has('ao'))msg+=' Sin ninguna relación entre las personas y los negocios, marketing no puede saber qué anuncio trajo a quién.';
+    $('#c1b-out').innerHTML='<span class="big">'+n+' de '+Q.length+'</span><span>'+msg+'</span>';
+  }
+  function pintarOpciones(){
+    $('#c1b-opc').innerHTML=REL.map(r=>'<label><input type="checkbox" data-r="'+r[0]+'"'+(on.has(r[0])?' checked':'')+'> '+NODOS[r[1]][2]+' – '+NODOS[r[2]][2]+': '+r[3]+'</label>').join('');
+  }
+  function todo(){pintarSvg();pintarPreguntas();}
+  raiz.addEventListener('change',e=>{const c=e.target.closest('input[data-r]');if(!c)return;c.checked?on.add(c.dataset.r):on.delete(c.dataset.r);todo();});
+  $('#c1b-proy').addEventListener('click',()=>{on=new Set(PROYECTO);pintarOpciones();todo();});
+  $('#c1b-todas').addEventListener('click',()=>{on=new Set(REL.map(r=>r[0]));pintarOpciones();todo();});
+  $('#c1b-ninguna').addEventListener('click',()=>{on=new Set();pintarOpciones();todo();});
+  new MutationObserver(todo).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  pintarOpciones();todo();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-1"]');
+  const $=s=>raiz.querySelector(s);
+  const PASOS=[
+    {f:'Sábado 15 de noviembre, 21:12',q:'Carmen ve en Facebook el anuncio de lanzamiento de Las Acacias, hace clic, consulta la cobertura de su casa y deja su correo con «Avísame cuando pueda contratar».'},
+    {f:'Jueves 20 de noviembre',q:'Carmen llama a Contacto Uno para preguntar en qué fecha podrá contratar. Contesta una agente del centro de contacto.'},
+    {f:'Miércoles 3 de diciembre, 20:04',q:'Carmen vuelve por un anuncio de búsqueda de Google y contrata Hogar 500 + Voz por la web, con la promoción.'},
+    {f:'Jueves 4 de diciembre',q:'Carmen llama otra vez para confirmar la visita de instalación. Contesta la agente que esté libre.'}
+  ];
+  // Cada modo dice, por paso, qué ficha aparece en qué sistema y qué se mide
+  const SIN=[
+    {cols:{Marketing:['<b>Fila de la hoja</b><br>Carmen.Diaz@ejemplo.com<br>fuente: Facebook, campaña acacias-lanzamiento-2025-11','nueva'],'Contacto Uno':[],'Ventas y web':[]},
+     fichas:1,rep:0,fuente:'sí',txt:'La fila queda en la hoja de marketing. Nadie le escribe: ventas no ve la hoja y el centro de contacto tampoco.'},
+    {cols:{Marketing:['<b>Fila de la hoja</b><br>Carmen.Diaz@ejemplo.com','buena'],'Contacto Uno':['<b>Ficha suelta</b><br>«Carmen Díaz R.»<br>(09) 555-0199, sin correo','mala'],'Ventas y web':[]},
+     fichas:2,rep:1,fuente:'sí',txt:'La agente no encuentra a Carmen: tiene el celular y la hoja de marketing solo tiene el correo. Le pregunta otra vez cómo se enteró y en qué casa vive, y crea una ficha nueva.'},
+    {cols:{Marketing:['<b>Fila de la hoja</b><br>Carmen.Diaz@ejemplo.com','buena'],'Contacto Uno':['<b>Ficha suelta</b><br>«Carmen Díaz R.»','buena'],'Ventas y web':['<b>Cliente 48214</b><br>Carmen Díaz<br>Hogar 500 + Voz, por Google','mala']},
+     fichas:3,rep:2,fuente:'no',txt:'La web crea el cliente 48214 sin mirar las otras dos fichas. Para la empresa ya son tres personas. Y el pedido dice «Google»: se pierde que el primer anuncio fue el de Facebook.'},
+    {cols:{Marketing:['<b>Fila de la hoja</b><br>«interesada»: nadie la actualizó','mala'],'Contacto Uno':['<b>Ficha suelta</b><br>«Carmen Díaz R.»<br>sin pedido, sin cuenta','mala'],'Ventas y web':['<b>Cliente 48214</b><br>con su pedido y su visita','buena']},
+     fichas:3,rep:3,fuente:'no',txt:'La agente busca por el celular y encuentra la ficha suelta, que no tiene pedido ni visita. Le dice que no ve nada y le vuelve a pedir la dirección. Carmen cuelga habiendo contado su historia por tercera vez; marketing, entre tanto, le sigue mandando correos de «Avísame» a quien ya es clienta.'}
+  ];
+  // Con CRM: lo que pasa depende de dos decisiones del lector (¿buscar antes de crear?, por canal)
+  function con(i){
+    const b1=$('#c1a-b1').checked,b2=$('#c1a-b2').checked;
+    if(i===0)return {cols:{CRM:['<b>Contacto C-000001</b> y <b>prospecto OP-10412</b><br>Carmen.Diaz@ejemplo.com<br>fuente: Facebook, acacias-lanzamiento-2025-11','nueva']},
+      fichas:1,rep:0,fuente:'sí',txt:'Nace un contacto y un prospecto con su fuente y su campaña. El CRM le asigna un vendedor y un plazo para llamarla.'};
+    if(i===1){
+      if(b1)return {cols:{CRM:['<b>Contacto C-000001</b><br>correo y celular (09) 555-0199<br>actividad: llamada del 20 de noviembre','nueva']},
+        fichas:1,rep:0,fuente:'sí',txt:'La agente pide el correo y busca antes de crear: encuentra la ficha, le agrega el celular y anota la llamada. Carmen no repite cómo se enteró ni su dirección: ya está.'};
+      return {cols:{CRM:['<b>Contacto C-000001</b> y <b>prospecto OP-10412</b><br>solo correo, de Facebook','buena'],'CRM (ficha suelta)':['<b>Contacto C-000002</b><br>«Carmen Díaz R.»<br>(09) 555-0199, sin correo','mala']},
+        fichas:2,rep:1,fuente:'sí',txt:'La agente crea sin buscar: nace la ficha suelta C-000002. Aunque haya CRM, Carmen ya está en dos fichas y tuvo que repetir cómo se enteró.'};
+    }
+    if(i===2){
+      if(b2&&b1)return {cols:{CRM:['<b>Cuenta 48214</b> · contacto C-000001<br>prospecto OP-10412 → oportunidad ganada<br>primer toque: Facebook · último toque: Google','buena']},
+        fichas:1,rep:0,fuente:'sí',asi:true,txt:'Así debió ser: al contratar, la web busca por el correo, reconoce a Carmen, convierte el prospecto en oportunidad ganada y le crea la cuenta. El primer toque (Facebook) y el último (Google) quedan guardados. Nota: en los datos del curso la web <b>no</b> la reconoció; nació <code>OP-10413</code> y <code>OP-10412</code> quedó «Nuevo». El capítulo 2 explica por qué.'};
+      if(b2)return {cols:{CRM:['<b>Cuenta 48214</b> · contacto C-000001<br>prospecto OP-10412 → oportunidad ganada','buena'],'CRM (ficha suelta)':['<b>Contacto C-000002</b><br>sigue suelta, sin cuenta','mala']},
+        fichas:2,rep:1,fuente:'sí',txt:'La web sí busca por el correo y reconoce a Carmen, pero la ficha suelta de la llamada solo tiene el celular y una búsqueda por correo no la ve. Buscar por correo y por celular, y fusionar lo que ya nació, es lo que enseña el capítulo 2.'};
+      return {cols:{CRM:['<b>Cuenta 48214</b> · contacto C-000003<br>oportunidad ganada <code>OP-10413</code><br>fuente: Google','mala'],'CRM (prospecto)':['<b>Contacto C-000001</b> y prospecto <code>OP-10412</code><br>sigue «Nuevo»','mala']},
+        fichas:b1?2:3,rep:b1?1:2,fuente:'no',txt:'Así ocurrió en nuestros datos: la web no buscó por el correo (estaba en otro formato) y creó la cuenta 48214 con el contacto C-000003 y la oportunidad OP-10413. El prospecto OP-10412 nunca se fusionó y sigue «Nuevo». Se pierde que el primer anuncio fue el de Facebook.'};
+    }
+    const unida=b2&&b1;
+    if(unida)return {cols:{CRM:['<b>Cuenta 48214</b> · Carmen Díaz<br>Hogar 500 + Voz · visita agendada para el viernes<br>3 actividades previas, a la vista de la agente','buena']},
+      fichas:1,rep:0,fuente:'sí',txt:'La agente ve el pedido, la visita y las llamadas anteriores. Dice «Carmen, su visita es el viernes de 9 a 12» sin preguntar nada. Un CRM no hace esto solo: hay que buscar antes de crear y normalizar los datos, como veremos en el capítulo 2.'};
+    return {cols:{CRM:['<b>Cuenta 48214</b> · contacto C-000003<br>con su pedido y su visita','buena'],'CRM (ficha suelta)':['<b>Contacto C-000002</b><br>«Carmen Díaz R.», sin pedido','mala']},
+      fichas:b1?2:3,rep:b1?2:3,fuente:'no',txt:'La agente busca por el celular y encuentra primero la ficha suelta, que no tiene pedido ni visita. Un CRM con duplicados sigue pareciendo un CRM, pero se comporta como las hojas de antes: Carmen vuelve a contar su historia.'};
+  }
+  let modo='sin',i=0;
+  const NOMBRES=['Marketing','Contacto Uno','Ventas y web'];
+  function pintar(){
+    const P=PASOS[i],D=(modo==='sin'?SIN[i]:con(i));
+    $('#c1a-paso').innerHTML='<span class="c1a-fecha">Paso '+(i+1)+' de 4 · '+P.f+'</span><span class="c1a-quien">'+P.q+'</span>';
+    const cols=modo==='sin'?NOMBRES:Object.keys(D.cols);
+    $('#c1a-dec').hidden=modo==='sin';
+    $('#c1a-sis').innerHTML=cols.map(n=>{
+      const par=D.cols[n]||null;
+      return '<div class="c1a-col"><h4>'+(n==='CRM'?'El CRM de Fibra Ejemplo':n)+'</h4>'+(par&&par.length?'<div class="c1a-ficha '+par[1]+'">'+par[0]+'</div>':'<div class="c1a-vacia">Todavía nada.</div>')+'</div>';
+    }).join('');
+    const mal=modo==='sin';
+    $('#c1a-med').innerHTML=
+      '<div class="c1a-m"><b class="'+(D.fichas>1?'mal':'bien')+'">'+D.fichas+'</b><span>fichas de Carmen</span></div>'+
+      '<div class="c1a-m"><b class="'+(D.rep>0?'mal':'bien')+'">'+D.rep+'</b><span>veces que repitió sus datos</span></div>'+
+      '<div class="c1a-m"><b class="'+(D.fuente==='sí'?'bien':'mal')+'">'+D.fuente+'</b><span>se sabe que la trajo Facebook</span></div>';
+    $('#c1a-out').innerHTML=(D.asi?'<span class="big">Así debió ser</span>':'')+'<span>'+D.txt+'</span>';
+    $('#c1a-sin').setAttribute('aria-pressed',modo==='sin');
+    $('#c1a-con').setAttribute('aria-pressed',modo==='con');
+    $('#c1a-ant').disabled=i===0;$('#c1a-sig').disabled=i===PASOS.length-1;
+  }
+  $('#c1a-sig').addEventListener('click',()=>{if(i<PASOS.length-1){i++;pintar();}});
+  $('#c1a-ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+  $('#c1a-reset').addEventListener('click',()=>{i=0;pintar();});
+  $('#c1a-sin').addEventListener('click',()=>{modo='sin';pintar();});
+  $('#c1a-con').addEventListener('click',()=>{modo='con';pintar();});
+  raiz.querySelectorAll('#c1a-dec input').forEach(x=>x.addEventListener('change',pintar));
+  pintar();
+})();
+</script>
+</body>
+</html>

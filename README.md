@@ -4,7 +4,7 @@ Qué es un CRM y cómo funciona por dentro en cualquier empresa: el modelo de da
 
 **Ver en línea:** https://aaramirez.github.io/sistemas-crm/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 21 capítulos con laboratorios interactivos, diagramas y prácticas, más el proyecto de ejemplo `crm-ejemplo.zip` (un CRM pequeño en Python con sus datos y servicios simulados).
 
 | # | Capítulo |
 |---|---|

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El píxel · CRM: el sistema que conoce a cada cliente · CRM: el sistema que conoce a cada cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="el-pixel">
+<header class="topbar"><a class="brand" href="index.html"><b>CRM</b>: el sistema que conoce a cada cliente</a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 16 DE 21</span><h1>El píxel por dentro: cómo una plataforma sabe que compraste</h1><p class="lede">Mariana Lozano, jefa de marketing de Fibra Ejemplo, ve en Meta una conversión que su CRM no tiene, y en su CRM una instalación que Meta no vio. Este capítulo abre el píxel: qué petición sale del navegador, qué cookies lleva, cómo la venta ganada en el CRM vuelve a la plataforma desde el servidor y por qué, cada año, el navegador ve menos.</p></header>
+<section><div class="prose"><p>Este capítulo resuelve un problema concreto del <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente) de Fibra Ejemplo: el anuncio lo paga marketing, la venta se cierra en el CRM, y entre las dos cosas hay un hueco que el CRM no ve. Mariana Lozano, la jefa de marketing, lo vive todos los lunes. En el administrador de anuncios de Meta aparecen más conversiones que ventas tiene el CRM del fin de semana, porque algunas están contadas dos veces; y varias ventas del CRM, entre ellas las que cierra Andrés en la tienda, la plataforma nunca las vio. Nicolás Mena, el administrador del CRM, lo resume así: «La plataforma sabe lo que pasa en el navegador. Nosotros sabemos lo que pasa en la empresa». Para cerrar ese hueco hay que entender cómo funciona el píxel.</p><p>Lo que sigue vale para cualquier empresa que anuncie en internet: una tienda de paneles solares, una aseguradora, una academia de cursos o una mueblería tienen el mismo hueco entre «alguien hizo clic» y «alguien pagó». Si todavía no leíste cómo se arman las etiquetas de campaña (los <b>UTM</b>, <i>Urchin Tracking Module</i>) y qué guarda el CRM de cada visita, el capítulo anterior (<a href="15-utm-y-analitica-web.html">UTM y analítica web</a>) es el punto de partida; y el permiso del visitante, del que depende casi todo lo de aquí, está en <a href="14-consentimiento-y-privacidad.html">Consentimiento y privacidad</a>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina un local con una campanita sobre la puerta. Cada vez que alguien entra, suena una campanita en la oficina de otra empresa, la que te vendió la publicidad. No sabe qué te dijo el visitante ni qué llevó: solo recibe un timbrazo con una etiqueta («alguien entró», «alguien miró la vitrina de planes», «alguien dejó su teléfono») y, pegado al timbrazo, un papelito con el número de socio que ese visitante ya tenía anotado en el bolsillo. Con eso la oficina puede decir: «ese del timbrazo es el mismo que vio nuestro anuncio ayer». Un <b>píxel</b> (<i>pixel</i>) es esa campanita. Y todo lo difícil viene de tres preguntas: quién puede poner campanitas en tu puerta, quién lee el papelito del bolsillo, y qué hacer con las ventas que se cierran en una puerta donde no hay campanita.</p></div></section>
+<section><h2>Qué es un píxel</h2><div class="prose"><p>El nombre viene de la primera forma que tuvo: una imagen transparente de un solo punto (1×1 píxeles) que la página pedía a otro servidor. El navegador no puede pedir una imagen sin decir quién es y de dónde viene, así que esa petición minúscula avisaba: «alguien abrió esta página». Hoy casi todos los píxeles son un <b>script</b> (un fragmento de JavaScript que la página carga desde la plataforma), pero conservan el gesto: al final, siempre hay una petición pequeña que sale del navegador hacia el servidor de la plataforma, y casi siempre su respuesta es esa misma imagen de 1×1.</p><p>Cada plataforma publicitaria tiene el suyo: el <b>píxel de Meta</b> (Facebook e Instagram), la <b>etiqueta de Google</b> (<i>Google tag</i>, que sirve a Google Ads y a Google Analytics 4, <b>GA4</b>), el <b>píxel de TikTok</b> y el <b>Insight Tag de LinkedIn</b>. Todos hacen lo mismo con nombres distintos: reconocer al visitante, registrar lo que hace y entregárselo a la plataforma para tres usos. El primero es medir qué anuncios llevaron a conversiones. El segundo es optimizar, es decir, enseñarle al algoritmo qué tipo de persona compra para mostrarle el anuncio a otras parecidas. Y el tercero es armar audiencias: «los que miraron planes y no contrataron».</p><p>Cuando hay cuatro o cinco píxeles, pegar cada fragmento en la página es incómodo. Un <b>administrador de etiquetas</b> (<i>tag manager</i>; Google Tag Manager es el más conocido) pone en la página un solo fragmento y desde su panel se agregan, cambian o apagan los demás sin tocar el sitio. Es cómodo para marketing y es también la razón de que un píxel pueda aparecer sin que sistemas se entere: conviene saber quién tiene permiso para publicar en él.</p></div></section>
+<section><h2>Paso a paso: el viaje de un clic</h2><div class="prose"><p>Volvamos a Carmen Díaz, la vecina de la casa 214. El sábado 15 de noviembre de 2025, a las 21:12, ve en Facebook el anuncio de lanzamiento de Las Acacias y hace clic. Es el recorrido que vas a ver en el primer laboratorio, y estos son sus pasos:</p><ol class="steps"><li><span><b>El clic.</b> El navegador pide <code>/acacias</code> con las etiquetas UTM que armó Mariana (<code>utm_source=facebook</code>, <code>utm_medium=paid_social</code>, <code>utm_campaign=acacias-lanzamiento-2025-11</code>, <code>utm_content=video-vecinos</code>) y un <code>fbclid</code> (<i>Facebook click identifier</i>, identificador del clic en Facebook) que agregó Facebook para ese clic.</span></li><li><span><b>La página.</b> El sitio responde con el <b>HTML</b> (<i>HyperText Markup Language</i>, el lenguaje en que está escrita la página), y dentro de él va el fragmento del píxel.</span></li><li><span><b>Las cookies.</b> El script se ejecuta en el navegador de Carmen y crea sus <b>cookies</b> (<i>cookies</i>, datos pequeños que el navegador guarda para un sitio y que se explican más abajo) de primera parte: <code>_fbp</code> (que identifica al navegador) y <code>_fbc</code> (que guarda el clic del anuncio).</span></li><li><span><b>El evento.</b> El script dispara <code>PageView</code> (<i>page view</i>, «página vista»: la visita) hacia la plataforma, con las cookies y la dirección de la página, UTM y <code>fbclid</code> incluidos.</span></li><li><span><b>El cruce.</b> La plataforma recibe la petición. Si Carmen tiene una sesión abierta en Facebook, la cookie de esa sesión viaja en la misma petición y la plataforma sabe quién es; si no, la guarda por su <code>_fbp</code>.</span></li><li><span><b>Los demás eventos.</b> Carmen consulta la cobertura (21:14) y deja su correo con «Avísame cuando pueda contratar» (21:17): cada acción dispara otra petición, la última de ellas el evento <code>Lead</code> (<i>lead</i>, prospecto: alguien que dejó sus datos).</span></li></ol></div><figure class="fig fig-esquema" id="16-diagrama-1"><div class="lienzo"><svg viewBox="0 0 980 440" style="min-width:760px" role="img" aria-label="Anatomía de la petición de un píxel. Arriba, la dirección que el navegador de Carmen pide a la plataforma cuando ocurre el evento Lead, dividida en seis partes: id, que dice de quién es el píxel; ev, que dice qué ocurrió; dl, la dirección de la página con sus UTM y su fbclid; fbp y fbc, las dos cookies de Meta que el píxel lee; eid, el identificador del evento, que sirve para no contarlo dos veces; y em, el correo con hash. Abajo, la respuesta: una imagen transparente de 1 por 1 píxeles. A un lado, la cabecera Cookie que el navegador agrega solo.">
+  <defs>
+    <marker id="g161-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="g161-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+  </defs>
+  <text x="20" y="28" class="t t-xs t-b t-m">LO QUE SALE DEL NAVEGADOR CUANDO CARMEN DEJA SU CORREO</text>
+  <rect x="20" y="40" width="940" height="52" rx="10" class="caja"/>
+  <text x="34" y="62" class="t t-mono t-b" style="font-size:12px">GET https://plataforma.example/tr</text>
+  <text x="34" y="80" class="t t-s t-m">El nombre de cada parámetro cambia de una plataforma a otra y entre versiones del script: mira el tuyo en la pestaña Red.</text>
+
+  
+  <g class="t t-mono t-b" style="font-size:12px">
+    <rect x="20" y="112" width="140" height="40" rx="8" class="d-sis"/><text x="90" y="137" text-anchor="middle">id=1234567890</text>
+    <rect x="170" y="112" width="120" height="40" rx="8" class="c-apl"/><text x="230" y="137" text-anchor="middle">ev=Lead</text>
+    <rect x="300" y="112" width="170" height="40" rx="8" class="c-red"/><text x="385" y="137" text-anchor="middle">dl=…/acacias?utm…</text>
+    <rect x="480" y="112" width="150" height="40" rx="8" class="c-tra"/><text x="555" y="137" text-anchor="middle">fbp=fb.1.…</text>
+    <rect x="640" y="112" width="150" height="40" rx="8" class="c-tra"/><text x="715" y="137" text-anchor="middle">fbc=fb.1.…</text>
+    <rect x="800" y="112" width="70" height="40" rx="8" class="c-enl"/><text x="835" y="137" text-anchor="middle">eid=…</text>
+    <rect x="880" y="112" width="80" height="40" rx="8" class="c-fis"/><text x="920" y="137" text-anchor="middle">em=…</text>
+  </g>
+
+  
+  <g class="t t-s">
+    <line x1="90" y1="152" x2="90" y2="186" class="ln"/><rect x="20" y="186" width="140" height="92" rx="8" class="caja"/>
+    <text x="30" y="206" class="t-b">¿De quién?</text><text x="30" y="224">El píxel de</text><text x="30" y="240">Fibra Ejemplo</text><text x="30" y="256">en la plataforma</text>
+    <line x1="230" y1="152" x2="230" y2="186" class="ln"/><rect x="170" y="186" width="120" height="92" rx="8" class="caja"/>
+    <text x="180" y="206" class="t-b">¿Qué pasó?</text><text x="180" y="224">PageView,</text><text x="180" y="240">ViewContent,</text><text x="180" y="256">Lead…</text>
+    <line x1="385" y1="152" x2="385" y2="186" class="ln"/><rect x="300" y="186" width="170" height="92" rx="8" class="caja"/>
+    <text x="310" y="206" class="t-b">¿Dónde?</text><text x="310" y="224">La página completa:</text><text x="310" y="240">ahí viajan los UTM</text><text x="310" y="256">y el fbclid del clic</text>
+    <line x1="555" y1="152" x2="555" y2="186" class="ln"/><rect x="480" y="186" width="150" height="92" rx="8" class="caja"/>
+    <text x="490" y="206" class="t-b">¿Qué navegador?</text><text x="490" y="224">Cookie _fbp: la crea</text><text x="490" y="240">el píxel en la</text><text x="490" y="256">primera visita</text>
+    <line x1="715" y1="152" x2="715" y2="186" class="ln"/><rect x="640" y="186" width="150" height="92" rx="8" class="caja"/>
+    <text x="650" y="206" class="t-b">¿Qué anuncio?</text><text x="650" y="224">Cookie _fbc: se arma</text><text x="650" y="240">con el fbclid del</text><text x="650" y="256">clic en el anuncio</text>
+    <line x1="835" y1="152" x2="835" y2="300" class="ln"/><rect x="800" y="300" width="160" height="92" rx="8" class="caja"/>
+    <text x="810" y="320" class="t-b">¿Ya lo conté?</text><text x="810" y="338">Mismo eid desde el</text><text x="810" y="354">servidor: la plataforma</text><text x="810" y="370">cuenta un solo evento</text>
+    <line x1="920" y1="152" x2="920" y2="186" class="ln"/><rect x="880" y="186" width="80" height="92" rx="8" class="caja"/>
+    <text x="888" y="206" class="t-b">¿Quién?</text><text x="888" y="224">Correo</text><text x="888" y="240">en minúsculas</text><text x="888" y="256">y con hash</text>
+  </g>
+
+  
+  <line x1="500" y1="326" x2="500" y2="372" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#g161-apl)"/>
+  <rect x="320" y="372" width="400" height="44" rx="8" class="caja"/>
+  <text x="334" y="392" class="t t-s t-b">Respuesta: 200 y una imagen transparente de 1×1</text>
+  <text x="334" y="408" class="t t-s t-m">no se ve; lo que importa es que la petición ya salió</text>
+  <rect x="20" y="300" width="270" height="116" rx="8" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="34" y="322" class="t t-s t-b k-warm">Además, sin que nadie lo programe</text>
+  <text x="34" y="342" class="t t-s">el navegador agrega la cabecera</text>
+  <text x="34" y="358" class="t t-s t-mono">Cookie: …</text>
+  <text x="34" y="374" class="t t-s">con las cookies que la plataforma</text>
+  <text x="34" y="390" class="t t-s">ya había guardado en él (si lo deja).</text>
+</svg></div><figcaption><b>La petición de un píxel, parte por parte.</b> Arriba, la dirección que el navegador de Carmen pide a la plataforma cuando deja su correo, dividida en seis trozos. <code>id</code> es el píxel de Fibra Ejemplo; <code>ev</code>, lo que ocurrió (<code>Lead</code>); <code>dl</code>, la página completa con los UTM y el <code>fbclid</code>; <code>fbp</code> y <code>fbc</code>, las cookies; <code>eid</code>, el identificador del evento, que sirve para no contarlo dos veces; <code>em</code>, el correo con hash. Debajo de cada trozo, la pregunta que responde. Abajo a la izquierda, la cabecera <code>Cookie</code> que el navegador agrega solo, y abajo en el centro, la respuesta: una imagen transparente.</figcaption></figure><figure class="fig fig-flujo" id="16-diagrama-2"><div class="lienzo"><svg viewBox="0 0 1040 560" style="min-width:760px" role="img" aria-label="Flujo del viaje de un clic con tres participantes: el navegador de Carmen, el sitio de Fibra Ejemplo y el servidor de la plataforma. Uno: Carmen hace clic en el anuncio y el navegador pide la página de aterrizaje con los UTM y el fbclid. Dos: el sitio responde con la página y el script del píxel. Tres: el script crea las cookies _fbp y _fbc. Cuatro: el píxel manda PageView a la plataforma con las cookies. Cinco: la plataforma cruza la petición con el usuario conectado. Seis: Carmen consulta la cobertura y deja su correo, y el píxel manda CoberturaConsultada y Lead con el correo con hash. Siete: la plataforma responde con una imagen de 1 por 1. A la derecha, lo que ve cada parte: el sitio no ve los pasos cuatro a siete, solo la plataforma.">
+  <defs>
+    <marker id="g162-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="g162-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+  </defs>
+  <rect x="30" y="16" width="190" height="54" rx="10" class="c-fis"/><text x="125" y="40" text-anchor="middle" class="t t-b">Navegador de Carmen</text><text x="125" y="58" text-anchor="middle" class="t t-s">cookies y script</text>
+  <rect x="300" y="16" width="190" height="54" rx="10" class="c-apl"/><text x="395" y="40" text-anchor="middle" class="t t-b">Sitio de Fibra Ejemplo</text><text x="395" y="58" text-anchor="middle" class="t t-s">fibraejemplo.example</text>
+  <rect x="570" y="16" width="190" height="54" rx="10" class="c-red"/><text x="665" y="40" text-anchor="middle" class="t t-b">Servidor de la plataforma</text><text x="665" y="58" text-anchor="middle" class="t t-s">p. ej. el de Meta</text>
+  <line x1="125" y1="70" x2="125" y2="540" class="vida"/><line x1="395" y1="70" x2="395" y2="540" class="vida"/><line x1="665" y1="70" x2="665" y2="540" class="vida"/>
+
+  <text x="20" y="108" class="t t-s t-mono t-b" style="font-size:10px">sáb 15 · 21:12</text>
+  <line x1="125" y1="112" x2="393" y2="114" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#g162-apl)"/>
+  <text x="133" y="104" class="t t-s">① GET /acacias?utm_source=facebook…&amp;fbclid=…</text>
+  <line x1="395" y1="150" x2="127" y2="152" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#g162-apl)"/>
+  <text x="133" y="144" class="t t-s">② la página y el script del píxel</text>
+  <rect x="30" y="166" width="190" height="52" rx="6" class="caja"/>
+  <text x="38" y="184" class="t t-s">③ el script crea las cookies</text><text x="38" y="200" class="t t-s t-mono">_fbp y _fbc (con el fbclid)</text>
+  <line x1="125" y1="244" x2="663" y2="246" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g162-red)"/>
+  <text x="140" y="236" class="t t-s">④ PageView + id + dl + fbp + fbc + Cookie</text>
+  <rect x="560" y="256" width="210" height="52" rx="6" class="caja"/>
+  <text x="568" y="274" class="t t-s">⑤ cruza con la sesión conectada</text><text x="568" y="290" class="t t-s">y registra la visita</text>
+  <text x="20" y="344" class="t t-s t-mono t-b" style="font-size:10px">21:14 y 21:17</text>
+  <line x1="125" y1="350" x2="663" y2="352" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g162-red)"/>
+  <text x="140" y="342" class="t t-s">⑥ CoberturaConsultada y Lead + eid + em (hash)</text>
+  <line x1="665" y1="398" x2="127" y2="400" class="ln s-red ln-d" style="stroke-width:2" marker-end="url(#g162-red)"/>
+  <text x="140" y="390" class="t t-s">⑦ 200 y una imagen transparente de 1×1</text>
+  <rect x="140" y="440" width="520" height="70" rx="8" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="154" y="462" class="t t-s t-b k-warm">Una nota sobre el sitio</text>
+  <text x="154" y="480" class="t t-s">El sitio de Fibra Ejemplo no ve los pasos ④ a ⑦: salen directo del navegador a la</text>
+  <text x="154" y="496" class="t t-s">plataforma. Por eso su CRM no sabe si el Lead «llegó» a Meta.</text>
+
+  <rect x="800" y="90" width="224" height="420" rx="10" class="caja"/>
+  <text x="912" y="114" text-anchor="middle" class="t t-xs t-b t-m">QUIÉN VE QUÉ</text>
+  <text x="812" y="146" class="t t-s t-b">Navegador</text><text x="812" y="162" class="t t-s">todo: las cookies,</text><text x="812" y="178" class="t t-s">la petición y la respuesta</text>
+  <text x="812" y="222" class="t t-s t-b">Sitio</text><text x="812" y="238" class="t t-s">el pedido de la página</text><text x="812" y="254" class="t t-s">(① y ②) con los UTM</text>
+  <text x="812" y="298" class="t t-s t-b">Plataforma</text><text x="812" y="314" class="t t-s">las peticiones ④ y ⑥</text><text x="812" y="330" class="t t-s">con sus cookies y, si</text><text x="812" y="346" class="t t-s">Carmen está conectada,</text><text x="812" y="362" class="t t-s">quién es</text>
+  <text x="812" y="406" class="t t-s t-b">CRM</text><text x="812" y="422" class="t t-s">nada, salvo que el sitio</text><text x="812" y="438" class="t t-s">guarde los UTM y el</text><text x="812" y="454" class="t t-s">fbclid en el formulario</text>
+</svg></div><figcaption><b>El viaje del clic de Carmen, con sus seis pasos y la respuesta.</b> Tres columnas: el navegador de Carmen, el sitio de Fibra Ejemplo y el servidor de la plataforma. Las marcas ① a ⑥ siguen el orden de la lista anterior, y el ⑦ es la respuesta de la plataforma (un <code>200</code> y la imagen de 1×1). Los pasos ① y ② van entre el navegador y el sitio; del ④ al ⑥ el navegador habla directo con la plataforma, sin pasar por el sitio. A la derecha, una columna resume qué ve cada parte, incluido el CRM: por omisión, nada.</figcaption></figure><div class="prose"><p>El punto de este recorrido es el último: <b>los pasos 4 a 6 no pasan por el servidor de Fibra Ejemplo.</b> El sitio entrega la página y el script, y desde ese momento el navegador habla solo con la plataforma. Por eso el CRM no sabe qué eventos llegaron a Meta, ni cuántos, ni con qué identificador, y por eso una de las secciones de más abajo existe.</p></div><div class="lab" id="16-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El viaje de un clic</h3></div><p class="hint">Sigue el clic de Carmen paso a paso, del anuncio de Facebook del sábado 15 a la instalación del viernes 5 de diciembre. En cada paso mira la petición, las cookies del navegador, lo que registra la plataforma y lo que registra el CRM. Apaga la repetición del Lead desde el servidor, o quítale su identificador de evento, y mira cuántos Lead cuenta la plataforma.</p><style>
+[id="16-lab-1"] svg{width:100%;max-width:700px;height:auto;display:block;margin:0 auto;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="16-lab-1"] svg .tx{fill:var(--muted);font-size:11px}
+[id="16-lab-1"] svg .tn{fill:var(--ink);font-size:12px;font-weight:700}
+[id="16-lab-1"] svg .vi{stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 4}
+[id="16-lab-1"] svg .hd{stroke-width:1.5}
+[id="16-lab-1"] svg .ar{stroke:var(--muted);stroke-width:1.6;fill:none;opacity:.55}
+[id="16-lab-1"] svg .ar.act{stroke:var(--accent);stroke-width:2.6;opacity:1}
+[id="16-lab-1"] svg .lb{fill:var(--muted);font-size:10.5px}
+[id="16-lab-1"] svg .lb.act{fill:var(--ink);font-weight:700}
+[id="16-lab-1"] svg .pt{fill:var(--accent)}
+[id="16-lab-1"] .c16l1-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+[id="16-lab-1"] .c16l1-b{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:500 .82rem var(--f-display);min-height:84px}
+[id="16-lab-1"] .c16l1-b h4{margin:0 0 4px;font:700 .72rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="16-lab-1"] .c16l1-b code{font:500 .76rem var(--f-mono);word-break:break-all;color:var(--ink)}
+[id="16-lab-1"] .c16l1-b div{margin:2px 0}
+[id="16-lab-1"] .c16l1-b .nuevo{color:var(--accent);font-weight:700}
+[id="16-lab-1"] .c16l1-b .malo{color:var(--warm);font-weight:700}
+[id="16-lab-1"] .c16l1-o{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 .9rem var(--f-display)}
+[id="16-lab-1"] .c16l1-o label{display:flex;gap:6px;align-items:center}
+</style>
+<div class="btns">
+  <button type="button" class="primary" id="c16l1-sig">Paso siguiente</button>
+  <button type="button" id="c16l1-play">Iniciar</button>
+  <button type="button" id="c16l1-ant">Paso anterior</button>
+  <button type="button" id="c16l1-rei">Reiniciar</button>
+</div>
+<div class="c16l1-o">
+  <label><input type="checkbox" id="c16l1-srv" checked> El CRM repite el Lead desde el servidor</label>
+  <label><input type="checkbox" id="c16l1-eid" checked> con el mismo identificador de evento (event_id)</label>
+</div>
+<svg id="c16l1-svg" viewBox="0 0 700 372" role="img" aria-label="Diagrama de secuencia del viaje de un clic entre el navegador de Carmen, el sitio, la plataforma de anuncios y el CRM, con un paso resaltado a la vez"></svg>
+<div class="c16l1-g">
+  <div class="c16l1-b"><h4>La petición de este paso</h4><div id="c16l1-req"></div></div>
+  <div class="c16l1-b"><h4>Cookies en el navegador de Carmen</h4><div id="c16l1-cook"></div></div>
+  <div class="c16l1-b"><h4>La plataforma registra</h4><div id="c16l1-plat"></div></div>
+  <div class="c16l1-b"><h4>El CRM registra</h4><div id="c16l1-crm"></div></div>
+</div>
+<div class="readout texto" id="c16l1-out" aria-live="polite"></div>
+<p class="hint">Es el recorrido canónico de Carmen del curso: el anuncio de Facebook del sábado 15 de noviembre (21:12), el Lead (21:17) y la instalación del viernes 5 de diciembre (11:05), con la cuenta 48214. Las cookies, los identificadores y el correo con hash son de ejemplo; la llamada del 20 de noviembre y la compra por Google del 3 de diciembre se ven en el capítulo 17.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira un píxel de juguete en las herramientas de desarrollo</h3></div><p>Vas a levantar en tu computadora un «servidor de la plataforma» de juguete, abrir una página que lleva un píxel de 20 líneas y mirar, en el navegador y en la terminal, qué sale y con qué cookies. No se envía nada fuera de tu computadora. Necesitas el proyecto <code>crm-ejemplo</code> con su entorno virtual activado (la instalación está en el <a href="01-que-es-un-crm.html">capítulo 1</a>). Los comandos van desde la carpeta <code>crm-ejemplo</code>.</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap16.colector</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Deja esa terminal abierta. En el navegador abre la dirección de abajo: es el clic de Carmen, con los UTM y un <code>fbclid</code> de ejemplo.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">http://127.0.0.1:8130/?utm_source=facebook&amp;utm_medium=paid_social&amp;utm_campaign=acacias-lanzamiento-2025-11&amp;utm_content=video-vecinos&amp;fbclid=IwAR0carmen2025lanzamientovecinos</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Abre las herramientas de desarrollo (tecla F12), pestaña <b>Red</b> (<i>Network</i>), y escribe <code>tr</code> en el filtro. Recarga la página y haz clic en la petición <code>tr?…</code>: mira sus parámetros (<code>ev</code>, <code>eid</code>, <code>dl</code>, <code>fbp</code>, <code>fbc</code>) en la pestaña de encabezados.</span></li><li><span>En la misma herramienta, pestaña <b>Aplicación</b> (<i>Application</i>, en Chrome) o <b>Almacenamiento</b> (en Firefox), mira las cookies del sitio: deben estar <code>_fbp</code> y <code>_fbc</code>.</span></li><li><span>Pulsa «Consultar la cobertura de mi casa» y después «Avísame cuando pueda contratar». El primero dispara el evento personalizado <code>CoberturaConsultada</code> y el segundo, <code>Lead</code>.</span></li><li><span>Vuelve a la terminal del colector y compara lo que imprimió con lo que viste en la pestaña Red.</span></li><li><span>Abre la misma dirección sin el <code>fbclid</code> (borra de ella todo lo que sigue a <code>&amp;fbclid=</code>) en una ventana de incógnito y fíjate en cuál de las dos cookies falta.</span></li></ol><p><b>Qué observar:</b> la cookie <code>_fbc</code> termina exactamente en el <code>fbclid</code> de la dirección (<code>fb.1.&lt;hora en milisegundos&gt;.IwAR0carmen2025lanzamientovecinos</code>) y <code>_fbp</code> termina en un número al azar: la primera guarda el clic del anuncio y la segunda identifica al navegador. En la petición <code>Lead</code> el correo no aparece: viaja como <code>em=e63127e3862a4a09144e70a2b83891817501525b5f51681dbdf2d7a2bba03acb</code>, el <b>SHA-256</b> (<i>Secure Hash Algorithm</i> de 256 bits, una función de hash) de <code>carmen.diaz@ejemplo.com</code> en minúsculas (la mayúscula de <code>Carmen.Diaz</code> no cambia el resultado porque se normaliza antes). El navegador agregó solo la cabecera <code>Cookie</code>, y el colector la imprimió: es la cookie viajando sin que nadie la programe. Si en esa cabecera ves cookies de otros programas tuyos que usaron <code>127.0.0.1</code>, es normal: las cookies se guardan por nombre de máquina, no por puerto. El eje del capítulo está en la pestaña Red: el sitio (en este caso, la página) no participó en esa petición.</p></div></section>
+<section><h2>Cookies de primera y de tercera parte, e identificadores</h2><div class="prose"><p>Una <b>cookie</b> es un dato pequeño que un sitio le pide al navegador que guarde y que el navegador le devuelve en cada petición posterior a ese mismo sitio. Son de <b>primera parte</b> (<i>first-party</i>) cuando pertenecen al sitio que visitas, y de <b>tercera parte</b> (<i>third-party</i>) cuando las guarda otro dominio, el de la plataforma, que está presente dentro de tu página: con ellas la misma plataforma reconoce a la misma persona en sitios que no se conocen entre sí. Esa capacidad de seguirte de un sitio a otro es lo que los navegadores han ido recortando.</p></div><figure class="fig fig-esquema" id="16-diagrama-3"><div class="lienzo"><svg viewBox="0 0 1000 470" style="min-width:760px" role="img" aria-label="Cookies de primera y de tercera parte e identificadores. A la izquierda, de primera parte: el sitio de Fibra Ejemplo guarda sus propias cookies, entre ellas _fbp, _fbc y _ga, y solo las lee él. En el centro, de tercera parte: la plataforma guarda una cookie en su propio dominio y la recibe desde cualquier sitio que cargue su píxel, de modo que ve a la misma persona en tres sitios distintos. A la derecha, la tabla de identificadores: fbclid y gclid viajan en la dirección del clic y duran un solo clic; _fbp identifica el navegador; _fbc guarda el clic del anuncio; _ga identifica el navegador para Google Analytics, con dos años de vida por omisión.">
+  <text x="20" y="26" class="t t-xs t-b t-m">DE PRIMERA PARTE</text>
+  <rect x="20" y="36" width="270" height="250" rx="10" class="d-casa"/>
+  <text x="34" y="62" class="t t-b k-casa">fibraejemplo.example</text>
+  <text x="34" y="80" class="t t-s">guarda cookies en su propio dominio</text>
+  <rect x="34" y="94" width="240" height="30" rx="6" class="caja"/><text x="46" y="114" class="t t-s t-mono">_fbp = fb.1.…</text>
+  <rect x="34" y="132" width="240" height="30" rx="6" class="caja"/><text x="46" y="152" class="t t-s t-mono">_fbc = fb.1.…fbclid</text>
+  <rect x="34" y="170" width="240" height="30" rx="6" class="caja"/><text x="46" y="190" class="t t-s t-mono">_ga = GA1.1.…</text>
+  <text x="34" y="228" class="t t-s">Las crea un script que corre en</text><text x="34" y="244" class="t t-s">la página, y solo se mandan de</text><text x="34" y="260" class="t t-s">vuelta a este mismo sitio.</text>
+
+  <text x="320" y="26" class="t t-xs t-b t-m">DE TERCERA PARTE</text>
+  <rect x="320" y="36" width="300" height="250" rx="10" class="d-inet"/>
+  <text x="334" y="62" class="t t-b k-inet">plataforma.example</text>
+  <text x="334" y="80" class="t t-s">una cookie en SU dominio</text>
+  <rect x="334" y="92" width="272" height="30" rx="6" class="caja"/><text x="346" y="112" class="t t-s t-mono">id_plataforma = 9f3…</text>
+  <rect x="334" y="140" width="80" height="44" rx="6" class="caja"/><text x="374" y="160" text-anchor="middle" class="t t-s">sitio A</text><text x="374" y="174" text-anchor="middle" class="t t-s t-m">Fibra Ejemplo</text>
+  <rect x="426" y="140" width="80" height="44" rx="6" class="caja"/><text x="466" y="160" text-anchor="middle" class="t t-s">sitio B</text><text x="466" y="174" text-anchor="middle" class="t t-s t-m">un diario</text>
+  <rect x="518" y="140" width="80" height="44" rx="6" class="caja"/><text x="558" y="160" text-anchor="middle" class="t t-s">sitio C</text><text x="558" y="174" text-anchor="middle" class="t t-s t-m">una tienda</text>
+  <text x="334" y="214" class="t t-s">Los tres sitios cargan algo de la</text><text x="334" y="230" class="t t-s">plataforma: el navegador le manda</text><text x="334" y="246" class="t t-s">la misma cookie desde cualquiera, y</text><text x="334" y="262" class="t t-s">ella reconoce a la misma persona.</text>
+  <rect x="320" y="296" width="300" height="150" rx="8" class="caja"/>
+  <text x="334" y="318" class="t t-s t-b">Estado de las de tercera parte (diciembre de 2026)</text>
+  <text x="334" y="338" class="t t-s">Safari: bloqueadas por completo.</text>
+  <text x="334" y="356" class="t t-s">Firefox: cada sitio tiene su propio frasco.</text>
+  <text x="334" y="374" class="t t-s">Chrome: permitidas por omisión; el usuario</text><text x="334" y="390" class="t t-s">puede bloquearlas (Google lo confirmó el</text><text x="334" y="406" class="t t-s">17 de octubre de 2025).</text>
+  <text x="334" y="430" class="t t-s t-m">Por eso el píxel se apoya en las de primera parte.</text>
+
+  <text x="650" y="26" class="t t-xs t-b t-m">LOS IDENTIFICADORES</text>
+  <g class="t t-s">
+    <rect x="650" y="36" width="330" height="54" rx="8" class="c-enl"/><text x="662" y="56" class="t-mono t-b">fbclid · gclid</text><text x="662" y="72" class="t-m">en la dirección del clic; uno por clic</text>
+    <rect x="650" y="98" width="330" height="54" rx="8" class="c-tra"/><text x="662" y="118" class="t-mono t-b">_fbp</text><text x="662" y="134" class="t-m">el navegador, para Meta (cookie del píxel)</text>
+    <rect x="650" y="160" width="330" height="54" rx="8" class="c-tra"/><text x="662" y="180" class="t-mono t-b">_fbc</text><text x="662" y="196" class="t-m">el clic del anuncio: guarda el fbclid</text>
+    <rect x="650" y="222" width="330" height="54" rx="8" class="c-apl"/><text x="662" y="242" class="t-mono t-b">_ga</text><text x="662" y="258" class="t-m">el navegador, para GA4; 2 años por omisión</text>
+    <rect x="650" y="284" width="330" height="54" rx="8" class="c-red"/><text x="662" y="304" class="t-mono t-b">client_id · external_id</text><text x="662" y="320" class="t-m">el cliente conocido: lo pone el CRM</text>
+  </g>
+  <rect x="650" y="352" width="330" height="94" rx="8" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="662" y="374" class="t t-s t-b k-warm">Un identificador no es una persona</text>
+  <text x="662" y="392" class="t t-s">Un navegador borrado, un celular y una</text><text x="662" y="408" class="t t-s">computadora son tres _fbp distintos para</text><text x="662" y="424" class="t t-s">una sola Carmen. El CRM es quien las une.</text>
+</svg></div><figcaption><b>Primera parte, tercera parte e identificadores.</b> A la izquierda, el sitio de Fibra Ejemplo con tres cookies suyas, creadas por scripts en su propia página. En el centro, una plataforma con una cookie en su propio dominio, que recibe de tres sitios distintos y por eso reconoce a la misma persona en todos; debajo, el estado de las cookies de tercera parte en Safari, Firefox y Chrome a diciembre de 2026. A la derecha, los identificadores que el curso usa: <code>fbclid</code> y <code>gclid</code> (el clic), <code>_fbp</code> y <code>_ga</code> (el navegador), <code>_fbc</code> (el clic guardado) y el identificador del cliente que pone el CRM.</figcaption></figure><div class="prose"><p>Los identificadores que verás en casi todo este capítulo:</p><ul><li><b><code>fbclid</code></b> y <b><code>gclid</code></b> (<i>Google click identifier</i>, identificador del clic en Google): no son cookies; viajan en la dirección. Cada clic en un anuncio recibe el suyo, y sirve para decirle a la plataforma «esta persona es la del clic». Son los que se guardan en el formulario, como viste en el capítulo anterior.</li><li><b><code>_fbp</code></b>: la cookie de primera parte con la que el píxel de Meta identifica al navegador. Meta documenta su forma como versión, índice del subdominio, hora de creación en milisegundos y un número al azar: <code>fb.1.1596403881668.1116446470</code> es el ejemplo de su documentación.</li><li><b><code>_fbc</code></b>: la cookie que guarda el clic del anuncio. Tiene la forma <code>fb.&lt;índice&gt;.&lt;hora del clic&gt;.&lt;fbclid&gt;</code>, y el <code>fbclid</code> va tal cual, respetando mayúsculas y minúsculas. Meta recomienda guardarla 90 días.</li><li><b><code>_ga</code></b>: la cookie con la que la etiqueta de Google identifica al navegador para GA4. Google dice que dura 2 años por omisión; su valor tiene la forma <code>GA1.1.&lt;número&gt;.&lt;hora de la primera visita&gt;</code>, y los dos últimos números son lo que GA4 llama <code>client_id</code>. Esto último lo vas a necesitar en la sección de conversiones del servidor.</li></ul><p>Una advertencia sencilla que ahorra muchos errores: <b>un identificador no es una persona.</b> Carmen en su celular y Carmen en su computadora son dos <code>_fbp</code> distintos; si borra las cookies, el mismo navegador pasa a ser otro. La plataforma tiene una cola de identificadores sueltos y trata de unirlos; quien conoce a la persona completa es el CRM, y por eso termina siendo el lugar donde se pegan.</p></div></section>
+<section><h2>Eventos estándar y personalizados</h2><div class="prose"><p>Cada petición del píxel lleva un <b>evento</b> (<i>event</i>): lo que ocurrió, con un nombre. Meta define una lista de <b>eventos estándar</b> (<i>standard events</i>) que su sistema entiende y usa para optimizar: entre ellos <code>ViewContent</code> (miró un contenido), <code>Lead</code> (dejó sus datos), <code>AddToCart</code>, <code>InitiateCheckout</code> (empezó a pagar) y <code>Purchase</code> (compró), además de <code>PageView</code>, que el propio píxel dispara al cargar la página. Un evento puede llevar <b>parámetros</b>: para <code>Purchase</code> los obligatorios son el valor y la moneda (<code>value</code> y <code>currency</code>). Los eventos <b>personalizados</b> (<i>custom events</i>) tienen el nombre que les des, como <code>CoberturaConsultada</code> en el caso de Fibra Ejemplo: sirven para medir y armar audiencias, pero la plataforma sabe menos qué hacer con ellos.</p><p>Elegir bien cuál evento marca cada paso del embudo es una decisión de negocio. Para Fibra Ejemplo, Mariana y Nicolás acordaron que <code>Lead</code> es el prospecto que deja su correo, que <code>Purchase</code> es la <b>instalación hecha</b> (y no el clic en «Contratar»: una venta que no se instala no es un ingreso) y que ambos se envían con el mismo identificador que tiene el CRM.</p><p>Con los eventos se arman las <b>audiencias</b> (<i>audiences</i>): conjuntos de visitantes que la plataforma recuerda para dos fines. Uno es el <b>remarketing</b> (<i>retargeting</i>), volver a mostrarle un anuncio a quien miró los planes y no contrató; el otro, las audiencias parecidas, para encontrar personas como las que sí compraron. Aquí aparece la obligación del <a href="14-consentimiento-y-privacidad.html">capítulo 14</a>: una audiencia armada con los correos de los clientes del CRM es un uso de datos que necesita su base legal y su permiso de «audiencias publicitarias», y quien pidió el olvido tiene que salir de ella.</p></div></section>
+<section><h2>Conversiones del lado del servidor</h2><div class="prose"><p><i>Esta sección tiene código; si no programas, lee el primer párrafo y salta al laboratorio.</i></p><p>El problema de la apertura del capítulo se llama <b>conversión del lado del servidor</b> (<i>server-side conversion</i>): en lugar de esperar a que el navegador avise, el CRM, que sí sabe que la instalación se hizo, le manda el evento a la plataforma desde su propio servidor. Meta lo ofrece como <b>API de conversiones</b> (<i>Conversions API</i>; una <b>API</b>, <i>Application Programming Interface</i>, es la puerta por la que un programa habla con otro) y Google, para GA4, como <b>Measurement Protocol</b> (protocolo de medición). La venta ganada que vuelve a la plataforma se llama a veces <b>conversión fuera de línea</b> (<i>offline conversion</i>): ocurrió donde el navegador no la ve.</p><p>Es la única forma de que Meta se entere del evento clave de Carmen: el viernes 5 de diciembre, a las 11:05, Jorge termina la instalación y el <b>ERP</b> (<i>Enterprise Resource Planning</i>, el sistema que lleva pedidos, facturas e inventario) avisa al CRM que el servicio está activo (el aviso, con su secuencia, está en <a href="07-de-la-venta-a-la-activacion.html">De la venta a la activación</a>). El CRM reconoce a la clienta 48214 por su correo normalizado (el capítulo 2 lo explica: la ficha del prospecto y la de la clienta se unen por ese correo), recupera el <code>fbclid</code> y la cookie <code>_fbp</code> que el formulario guardó el 15 de noviembre para el visitante <code>v-c4a7e210</code>, y manda a Meta un <code>Purchase</code> de US$52,00.</p><p>La API de conversiones de Meta es una petición <code>POST</code> a <code>graph.facebook.com/{versión}/{id del píxel}/events</code> con un <b>token de acceso</b> (<i>access token</i>, la clave que autoriza al CRM a enviar eventos a ese píxel). Cada evento lleva el nombre, la hora (hasta 7 días antes de enviarlo; si algún evento es más viejo, la petición entera se rechaza), el origen (<code>action_source</code>: <code>website</code>, <code>physical_store</code>, <code>phone_call</code>, <code>system_generated</code>, <code>other</code> y otros) y los datos del usuario. Esos datos van con <b>hash</b> (<i>hash</i>): una función matemática que convierte un texto en una cadena de letras y números de largo fijo, de modo que el mismo texto da siempre la misma cadena, y de la cadena no se puede volver al texto. Meta pide <b>SHA-256</b> para el correo (recortado de espacios y en minúsculas), el teléfono (solo dígitos, con el código del país), el nombre y otros campos; no se aplica hash a las dos cookies (<code>fbc</code> y <code>fbp</code>), a la dirección <b>IP</b> (<i>Internet Protocol</i>) ni al agente de usuario. La plataforma hace el mismo hash con sus propios usuarios y compara.</p><p>Así queda, abreviado, el evento de Carmen (<code>python -m cap16.conversiones</code> lo arma entero):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{"data": [{</span>
+<span class="ln">    "event_name": "Purchase",</span>
+<span class="ln">    "event_time": 1764932700,</span>
+<span class="ln">    "event_id": "PC-48213-instalada",</span>
+<span class="ln">    "action_source": "other",</span>
+<span class="ln">    "user_data": {"em": ["e63127e3…"], "fbc": "fb.1.1763241120000.IwAR0carmen…", "fbp": "fb.1.1763241120000.9894095723"},</span>
+<span class="ln">    "custom_data": {"currency": "USD", "value": 52.0, "order_id": "PC-48213"}</span>
+<span class="ln">}]}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Sobre <code>action_source</code>: <code>website</code> y <code>physical_store</code> no aplican, porque la instalación no ocurrió en una página ni en una tienda; <code>system_generated</code>, según Meta, es para conversiones automáticas (por ejemplo, una renovación con cobro automático), y una instalación hecha por una cuadrilla no lo es. El ejemplo usa <code>other</code>, que Meta define como una conversión que ocurrió «de una manera no listada». Lo importante es no declarar <code>website</code> para algo que no ocurrió en una página (los eventos de la web exigen además la dirección de la página). La plataforma une el evento con el clic gracias a <code>fbc</code>, <code>fbp</code> y el correo con hash, que el CRM guardó el sábado 15. Si el formulario no los guardó, el <code>Purchase</code> llega, pero sin saber a qué anuncio atribuirlo.</p><p><b>La deduplicación.</b> Si un mismo hecho llega dos veces, por el navegador y por el servidor, la plataforma contaría dos. Para evitarlo, los dos envíos llevan el mismo <b>identificador de evento</b> (<i>event ID</i>): Meta compara el nombre y el identificador, y si coinciden dentro de las primeras 48 horas, se queda con uno solo, el primero que recibió. Meta documenta además un segundo método, sin identificador, que compara el nombre del evento con <code>fbp</code> o <code>external_id</code>; en general funciona solo si el navegador llega primero y el servidor después, dentro de esas 48 horas, y por eso el identificador sigue siendo lo fiable. Sin él, la plataforma puede contar dos: el servidor repite lo que el navegador ya contó. En el capítulo, el <code>Lead</code> de Carmen sale así por los dos caminos con <code>lead-OP-10412</code>, el prospecto del CRM, y el <code>Purchase</code> sale solo por el servidor, con <code>PC-48213-instalada</code>, el pedido más lo que ocurrió.</p><p>El <b>Measurement Protocol de GA4</b> funciona parecido, con una diferencia útil: el CRM manda su evento a <code>https://www.google-analytics.com/mp/collect?measurement_id=…&amp;api_secret=…</code> con un <code>client_id</code> que debe coincidir con el que generó la etiqueta de la página, la parte final de la cookie <code>_ga</code>, y un <code>timestamp_micros</code> (microsegundos, no milisegundos; se admite hasta 72 horas atrás). El servidor responde siempre <code>204</code>, incluso si el evento es incorrecto: por eso Google ofrece un <b>servidor de validación</b>, <code>/debug/mp/collect</code>, que acepta la misma petición pero devuelve una lista <code>validationMessages</code> con los errores y <b>no registra nada en los informes</b>. Es el que usa la práctica de abajo.</p></div><figure class="fig fig-flujo" id="16-diagrama-4"><div class="lienzo"><svg viewBox="0 0 1060 580" style="min-width:760px" role="img" aria-label="Flujo de las conversiones del lado del servidor con tres participantes: el navegador con el píxel, el CRM de Fibra Ejemplo y la plataforma. Uno: Carmen deja su correo; el píxel manda Lead con un identificador de evento. Dos: el CRM crea el prospecto OP-10412 y guarda el identificador, el fbclid y las cookies. Tres: el CRM manda el mismo Lead por la API de conversiones con el mismo identificador de evento; la plataforma lo descarta como repetido y cuenta uno. Cuatro: el viernes 5 de diciembre a las 11:05 el servicio queda activo. Cinco: el CRM manda Purchase de 52,00 dólares con el identificador PC-48213-instalada, action_source other, el correo con hash y las cookies guardadas. Seis: la plataforma lo asocia al clic del anuncio de Facebook. A la derecha, el conteo: un Lead y un Purchase.">
+  <defs>
+    <marker id="g164-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="g164-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+  </defs>
+  <rect x="30" y="16" width="190" height="54" rx="10" class="c-fis"/><text x="125" y="40" text-anchor="middle" class="t t-b">Navegador</text><text x="125" y="58" text-anchor="middle" class="t t-s">el píxel</text>
+  <rect x="300" y="16" width="190" height="54" rx="10" class="c-apl"/><text x="395" y="40" text-anchor="middle" class="t t-b">CRM</text><text x="395" y="58" text-anchor="middle" class="t t-s">de Fibra Ejemplo</text>
+  <rect x="570" y="16" width="190" height="54" rx="10" class="c-red"/><text x="665" y="40" text-anchor="middle" class="t t-b">Plataforma</text><text x="665" y="58" text-anchor="middle" class="t t-s">API de conversiones</text>
+  <line x1="125" y1="70" x2="125" y2="560" class="vida"/><line x1="395" y1="70" x2="395" y2="560" class="vida"/><line x1="665" y1="70" x2="665" y2="560" class="vida"/>
+
+  <text x="12" y="104" class="t t-s t-mono t-b" style="font-size:10px">sáb 15</text>
+  <line x1="125" y1="108" x2="663" y2="110" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g164-red)"/>
+  <text x="140" y="100" class="t t-s">① Lead  eid=lead-OP-10412  (del navegador)</text>
+  <line x1="125" y1="150" x2="393" y2="152" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#g164-apl)"/>
+  <text x="133" y="142" class="t t-s">② formulario + UTM + fbclid + _fbp</text>
+  <rect x="290" y="164" width="210" height="44" rx="6" class="caja"/>
+  <text x="298" y="182" class="t t-s">crea OP-10412 y guarda</text><text x="298" y="198" class="t t-s">el eid, las cookies y el clic</text>
+  <line x1="395" y1="240" x2="663" y2="242" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g164-red)"/>
+  <text x="404" y="232" class="t t-s">③ Lead  eid=lead-OP-10412  (del servidor)</text>
+  <rect x="560" y="252" width="212" height="44" rx="6" class="caja" style="stroke:var(--good);stroke-width:2"/>
+  <text x="568" y="270" class="t t-s">mismo nombre y mismo eid:</text><text x="568" y="286" class="t t-s">repetido; cuenta uno</text>
+
+  <text x="12" y="350" class="t t-s t-mono t-b" style="font-size:10px">vie 5</text>
+  <text x="12" y="366" class="t t-s t-mono t-b" style="font-size:10px">11:05</text>
+  <rect x="290" y="332" width="210" height="44" rx="6" class="caja"/>
+  <text x="298" y="350" class="t t-s">④ el ERP avisa:</text><text x="298" y="366" class="t t-s t-mono">servicio_activo</text>
+  <line x1="395" y1="406" x2="663" y2="408" class="ln s-red" style="stroke-width:2.2" marker-end="url(#g164-red)"/>
+  <text x="404" y="398" class="t t-s">⑤ Purchase 52,00 USD  eid=PC-48213-instalada</text>
+  <text x="404" y="426" class="t t-s t-m">correo y celular con hash, _fbc y _fbp guardadas</text>
+  <text x="404" y="444" class="t t-s t-mono">action_source=other</text>
+  <rect x="560" y="438" width="212" height="60" rx="6" class="caja" style="stroke:var(--good);stroke-width:2"/>
+  <text x="568" y="456" class="t t-s">⑥ lo une al clic del anuncio</text><text x="568" y="472" class="t t-s">de Facebook: la conversión</text><text x="568" y="488" class="t t-s">aparece en el informe</text>
+  <text x="140" y="540" class="t t-s t-m">Ninguna de estas dos conversiones ocurrió en el navegador del cliente después del paso ②.</text>
+
+  <rect x="820" y="90" width="224" height="420" rx="10" class="caja"/>
+  <text x="932" y="114" text-anchor="middle" class="t t-xs t-b t-m">LO QUE CUENTA LA PLATAFORMA</text>
+  <text x="932" y="170" text-anchor="middle" class="t t-b" style="font-size:30px">1</text><text x="932" y="190" text-anchor="middle" class="t t-s">Lead (no 2)</text>
+  <text x="932" y="236" text-anchor="middle" class="t t-s t-m">sin eid habrían sido</text><text x="932" y="252" text-anchor="middle" class="t t-s t-m">dos, y dos Lead de una</text><text x="932" y="268" text-anchor="middle" class="t t-s t-m">sola persona</text>
+  <text x="932" y="340" text-anchor="middle" class="t t-b" style="font-size:30px;fill:var(--good)">1</text><text x="932" y="360" text-anchor="middle" class="t t-s">Purchase de 52,00</text>
+  <text x="932" y="406" text-anchor="middle" class="t t-s t-m">sin envío del servidor,</text><text x="932" y="422" text-anchor="middle" class="t t-s t-m">la plataforma nunca</text><text x="932" y="438" text-anchor="middle" class="t t-s t-m">sabría que se instaló</text>
+</svg></div><figcaption><b>El Lead y el Purchase de Carmen por el servidor.</b> Tres columnas: el navegador con el píxel, el CRM de Fibra Ejemplo y la plataforma. El navegador manda <code>Lead</code> con un identificador (①); el formulario lleva al CRM los UTM, el clic y la cookie (②); el CRM repite el mismo <code>Lead</code> con el mismo identificador (③) y la plataforma lo cuenta una vez. El viernes 5 a las 11:05 el ERP avisa que el servicio está activo (④) y el CRM manda el <code>Purchase</code> de US$52,00 con <code>PC-48213-instalada</code> (⑤), que la plataforma une al clic (⑥). A la derecha, lo que cuenta la plataforma: un <code>Lead</code> y un <code>Purchase</code>.</figcaption></figure><div class="lab" id="16-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Navegador o servidor</h3></div><p class="hint">Cien prospectos de Fibra Ejemplo que dejan sus datos (el evento <code>Lead</code>; el <code>Purchase</code> de la instalación sale solo del servidor y no está aquí). Elige quién manda el Lead (el píxel, el servidor o los dos), dale o quítale el identificador de evento, y sube el porcentaje de visitantes con el píxel bloqueado y el de prospectos que llegan fuera de la web (tienda, teléfono). Mira cuántos Lead cuenta la plataforma contra los cien reales.</p><style>
+[id="16-lab-2"] svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="16-lab-2"] svg .tx{fill:var(--muted);font-size:11px}
+[id="16-lab-2"] svg .tn{fill:var(--ink);font-size:12px;font-weight:700}
+[id="16-lab-2"] svg .tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="16-lab-2"] svg .fondo{fill:var(--grid)}
+[id="16-lab-2"] svg .real{fill:var(--muted)}
+[id="16-lab-2"] svg .ok{fill:var(--accent)}
+[id="16-lab-2"] svg .dup{fill:var(--warm)}
+[id="16-lab-2"] svg .bueno{fill:var(--good)}
+[id="16-lab-2"] svg .linea{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3}
+</style>
+<div class="opciones">
+  <label>Quién manda el Lead<select id="c16l2-m" aria-label="Quién manda el evento Lead"><option value="p">Solo el píxel (navegador)</option><option value="s">Solo el servidor (CRM)</option><option value="a" selected>Los dos</option></select></label>
+  <label>Identificador de evento<select id="c16l2-i" aria-label="Identificador de evento"><option value="n">Ninguno</option><option value="d">Distinto en cada lado</option><option value="m" selected>El mismo en los dos</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Visitantes con el píxel bloqueado <output id="c16l2-bv">25 %</output><input type="range" id="c16l2-b" min="0" max="70" step="5" value="25" aria-label="Porcentaje de visitantes con el píxel bloqueado"></label>
+  <label class="ctl">Prospectos que no pasan por la web <output id="c16l2-ov">20 %</output><input type="range" id="c16l2-o" min="0" max="60" step="5" value="20" aria-label="Porcentaje de prospectos que llegan a la tienda, por llamada o por WhatsApp"></label>
+</div>
+<svg id="c16l2-svg" viewBox="0 0 640 230" role="img" aria-label="Tres barras: los prospectos reales de cada cien, los Lead que cuenta la plataforma y los prospectos distintos que la plataforma llegó a ver"></svg>
+<div class="readout texto" id="c16l2-out" aria-live="polite"></div>
+<p class="hint">Cien prospectos de Fibra Ejemplo que dejan sus datos (el evento Lead). Los que atiende Andrés en la tienda y los que llaman a Lucía no pasan por la página, así que el píxel no los ve; el CRM los conoce todos. Cuando el servidor y el píxel mandan el mismo Lead con el mismo event_id, la plataforma se queda con uno solo (la ventana de deduplicación de Meta es de 48 horas). El Purchase de la instalación no está en este laboratorio: solo puede salir del servidor, porque la instalación ocurre en la casa del cliente.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Arma las conversiones de Carmen y valida el evento de GA4</h3></div><p>Con el proyecto <code>crm-ejemplo</code> vas a leer el viaje de Carmen en <code>datos/visitas.csv</code>, armar el cuerpo de la API de conversiones de Meta (que solo se imprime: enviarlo exige un píxel y un token que aquí no hay), armar el evento <code>purchase</code> del Measurement Protocol y mandarlo al <b>servidor de validación</b> de Google, que no registra nada. Necesitas conexión a internet solo para la validación. Los comandos van desde la carpeta <code>crm-ejemplo</code>, con el entorno virtual activado.</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap16.conversiones --validar</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Lee la sección 1: el viaje de Carmen, con sus seis filas (tres del sábado 15, dos del miércoles 3 y el <code>Purchase</code> del viernes 5).</span></li><li><span>En la sección 2 compara <code>fbc</code> con el <code>fbclid</code> de la fila del <code>Lead</code>, y <code>em</code> con el valor que viste en el navegador en la práctica anterior.</span></li><li><span>En la sección 4 mira cuántos <code>Lead</code> cuenta la plataforma en cada caso.</span></li><li><span>En la sección 5 mira la respuesta del servidor de validación a un evento correcto y a uno con un nombre inválido.</span></li><li><span>Carga la base con <code>python -m crm.cargar</code>, levanta el CRM con <code>python -m crm.api</code> en otra terminal, mira la línea de tiempo de Carmen y busca el <code>Purchase</code>.</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe "http://127.0.0.1:8100/cuentas/48214/linea-de-tiempo?limite=200" -H "X-Usuario: lucia"</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl "http://127.0.0.1:8100/cuentas/48214/linea-de-tiempo?limite=200" -H "X-Usuario: lucia"</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> el <code>em</code> de Carmen en el servidor es el mismo <code>e63127e3…</code> que mandó el navegador: es la razón por la que la plataforma puede unir los dos. La sección 4 imprime 1, 2 y 1: el píxel solo cuenta un <code>Lead</code>; píxel y servidor sin identificador cuentan dos para una sola persona (el peor caso: Meta puede unirlos con <code>fbp</code> o <code>external_id</code> si el navegador llegó primero, pero no cuentes con ello); con el mismo identificador vuelve a ser uno. El evento correcto devuelve <code>0 mensaje(s)</code>; el de nombre <code>compra de carmen!</code> devuelve <code>NAME_INVALID: … Only alphanumeric characters and underscores are allowed</code>: el servidor de validación revisa el formato, no si la venta ocurrió. En la línea de tiempo aparece <code>2025-12-05 11:05 web Purchase (servidor)</code>, pero no el <code>Lead</code> del 15 de noviembre: esa visita quedó en la ficha de otro contacto (<code>C-000001</code>, el prospecto «Carmen Diaz»), que el capítulo 2 enseña a unir con la clienta 48214.</p></div></section>
+<section><h2>El píxel de apertura del correo</h2><div class="prose"><p>El mismo truco sirve para otra medición: un correo de marketing puede llevar una imagen de 1×1 con una dirección única para cada destinatario. Cuando el programa de correo descarga la imagen, el servidor de Fibra Ejemplo anota «Elena abrió el mensaje». Durante años, la <b>tasa de apertura</b> (<i>open rate</i>) fue el indicador estrella de las campañas por correo. Hoy no es confiable, por dos razones. Una, que muchos programas de correo cargan las imágenes por su cuenta, no cuando una persona lee el mensaje: Mail Privacy Protection de Apple, desde iOS 15, oculta la dirección IP del lector y descarga el contenido remoto de un correo apenas llega, a través de los servidores de Apple. Otra, que quien desactiva las imágenes nunca figura como lector. Una «apertura» puede ser un teléfono que bajó el correo de noche; el clic en un enlace del mensaje, con su UTM, dice mucho más. <a href="12-los-canales.html">Los canales</a> explica cómo se mide cada uno.</p></div></section>
+<section><h2>Menos cookies, más bloqueos y el modo de consentimiento</h2><div class="prose"><p>El píxel nació en un internet donde la cookie de tercera parte reconocía a casi cualquiera. Cada año reconoce menos, por razones que conviene separar y fechar, porque se mezclan seguido en las conversaciones de marketing.</p></div><figure class="fig fig-comparacion" id="16-diagrama-5"><div class="lienzo"><svg viewBox="0 0 1000 470" style="min-width:760px" role="img" aria-label="Qué ve el píxel en cada situación, en una tabla. Filas: Chrome con cookies de terceros permitidas, que es el estado por omisión en diciembre de 2026; Safari con prevención de rastreo; Firefox con protección mejorada; un bloqueador de anuncios; el visitante que rechaza las cookies en el aviso de consentimiento; y la conversión que sale del servidor. Columnas: si la petición del píxel sale del navegador, cuánto duran las cookies que escribe el script, y si el servidor lo puede recuperar. En Chrome la petición sale y las cookies duran; en Safari la petición sale pero las cookies del script se borran a los 7 días sin visita, o a las 24 horas si el clic traía un identificador de un rastreador conocido; en Firefox la petición puede ser bloqueada por ser de un rastreador conocido; el bloqueador impide la petición; quien rechaza el consentimiento no debe generar petición ni envío del servidor; y la conversión del servidor no depende del navegador, pero sí del permiso.">
+  <rect x="20" y="16" width="960" height="40" rx="8" class="caja"/>
+  <g class="t t-s t-b"><text x="34" y="41">Situación del visitante</text><text x="330" y="41">¿Sale la petición del píxel?</text><text x="570" y="41">¿Duran las cookies del script?</text><text x="790" y="41">¿Lo recupera el servidor?</text></g>
+
+  <g class="t t-s">
+    <rect x="20" y="64" width="960" height="56" rx="8" class="c-apl" style="opacity:.55"/>
+    <text x="34" y="88" class="t-b">Chrome, cookies de terceros permitidas</text><text x="34" y="106" class="t-m">el estado por omisión a diciembre de 2026</text>
+    <text x="330" y="88">Sí</text><text x="330" y="106" class="t-m">con cookies de primera y de tercera parte</text>
+    <text x="570" y="88">Sí</text><text x="570" y="106" class="t-m">hasta que el usuario las borre</text>
+    <text x="790" y="88">No hace falta</text><text x="790" y="106" class="t-m">pero conviene: duplica con eid</text>
+
+    <rect x="20" y="128" width="960" height="56" rx="8" class="c-tra" style="opacity:.55"/>
+    <text x="34" y="152" class="t-b">Safari con prevención de rastreo</text><text x="34" y="170" class="t-m">de terceros: todas bloqueadas</text>
+    <text x="330" y="152">Sí</text><text x="330" y="170" class="t-m">sin la cookie de tercera parte</text>
+    <text x="570" y="152">7 días sin visita</text><text x="570" y="170" class="t-m">24 h si el clic traía un rastreador conocido</text>
+    <text x="790" y="152">Sí, y es lo que ayuda</text><text x="790" y="170" class="t-m">si el sitio guarda el _fbc en su servidor</text>
+
+    <rect x="20" y="192" width="960" height="56" rx="8" class="c-red" style="opacity:.55"/>
+    <text x="34" y="216" class="t-b">Firefox con protección mejorada</text><text x="34" y="234" class="t-m">modo estándar, el de omisión</text>
+    <text x="330" y="216">Suele bloquearse</text><text x="330" y="234" class="t-m">trata a los rastreadores sociales conocidos</text>
+    <text x="570" y="216">Sí, en este sitio</text><text x="570" y="234" class="t-m">pero cada sitio tiene su propio «frasco»</text>
+    <text x="790" y="216">Sí</text><text x="790" y="234" class="t-m">el envío no pasa por el navegador</text>
+
+    <rect x="20" y="256" width="960" height="56" rx="8" class="c-enl" style="opacity:.55"/>
+    <text x="34" y="280" class="t-b">Bloqueador de anuncios</text><text x="34" y="298" class="t-m">una extensión o una red de bloqueo</text>
+    <text x="330" y="280">No</text><text x="330" y="298" class="t-m">la lista conoce la dirección del píxel</text>
+    <text x="570" y="280">No aplica</text><text x="570" y="298" class="t-m">el script ni siquiera corre</text>
+    <text x="790" y="280">Sí, con una condición</text><text x="790" y="298" class="t-m">que el CRM tenga el clic y el permiso</text>
+
+    <rect x="20" y="320" width="960" height="56" rx="8" class="c-fis" style="opacity:.55"/>
+    <text x="34" y="344" class="t-b">Rechaza las cookies en el aviso</text><text x="34" y="362" class="t-m">el sitio cumple con su propio aviso</text>
+    <text x="330" y="344">No debe salir</text><text x="330" y="362" class="t-m">el script espera el permiso</text>
+    <text x="570" y="344">No aplica</text><text x="570" y="362" class="t-m">no se escribe ninguna</text>
+    <text x="790" y="344" class="k-warm t-b">No debe enviarse</text><text x="790" y="362" class="t-m">sin permiso, el servidor tampoco</text>
+
+    <rect x="20" y="384" width="960" height="56" rx="8" class="caja" style="stroke:var(--good);stroke-width:2"/>
+    <text x="34" y="408" class="t-b">La conversión desde el servidor</text><text x="34" y="426" class="t-m">el CRM manda lo que ya sabe</text>
+    <text x="330" y="408">No usa el navegador</text><text x="330" y="426" class="t-m">sale de srv-crm-1</text>
+    <text x="570" y="408">Lo que el CRM guardó</text><text x="570" y="426" class="t-m">el fbclid, el correo, el eid, el permiso</text>
+    <text x="790" y="408">Es el recurso</text><text x="790" y="426" class="t-m">si hay base legal y datos guardados</text>
+  </g>
+  <text x="20" y="460" class="t t-s t-m">Fuentes de la tabla: WebKit (prevención de rastreo), Mozilla (protección mejorada) y Google (Privacy Sandbox, 17 de octubre de 2025). Ver el capítulo.</text>
+</svg></div><figcaption><b>Qué ve el píxel según el visitante.</b> Una tabla con seis filas (Chrome con cookies de terceros permitidas, Safari, Firefox, un bloqueador de anuncios, quien rechaza las cookies y la conversión desde el servidor) y tres columnas: si la petición del píxel sale del navegador, si duran las cookies que escribe el script y si el servidor puede recuperar el evento. La última fila es la única que no depende del navegador, pero sí del permiso del visitante.</figcaption></figure><div class="prose"><ul><li><b>Safari</b> (<b>WebKit</b> es su motor, el programa que dibuja las páginas; su prevención inteligente de rastreo, <i>Intelligent Tracking Prevention</i>, <b>ITP</b>) bloquea por omisión todas las cookies de terceros. Además, WebKit documenta que borra las cookies creadas por JavaScript después de 7 días sin que la persona interactúe con el sitio, y que cuando la persona llega desde un rastreador conocido con parámetros pegados a la dirección, como el <code>fbclid</code> de un anuncio, las cookies que el script escribe en esa primera página no duran más de 24 horas. Para una compra que se decide en dos o tres semanas, como la de Carmen, es lo que borra la pista del primer clic.</li><li><b>Firefox</b> (protección mejorada contra rastreo, <i>Enhanced Tracking Protection</i>, <b>ETP</b>) en su modo estándar, el que viene por omisión, bloquea los rastreadores sociales conocidos y las cookies de rastreo entre sitios (según su <a href="https://support.mozilla.org/es/kb/proteccion-mejorada-contra-el-rastreo-firefox-escritorio" target="_blank" rel="noopener">ayuda oficial</a>), y aísla las cookies por sitio (<b>Total Cookie Protection</b>, «protección total de cookies»): cada sitio recibe su propio frasco y los rastreadores no pueden compararlos entre sí.</li><li><b>Chrome</b> es el que todo el mundo esperaba que las eliminara. El 17 de octubre de 2025 Google publicó que Chrome «mantendrá su enfoque actual de ofrecer a los usuarios la elección sobre las cookies de terceros» y que retiraba diez tecnologías de su <b>Privacy Sandbox</b> (el conjunto de propuestas con que Google pensaba reemplazar las cookies de terceros) por su bajo uso, entre ellas la API de informes de atribución y <b>Topics</b> (una propuesta para mostrar anuncios según temas de interés que el propio navegador calculaba). A la fecha de este curso (diciembre de 2026), y salvo que una publicación posterior de Google diga otra cosa, las cookies de terceros siguen permitidas por omisión en Chrome y el usuario puede bloquearlas. Cuenta de todos modos con que Safari y Firefox, juntos, dejan una parte importante de tu tráfico sin ellas.</li><li><b>Los bloqueadores</b> de anuncios y de rastreadores, en forma de extensión o de red doméstica, simplemente no dejan salir la petición: usan listas con las direcciones de los píxeles conocidos. Tampoco hay manera de saber, desde el sitio, cuántos visitantes los llevan.</li></ul><p>A estas reglas de los navegadores se suman las del visitante. Con el <b>modo de consentimiento</b> (<i>consent mode</i>) de Google, el sitio le dice a la etiqueta qué permisos dio la persona: con <code>analytics_storage</code> denegado, la etiqueta no lee ni escribe cookies de analítica y manda <b>pings sin cookies</b> (<i>cookieless pings</i>), señales con datos gruesos que GA4 usa para estimar, con modelos, lo que falta. Otras plataformas ofrecen controles parecidos: revisa su documentación. La regla que más importa es otra: <b>el servidor no es un atajo.</b> Si Carmen rechazó el uso de sus datos para publicidad, el CRM tampoco debe mandarle sus eventos a la plataforma; el permiso que registraste en el <a href="14-consentimiento-y-privacidad.html">capítulo 14</a> decide qué conversiones pueden salir. El último laboratorio es esa tabla en movimiento.</p></div><div class="lab" id="16-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Lo que el píxel ya no ve</h3></div><p class="hint">Los seis eventos de Carmen (el clic, la cobertura, el Lead, su vuelta por Google y la instalación). Cambia su navegador (Chrome, Safari, Firefox o Chrome con un bloqueador), haz que rechace las cookies o que el CRM no haya guardado el <code>fbclid</code>, y mira cuáles eventos se pierden, cuáles llegan sin el clic y cuáles recupera el servidor.</p><style>
+[id="16-lab-3"] table{width:100%;border-collapse:collapse;font:500 .82rem var(--f-display)}
+[id="16-lab-3"] th{text-align:left;font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:2px solid var(--line)}
+[id="16-lab-3"] td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+[id="16-lab-3"] .c16l3-tw{overflow-x:auto}
+[id="16-lab-3"] table{min-width:560px}
+[id="16-lab-3"] .c16l3-s{display:inline-block;padding:1px 8px;border-radius:10px;font:700 .74rem var(--f-display);background:var(--paper);border:1px solid var(--line)}
+[id="16-lab-3"] .c16l3-s.v{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+[id="16-lab-3"] .c16l3-s.a{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+[id="16-lab-3"] .c16l3-s.r{background:var(--warm-soft);border-color:var(--warm);color:var(--warm)}
+[id="16-lab-3"] .c16l3-s.g{color:var(--muted)}
+[id="16-lab-3"] .c16l3-c{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 .9rem var(--f-display)}
+[id="16-lab-3"] .c16l3-c label{display:flex;gap:6px;align-items:center}
+</style>
+<div class="opciones">
+  <label>El navegador de Carmen<select id="c16l3-n" aria-label="Navegador de Carmen"><option value="c" selected>Chrome (cookies de terceros permitidas)</option><option value="s">Safari (prevención de rastreo)</option><option value="f">Firefox (protección mejorada estándar)</option><option value="b">Chrome con un bloqueador de anuncios</option></select></label>
+</div>
+<div class="c16l3-c">
+  <label><input type="checkbox" id="c16l3-r"> Carmen rechaza las cookies de publicidad en el aviso</label>
+  <label><input type="checkbox" id="c16l3-g" checked> El CRM guardó el fbclid y la cookie _fbp en el formulario</label>
+</div>
+<div class="c16l3-tw"><table>
+  <thead><tr><th>Evento de Carmen</th><th>Lo que hace el píxel</th><th>Lo que hace el servidor</th><th>En la plataforma</th></tr></thead>
+  <tbody id="c16l3-t"></tbody>
+</table></div>
+<div class="readout texto" id="c16l3-out" aria-live="polite"></div>
+<p class="hint">Los seis eventos son los de Carmen: tres el sábado 15 de noviembre (el clic y el Lead), dos cuando vuelve el miércoles 3 de diciembre por un anuncio de Google y el Purchase de la instalación del viernes 5 de diciembre, que el navegador nunca ve. Las reglas de cada navegador son las de los documentos de WebKit y Mozilla citados en el capítulo; la de Chrome es la vigente a diciembre de 2026. El servidor solo repite el Lead y el Purchase, que son los que el CRM conoce.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región mandaba sus ventas a la plataforma de anuncios por dos caminos: el píxel de la web y un envío nocturno del CRM, sin identificador de evento. El informe de la plataforma mostraba casi el doble de compras que el CRM, y el costo por compra parecía excelente. Al agregar el mismo identificador de evento a los dos envíos, la cifra bajó a la del CRM y el costo por compra subió al triple de lo que se creía. La campaña no había empeorado; solo se había dejado de contar dos veces. La lección: antes de celebrar una cifra de la plataforma, comprueba que cada hecho entra con una sola identidad.</p></div><div class="prose"><p>Lo que te llevas: <b>un píxel es una petición que lleva un evento y una cookie a otro servidor; cuando el navegador la bloquea, la venta tiene que volver desde el servidor y desde el CRM, con un identificador que evite contarla dos veces y con el permiso del cliente.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué ve el sitio de Fibra Ejemplo de la petición que el píxel manda a la plataforma?</summary><p>Nada: sale directo del navegador a la plataforma. Por eso el CRM no sabe qué eventos llegaron, y por eso guarda los UTM, el <code>fbclid</code> y la cookie <code>_fbp</code> en el formulario.</p></details><details><summary>¿Para qué sirven <code>_fbp</code> y <code>_fbc</code>, y cuál de las dos guarda el clic del anuncio?</summary><p><code>_fbp</code> identifica al navegador y <code>_fbc</code> guarda el clic: termina en el <code>fbclid</code> de la dirección.</p></details><details><summary>¿Por qué el correo viaja con hash y no en claro?</summary><p>Para que la plataforma pueda compararlo con el de sus propios usuarios sin que quien lo transporte lo lea; el hash (SHA-256, en minúsculas y sin espacios) da siempre lo mismo para el mismo correo y no se puede deshacer.</p></details><details><summary>El píxel y el CRM mandan el mismo <code>Lead</code> de Carmen. ¿Qué cuenta la plataforma si no llevan identificador de evento?</summary><p>Puede contar dos Lead de una sola persona: el segundo método de Meta (nombre del evento más <code>fbp</code> o <code>external_id</code>) en general solo funciona si el navegador llega primero y el servidor después, dentro de 48 horas. Con el mismo nombre de evento y el mismo identificador dentro de 48 horas, se queda con uno, y eso sí es fiable.</p></details><details><summary>¿Por qué el <code>Purchase</code> de Carmen solo puede salir del servidor?</summary><p>Porque la instalación ocurrió en su casa con la cuadrilla, no en una página con el píxel; solo el CRM, que recibió el aviso del ERP, lo sabe.</p></details><details><summary>Carmen rechazó la publicidad personalizada. ¿Puede el CRM mandar igual su <code>Purchase</code> por la API de conversiones?</summary><p>No: el servidor no evita el consentimiento. Sin permiso, el evento no debe enviarse por ningún camino.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué diferencia hay entre un hash y un cifrado, y por qué un hash de un correo no es del todo anónimo?<small>Pista: busca «hash vs cifrado» y «pseudonimización hash correo protección de datos».</small></li><li>¿Qué es el etiquetado del lado del servidor (<i>server-side tagging</i>) del administrador de etiquetas de Google y en qué se parece y se diferencia de mandar los eventos desde el CRM?<small>Pista: busca «server-side tagging Google Tag Manager».</small></li><li>¿Qué es la API de almacenamiento de acceso (<i>Storage Access API</i>) y por qué existe?<small>Pista: busca «Storage Access API» en la documentación de Mozilla.</small></li><li>¿Cómo trata Gmail las imágenes de un correo y qué le hace eso a la tasa de apertura?<small>Pista: busca «Gmail image proxy open tracking».</small></li><li>¿Qué es la «partición de cookies» (<b>CHIPS</b>, <i>Cookies Having Independent Partitioned State</i>) que Google decidió conservar?<small>Pista: busca «CHIPS Cookies Having Independent Partitioned State».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://developers.facebook.com/docs/meta-pixel/reference" target="_blank" rel="noopener">Píxel de Meta: referencia de eventos estándar (inglés) <small>referencia</small></a><a class="vid" href="https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events/" target="_blank" rel="noopener">Meta: deduplicar eventos del píxel y del servidor (inglés) <small>lectura</small></a><a class="vid" href="https://developers.google.com/analytics/devguides/collection/protocol/ga4" target="_blank" rel="noopener">Google Analytics: Measurement Protocol para GA4 (inglés) <small>referencia</small></a><a class="vid" href="https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies" target="_blank" rel="noopener">Update on Plans for Privacy Sandbox Technologies, 17 de octubre de 2025 (inglés) <small>lectura</small></a><a class="vid" href="https://webkit.org/tracking-prevention/" target="_blank" rel="noopener">WebKit: prevención de rastreo (inglés) <small>lectura</small></a><a class="vid" href="https://support.mozilla.org/es/kb/proteccion-mejorada-contra-el-rastreo-firefox-escritorio" target="_blank" rel="noopener">Firefox: protección mejorada contra el rastreo <small>lectura</small></a><a class="vid" href="https://support.google.com/analytics/answer/9976101" target="_blank" rel="noopener">Google: el modo de consentimiento y sus parámetros <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="16-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const COL=[{n:'Navegador',s:'de Carmen',x:80},{n:'Sitio',s:'fibraejemplo.example',x:250},{n:'Plataforma',s:'de anuncios',x:430},{n:'CRM',s:'de Fibra Ejemplo',x:610}];
+  const EM='e63127e3862a…';
+  // cada paso: de, a, etiqueta corta, petición, cookies que ya existen, filas de plataforma y de CRM que se agregan, explicación
+  const P=[
+    {de:0,a:1,l:'① clic en el anuncio: GET /acacias?utm…&fbclid=…',req:'GET /acacias?utm_source=facebook&utm_medium=paid_social&utm_campaign=acacias-lanzamiento-2025-11&utm_content=video-vecinos&fbclid=IwAR0carmen…',t:'Sábado 15, 21:12. Carmen ve el anuncio de lanzamiento en Facebook y hace clic. La dirección trae los UTM que armó Mariana y el fbclid que agregó Facebook. Todavía no hay ninguna cookie de la plataforma en este sitio.'},
+    {de:1,a:0,l:'② la página y el script del píxel',req:'200 OK · HTML de /acacias · <script> del píxel (una línea que carga fbevents.js)',t:'El sitio responde con la página. Entre sus líneas va el fragmento del píxel: es la única forma en que la plataforma «entra» a la página de Fibra Ejemplo.'},
+    {de:0,a:0,l:'③ el script crea las cookies',req:'(dentro del navegador) _fbp = fb.1.&lt;hora&gt;.&lt;número al azar&gt;<br>_fbc = fb.1.&lt;hora&gt;.&lt;fbclid&gt;',c:['_fbp','_fbc'],t:'El script corre en el navegador de Carmen: crea _fbp, que identifica a este navegador, y _fbc, que guarda el clic del anuncio con su fbclid. Son cookies de primera parte: pertenecen al sitio de Fibra Ejemplo.'},
+    {de:0,a:2,l:'④ PageView + cookies',req:'GET /tr?id=…&ev=PageView&dl=…/acacias?utm…&fbp=…&fbc=…&eid=a1c4<br>Cookie: (las que la plataforma ya tenía en el navegador)',plat:['PageView · 21:12 · clic de Facebook (fbc)'],t:'El píxel dispara el primer evento. Sale del navegador directo a la plataforma, sin pasar por el sitio: el CRM no se entera. La plataforma ya sabe que alguien que vino de su anuncio abrió la página.'},
+    {de:0,a:2,l:'⑤ cobertura consultada',req:'GET /tr?id=…&ev=CoberturaConsultada&fbp=…&fbc=…&eid=b27d',plat:['CoberturaConsultada · 21:14 (evento personalizado)'],t:'Carmen escribe su dirección y consulta la cobertura (21:14). Es un evento personalizado: la plataforma lo guarda con el nombre que le dio Fibra Ejemplo, pero no lo usa para optimizar tanto como los estándar.'},
+    {de:0,a:2,l:'⑥ Lead + correo con hash',req:'GET /tr?id=…&ev=Lead&fbp=…&fbc=…&eid=lead-OP-10412&em='+EM,plat:['Lead · 21:17 · desde el navegador · em con hash'],t:'Carmen deja su correo («Avísame cuando pueda contratar»). El píxel manda Lead con el identificador del evento y el correo en minúsculas, convertido a SHA-256: la plataforma recibe el hash, no la dirección.'},
+    {de:0,a:1,l:'⑦ el formulario llega al sitio',req:'POST /avisame · correo=Carmen.Diaz@ejemplo.com · utm_*=… · fbclid=… · _fbp=… · event_id=lead-OP-10412',crm:['OP-10412 · prospecto · Carmen Diaz · facebook / paid_social / acacias-lanzamiento-2025-11 · fbclid y _fbp guardados'],t:'El formulario trae, en campos ocultos, los UTM, el fbclid, la cookie _fbp y el event_id. Si el sitio no los guarda ahora, el CRM nunca los tendrá (capítulo 15). El sitio crea el prospecto en el CRM.'},
+    {de:3,a:2,l:'⑧ el CRM repite el Lead',srv:true,req:'POST /events (API de conversiones) · Lead · event_id=lead-OP-10412 · em, fbc, fbp',plat:['Lead · desde el servidor'],t:'Para no depender del navegador, el CRM manda el mismo Lead por la API de conversiones. Si lleva el mismo nombre y el mismo event_id, la plataforma lo reconoce como repetido y se queda con uno solo.'},
+    {de:3,a:3,l:'⑨ viernes 5, 11:05: servicio activo',req:'(evento del ERP) servicio_activo · pedido PC-48213 · cuenta 48214',crm:['Cuenta 48214 · servicio activo · viernes 5 · 11:05'],t:'Tres semanas después, Jorge termina la instalación y el ERP avisa al CRM. Carmen ya es la clienta 48214; para el CRM, el prospecto de Facebook y la clienta que contrató por Google son la misma persona.'},
+    {de:3,a:2,l:'⑩ Purchase 52,00 USD',req:'POST /events · Purchase · event_id=PC-48213-instalada · value=52.00 USD · em, ph (hash), fbc, fbp · action_source=other',plat:['Purchase · 52,00 USD · desde el servidor · unido al clic de Facebook'],t:'La venta no ocurrió en el navegador: la instalación la vio la cuadrilla. El CRM manda el Purchase con el valor, los datos con hash y las cookies que guardó en el paso ⑦. La plataforma lo une al anuncio.'}
+  ];
+  let paso=0,play=false,t0=0,pos=1,espera=0,ult=0;
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ROW=30,Y0=84;
+  function cookies(){let c=[];for(let i=0;i<paso;i++)if(P[i].c)c=P[i].c;return c;}
+  function dibujar(){
+    let g='';
+    COL.forEach(c=>{g+='<rect x="'+(c.x-62)+'" y="8" width="124" height="38" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)" class="hd"/><text x="'+c.x+'" y="25" text-anchor="middle" class="tn">'+c.n+'</text><text x="'+c.x+'" y="39" text-anchor="middle" class="tx">'+c.s+'</text><line x1="'+c.x+'" y1="46" x2="'+c.x+'" y2="366" class="vi"/>';});
+    const srv=q('#c16l1-srv').checked;
+    P.forEach((p,i)=>{
+      if(p.srv&&!srv)return;
+      const fut=i>=paso;
+      const y=Y0+i*ROW,x1=COL[p.de].x,x2=COL[p.a].x,act=(i===paso-1);
+      g+=fut?'<g opacity=".3">':'<g>';
+      if(p.de===p.a){g+='<path d="M'+x1+' '+(y-8)+' h'+(x1>500?-34:34)+' v16 h'+(x1>500?34:-34)+'" class="ar'+(act?' act':'')+'"/>';g+=x1>500?'<text x="'+(x1-8)+'" y="'+(y+3)+'" text-anchor="end" class="lb'+(act?' act':'')+'">'+p.l+'</text></g>':'<text x="'+(x1+40)+'" y="'+(y+3)+'" class="lb'+(act?' act':'')+'">'+p.l+'</text></g>';return;}
+      const dx=x2>x1?-8:8;
+      g+='<line x1="'+x1+'" y1="'+y+'" x2="'+(x2+dx)+'" y2="'+y+'" class="ar'+(act?' act':'')+'"/><path d="M'+x2+' '+y+' l'+(x2>x1?-9:9)+' -4 v8z" style="fill:'+(act?'var(--accent)':'var(--muted)')+';opacity:'+(act?1:.55)+'"/>';
+      const lx=Math.min(x1,x2)+6;g+='<text x="'+lx+'" y="'+(y-6)+'" class="lb'+(act?' act':'')+'">'+p.l+'</text>';
+      if(act){const px=x1+(x2-x1)*pos;g+='<circle cx="'+px+'" cy="'+y+'" r="5" class="pt"/>';}
+      g+='</g>';
+    });
+    q('#c16l1-svg').innerHTML=g;
+  }
+  function paneles(){
+    const srv=q('#c16l1-srv').checked,eid=q('#c16l1-eid').checked;
+    const p=paso>0?P[paso-1]:null;
+    q('#c16l1-req').innerHTML=p?('<code>'+p.req+'</code>'):'<code>(todavía no ha pasado nada: Carmen mira el anuncio)</code>';
+    const c=cookies();
+    q('#c16l1-cook').innerHTML=c.length?c.map(n=>'<div><code>'+n+'</code>'+(paso>=3&&P[2]&&paso-1===2?' <span class="nuevo">nueva</span>':'')+'</div>').join(''):'<div>(ninguna)</div>';
+    let pl=[],cr=[],leads=0,compras=0,leadSrv=false;
+    for(let i=0;i<paso;i++){const x=P[i];
+      if(x.plat){const s=x.plat[0];
+        if(x.srv){ if(!srv)continue; leadSrv=true; if(eid){pl.push('<span>'+s+' → <b>repetido: se descarta</b></span>');}else{pl.push('<span class="malo">'+s+' → sin event_id: cuenta otro Lead</span>');leads++;} }
+        else pl.push('<span>'+s+'</span>');
+        if(/^Lead/.test(s)&&!x.srv)leads++; if(/^Purchase/.test(s))compras++; }
+      if(x.crm)cr.push(x.crm[0]);}
+    q('#c16l1-plat').innerHTML=pl.length?pl.map(s=>'<div>'+s+'</div>').join(''):'<div>(nada)</div>';
+    q('#c16l1-crm').innerHTML=cr.length?cr.map(s=>'<div>'+s+'</div>').join(''):'<div>(nada)</div>';
+    let msg=p?p.t:'Pulsa «Paso siguiente» o «Iniciar» para seguir el clic de Carmen desde el anuncio hasta la instalación.';
+    if(paso>=8&&srv&&eid)msg+=' <b>La plataforma cuenta '+leads+' Lead'+(paso>=10?' y '+compras+' Purchase':'')+'.</b>';
+    else if(paso>=8&&srv&&!eid)msg+=' <b class="warn">Sin event_id la plataforma cuenta '+leads+' Lead de una sola persona.</b>';
+    else if(paso>=8&&!srv)msg+=' <b>La plataforma cuenta '+leads+' Lead'+(paso>=10?' y '+compras+' Purchase':'')+'; el servidor no lo repitió.</b>';
+    q('#c16l1-out').innerHTML='<span><b>Paso '+paso+' de '+P.length+'.</b> '+msg+'</span>';
+    q('#c16l1-sig').disabled=paso>=P.length;q('#c16l1-ant').disabled=paso<=0;
+    q('#c16l1-play').textContent=play?'Pausa':'Iniciar';
+  }
+  function ir(n){paso=Math.max(0,Math.min(P.length,n));pos=reduce?1:0;espera=0;dibujar();paneles();}
+  function tick(t){
+    if(!ult)ult=t;const dt=Math.min(100,t-ult);ult=t;
+    if(paso>0&&pos<1){pos=Math.min(1,pos+dt/650);dibujar();}
+    else if(play){espera+=dt;if(espera>1500){if(paso<P.length)ir(paso+1);else{play=false;paneles();}}}
+    requestAnimationFrame(tick);
+  }
+  q('#c16l1-sig').onclick=()=>{play=false;ir(paso+1);};
+  q('#c16l1-ant').onclick=()=>{play=false;ir(paso-1);};
+  q('#c16l1-rei').onclick=()=>{play=false;ir(0);};
+  q('#c16l1-play').onclick=()=>{if(paso>=P.length)ir(0);play=!play;espera=0;paneles();};
+  R.querySelectorAll('input').forEach(e=>e.addEventListener('change',()=>{dibujar();paneles();}));
+  ir(0);requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="16-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const N=100;
+  const f=(x,d)=>(+x).toFixed(d||0).replace('.',',');
+  function calc(){
+    const mo=q('#c16l2-m').value,id=q('#c16l2-i').value,blk=+q('#c16l2-b').value/100,off=+q('#c16l2-o').value/100;
+    q('#c16l2-bv').textContent=Math.round(blk*100)+' %';q('#c16l2-ov').textContent=Math.round(off*100)+' %';
+    const web=N*(1-off),px=web*(1-blk);
+    const pxE=mo==='s'?0:px, srE=mo==='p'?0:N;
+    const solapa=mo==='a'?px:0;                       // ventas que llegan por los dos caminos
+    const cuentan=(mo==='a'&&id==='m')?pxE+srE-solapa:pxE+srE;
+    const vistas=mo==='p'?px:mo==='s'?N:N;            // ventas distintas que la plataforma llegó a ver
+    const dup=Math.max(0,cuentan-vistas);
+    let g='';
+    const bar=(y,w,cl,rot,val,extra)=>{g+='<text x="14" y="'+(y+17)+'" class="tn">'+rot+'</text><rect x="190" y="'+y+'" width="400" height="26" rx="4" class="fondo"/><rect x="190" y="'+y+'" width="'+Math.min(400,w/150*400)+'" height="26" rx="4" class="'+cl+'"/><text x="'+(Math.min(400,w/150*400)+196)+'" y="'+(y+17)+'" class="tv">'+f(val)+'</text>';};
+    bar(30,N,'real','Prospectos reales (CRM)',N);
+    bar(84,cuentan,dup>0.5?'dup':'ok','Lead que cuenta',cuentan);
+    bar(138,vistas,'bueno','Prospectos distintos que ve',vistas);
+    g+='<line x1="'+(190+N/150*400)+'" y1="20" x2="'+(190+N/150*400)+'" y2="180" class="linea"/><text x="'+(190+N/150*400)+'" y="196" text-anchor="middle" class="tx">100 reales</text>';
+    g+='<text x="14" y="216" class="tx">escala de 0 a 150</text>';
+    q('#c16l2-svg').innerHTML=g;
+    let m;
+    const falta=N-vistas;
+    if(dup>0.5)m='La plataforma cuenta <b class="warn">'+f(cuentan)+' Lead para '+N+' prospectos reales</b>: '+f(dup)+' están repetidos. Cada uno infla el informe y deja a la campaña con un costo por Lead que parece mejor de lo que es.';
+    else if(falta>0.5)m='La plataforma cuenta '+f(cuentan)+' y solo llega a ver '+f(vistas)+' de los '+N+' prospectos: <b class="warn">le faltan '+f(falta)+'</b>, los que el navegador no pudo mostrarle (píxel bloqueado o prospecto fuera de la web).';
+    else m='<b class="ok">La plataforma cuenta '+f(cuentan)+' Lead para '+N+' prospectos reales</b>: cada prospecto una sola vez.';
+    if(mo==='a'&&id==='d')m+=' Con un identificador distinto en cada lado la plataforma no puede saber que son el mismo hecho.';
+    if(mo==='a'&&id==='n')m+=' Sin identificador, la plataforma puede contar dos: Meta documenta un segundo método (nombre del evento más fbp o external_id) que funciona en general solo si el navegador llegó primero y el servidor después, dentro de 48 horas, y no cubre lo que el píxel no vio. El identificador sigue siendo lo fiable.';
+    if(mo==='p')m+=' El píxel solo nunca verá a los prospectos de la tienda ni del teléfono.';
+    q('#c16l2-out').innerHTML='<span>'+m+'</span>';
+  }
+  R.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  R.querySelectorAll('select').forEach(e=>e.addEventListener('change',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="16-lab-3"]');
+  const q=s=>R.querySelector(s);
+  // dia: días desde el clic; srv: si el CRM puede mandarlo; web: si ocurre en el navegador
+  const E=[
+    {n:'PageView · sáb 15, 21:12',d:0,srv:false,web:true},
+    {n:'CoberturaConsultada · sáb 15, 21:14',d:0,srv:false,web:true},
+    {n:'Lead · sáb 15, 21:17',d:0,srv:true,web:true},
+    {n:'PageView · mié 3 dic, 20:04 (vuelve por Google)',d:18,srv:false,web:true},
+    {n:'InitiateCheckout · mié 3 dic, 20:04',d:18,srv:false,web:true},
+    {n:'Purchase · vie 5 dic, 11:05 (instalación)',d:20,srv:true,web:false}
+  ];
+  function calc(){
+    const nav=q('#c16l3-n').value,rech=q('#c16l3-r').checked,guard=q('#c16l3-g').checked;
+    let cont=0,unidas=0,perdidas=0;let h='';
+    E.forEach(e=>{
+      let px,pc=false,pu=false;           // pc: la petición llega; pu: llega con el clic
+      if(!e.web){px='<span class="c16l3-s g">no ocurre en el navegador</span>';}
+      else if(rech){px='<span class="c16l3-s g">no sale: sin permiso</span>';}
+      else if(nav==='f'||nav==='b'){px='<span class="c16l3-s r">bloqueado</span>';}
+      else if(nav==='s'&&e.d>=1){px='<span class="c16l3-s a">sale sin el clic</span> <span class="tx">la cookie _fbc se borró a las 24 h</span>';pc=true;}
+      else{px='<span class="c16l3-s v">sale con el clic</span>';pc=true;pu=true;}
+      let sv,sc=false,su=false;
+      if(!e.srv){sv='<span class="c16l3-s g">no lo manda</span>';}
+      else if(rech){sv='<span class="c16l3-s g">no debe enviarse</span>';}
+      else if(guard){sv='<span class="c16l3-s v">sale con el clic</span>';sc=true;su=true;}
+      else{sv='<span class="c16l3-s a">sale sin el clic</span> <span class="tx">solo correo con hash</span>';sc=true;}
+      let res;
+      if(rech){res='<span class="c16l3-s g">no corresponde: sin permiso</span>';}
+      else if(pc||sc){cont++;if(pu||su){unidas++;res='<span class="c16l3-s v">contada y unida al anuncio</span>';}else res='<span class="c16l3-s a">contada, sin anuncio</span>';}
+      else{perdidas++;res='<span class="c16l3-s r">perdida</span>';}
+      h+='<tr><td>'+e.n+'</td><td>'+px+'</td><td>'+sv+'</td><td>'+res+'</td></tr>';
+    });
+    q('#c16l3-t').innerHTML=h;
+    let m='<b>La plataforma recibe '+cont+' de 6 eventos y une '+unidas+' al anuncio de Facebook.</b> ';
+    if(rech)m='<b class="ok">Sin permiso, no sale nada: ni del navegador ni del servidor.</b> La API de conversiones no es un atajo para saltarse el aviso de consentimiento.';
+    else{
+      if(perdidas)m+=perdidas+' se pierden.';
+      if(nav==='s')m+=' Safari borró el rastro del clic: la visita del miércoles 3 llega como si fuera de otra persona.';
+      if((nav==='f'||nav==='b')&&guard)m+=' El servidor recupera el Lead y el Purchase, pero no las visitas: no existe ningún evento del servidor que las reemplace.';
+      if(!guard&&unidas<cont)m+=' Sin el fbclid guardado, el CRM manda sus eventos sin el clic y la plataforma no sabe a qué anuncio atribuirlos.';
+      if(nav==='c'&&guard)m+=' En Chrome, con todo bien guardado, el servidor casi no aporta más que la instalación; es el Purchase el que el navegador jamás habría visto.';
+    }
+    q('#c16l3-out').innerHTML='<span>'+m+'</span>';
+  }
+  R.querySelectorAll('input,select').forEach(e=>e.addEventListener('change',calc));
+  calc();
+})();
+</script>
+</body>
+</html>
