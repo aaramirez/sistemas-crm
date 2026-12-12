@@ -1,0 +1,50 @@
+# CRM: el sistema que conoce a cada cliente
+
+> Qué es un CRM y cómo funciona por dentro: el modelo de datos y la integración, los prospectos con su puntaje y su nutrición, la factibilidad de vender en una dirección, la demanda sin cobertura, el embudo y el pronóstico, el seguimiento de la venta hasta la activación, la línea de tiempo con cada interacción, el servicio, la segmentación, las campañas de venta cruzada, de mejora y de recuperación por todos los canales, la medición con UTM, píxeles y atribución, los puntajes que predicen qué hará cada cliente, los permisos, la implantación y cómo se construye uno pequeño en Python.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/sistemas-crm/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/sistemas-crm/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/sistemas-crm/temario.md)
+
+## Parte 1 · El mapa
+
+- [01. Qué es un CRM](https://aaramirez.github.io/sistemas-crm/01-que-es-un-crm.md)
+- [02. Vista 360 e integración](https://aaramirez.github.io/sistemas-crm/02-vista-360-e-integracion.md)
+
+## Parte 2 · Vender
+
+- [03. Prospectos](https://aaramirez.github.io/sistemas-crm/03-prospectos.md)
+- [04. Factibilidad](https://aaramirez.github.io/sistemas-crm/04-factibilidad-y-disponibilidad.md)
+- [05. Demanda sin cobertura](https://aaramirez.github.io/sistemas-crm/05-demanda-sin-cobertura.md)
+- [06. Embudo y pronóstico](https://aaramirez.github.io/sistemas-crm/06-oportunidades-embudo-y-pronostico.md)
+
+## Parte 3 · Entregar y atender
+
+- [07. De la venta a la activación](https://aaramirez.github.io/sistemas-crm/07-de-la-venta-a-la-activacion.md)
+- [08. La línea de tiempo](https://aaramirez.github.io/sistemas-crm/08-linea-de-tiempo.md)
+- [09. Servicio al cliente](https://aaramirez.github.io/sistemas-crm/09-servicio-al-cliente.md)
+- [10. Órdenes y reincidencias](https://aaramirez.github.io/sistemas-crm/10-ordenes-garantia-y-reincidencias.md)
+
+## Parte 4 · Llegar a cada cliente
+
+- [11. Segmentación](https://aaramirez.github.io/sistemas-crm/11-segmentacion.md)
+- [12. Los canales](https://aaramirez.github.io/sistemas-crm/12-los-canales.md)
+- [13. Campañas y recorridos](https://aaramirez.github.io/sistemas-crm/13-campanas-y-recorridos.md)
+- [14. Consentimiento y privacidad](https://aaramirez.github.io/sistemas-crm/14-consentimiento-y-privacidad.md)
+
+## Parte 5 · Medir y conocer al cliente
+
+- [15. UTM y analítica web](https://aaramirez.github.io/sistemas-crm/15-utm-y-analitica-web.md)
+- [16. El píxel](https://aaramirez.github.io/sistemas-crm/16-el-pixel.md)
+- [17. Atribución e indicadores](https://aaramirez.github.io/sistemas-crm/17-atribucion-e-indicadores.md)
+- [18. Conocer al cliente](https://aaramirez.github.io/sistemas-crm/18-conocer-al-cliente.md)
+- [19. Predecir y recomendar](https://aaramirez.github.io/sistemas-crm/19-predecir-y-recomendar.md)
+
+## Parte 6 · Implantar y construir
+
+- [20. Permisos, implantación y migración](https://aaramirez.github.io/sistemas-crm/20-permisos-implantacion-y-migracion.md)
+- [21. Construir un CRM](https://aaramirez.github.io/sistemas-crm/21-construir-un-crm.md)
